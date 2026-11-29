@@ -1,6 +1,7 @@
 // The game lists server-built pages show (home rows, top picks, new games, categories, "play next"), as game cards.
 // Server code only: it reads the full src/lib/games.ts. Browser code gets the same lists from /data/catalog.json
 // (src/lib/catalog-data.ts), which scripts/gen-game-index.mjs writes from these.
+import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { GAMES, LIVE_GAMES, type Game } from "./games";
@@ -28,8 +29,19 @@ export function toCard(g: Game): GameCard {
   if (hasPreview(g.slug)) card.preview = true;
   return card as GameCard;
 }
-/** a gameplay clip for the card (scripts/art/record_previews.py); it's committed with the game's art, so the build sees it */
-const hasPreview = (slug: string) => existsSync(join(process.cwd(), "public", "games", slug, "preview.mp4"));
+/**
+ * a gameplay clip for the card (scripts/art/record_previews.py). GitHub Actions checks out the code without the game
+ * files (.github/workflows/deploy.yml), so the clips git has count as well as the ones on disk (new, not yet committed).
+ */
+let clips: Set<string> | null = null;
+function hasPreview(slug: string) {
+  if (!clips) {
+    clips = new Set();
+    const r = spawnSync("git", ["ls-tree", "-r", "--name-only", "HEAD", "--", "public/games"], { encoding: "utf8", maxBuffer: 1 << 26 });
+    if (r.status === 0) for (const p of r.stdout.split("\n")) { const m = /^public\/games\/([^/]+)\/preview\.mp4$/.exec(p.trim()); if (m) clips.add(m[1]); }
+  }
+  return clips.has(slug) || existsSync(join(process.cwd(), "public", "games", slug, "preview.mp4"));
+}
 
 export const ALL_PLAYABLE: GameCard[] = [...LIVE_GAMES].sort((a, b) => rank(a) - rank(b)).map(toCard);
 export const TOP_PICKS = ALL_PLAYABLE.slice(0, 12);
