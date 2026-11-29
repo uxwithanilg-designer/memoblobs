@@ -90,6 +90,17 @@ Everything goes under `public/` and is committed to git. When you push, GitHub u
   quality ~80 (WebP works in every browser and in Android and iOS apps); keep `og.jpg` a JPEG for link previews.
   `npm run build:static` then writes `cover-sm.webp` and `poster-sm.webp` (640 px wide) next to them: the small
   copies that cards and the poster load. Commit them with the rest of the folder.
+- `public/games/<slug>/preview.mp4`: the gameplay clip the game's card plays on hover (and on phones when scrolling
+  stops on it). With the game running in `npm run dev -- -p 3001`:
+  `PREVIEW_BASE=http://localhost:3001 python scripts/art/record_previews.py <slug> --sheets <a scratch folder>`.
+  It plays the game for half a minute and keeps the best-looking five seconds of real play (no menus, no dialogs).
+  Look at the contact sheet; if it shows a menu, a dialog, a miss ("Oops", "Try again") or nothing happening, record
+  it again (or tune the game's inputs in the script) — only real, well-played, good-looking play goes on a card. When
+  the rounds are so short that every stretch shows a card, record with `--keep <dir>` and cut a clean moment yourself
+  with `--cut <dir>/<slug>.webm <seconds> <slug>`. Puzzle, quiz and board games need right moves, not random taps:
+  give the game a dev-only test hook (`window.__<engine>` with `start(stage)`, `busy()` and a move helper such as
+  `best()`, `next()` or `hint()`, as `src/marble` does) and add its move to `AUTO_JS` in the script. A card without a
+  clip just shows its cover.
 - `public/audio/arcade/sfx_<family>_<name>.mp3` and `music_<family>_<name>.mp3`, from a
   `scripts/gen_<family>_audio.py` (copy `scripts/gen_marble_audio.py`). Don't change any other game's files. If a
   generator rewrote some, restore them with `git checkout -- <file>`.
@@ -121,7 +132,7 @@ fails and you can't fix it, stop and report; don't push half-working work.
    - the game's code;
    - the changed shared files from step 2;
    - `src/lib/game-index.ts`;
-   - `public/games/<slug>/` (with the `-sm.webp` copies the build made) and the new
+   - `public/games/<slug>/` (with the `-sm.webp` copies the build made and `preview.mp4`) and the new
      `public/audio/arcade/*_<family>_*` files;
    - your art and audio scripts.
 

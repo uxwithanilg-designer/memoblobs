@@ -67,15 +67,19 @@ export function CategoryTiles() {
 
 /** a sideways bar of category chips (scrolls on phones, wraps on wide screens) */
 export function CategoryChips() {
-  const chip = "flex shrink-0 items-center gap-2 rounded-full bg-white/[0.06] px-4 py-2.5 text-sm font-bold text-white/90 ring-1 ring-white/[0.08] transition hover:bg-white/[0.12] hover:text-white active:scale-95";
+  const chip = "group flex shrink-0 items-center gap-2 rounded-2xl bg-gradient-to-b from-white/[0.09] to-white/[0.025] py-1.5 pr-3.5 pl-1.5 text-sm font-bold text-white/90 ring-1 ring-white/[0.09] transition hover:-translate-y-0.5 hover:from-white/[0.16] hover:text-white hover:ring-white/20 active:scale-95";
+  const badge = (icon: React.ReactNode, color: string) => (
+    <span className="grid size-7 place-items-center rounded-xl ring-1 ring-white/10 transition group-hover:scale-110" style={{ background: `linear-gradient(180deg, ${color}40, ${color}14)` }}>{icon}</span>
+  );
+  const count = (n: number) => <span className="rounded-md bg-black/30 px-1.5 py-px text-[11px] font-bold text-white/55">{n}</span>;
   return (
-    <nav aria-label="Categories" className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 sm:-mx-6 sm:px-6 xl:mx-0 xl:flex-wrap xl:px-0">
-      <Link href="/new" className={chip}><Sparkles className="size-4 text-mint" /> New <span className="text-xs text-faint">{NEW_GAMES.length}</span></Link>
-      <Link href="/top" className={chip}><Flame className="size-4 text-momo" /> Top picks</Link>
-      <Link href="/c/3d" className={chip}><Box className="size-4 text-[#9FB8FF]" /> 3D <span className="text-xs text-faint">{GAMES_3D.length}</span></Link>
+    <nav aria-label="Categories" className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 py-1 sm:-mx-6 sm:px-6 xl:mx-0 xl:flex-wrap xl:px-0">
+      <Link href="/new" className={chip}>{badge(<Sparkles className="size-4 text-mint" />, "#2ec4b6")} New {count(NEW_GAMES.length)}</Link>
+      <Link href="/top" className={chip}>{badge(<Flame className="size-4 text-momo" />, "#ff8a3d")} Top picks</Link>
+      <Link href="/c/3d" className={chip}>{badge(<Box className="size-4 text-[#9FB8FF]" />, "#9FB8FF")} 3D {count(GAMES_3D.length)}</Link>
       {CATEGORIES.map((c) => {
         const { icon: Icon, color } = CATEGORY_ICON[c.id];
-        return <Link key={c.id} href={categoryHref(c.id)} className={chip}><Icon className="size-4" style={{ color }} /> {c.label} <span className="text-xs text-faint">{inCategory(c.id).length}</span></Link>;
+        return <Link key={c.id} href={categoryHref(c.id)} className={chip}>{badge(<Icon className="size-4" style={{ color }} />, color)} {c.label} {count(inCategory(c.id).length)}</Link>;
       })}
     </nav>
   );

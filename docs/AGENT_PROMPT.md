@@ -57,7 +57,9 @@ exactly. If a request would break one of these rules, stop and ask the owner ins
     is missing `cover.webp`, `poster.webp` or `og.jpg`. `npm run build:static` also makes `cover-sm.webp` and
     `poster-sm.webp` (640 px wide, `scripts/gen-small-art.mjs`): cards and the poster load these small copies, so
     commit them too. Save pictures as WebP (quality ~80); keep `og.jpg` a JPEG and app icons PNG, since link-preview
-    apps and app stores expect those.
+    apps and app stores expect those. `preview.mp4` (640×360, ~5 s, silent H.264, `scripts/art/record_previews.py`)
+    is the gameplay clip cards play on hover / when a phone stops scrolling on them, and the home hero plays it big:
+    only real, good-looking play, never a menu or a dialog.
   - `public/audio/` — sounds and music
   - `public/brand/` — characters, logos
   - `public/fonts/`

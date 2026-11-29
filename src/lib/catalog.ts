@@ -38,6 +38,8 @@ export const playHref = (g: Pick<G, "slug"> | string, extra: Record<string, stri
 export const thumbOf = (g: { hero: string }) => g.hero;
 /** the game's 2:3 poster (its own art style; shown on the game page) */
 export const posterOf = (g: Pick<G, "slug">) => `/games/${g.slug}/poster.webp`;
+/** the card's gameplay clip (scripts/art/record_previews.py), when the game has one */
+export const previewOf = (g: { slug: string; preview?: boolean }) => (g.preview ? `/games/${g.slug}/preview.mp4` : undefined);
 /** the game's 3D title logo on a transparent background */
 export const titleArtOf = (g: Pick<G, "slug">) => `/games/${g.slug}/title.webp`;
 

@@ -3,8 +3,11 @@ import type { Game as FullGame } from "./games";
 
 /** the fields a game card needs (tiles, rows, search, the game page's player box) */
 export const CARD_KEYS = ["slug", "title", "short", "tagline", "category", "accent", "accent2", "hero", "engine"] as const;
-/** a game on a card: what lists and search show. `isNew` = it came out on the latest release day */
-export type GameCard = Pick<FullGame, (typeof CARD_KEYS)[number]> & { isNew?: boolean };
+/**
+ * a game on a card: what lists and search show. `isNew` = it came out on the latest release day; `preview` = it has a
+ * gameplay clip (public/games/<slug>/preview.mp4) that the card plays on hover / when a phone stops scrolling on it
+ */
+export type GameCard = Pick<FullGame, (typeof CARD_KEYS)[number]> & { isNew?: boolean; preview?: boolean };
 
 /** the long text only a game's own page shows (built on the server from games.ts) */
 export type PageOnlyKeys = "description" | "howTo" | "controls" | "faq" | "skills";

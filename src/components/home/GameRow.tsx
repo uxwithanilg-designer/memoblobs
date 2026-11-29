@@ -8,11 +8,11 @@ import { GameTile } from "@/components/ui/GameTile";
 import { PAGE_SIZE } from "@/lib/catalog";
 import { listOf, useCatalog, type ListName } from "@/lib/catalog-data";
 
-export function RowTitle({ title, href, icon }: { title: string; href?: string; icon?: React.ReactNode }) {
+export function RowTitle({ title, href, icon, tick }: { title: string; href?: string; icon?: React.ReactNode; tick?: string }) {
   return (
-    <div className="mb-3 flex items-center gap-2.5 px-0.5">
-      {icon && <span className="grid size-8 shrink-0 place-items-center rounded-xl bg-white/[0.06] ring-1 ring-white/[0.06]">{icon}</span>}
-      <h2 className="min-w-0 truncate text-lg font-bold text-white sm:text-[22px]">{title}</h2>
+    <div className="mb-4 flex items-center gap-2.5 px-0.5">
+      {icon && <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-gradient-to-b from-white/[0.12] to-white/[0.03] shadow-[0_6px_16px_-8px_rgb(0_0_0/0.8)] ring-1 ring-white/[0.1]">{icon}</span>}
+      <h2 className="row-title min-w-0 truncate font-display text-xl tracking-wide text-white sm:text-[26px]" style={tick ? ({ "--tick": tick } as React.CSSProperties) : undefined}>{title}</h2>
       {href && (
         <Link href={href} className="group ml-auto flex shrink-0 items-center gap-0.5 rounded-full bg-white/[0.06] py-1.5 pr-2 pl-3 text-[13px] font-bold text-white/80 ring-1 ring-white/[0.06] transition hover:bg-white/[0.12] hover:text-white">
           See all <ChevronRight className="size-4 transition group-hover:translate-x-0.5" />
@@ -22,7 +22,8 @@ export function RowTitle({ title, href, icon }: { title: string; href?: string; 
   );
 }
 
-export function GameRow({ title, games, href, icon, priority = false, variant = "card" }: { title: string; games: GameCard[]; href?: string; icon?: React.ReactNode; priority?: boolean; variant?: "card" | "wide" }) {
+/** a sideways row of tiles; `ranked` = a Top 10 with big outlined numbers beside the cards */
+export function GameRow({ title, games, href, icon, priority = false, variant = "card", ranked = false, tick }: { title: string; games: GameCard[]; href?: string; icon?: React.ReactNode; priority?: boolean; variant?: "card" | "wide"; ranked?: boolean; tick?: string }) {
   const box = useRef<HTMLDivElement>(null);
   const [edge, setEdge] = useState({ l: false, r: true });
   useEffect(() => {
@@ -39,10 +40,15 @@ export function GameRow({ title, games, href, icon, priority = false, variant = 
   const arrow = "absolute top-0 bottom-0 z-20 hidden w-12 items-center justify-center bg-gradient-to-r opacity-0 transition group-hover/row:opacity-100 md:flex";
   return (
     <section className="group/row relative">
-      <RowTitle title={title} href={href} icon={icon} />
+      <RowTitle title={title} href={href} icon={icon} tick={tick} />
       <div className="relative">
-        <div ref={box} className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-4 px-4 pt-1 pb-3 sm:-mx-6 sm:scroll-px-6 sm:px-6 sm:gap-4">
-          {games.map((g, i) => (
+        <div ref={box} className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-4 px-4 pt-2 pb-4 sm:-mx-6 sm:scroll-px-6 sm:px-6 sm:gap-4">
+          {games.map((g, i) => ranked ? (
+            <div key={g.slug} className="flex w-[62%] shrink-0 snap-start items-end xs:w-[54%] sm:w-[40%] md:w-[31%] lg:w-[25%] 2xl:w-[20.5%]" style={{ "--acc": g.accent } as React.CSSProperties}>
+              <span aria-hidden className="rank-num -mr-3 shrink-0 self-center text-[88px] sm:-mr-4 sm:text-[112px]">{i + 1}</span>
+              <div className="relative min-w-0 flex-1"><GameTile g={g} variant={variant} priority={priority && i < 4} /></div>
+            </div>
+          ) : (
             <div key={g.slug} className={`shrink-0 snap-start ${variant === "wide" ? "w-[62%] xs:w-[52%] sm:w-[38%] md:w-[30%] lg:w-[23%] 2xl:w-[18.6%]" : "w-[45%] xs:w-[41%] sm:w-[30%] md:w-[23%] lg:w-[18.6%] 2xl:w-[15.5%]"}`}>
               <GameTile g={g} variant={variant} priority={priority && i < 4} />
             </div>

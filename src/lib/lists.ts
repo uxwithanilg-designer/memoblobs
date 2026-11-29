@@ -1,6 +1,8 @@
 // The game lists server-built pages show (home rows, top picks, new games, categories, "play next"), as game cards.
 // Server code only: it reads the full src/lib/games.ts. Browser code gets the same lists from /data/catalog.json
 // (src/lib/catalog-data.ts), which scripts/gen-game-index.mjs writes from these.
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { GAMES, LIVE_GAMES, type Game } from "./games";
 import type { Category } from "./categories";
 import { is3D } from "./catalog";
@@ -23,8 +25,11 @@ export function toCard(g: Game): GameCard {
   const card = {} as Record<string, unknown>;
   for (const k of CARD_KEYS) if (g[k] !== undefined) card[k] = g[k];
   if (isNewGame(g)) card.isNew = true;
+  if (hasPreview(g.slug)) card.preview = true;
   return card as GameCard;
 }
+/** a gameplay clip for the card (scripts/art/record_previews.py); it's committed with the game's art, so the build sees it */
+const hasPreview = (slug: string) => existsSync(join(process.cwd(), "public", "games", slug, "preview.mp4"));
 
 export const ALL_PLAYABLE: GameCard[] = [...LIVE_GAMES].sort((a, b) => rank(a) - rank(b)).map(toCard);
 export const TOP_PICKS = ALL_PLAYABLE.slice(0, 12);

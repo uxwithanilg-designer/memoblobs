@@ -1,4 +1,4 @@
-import { Flame, Sparkles, Box, LayoutGrid } from "lucide-react";
+import { Flame, Sparkles, Box, LayoutGrid, Trophy } from "lucide-react";
 import { GameRow, RowTitle } from "@/components/home/GameRow";
 import { AppCard, ContinueRow, SavedRow } from "@/components/home/HomeClient";
 import { Spotlight } from "@/components/home/Spotlight";
@@ -40,7 +40,7 @@ export default function Home() {
 
       {/* top picks: one big feature and a grid of cards */}
       <section>
-        <RowTitle title="Top picks today" href="/top" icon={<Flame className="size-5 text-momo" />} />
+        <RowTitle title="Top picks today" href="/top" tick="#ff8a3d" icon={<Flame className="size-5 text-momo" />} />
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
           <GameTile g={feature} variant="feature" priority className="col-span-2 row-span-2 aspect-[16/11] sm:aspect-auto" />
           {rest.slice(0, 4).map((g) => <GameTile key={g.slug} g={g} priority />)}
@@ -48,18 +48,19 @@ export default function Home() {
         </div>
       </section>
 
-      <GameRow title="New games" href="/new" games={NEW_GAMES.slice(0, 16)} icon={<Sparkles className="size-5 text-mint" />} />
-      <GameRow title="3D games" href="/c/3d" games={GAMES_3D.slice(0, ROW_SIZE)} icon={<Box className="size-5 text-[#9FB8FF]" />} />
+      <GameRow title="Top 10 on MOMOBLOBS" href="/top" games={TOP_PICKS.slice(0, 10)} ranked variant="wide" tick="#ffd25a" icon={<Trophy className="size-5 text-sun" />} />
+      <GameRow title="New games" href="/new" games={NEW_GAMES.slice(0, 16)} tick="#2ec4b6" icon={<Sparkles className="size-5 text-mint" />} />
+      <GameRow title="3D games" href="/c/3d" games={GAMES_3D.slice(0, ROW_SIZE)} tick="#9FB8FF" icon={<Box className="size-5 text-[#9FB8FF]" />} />
       <AppCard />
       <SavedRow />
 
       {catRows.map(({ c, games }) => {
         const { icon: Icon, color } = CATEGORY_ICON[c.id];
-        return <GameRow key={c.id} title={`${c.label} games`} href={categoryHref(c.id)} games={games.slice(0, ROW_SIZE)} icon={<Icon className="size-5" style={{ color }} />} />;
+        return <GameRow key={c.id} title={`${c.label} games`} href={categoryHref(c.id)} games={games.slice(0, ROW_SIZE)} tick={color} icon={<Icon className="size-5" style={{ color }} />} />;
       })}
 
       <section>
-        <RowTitle title="Explore by category" href="/categories" icon={<LayoutGrid className="size-5 text-sun" />} />
+        <RowTitle title="Explore by category" href="/categories" tick="#ff6f91" icon={<LayoutGrid className="size-5 text-sun" />} />
         <CategoryTiles />
       </section>
 
