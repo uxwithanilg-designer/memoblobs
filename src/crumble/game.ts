@@ -1458,7 +1458,9 @@ export class Game {
     const down = e.type === "keydown", code = e.code;
     if (down) this.keys.add(code); else this.keys.delete(code);
     if (["Space", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Tab"].includes(code)) e.preventDefault();
-    // Space is the game's while a stage runs: the player shell's Space-to-pause never sees it (Esc still pauses)
+    // Space (jump) and F (use the tool) are the game's while a stage runs: F's preventDefault keeps the player's
+    // F-for-full-screen out of the way (Esc pauses)
+    if (code === "KeyF" && this.running && this.mode !== "attract") e.preventDefault();
     if (code === "Space" && this.running && this.mode !== "attract") e.stopPropagation();
     if (!down || e.repeat) return;
     const n = Number(code.replace("Digit", ""));

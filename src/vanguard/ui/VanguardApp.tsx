@@ -466,7 +466,7 @@ export default function VanguardApp({ slug }: { slug: string; title: string }) {
             )}
           </div>
           <div className="vv-pwr vv-cap vv-px" title="Gun power grows every operation">PWR ×{hud.power.toFixed(1)}</div>
-          {!touchDevice && playing && !locked && <div className="vv-aimhint vv-cap vv-px">Click to aim · Esc to let go</div>}
+          {!touchDevice && playing && !locked && <div className="vv-aimhint vv-cap vv-px">Click to aim · Esc to pause</div>}
           {!touchDevice && playing && <div className="vv-keys vv-cap vv-px">WASD move · Click fire · 1–4 guns · 5 mission gun · Wheel/E next · Q last · G / right-click bomb · B bomb kind · R reload · Space jet · V view</div>}
         </div>
       )}
@@ -716,7 +716,7 @@ const STEPS: { title: string; phone: React.ReactNode; web: React.ReactNode }[] =
   {
     title: "Move and aim",
     phone: <><div className="vv-demo"><Pad c="#8A90A6" label="LEFT THUMB"><Gauge className="size-6" /></Pad><Pad c="#5AB8FF" label="DRAG RIGHT"><Crosshair className="size-6" /></Pad></div><p>Put your left thumb anywhere on the left half and slide to run. Drag anywhere on the right half to look and aim — the crosshair snaps onto the robot nearest it.</p></>,
-    web: <><div className="vv-demo"><Key k="W" /><Key k="A" /><Key k="S" /><Key k="D" /><span className="vv-plus">+</span><Key k="Mouse" wide /></div><p>WASD (or the arrows) to move, Shift to run. Click the game once and the mouse aims; Esc lets go.</p></>,
+    web: <><div className="vv-demo"><Key k="W" /><Key k="A" /><Key k="S" /><Key k="D" /><span className="vv-plus">+</span><Key k="Mouse" wide /></div><p>WASD (or the arrows) to move, Shift to run. Click the game once and the mouse aims; Esc pauses and lets the mouse go.</p></>,
   },
   {
     title: "Shoot and reload",

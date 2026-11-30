@@ -127,7 +127,7 @@ export class VineSession {
     const clingK = ["shift", "arrowdown", "s"].includes(k);
     const leapK = ["enter", "d", "e"].includes(k);
     if (!flipK && !clingK && !leapK) return;
-    // Space would also pause the game in the player shell: it's ours while climbing
+    // these keys are the climb's (Esc pauses)
     ev.preventDefault(); ev.stopPropagation();
     if (ev.repeat) return;
     if (this.waiting) { if (flipK || leapK) this.retry(); return; }

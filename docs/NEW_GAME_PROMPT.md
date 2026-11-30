@@ -38,6 +38,8 @@ round-based games can instead use the shared arcade engine; see "Arcade games" a
   and `src/marble/factory.ts` do.
 - Phones first: it must work one-handed on a 390×844 phone in portrait (big buttons, safe areas), then on desktop
   with keyboard and mouse. Drive it with `requestAnimationFrame`, and create no objects in the per-frame loop.
+- Keys: Esc is the player's pause menu, and Space and P are the game's. M and F mute and go full screen unless the
+  game calls `preventDefault()` on them. No pause key or pause sheet of the game's own; menu items go in `setMenu()`.
 - three.js (3D) games must use `autoQuality()`, `pixelRatioFor(q)`, `antialiasFor(q)`, `shadowsFor(q)` and a
   `FrameGovernor` from `@/lib/perf` (see `docs/AGENT_PROMPT.md` §5 and `src/dash/render.ts`).
 - Load every picture or sound through `next/image` or `cdn(path)` from `@/lib/cdn`, e.g.

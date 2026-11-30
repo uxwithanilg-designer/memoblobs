@@ -196,7 +196,7 @@ export default function FlutterApp({ slug }: { slug: string; title: string }) {
     const on = (e: KeyboardEvent) => {
       const n = Number(e.key);
       if (n >= 1 && n <= 5) { dropRef.current(n - 1); e.preventDefault(); }
-      else if (e.key === "m" || e.key === "M") toggleRef.current("move");
+      else if (e.key === "m" || e.key === "M") { toggleRef.current("move"); e.preventDefault(); } // not the player's mute
       else if (e.key === "s" || e.key === "S") toggleRef.current("swap");
       else if (e.key === "Escape") { setMode(""); pickRef.current = null; sceneRef.current?.setHighlight(-1); sceneRef.current?.setSelBlock(null); }
     };

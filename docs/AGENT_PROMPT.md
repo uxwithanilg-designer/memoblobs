@@ -166,6 +166,13 @@ The step-by-step recipe — write, register, files, test, commit, push, check it
    - No new racing games.
 5. **Mobile first:** it must work one-handed on a 390×844 phone (big buttons, safe areas, portrait), then on desktop
    with keyboard and mouse.
+   - **Keys:** pause belongs to the player. Esc (or a gamepad's Start, or the pause button) opens its pause menu.
+     Leaving full screen or a locked mouse by Esc also pauses.
+   - Space and P never pause: they are free for the game. Don't add a pause key or a pause sheet of your own; put
+     Restart and Main menu in the player's menu with `setMenu()`.
+   - M (mute) and F (full screen) are the player's, unless the game uses them: call `preventDefault()` on that key
+     while playing.
+   - List pause as `{ keys: "Esc", action: "Pause" }` in the game's controls.
 6. **Difficulty:** start gentle and ramp slowly. Levels must not repeat noticeably.
 7. **Home hero:** the slider at the top of the home page is a fixed set of 3D games the owner picked
    (`HERO_SLUGS` in `src/lib/lists.ts`). A new game is not added to it — it shows in the New games row. Change the

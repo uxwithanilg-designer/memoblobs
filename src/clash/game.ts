@@ -122,7 +122,7 @@ export class Game {
     this.ro = new ResizeObserver(() => this.resize());
     this.ro.observe(host);
     this.resize();
-    // capture phase: Space is "jump" here, so the player shell's own Space-to-pause never sees it (P / Esc still pause)
+    // capture phase: Space is "jump" here, and the keys reach the game first (Esc pauses)
     window.addEventListener("keydown", this.onKey, true); window.addEventListener("keyup", this.onKeyUp, true); window.addEventListener("blur", this.onBlur);
     window.addEventListener("message", this.onMsg);
     this.view.renderer.domElement.addEventListener("mousedown", this.onMouseDown);

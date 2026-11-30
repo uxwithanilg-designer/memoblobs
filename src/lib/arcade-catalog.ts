@@ -42,7 +42,7 @@ const A = (s: Spec): Game => ({
     ]
     : [],
   howTo: (s.howTo ?? []).map(([title, text]) => ({ title, text })),
-  controls: (s.controls ?? [["Tap / Click", "Play"], ["Space · P · Esc", "Pause"], ["M", "Mute"], ["F", "Fullscreen"]]).map(([keys, action]) => ({ keys, action })),
+  controls: (s.controls ?? [["Tap / Click", "Play"], ["Esc", "Pause"], ["M", "Mute"], ["F", "Fullscreen"]]).map(([keys, action]) => ({ keys, action })),
   faq: [
     [`Is ${s.title} free?`, `Yes. ${s.title} is free to play in your browser with no sign-up and nothing to download.`],
     [`Does ${s.title} ever end?`, "No. Levels are generated fresh every time and never run out. Each level gets a little harder and new twists appear as you go."],
@@ -103,7 +103,7 @@ export const ARCADE_GAMES: Game[] = [
     modes: ["3–6 cards · lots of time", "4–8 cards · twists sooner", "5–9 cards · quick timer"],
     howTo: [["Look at the shadow", "Noodle switches on the lamp and a black shadow appears on the screen."], ["Tap its owner", "Find the coloured friend below who makes exactly that shape — faster means more points."], ["Watch for twists", "Shadows can be flipped, turned, swaying, half hidden or in a different pose."]],
     skills: ["Shape matching", "Spatial reasoning", "Visual attention"],
-    controls: [["Tap / Click", "Pick a card"], ["1 – 9", "Cards"], ["Space · P · Esc", "Pause"]],
+    controls: [["Tap / Click", "Pick a card"], ["1 – 9", "Cards"], ["Esc", "Pause"]],
   }),
   A({
     slug: "gloop-guard", title: "Gloop Guard", host: "gloop", live: true, category: "reflex", accent: "#2FA866", accent2: "#E8504F",
@@ -112,7 +112,7 @@ export const ARCADE_GAMES: Game[] = [
     modes: ["1 door · slow queue", "More doors sooner", "Fast queue · 3 doors"],
     howTo: [["Watch the queue", "Gloops hop up the red carpet and wait at the disco door."], ["Tap the green ones", "Tap a GREEN Gloop to let it in — quick taps keep your combo growing."], ["Keep the rest out", "Never tap red Gloops, yellow fakes or Momo. Letting a green one go home also costs a heart."]],
     skills: ["Self-control", "Reaction", "Selective attention"],
-    controls: [["Tap / Click", "Let a Gloop in"], ["1 – 3 · Arrows", "Front Gloop at a door"], ["Space · P · Esc", "Pause"]],
+    controls: [["Tap / Click", "Let a Gloop in"], ["1 – 3 · Arrows", "Front Gloop at a door"], ["Esc", "Pause"]],
   }),
   // ---------------------------------------------------------------- MEMORY
   A({
@@ -138,7 +138,7 @@ export const ARCADE_GAMES: Game[] = [
     description: "Bolt's Beep Boop is a free sound-and-colour memory game starring Bolt, the friendly little robot. Bolt's buttons light up and beep a tune — watch, listen, then tap the same order back. Every level the tune gets longer and faster, extra buttons appear, BACKWARDS rounds flip the order and GLITCH rounds shuffle the buttons around. Get it right and Bolt busts out his robot dance!",
     modes: ["4 buttons · one replay", "Up to 6 · backwards", "Fast · glitch shuffles"],
     howTo: [["Watch & listen", "Bolt lights up his buttons one by one — each one has its own beep."], ["Copy the tune", "Tap the buttons in the same order. Keys 1–6 work too."], ["Beat the twists", "BACKWARDS means reverse order. GLITCH moves the buttons — follow the colours!"]],
-    controls: [["Tap / Click", "Press a button"], ["1 – 6", "Buttons"], ["Space · P · Esc", "Pause"], ["M", "Mute"]],
+    controls: [["Tap / Click", "Press a button"], ["1 – 6", "Buttons"], ["Esc", "Pause"], ["M", "Mute"]],
     skills: ["Auditory memory", "Sequence memory", "Working memory"],
     faq: [["Is Bolt's Beep Boop good for colour-blind players?", "Yes. Every button also has its own shape (circle, square, triangle, star, heart, diamond) and its own musical note."]],
   }),
@@ -148,7 +148,7 @@ export const ARCADE_GAMES: Game[] = [
     description: "Order Up! is a free memory game in Bonbon the hippo's cake shop. A hungry customer pops up at the window and shows the cake they want — then the picture disappears! Build it from memory, layer by layer from the bottom, and add the right toppings. Cakes get taller, looks get shorter, toppings join in and the hardest levels bring DOUBLE ORDERS. Get it wrong and the cake topples… and Bonbon eats it!",
     modes: ["2–5 layers · 2 peeks", "3–6 layers · toppings", "Tall cakes · double orders"],
     howTo: [["Look at the order", "The customer shows their cake for a few seconds. Remember every layer, bottom to top."], ["Build it", "Tap the flavours in order from the bottom, then add the toppings."], ["Serve it", "Get it right for a ka-ching! Get it wrong and the cake topples."]],
-    controls: [["Tap / Click", "Add a layer or topping"], ["1 – 6", "Flavours"], ["Q W E R T", "Toppings"], ["Space · P · Esc", "Pause"]],
+    controls: [["Tap / Click", "Add a layer or topping"], ["1 – 6", "Flavours"], ["Q W E R T", "Toppings"], ["Esc", "Pause"]],
     skills: ["List memory", "Working memory", "Visual memory"],
   }),
   A({
@@ -166,7 +166,7 @@ export const ARCADE_GAMES: Game[] = [
     modes: ["3–6 actors · 1 replay", "Longer shows · seat shuffles", "Fast shows · EARS ONLY"],
     howTo: [["Watch the show", "The lights go down and each actor pops up and makes their funny voice. Remember who spoke and in what order."], ["Tap them back", "Tap the actors in the same order. On easy you can tap AGAIN once to see the show again."], ["Beat the twists", "SEAT SHUFFLE: everyone hops to a new seat — remember who, not where. EARS ONLY: the curtain hides them, so listen!"]],
     skills: ["Auditory memory", "Sequence memory", "Listening skills"],
-    controls: [["Tap / Click", "Pick an actor"], ["1 – 6", "Seats (left to right, back to front)"], ["R", "Replay the show (easy)"], ["Space · P · Esc", "Pause"]],
+    controls: [["Tap / Click", "Pick an actor"], ["1 – 6", "Seats (left to right, back to front)"], ["R", "Replay the show (easy)"], ["Esc", "Pause"]],
   }),
   A({
     slug: "whats-missing", title: "What's Missing?", host: "kranky", live: true, category: "memory", accent: "#E8504F", accent2: "#FFD25A",
@@ -175,7 +175,7 @@ export const ARCADE_GAMES: Game[] = [
     modes: ["4–12 toys · 3 tries", "6–16 toys · double steals", "Up to 20 toys · fakes"],
     howTo: [["Look at the shelf", "Remember every toy before the curtain closes. Tap READY if you want to start sooner."], ["Kranky steals!", "Watch Kranky sneak behind the curtain and grab something for his sack."], ["Catch him", "Tap the toy (or toys) that went missing. Watch out for shuffled shelves and Kranky's fakes!"]],
     skills: ["Short-term memory", "Visual memory", "Attention to detail"],
-    controls: [["Tap / Click", "Pick a missing toy"], ["1 – 6", "Options"], ["Enter", "Ready (close the curtain)"], ["Space · P · Esc", "Pause"]],
+    controls: [["Tap / Click", "Pick a missing toy"], ["1 – 6", "Options"], ["Enter", "Ready (close the curtain)"], ["Esc", "Pause"]],
   }),
   // ---------------------------------------------------------------- BRAIN
   A({
@@ -185,7 +185,7 @@ export const ARCADE_GAMES: Game[] = [
     modes: ["3–6 doors · 3 tries", "4–7 doors · fib clues", "5–8 doors · vanishing clues"],
     howTo: [["Read the clues", "Kranky's clue cards tell you about the door Momo is hiding behind."], ["Rule doors out", "Every clue knocks out some doors. Only one door fits ALL the clues."], ["Open it!", "Tap the door. Stuck? Tap PEEK for an extra clue (fewer points)."]],
     skills: ["Deductive logic", "Reading clues", "Left/right and number sense"],
-    controls: [["Tap / Click", "Open a door"], ["1 – 8 · E", "Doors · Peek"], ["Space · P · Esc", "Pause"]],
+    controls: [["Tap / Click", "Open a door"], ["1 – 8 · E", "Doors · Peek"], ["Esc", "Pause"]],
   }),
   A({
     slug: "pattern-parade", title: "Pattern Parade", host: "hoot", live: true, category: "brain", accent: "#9A6B45", accent2: "#2EC4B6",
@@ -194,7 +194,7 @@ export const ARCADE_GAMES: Game[] = [
     modes: ["AB patterns → counting", "ABC, doubles · arrows", "Mixed rules · skip counting"],
     howTo: [["Watch the parade", "Critters march in following a pattern. The last float has a question mark."], ["Pick what's next", "Tap the critter that comes next. Answer fast for a speed bonus before Hoot dozes off."], ["Climb the ladder", "New kinds of patterns join as you level up: counting, arrows, two rules at once and skip counting."]],
     skills: ["Pattern recognition", "Sequencing", "Early maths"],
-    controls: [["Tap / Click", "Pick an answer"], ["1 – 4", "Answers"], ["Space · P · Esc", "Pause"]],
+    controls: [["Tap / Click", "Pick an answer"], ["1 – 4", "Answers"], ["Esc", "Pause"]],
   }),
   A({
     slug: "odd-blob-out", title: "Odd Blob Out", host: "zib", live: true, category: "brain", accent: "#8E5BE8", accent2: "#74C94E",
@@ -203,7 +203,7 @@ export const ARCADE_GAMES: Game[] = [
     modes: ["4–9 blobs · colour & size", "6–12 blobs · eyes, hats, patterns", "Pair rules · wobble mode"],
     howTo: [["Look at the blobs", "All the blobs follow a rule — they share a colour, a shape, a hat or a number of eyes."], ["Tap the odd one", "Find the one blob that breaks the rule and tap it. Faster answers score more!"], ["Beat 8 rounds", "Each level has about 8 quick rounds. Zib shows you the answer if you miss one."]],
     skills: ["Classification", "Visual discrimination", "Logical reasoning"],
-    controls: [["Tap / Click", "Pick the odd blob"], ["1 – 9", "Blobs (left to right, top to bottom)"], ["Space · P · Esc", "Pause"]],
+    controls: [["Tap / Click", "Pick the odd blob"], ["1 – 9", "Blobs (left to right, top to bottom)"], ["Esc", "Pause"]],
   }),
   A({
     slug: "balance-buddies", title: "Balance Buddies", host: "hoot", live: true, category: "brain", accent: "#FFB000", accent2: "#9A6B45", ages: "6+",
@@ -212,7 +212,7 @@ export const ARCADE_GAMES: Game[] = [
     modes: ["3–5 buddies · slow timer", "4–6 buddies · equal see-saws", "4–7 buddies · memory & 2-vs-1"],
     howTo: [["Watch the see-saws", "The heavier buddy goes DOWN. A level see-saw means the same weight."], ["Think it through", "If Pip is heavier than Zib and Zib is heavier than Momo, Pip beats Momo too!"], ["Tap the answer", "Tap the heaviest (or lightest) buddy before the timer runs out."]],
     skills: ["Transitive reasoning", "Comparing", "Working memory"],
-    controls: [["Tap / Click", "Pick a buddy"], ["1 – 7", "Buddies"], ["Space · P · Esc", "Pause"]],
+    controls: [["Tap / Click", "Pick a buddy"], ["1 – 7", "Buddies"], ["Esc", "Pause"]],
   }),
   // ---------------------------------------------------------------- SPEED
   A({
@@ -222,7 +222,7 @@ export const ARCADE_GAMES: Game[] = [
     modes: ["6 holes · relaxed pops", "Quicker pops · more holes", "Fast pops · twists early"],
     howTo: [["Watch the holes", "Gloops, Golden Gloops and Momo pop up out of the garden."], ["Bonk the Gloops", "Tap a Gloop to bonk it — quick bonks in a row build a big combo."], ["Leave Momo alone", "Bonking Momo costs a heart, and so does letting too many Gloops get away in a row."]],
     skills: ["Reaction speed", "Self-control", "Visual scanning"],
-    controls: [["Tap / Click", "Bonk!"], ["1 – 9 · 0", "Bonk a hole"], ["Space · P · Esc", "Pause"]],
+    controls: [["Tap / Click", "Bonk!"], ["1 – 9 · 0", "Bonk a hole"], ["Esc", "Pause"]],
   }),
   A({
     slug: "turbo-dash", title: "Turbo Dash", host: "turbo", live: true, category: "reflex", accent: "#FF8A3D", accent2: "#3B5BDB",
@@ -231,7 +231,7 @@ export const ARCADE_GAMES: Game[] = [
     modes: ["Gentle speed · new things slowly", "Faster · crabs and roadblocks sooner", "Fast start · bridges and slaloms early"],
     howTo: [["Switch lanes", "Tap the left or right side of the screen, swipe, or use the arrow keys to hop Turbo into another lane."], ["Dodge and munch", "Steer around cones, puddles, rocks, barriers and Kranky. Drive through leaves for points and rockets for a smashing speed boost."], ["Go the distance", "Every 300 metres the road gets faster and something new appears. Bumps cost a heart; lose all 3 and the run is over."]],
     skills: ["Reaction speed", "Quick decisions", "Visual tracking"],
-    controls: [["Tap / Click", "Left or right side of the screen to switch lanes"], ["Swipe", "Left or right to switch lanes"], ["← → · A D", "Switch lanes"], ["Space · P · Esc", "Pause"]],
+    controls: [["Tap / Click", "Left or right side of the screen to switch lanes"], ["Swipe", "Left or right to switch lanes"], ["← → · A D", "Switch lanes"], ["Esc", "Pause"]],
   }),
   A({
     slug: "bake-drop", title: "Bake Drop", host: "bonbon", live: true, category: "reflex", accent: "#FF6F91", accent2: "#E8504F",
@@ -240,7 +240,7 @@ export const ARCADE_GAMES: Game[] = [
     modes: ["Slow drops · 4 misses allowed", "Faster · wind and sneaky chillies", "Fast start · double drops early"],
     howTo: [["Move the bowl", "Drag anywhere (or move the mouse, or use the arrow keys) to slide Bonbon left and right."], ["Catch the cake", "Catch sponge, cherries, cream, sprinkles and strawberries. Fill the bowl to bake a whole cake for bonus points."], ["Dodge the chillies", "A chilli makes Bonbon go red and costs a heart, and so does dropping too many cake bits in a row."]],
     skills: ["Hand-eye coordination", "Reaction speed", "Visual discrimination"],
-    controls: [["Drag / Mouse", "Move Bonbon's bowl"], ["← → · A D", "Move Bonbon"], ["Space · P · Esc", "Pause"]],
+    controls: [["Drag / Mouse", "Move Bonbon's bowl"], ["← → · A D", "Move Bonbon"], ["Esc", "Pause"]],
   }),
   A({
     slug: "quick-hoot", title: "Quick Draw", host: "hoot", live: true, category: "reflex", accent: "#23305A", accent2: "#FFD25A",
@@ -249,7 +249,7 @@ export const ARCADE_GAMES: Game[] = [
     modes: ["Goal 900 ms · 2 oops", "Goal 750 ms · tricks", "Goal 600 ms · fast fakes"],
     howTo: [["Wait for it", "Watch Hoot's sign while it says WAIT… and keep your finger still."], ["Tap on the green NOW!", "When the sign turns into a green NOW!, tap anywhere as fast as you can."], ["Beat the goal", "Five draws per level — keep your average under the goal and don't fall for the fakes."]],
     skills: ["Reaction time", "Patience", "Impulse control"],
-    controls: [["Tap / Click", "Draw!"], ["Enter · Arrows · letters", "Draw!"], ["Space · P · Esc", "Pause"]],
+    controls: [["Tap / Click", "Draw!"], ["Enter · Arrows · letters", "Draw!"], ["Esc", "Pause"]],
   }),
   // ---------------------------------------------------------------- NUMBERS
   A({
@@ -259,7 +259,7 @@ export const ARCADE_GAMES: Game[] = [
     modes: ["2–12 Momos · slow shows", "Up to 18 · Gloop decoys", "Up to 25 · type the number"],
     howTo: [["Watch the show", "Momos hop onto the stage. Count them quickly!"], ["Curtain down!", "The curtain hides them. How many Momos were there?"], ["Pick the number", "Tap the right number (on Hard, type it). Green Gloops don't count!"]],
     skills: ["Counting", "Subitizing", "Visual attention"],
-    controls: [["Tap / Click", "Pick a number"], ["1 – 4 · 0 – 9 ⏎", "Answers · keypad"], ["Space · P · Esc", "Pause"]],
+    controls: [["Tap / Click", "Pick a number"], ["1 – 4 · 0 – 9 ⏎", "Answers · keypad"], ["Esc", "Pause"]],
   }),
   A({
     slug: "sum-slices", title: "Sum Slices", host: "bonbon", live: true, category: "numbers", accent: "#FF6F91", accent2: "#FFD25A", ages: "6+",
@@ -268,7 +268,7 @@ export const ARCADE_GAMES: Game[] = [
     modes: ["Small numbers · 2 slices", "Bigger sums · exact-count rounds", "Up to 99 · minus slices early"],
     howTo: [["Read the number", "Bonbon's sign shows the number to make. Some rounds say how many slices to use."], ["Tap the slices", "Tap slices to lift them. The middle of the plate shows your total; tap a slice again (or the middle) to put it back."], ["Hit it exactly", "Make the number exactly and Bonbon eats the slices. Go over and they flop back. Blue slices take away!"]],
     skills: ["Addition", "Subtraction", "Number sense"],
-    controls: [["Tap / Click", "Lift or put back a slice"], ["← → · Enter", "Choose a slice and lift it"], ["Backspace", "Put all slices back"], ["Space · P · Esc", "Pause"]],
+    controls: [["Tap / Click", "Lift or put back a slice"], ["← → · Enter", "Choose a slice and lift it"], ["Backspace", "Put all slices back"], ["Esc", "Pause"]],
   }),
   A({
     slug: "number-ninja", title: "Number Ninja", host: "noodle", live: true, category: "numbers", accent: "#23305A", accent2: "#D49452",
@@ -277,7 +277,7 @@ export const ARCADE_GAMES: Game[] = [
     modes: ["3×3 start · helper glow", "Bigger grids · twists sooner", "4×4 start · tight par times"],
     howTo: [["Find the next one", "The scroll shows which number (or letter) to find next. Tap it on the grid."], ["Keep going in order", "Tap them all in order as fast as you can. A wrong tap adds a little time."], ["Beat the par", "Finish under the par time for a big speed bonus. Watch for COUNT DOWN, letters and red-and-blue rounds!"]],
     skills: ["Focus", "Visual scanning", "Number order"],
-    controls: [["Tap / Click", "Tap the next number"], ["Space · P · Esc", "Pause"], ["M", "Mute"]],
+    controls: [["Tap / Click", "Tap the next number"], ["Esc", "Pause"], ["M", "Mute"]],
   }),
   A({
     slug: "more-or-less", title: "More or Less", host: "turbo", live: true, category: "numbers", accent: "#9B5DE5", accent2: "#FF6F91",
@@ -286,7 +286,7 @@ export const ARCADE_GAMES: Game[] = [
     modes: ["Big differences · lots of time", "Closer jars · LESS rounds", "10 vs 9 · three wobbly jars"],
     howTo: [["Look at the jars", "Which jar has MORE jelly beans? Don't count them all — just look!"], ["Tap it quick", "Tap before Turbo the snail reaches the flag. Faster = more points."], ["Watch the sign", "When it turns pink and says LESS, tap the jar with fewer beans!"]],
     skills: ["Number sense", "Estimation", "Quick decisions"],
-    controls: [["Tap / Click", "Pick a jar"], ["← → · 1 2 3", "Jars"], ["Space · P · Esc", "Pause"]],
+    controls: [["Tap / Click", "Pick a jar"], ["← → · 1 2 3", "Jars"], ["Esc", "Pause"]],
   }),
   // ---------------------------------------------------------------- PUZZLE
   A({
@@ -296,7 +296,7 @@ export const ARCADE_GAMES: Game[] = [
     modes: ["Numbered tiles · gentle scrambles", "Numbers fade · peek button", "Big boards · Kranky & fuel limits"],
     howTo: [["Look at the ship", "Study Zib's UFO picture before the crash jumbles it."], ["Slide the tiles", "Tap a tile in the same row or column as the hole to slide it in."], ["Fix it fast", "Finish near par moves and quickly for bonus points — then wave bye-bye!"]],
     skills: ["Planning ahead", "Spatial reasoning", "Problem solving"],
-    controls: [["Tap / Click", "Slide a tile (or a whole row) into the hole"], ["Keys", "Arrow keys / WASD slide a tile · H peeks numbers"], ["Space · P · Esc", "Pause"]],
+    controls: [["Tap / Click", "Slide a tile (or a whole row) into the hole"], ["Keys", "Arrow keys / WASD slide a tile · H peeks numbers"], ["Esc", "Pause"]],
   }),
   A({
     slug: "gloop-pipes", title: "Gloop Pipes", host: "gloop", live: true, category: "puzzle", accent: "#2E86C8", accent2: "#9BE34A",
@@ -305,7 +305,7 @@ export const ARCADE_GAMES: Game[] = [
     modes: ["3×3 start · 1–3 cups", "Bigger boards · bolts & no-leak rounds", "Up to 8×8 · side cups & overflow timer"],
     howTo: [["Find the slime", "The tank at the top is full of Gloop's slime."], ["Turn the pipes", "Tap a pipe to turn it a quarter turn. Connected pipes glow green."], ["Fill every cup", "Get slime into all the cups — in as few turns as par for a perfect!"]],
     skills: ["Spatial reasoning", "Planning", "Problem solving"],
-    controls: [["Tap / Click", "Turn a pipe"], ["Keys", "Arrows / WASD move · Enter or X turns the pipe"], ["Space · P · Esc", "Pause"]],
+    controls: [["Tap / Click", "Turn a pipe"], ["Keys", "Arrows / WASD move · Enter or X turns the pipe"], ["Esc", "Pause"]],
   }),
   A({
     slug: "firefly-switch", title: "Firefly Switch", host: "noodle", live: true, category: "puzzle", accent: "#1B1440", accent2: "#FFE38A",
@@ -314,7 +314,7 @@ export const ARCADE_GAMES: Game[] = [
     modes: ["3×3 start · gentle scrambles", "Bigger meadows · X & wrap twists", "Up to 7×7 · rocks & sunrise timer"],
     howTo: [["Look at the jars", "Some fireflies are asleep in dark jars."], ["Tap to flip", "A tap flips that jar and its neighbours — the little badge shows which ones."], ["Light them all", "Wake every firefly in par taps for a perfect. Stuck? Tap the lantern hint."]],
     skills: ["Logical thinking", "Cause and effect", "Planning ahead"],
-    controls: [["Tap / Click", "Flip a jar and its neighbours"], ["Keys", "Arrows / WASD move · Enter or X flips · H hint"], ["Space · P · Esc", "Pause"]],
+    controls: [["Tap / Click", "Flip a jar and its neighbours"], ["Keys", "Arrows / WASD move · Enter or X flips · H hint"], ["Esc", "Pause"]],
   }),
   A({
     slug: "maze-munch", title: "Maze Munch", host: "momo", live: true, category: "puzzle", accent: "#74C94E", accent2: "#FF8A3D",
@@ -323,6 +323,6 @@ export const ARCADE_GAMES: Game[] = [
     modes: ["Small mazes · lots of time", "Bigger mazes · fog & keys", "Huge mazes · Kranky, doors & clock"],
     howTo: [["Move Momo", "Swipe, tap the big arrow buttons or use the arrow keys."], ["Munch cookies", "Every cookie is points — eat them all for a perfect."], ["Reach the flag", "Find the exit flag. Grab keys for locked doors and dodge Kranky!"]],
     skills: ["Planning a route", "Spatial memory", "Visual scanning"],
-    controls: [["Swipe / Tap", "Run along a corridor · hold the arrow buttons to keep walking"], ["Keys", "Arrow keys / WASD move one step"], ["Space · P · Esc", "Pause"]],
+    controls: [["Swipe / Tap", "Run along a corridor · hold the arrow buttons to keep walking"], ["Keys", "Arrow keys / WASD move one step"], ["Esc", "Pause"]],
   }),
 ];

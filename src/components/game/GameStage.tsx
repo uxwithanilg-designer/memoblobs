@@ -38,8 +38,11 @@ export function GameStage({ game: g }: { game: GameCard }) {
     const el = box.current as FsEl | null;
     try { await (el?.requestFullscreen?.({ navigationUI: "hide" }) ?? el?.webkitRequestFullscreen?.()); } catch { /* not allowed */ }
   }, []);
+  /** when this page's own buttons last left full screen: those exits don't pause the game */
+  const ownExit = useRef(-1e9);
   const exitFs = useCallback(async () => {
     const d = document as FsDoc;
+    ownExit.current = performance.now();
     try { if (document.fullscreenElement || d.webkitFullscreenElement) await (document.exitFullscreen?.() ?? d.webkitExitFullscreen?.()); } catch { /* not allowed */ }
   }, []);
 
@@ -59,7 +62,16 @@ export function GameStage({ game: g }: { game: GameCard }) {
 
   useEffect(() => {
     const d = document as FsDoc;
-    const on = () => setFs(Boolean(document.fullscreenElement || d.webkitFullscreenElement));
+    const fsEl = () => document.fullscreenElement || d.webkitFullscreenElement || null;
+    let boxWasFull = false;
+    const on = () => {
+      const now = fsEl();
+      setFs(Boolean(now));
+      // the box left full screen by Esc, and the game never saw that key: ask it to pause (as Esc does inside the
+      // game). A game that went full screen by itself (its F key) handles its own exit.
+      if (boxWasFull && !now && performance.now() - ownExit.current > 1000) frame.current?.contentWindow?.postMessage({ type: "momoblobs:pause" }, window.location.origin);
+      boxWasFull = now !== null && now === box.current;
+    };
     document.addEventListener("fullscreenchange", on);
     document.addEventListener("webkitfullscreenchange", on);
     return () => { document.removeEventListener("fullscreenchange", on); document.removeEventListener("webkitfullscreenchange", on); };
@@ -83,14 +95,20 @@ export function GameStage({ game: g }: { game: GameCard }) {
   }, [slug, stop]);
 
   // while a game runs, keys pressed on the page around it (focus left the frame after a click outside it) go to the
-  // game: the arrows and WASD don't scroll the page, the key is passed into the frame, and the frame takes focus back
+  // game: the arrows and WASD don't scroll the page, the key is passed into the frame, and the frame takes focus back.
+  // Esc opens or closes the game's pause menu, as it does inside the frame.
   useEffect(() => {
     if (!playing) return;
     const KEYS = new Set(["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "KeyA", "KeyD", "KeyW", "KeyS", "Space", "Enter"]);
     const on = (e: KeyboardEvent) => {
-      if (!KEYS.has(e.code) || (e.target as HTMLElement)?.closest?.("input,textarea,select,button,a")) return;
+      const esc = e.key === "Escape";
+      if (!(KEYS.has(e.code) || esc) || (e.target as HTMLElement)?.closest?.("input,textarea,select,button,a,[role=dialog]")) return;
       const w = frame.current?.contentWindow;
       if (!w) return;
+      if (esc) {
+        if (e.type === "keydown" && !e.repeat) { w.postMessage({ type: "momoblobs:pause", toggle: true }, window.location.origin); w.focus(); }
+        return;
+      }
       e.preventDefault();
       w.postMessage({ type: "momoblobs:key", key: e.key, code: e.code, down: e.type === "keydown" }, window.location.origin);
       if (e.type === "keydown") w.focus();

@@ -443,7 +443,7 @@ export default function CrumbleApp({ slug }: { slug: string; title: string }) {
               <Eye className="size-5" />
             </button>
           </div>
-          {!touchDevice && playing && !locked && <div className="cc-aimhint cc-cap cc-px">Click to look · Esc to let go</div>}
+          {!touchDevice && playing && !locked && <div className="cc-aimhint cc-cap cc-px">Click to look · Esc to pause</div>}
           {!touchDevice && playing && <div className="cc-keys cc-cap cc-px">WASD move · Click use · 1–9 / wheel / Q E tools · R reload · G or right-click bomb · B bomb kind · Space jump · C colour · V view</div>}
         </div>
       )}
@@ -697,7 +697,7 @@ const STEPS: { title: string; phone: React.ReactNode; web: React.ReactNode }[] =
   {
     title: "Move and look",
     phone: <><div className="cc-demo"><Pad c="#8A90A6" label="LEFT THUMB"><Gauge className="size-6" /></Pad><Pad c="#5AB8FF" label="DRAG RIGHT"><Eye className="size-6" /></Pad></div><p>Put your left thumb anywhere on the left side and slide to run. Drag anywhere on the right side to look around — the crosshair locks onto the robot nearest it.</p></>,
-    web: <><div className="cc-demo"><Key k="W" /><Key k="A" /><Key k="S" /><Key k="D" /><span className="cc-plus">+</span><Key k="Mouse" wide /></div><p>WASD (or the arrows) to move. Click the game once and the mouse looks around; Esc lets go.</p></>,
+    web: <><div className="cc-demo"><Key k="W" /><Key k="A" /><Key k="S" /><Key k="D" /><span className="cc-plus">+</span><Key k="Mouse" wide /></div><p>WASD (or the arrows) to move. Click the game once and the mouse looks around; Esc pauses and lets the mouse go.</p></>,
   },
   {
     title: "Smash and shoot",

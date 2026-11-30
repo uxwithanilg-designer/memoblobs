@@ -278,9 +278,9 @@ export default function WakeApp({ slug }: { slug: string; title: string }) {
     };
     const kd = (e: KeyboardEvent) => on(e.key, true, () => e.preventDefault());
     const onMsg = (m: MessageEvent) => { if (m.origin === window.location.origin && m.data?.type === "momoblobs:key") on(m.data.key ?? "", !!m.data.down); };
-    const esc = (e: KeyboardEvent) => { if ((e.key === "Escape" || e.key === "p") && screen === "play" && !result) setSheet((s) => (s === "pause" ? "" : "pause")); };
-    window.addEventListener("keydown", kd); window.addEventListener("keydown", esc); window.addEventListener("message", onMsg);
-    return () => { window.removeEventListener("keydown", kd); window.removeEventListener("keydown", esc); window.removeEventListener("message", onMsg); };
+    // Esc is the player's pause menu (it has Restart, Garage and Main menu too), so no second pause sheet here
+    window.addEventListener("keydown", kd); window.addEventListener("message", onMsg);
+    return () => { window.removeEventListener("keydown", kd); window.removeEventListener("message", onMsg); };
   }, [screen, sheet, result, gameReady, play, next, retry, cont]);
 
   // ---------------------------------------------------------------- render bits
@@ -612,7 +612,7 @@ function GarageSheet({ sel, setSel, onClose, onChange }: { sel: BoatId; setSel: 
 function HelpSheet({ onClose, touch }: { onClose: () => void; touch: boolean }) {
   const rows: [string, string][] = touch
     ? [["◀ ▶", "Steer (your boat speeds up by itself)"], ["NITRO", "Hold for a burst of speed — fills from coins, jumps, slides and near misses"], ["Jump", "Hop over logs and debris"], ["Brake", "Slow down; hold with a turn for a power slide"], ["Power", "Use the power from a ? box"]]
-    : [["← → / A D", "Steer (your boat speeds up by itself)"], ["Shift", "Nitro — fills from coins, jumps, slides and near misses"], ["Space", "Jump over logs and debris"], ["↓ / S", "Brake; hold with a turn for a power slide"], ["E", "Use the power from a ? box"], ["P / Esc", "Pause"]];
+    : [["← → / A D", "Steer (your boat speeds up by itself)"], ["Shift", "Nitro — fills from coins, jumps, slides and near misses"], ["Space", "Jump over logs and debris"], ["↓ / S", "Brake; hold with a turn for a power slide"], ["E / F", "Use the power from a ? box"], ["Esc", "Pause"]];
   return (
     <div className="wk-sheet wk-panel">
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>

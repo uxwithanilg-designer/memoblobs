@@ -101,7 +101,7 @@ export function SettingsScreen({ settings: st, set, save, onReset, onBack }: { s
       {!touch && (
         <div className="rounded-2xl bg-white/[0.05] p-3 text-[13px] text-white/70 ring-1 ring-white/10">
           <p className="mb-1 flex items-center gap-1.5 font-display text-white"><Keyboard className="size-4" />Keyboard</p>
-          <p>← → / A D steer · ▲ W gas · ▼ S brake · Shift / Space nitro · X drift · C camera · P pause</p>
+          <p>← → / A D steer · ▲ W gas · ▼ S brake · Shift / Space nitro · X drift · C camera · Esc pause</p>
         </div>
       )}
       <button type="button" onClick={() => { sfx("a:blip", 0.3); setConfirm(true); }} className="flex min-h-12 items-center justify-center gap-2 rounded-2xl text-sm font-semibold text-white/55 ring-1 ring-white/10 active:scale-95"><RotateCcw className="size-4" />Reset racing progress</button>

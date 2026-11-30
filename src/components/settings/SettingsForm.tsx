@@ -169,7 +169,7 @@ export function SettingsForm({ compact = false, fullscreenNote = false }: { comp
             <div className="grid gap-2 sm:grid-cols-2">
               {[
                 ["Tap / Click", "Pick a cup"], ["1 – 6", "Pick cup by number"], ["← →", "Move selection"], ["Enter", "Pick / next round"],
-                ["Space · P · Esc", "Pause"], ["M", "Mute"], ["F", "Fullscreen"],
+                ["Esc", "Pause"], ["M", "Mute"], ["F", "Fullscreen"],
               ].map(([k, a]) => (
                 <div key={k} className="flex items-center justify-between rounded-xl bg-white/5 px-3 py-2.5">
                   <span className="text-muted">{a}</span>

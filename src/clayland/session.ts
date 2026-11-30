@@ -64,7 +64,7 @@ export class ClaySession {
     if (o.look) this.r.setLook(o.look);
     this.r.load(this.sim);
     this.ro = new ResizeObserver(() => this.resize()); this.ro.observe(host); this.resize();
-    // capture phase: Space is "jump" here (the player's own Space-to-pause never sees it); P / Esc still pause
+    // capture phase: Space is "jump" here, and the keys reach the game first (Esc pauses)
     if (!o.attract) { window.addEventListener("keydown", this.onKey, true); window.addEventListener("keyup", this.onKey, true); window.addEventListener("blur", this.clearInput); }
     this.last = performance.now();
     this.raf = requestAnimationFrame(this.frame);

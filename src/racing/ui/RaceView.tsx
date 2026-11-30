@@ -733,7 +733,7 @@ export function RaceView({ cfg, settings, tutorial, onFinish, onQuit, onRestart,
           )}
           {!touch && (h.phase === "intro" || h.phase === "countdown") && (
             <div className="pointer-events-none absolute z-20 rounded-2xl bg-[#0b0718]/75 px-3 py-2 text-[12px] text-white/75 ring-1 ring-white/10" style={{ left: 16, bottom: 16 }}>
-              <b className="font-display text-white">Keys</b> ← → steer · ↑ gas · ↓ brake · Shift nitro · X drift · C camera · P pause
+              <b className="font-display text-white">Keys</b> ← → steer · ↑ gas · ↓ brake · Shift nitro · X drift · C camera · Esc pause
             </div>
           )}
 

@@ -186,7 +186,7 @@ export class Game {
   jump() { this.wantJump = true; }
   skipIntro() { if (this.mode === "intro" && this.modeT > 0.4) this.modeT = 99; }
 
-  /** a stage is on screen and running: Space is "jump" (the player shell's Space-to-pause never sees it; P / Esc still pause) */
+  /** a stage is on screen and running: Space is "jump" (Esc pauses) */
   private get ownsKeys() { return this.running && this.mode !== "attract"; }
   private onKey = (e: KeyboardEvent) => {
     if ((e.target as HTMLElement)?.closest?.("input,textarea,select")) return;

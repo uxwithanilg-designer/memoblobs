@@ -309,7 +309,7 @@ export default function ClashApp({ slug }: { slug: string; title: string }) {
           )}
           <div className="cc-feed">{feed.map((f) => <p key={f.id} style={{ color: f.color }}>{f.text}</p>)}</div>
           {hud.phase === "play" && touchDevice && <TouchControls game={gameRef} cubes={hud.cubes} />}
-          {hud.phase === "play" && !touchDevice && <div className="cc-keys cc-panel">WASD move · mouse aim · click fire · right-click / E build · Space jump (hold: jetpack) · P pause</div>}
+          {hud.phase === "play" && !touchDevice && <div className="cc-keys cc-panel">WASD move · mouse aim · click fire · right-click / E build · Space jump (hold: jetpack) · Esc pause</div>}
           {hud.phase === "intro" && !coach && <div className="absolute inset-0 pointer-events-auto" onPointerDown={() => gameRef.current?.skipIntro()} />}
         </div>
       )}
@@ -452,7 +452,7 @@ const COACH: [React.ReactNode, string, string][] = [
   [<><MouseIcon side="r" /><Or /><Kbd>E</Kbd></>, "Build cubes", "bridges and walls · hold while you walk off an edge"],
   [<Kbd key="k" wide>Space</Kbd>, "Jump", "hold in the air: jetpack (uses oil)"],
   [<Kbd key="k" wide>Shift</Kbd>, "Sprint", "hold to run faster"],
-  [<><Kbd>P</Kbd><Or /><Kbd wide>Esc</Kbd></>, "Pause", "and the menu"],
+  [<Kbd key="k" wide>Esc</Kbd>, "Pause", "and the menu"],
 ];
 function KeysCoach({ onClose }: { onClose: () => void }) {
   return (

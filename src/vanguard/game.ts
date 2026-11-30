@@ -1639,7 +1639,7 @@ export class Game {
     const code = e.code;
     if (down) this.keys.add(code); else this.keys.delete(code);
     if (["Space", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Tab"].includes(code)) e.preventDefault();
-    // Space is the game's while a stage runs: the player shell's Space-to-pause never sees it (Esc still pauses)
+    // Space (jump) is the game's while a stage runs; Esc pauses
     if (code === "Space" && this.running && this.mode !== "attract") e.stopPropagation();
     if (!down || e.repeat) return;
     // guns: 1–4, 5 or T for the mission gun, Q back to the last gun; bombs: G throws, B (or Tab) picks the kind

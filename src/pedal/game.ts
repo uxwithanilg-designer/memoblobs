@@ -119,7 +119,8 @@ export class Game {
   private onKey = (e: KeyboardEvent) => {
     if (e.target instanceof HTMLInputElement) return;
     const k = e.key.toLowerCase();
-    if (this.mode === "play" && ["w", "a", "s", "d", "arrowup", "arrowdown", "arrowleft", "arrowright", " "].includes(k)) e.preventDefault();
+    // preventDefault on F too: it's fire here, so the player's F-for-full-screen stays out of the way
+    if (this.mode === "play" && ["w", "a", "s", "d", "arrowup", "arrowdown", "arrowleft", "arrowright", " ", "f"].includes(k)) e.preventDefault();
     if (k === " " && !e.repeat) this.jumpBuf = 0.14;
     if ((k === "f" || k === "j" || k === "enter") && !e.repeat) this.firing = true;
     this.keys.add(k);

@@ -74,7 +74,7 @@ export const GAMES: Game[] = [
       { keys: "Tap / Click", action: "Pick a cup" },
       { keys: "1 – 6", action: "Pick cup by number" },
       { keys: "← → + Enter", action: "Move & pick (keyboard / gamepad)" },
-      { keys: "Space / P / Esc", action: "Pause" },
+      { keys: "Esc", action: "Pause" },
       { keys: "M", action: "Mute" },
       { keys: "F", action: "Fullscreen" },
     ],
@@ -119,7 +119,7 @@ export const GAMES: Game[] = [
     controls: [
       { keys: "Drag / ← → / A D", action: "Steer" },
       { keys: "Tap / ↑ / W", action: "Jump (with a jump power)" },
-      { keys: "P / Esc", action: "Pause" },
+      { keys: "Esc", action: "Pause" },
       { keys: "M", action: "Mute" },
       { keys: "F", action: "Fullscreen" },
     ],
@@ -167,7 +167,7 @@ export const GAMES: Game[] = [
     controls: [
       { keys: "Swipe ↑ ↓ ← → / Arrow keys / W A S D", action: "Dash up, down, left or right" },
       { keys: "Tap beside Momo", action: "Dash towards that side" },
-      { keys: "P / Esc", action: "Pause" },
+      { keys: "Esc", action: "Pause" },
       { keys: "M", action: "Mute" },
       { keys: "F", action: "Fullscreen" },
     ],
@@ -221,7 +221,7 @@ export const GAMES: Game[] = [
       { keys: "Tap", action: "Burst (when the meter glows)" },
       { keys: "← → / A D", action: "Steer (keyboard)" },
       { keys: "↑ W Space / ↓ S", action: "Hop / curl (keyboard)" },
-      { keys: "P / Esc", action: "Pause" },
+      { keys: "Esc", action: "Pause" },
     ],
     faq: [
       { q: "Is Rollo Rush free?", a: "Yes. It is free to play in your browser with no sign-up and nothing to download." },
@@ -277,7 +277,7 @@ export const GAMES: Game[] = [
       { keys: "Double-tap", action: "Boost (when the meter is full)" },
       { keys: "↑ W / ← → A D / ↓ S", action: "Roll / steer / brake (keyboard)" },
       { keys: "Space / Shift / E", action: "Jump / boost / power (keyboard)" },
-      { keys: "P / Esc", action: "Pause" },
+      { keys: "Esc", action: "Pause" },
     ],
     faq: [
       { q: "Is Orbi GP free?", a: "Yes. It is free to play in your browser with no sign-up and nothing to download." },
@@ -331,7 +331,7 @@ export const GAMES: Game[] = [
     controls: [
       { keys: "Drag", action: "Move a jelly piece" },
       { keys: "Undo / Restart / Hint", action: "Buttons under the tray" },
-      { keys: "P / Esc", action: "Pause" },
+      { keys: "Esc", action: "Pause" },
       { keys: "M", action: "Mute" },
     ],
     faq: [
@@ -381,7 +381,7 @@ export const GAMES: Game[] = [
       { keys: "Shift / Space", action: "Nitro" },
       { keys: "X", action: "Drift" },
       { keys: "C", action: "Change camera" },
-      { keys: "P / Esc", action: "Pause" },
+      { keys: "Esc", action: "Pause" },
     ],
     faq: [
       { q: "Is Nitro Rush free?", a: "Yes. Nitro Rush is free to play in your browser with no sign-up and nothing to download." },
@@ -428,7 +428,7 @@ export const GAMES: Game[] = [
       { keys: "▼ S", action: "Brake (also starts a slide)" },
       { keys: "Shift / Space", action: "Nitro" },
       { keys: "C", action: "Change camera" },
-      { keys: "P / Esc", action: "Pause" },
+      { keys: "Esc", action: "Pause" },
     ],
     faq: [
       { q: "Is Drift Kings free?", a: "Yes. Drift Kings is free to play in your browser with no sign-up and nothing to download." },
@@ -475,7 +475,7 @@ export const GAMES: Game[] = [
       { keys: "Shift / Space", action: "Nitro" },
       { keys: "X", action: "Drift" },
       { keys: "C", action: "Change camera" },
-      { keys: "P / Esc", action: "Pause" },
+      { keys: "Esc", action: "Pause" },
     ],
     faq: [
       { q: "Is Highway Heat free?", a: "Yes. Highway Heat is free to play in your browser with no sign-up and nothing to download." },
@@ -522,7 +522,7 @@ export const GAMES: Game[] = [
       { keys: "X / Ctrl (hold)", action: "Wheelie" },
       { keys: "Shift / Space", action: "Nitro" },
       { keys: "C", action: "Change camera" },
-      { keys: "P / Esc", action: "Pause" },
+      { keys: "Esc", action: "Pause" },
     ],
     faq: [
       { q: "Is Moto Rush GP free?", a: "Yes. Moto Rush GP is free to play in your browser with no sign-up and nothing to download." },
@@ -569,7 +569,7 @@ export const GAMES: Game[] = [
     ],
     controls: [
       { keys: "Drag / ← → / A D", action: "Move the brigade" },
-      { keys: "P / Esc", action: "Pause" },
+      { keys: "Esc", action: "Pause" },
     ],
     faq: [
       { q: "Is Blob Brigade free?", a: "Yes. Blob Brigade is free to play in your browser with no sign-up and nothing to download." },
@@ -616,7 +616,7 @@ export const GAMES: Game[] = [
     controls: [
       { keys: "Drag / ← → / A D", action: "Steer Momo" },
       { keys: "Tap / Space / ↑", action: "Perfect Boing (as Momo lands)" },
-      { keys: "P / Esc", action: "Pause" },
+      { keys: "Esc", action: "Pause" },
     ],
     faq: [
       { q: "Is Momo Boing! free?", a: "Yes. Momo Boing! is free to play in your browser with no sign-up and nothing to download." },
@@ -667,7 +667,7 @@ export const GAMES: Game[] = [
       { keys: "Swipe ↑ / ↑ / W / Space", action: "Jump" },
       { keys: "Swipe ↓ / ↓ / S", action: "Squish (slide) · drop fast in the air" },
       { keys: "Double-tap / B", action: "Ride a Jelly Board" },
-      { keys: "P / Esc", action: "Pause" },
+      { keys: "Esc", action: "Pause" },
     ],
     faq: [
       { q: "Is Momo Dash! free?", a: "Yes. Momo Dash! is free to play in your browser with no sign-up and nothing to download." },
@@ -719,7 +719,7 @@ export const GAMES: Game[] = [
       { keys: "Swipe ↓ / ↓ / S", action: "Slide · drop fast in the air" },
       { keys: "Tap", action: "Grab a vine or a zipline" },
       { keys: "Double-tap / E", action: "Smoothie Rush (when the cup is full)" },
-      { keys: "P / Esc", action: "Pause" },
+      { keys: "Esc", action: "Pause" },
     ],
     faq: [
       { q: "Is Kiko's Jungle Quest free?", a: "Yes. Kiko's Jungle Quest is free to play in your browser with no sign-up and nothing to download." },
@@ -775,7 +775,7 @@ export const GAMES: Game[] = [
       { keys: "BOMB / C / K", action: "Throw a Storm Bomb" },
       { keys: "SUPER / V / L", action: "Super Rain (when the Storm meter is full)" },
       { keys: "▼ / ↓ / S", action: "Duck · stomp in the air · ↓ + FIRE shoots down" },
-      { keys: "P / Esc", action: "Pause" },
+      { keys: "Esc", action: "Pause" },
     ],
     faq: [
       { q: "Is Puddo's Clayland free?", a: "Yes. Puddo's Clayland: Rain Raid is free to play in your browser with no sign-up and nothing to download." },

@@ -66,20 +66,73 @@ export function GamePlayer({ game, children, embedded = false, onExit }: { game:
   const howTo = game.howTo;
   const TIPS = useMemo(() => [...howTo.map((h) => `Tip: ${h.text}`), ...TIPS_COMMON], [howTo]);
   const wake = useRef<WakeLockSentinel | null>(null);
+  /** the round and pause state for event listeners that live longer than one render */
+  const live = useRef({ inRound, paused });
+  useEffect(() => { live.current.inRound = inRound; }, [inRound]);
 
   const setPaused = useCallback((p: boolean) => {
+    live.current.paused = p;
     setPausedState(p);
     if (!p) setPanel(null);
   }, []);
 
+  // ---------- pause: Esc (or a gamepad's Start, or the pause button) — never Space or P, which are the games' keys.
+  // Where the browser keeps Esc to itself (leaving full screen, letting go of a locked mouse) that exit pauses the
+  // round instead; for a moment after, an Esc that does reach the page doesn't undo it.
+  const autoPausedAt = useRef(-1e9);
+  const autoPause = useCallback(() => {
+    if (!live.current.inRound || live.current.paused) return;
+    autoPausedAt.current = performance.now();
+    setPaused(true);
+  }, [setPaused]);
+  const justAutoPaused = useCallback(() => performance.now() - autoPausedAt.current < 400, []);
+
   // ---------- fullscreen
+  /** when the player's own buttons (or F) last changed full screen: those exits don't pause */
+  const ownFs = useRef(-1e9);
   useEffect(() => {
     const d = document as FsDoc;
-    const on = () => setFs(Boolean(document.fullscreenElement || d.webkitFullscreenElement));
+    let was = Boolean(document.fullscreenElement || d.webkitFullscreenElement);
+    const on = () => {
+      const now = Boolean(document.fullscreenElement || d.webkitFullscreenElement);
+      setFs(now);
+      // full screen left some other way (Esc, a phone's back gesture) while playing: pause
+      if (was && !now && performance.now() - ownFs.current > 1000) autoPause();
+      was = now;
+    };
     document.addEventListener("fullscreenchange", on);
     document.addEventListener("webkitfullscreenchange", on);
     return () => { document.removeEventListener("fullscreenchange", on); document.removeEventListener("webkitfullscreenchange", on); };
-  }, []);
+  }, [autoPause]);
+
+  // ---------- mouse-aim games lock the mouse; Esc lets it go without the page seeing the key. A lock lost while playing
+  // that the game didn't drop itself (games drop it with document.exitPointerLock(), noted here) pauses the round.
+  useEffect(() => {
+    const d = document;
+    const orig = d.exitPointerLock;
+    let ownAt = -1e9, was = d.pointerLockElement != null;
+    if (orig) d.exitPointerLock = function exitPointerLock() { ownAt = performance.now(); return orig.call(d); };
+    const on = () => {
+      const now = d.pointerLockElement != null;
+      if (was && !now && performance.now() - ownAt > 600) autoPause();
+      was = now;
+    };
+    d.addEventListener("pointerlockchange", on);
+    return () => { d.removeEventListener("pointerlockchange", on); delete (d as Partial<Document>).exitPointerLock; };
+  }, [autoPause]);
+
+  // ---------- on a game page the page around the frame owns full screen and the keys pressed outside the frame: it
+  // asks for a pause (left full screen by Esc) or a pause toggle (Esc pressed on the page)
+  useEffect(() => {
+    if (!embedded) return;
+    const on = (e: MessageEvent) => {
+      if (e.origin !== window.location.origin || e.data?.type !== "momoblobs:pause") return;
+      if (e.data.toggle && live.current.paused) { if (!justAutoPaused()) setPaused(false); }
+      else autoPause();
+    };
+    window.addEventListener("message", on);
+    return () => window.removeEventListener("message", on);
+  }, [embedded, autoPause, setPaused, justAutoPaused]);
   const goLandscape = useCallback(async () => {
     const d = document as FsDoc;
     try {
@@ -93,6 +146,7 @@ export function GamePlayer({ game, children, embedded = false, onExit }: { game:
   }, []);
   const toggleFs = useCallback(async () => {
     const d = document as FsDoc;
+    ownFs.current = performance.now();
     try {
       if (document.fullscreenElement || d.webkitFullscreenElement) await (document.exitFullscreen?.() ?? d.webkitExitFullscreen?.());
       else {
@@ -121,15 +175,19 @@ export function GamePlayer({ game, children, embedded = false, onExit }: { game:
   }, [inRound, paused]);
   useEffect(() => () => { void wake.current?.release().catch(() => {}); }, []);
 
-  // ---------- keyboard + gamepad shortcuts
+  // ---------- keyboard + gamepad shortcuts: Esc / Start pause, M mutes, F goes full screen. A game that uses M or F
+  // itself (fire, a power) calls preventDefault() on that key, and then the shortcut stays out of its way: it is
+  // checked once every listener has had the key.
   useEffect(() => {
     const k = (e: KeyboardEvent) => {
       if ((e.target as HTMLElement)?.closest?.("input,textarea,select")) return;
       const key = e.key.toLowerCase();
-      if (key === "escape") { if (panel) setPanel(null); else if (inRound) setPaused(!paused); }
-      else if ((key === "p" || key === " ") && inRound) { e.preventDefault(); setPaused(!paused); }
-      else if (key === "m") useSettings.getState().set({ muted: !useSettings.getState().muted });
-      else if (key === "f") void toggleFs();
+      if (key === "escape") { if (panel) setPanel(null); else if (inRound && !(paused && justAutoPaused())) setPaused(!paused); }
+      else if ((key === "m" || key === "f") && !e.repeat) setTimeout(() => {
+        if (e.defaultPrevented) return;
+        if (key === "m") useSettings.getState().set({ muted: !useSettings.getState().muted });
+        else void toggleFs();
+      }, 0);
     };
     window.addEventListener("keydown", k);
     let raf = 0, prev = false;
@@ -142,7 +200,7 @@ export function GamePlayer({ game, children, embedded = false, onExit }: { game:
     };
     raf = requestAnimationFrame(poll);
     return () => { window.removeEventListener("keydown", k); cancelAnimationFrame(raf); };
-  }, [paused, inRound, panel, setPaused, toggleFs]);
+  }, [paused, inRound, panel, setPaused, toggleFs, justAutoPaused]);
 
   // leaving the app / switching tabs pauses the round (music is silenced by the audio engine)
   useEffect(() => {
@@ -216,6 +274,7 @@ export function GamePlayer({ game, children, embedded = false, onExit }: { game:
 
   const exit = () => {
     const d = document as FsDoc;
+    ownFs.current = performance.now();
     if (document.fullscreenElement || d.webkitFullscreenElement) void (document.exitFullscreen?.() ?? d.webkitExitFullscreen?.());
     audio.stopMusic(0.2);
     if (embedded) { onExit?.(); return; }
