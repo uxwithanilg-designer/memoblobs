@@ -31,7 +31,7 @@ export interface Game {
   released?: string;
   /** "cover" = screenshot cover art, "character" = clay character on a colour card */
   art?: "cover" | "character";
-  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin";
+  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express";
   host?: string;
 }
 
@@ -2636,6 +2636,49 @@ export const GAMES: Game[] = [
     released: "2026-11-30",
     art: "cover",
     engine: "gin",
+  },
+  {
+    slug: "runaway-toy-express",
+    title: "Runaway Toy Express",
+    short: "A 3D train-roof runner: jump, slide and switch lanes along a runaway toy train through twelve frontier regions",
+    tagline: "Run the roofs, pull the brake, catch the outlaw.",
+    description:
+      "Runaway Toy Express is a free 3D runner on the roof of a runaway train. You are Rivet, a wind-up tin cowpoke with a teal hat and a brass key in his back, and the Clockwork Gang has set the toy trains loose: run along the car roofs to the locomotive, pull the brake, and ride a zip line to the next runaway train. Swipe or use the arrow keys to switch between three lanes, jump crates, hay bales, low barriers, open hatches and the wide gaps between the cars, slide under striped barriers, signal gantries, water-tower spouts and tunnel beams, and dodge stacked crates, bouncing toy cows on springs, swinging crane crates, rolling barrels, steam vents, falling rocks and lightning. Every stage is a long named run — \"The Copper Coyote Flyer\", \"The Midnight Banjo Express\" — made of legs through canyons, over high timber trestles, through dark tunnels, past frontier towns, crane yards and galloping stampedes, from morning light into the night, and it ends in a showdown with an outlaw of the Clockwork Gang throwing barrels and dynamite until your lassos knock him off the train. Grab coins, hearts, golden tickets and power-ups: a coin magnet, a bubble shield, rocket boots that fly over the train, double coins and a turbo dash that smashes through anything. There are 1200 stages across twelve regions — Red Mesa Canyon, Saguaro Sunset Flats, Goldvein Gulch, Frostpine Pass, Bayou Lantern, Thunder Prairie, Playroom Plains, Ember Ridge, Crystal Hollow, Moonlight Mesa, Candy Canyon and the Clockwork Frontier — each with its own scenery, weather, train colours and live western band, and after that the remix runs never end. When a stage is done the next one starts by itself, and your run is saved at the start of every leg, so you pick up right where you left off.",
+    status: "live",
+    category: "runner",
+    ages: "",
+    accent: "#F2602E",
+    accent2: "#2AA8A0",
+    cover: "/games/runaway-toy-express/card.webp",
+    hero: "/games/runaway-toy-express/cover.webp",
+    character: "/games/runaway-toy-express/cover.webp",
+    shots: [],
+    modes: [
+      { id: "stages", label: "Stages", color: "#F2602E", desc: "1200 stages across 12 regions, then endless remix runs", coins: 0 },
+    ],
+    howTo: [
+      { title: "Switch lanes", text: "Swipe left or right (or use the arrow keys) to hop between the three lanes on the roof and dodge what you can't jump or slide under." },
+      { title: "Jump and slide", text: "Swipe up, tap or press Space to jump crates, hay and the gaps between the cars; swipe down to slide under barriers, signals, spouts and tunnel beams." },
+      { title: "Stop the train", text: "Run to the locomotive and Rivet pulls the brake, then rides a zip line to the next runaway train. The last leg of every stage is a showdown: grab lassos to knock the outlaw off." },
+      { title: "Grab everything", text: "Coins buy outfits and longer power-ups; hearts give back a life; golden tickets are worth 100 coins; power-ups bring a magnet, a shield, rocket boots, double coins and turbo." },
+    ],
+    controls: [
+      { keys: "Swipe ← → / Arrow keys / A D", action: "Switch lanes" },
+      { keys: "Swipe ↑ / Tap / ↑ / W / Space", action: "Jump" },
+      { keys: "Swipe ↓ / ↓ / S", action: "Slide (or drop fast in the air)" },
+      { keys: "Esc", action: "Pause" },
+    ],
+    faq: [
+      { q: "Is Runaway Toy Express free?", a: "Yes. Runaway Toy Express is free to play in your browser with no sign-up and nothing to download." },
+      { q: "What kind of game is it?", a: "A 3D runner on the roofs of a runaway toy train: switch lanes, jump and slide past obstacles, grab coins and power-ups, pull the brake at the locomotive and catch the outlaws of the Clockwork Gang." },
+      { q: "How long is a stage?", a: "Long: every stage is a run across several trains (legs) through canyons, trestles, tunnels, towns and stampedes, ending in a showdown — around twenty minutes at the start and over half an hour later on. The next stage starts by itself." },
+      { q: "How many stages are there?", a: "1200 stages across twelve regions, each with its own scenery, weather, train and music. After that, remix runs mix the regions together and never end." },
+      { q: "Does it work on phones?", a: "Yes. It's made for touch screens first — swipe to switch lanes, jump and slide — and plays with the arrow keys on a computer. Your progress is saved on your device at the start of every leg." },
+    ],
+    skills: ["Reflexes", "Timing", "Focus", "Planning"],
+    released: "2026-11-30",
+    art: "cover",
+    engine: "express",
   },
 ];
 

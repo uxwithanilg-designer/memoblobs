@@ -52,7 +52,7 @@ export const GAMES_3D = ALL_PLAYABLE.filter(is3D);
  * shows in the New games row); change this list by hand to change the hero.
  */
 export const HERO_SLUGS = [
-  "voxel-vanguard", "cube-clash", "treasure-smash", "wake-racers", "sky-roll", "highway-heat",
+  "runaway-toy-express", "voxel-vanguard", "cube-clash", "treasure-smash", "wake-racers", "sky-roll", "highway-heat",
   "blockstorm", "crumble-crew", "obby-bike-blaster", "nitro-rush",
 ];
 export const HERO_GAMES: GameCard[] = HERO_SLUGS.map((s) => GAMES_3D.find((g) => g.slug === s)).filter((g): g is GameCard => !!g);

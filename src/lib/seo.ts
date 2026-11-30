@@ -207,6 +207,12 @@ export const GAME_SEO: Record<string, GameSeo> = {
     description: "Race three rival monster trucks, ram them, fire homing rockets and burn nitro to the finish line. A free 2D monster truck racing game — play in your browser.",
     keywords: ["monster truck racing game", "monster truck race", "truck racing game", "2d monster truck game", "racing game with rockets", "nitro truck race", "monster truck challenge game"],
   },
+  "runaway-toy-express": {
+    title: "Runaway Toy Express — Free 3D Train Runner Game, 1200 Stages",
+    description: "Run the roofs of a runaway toy train: switch lanes, jump, slide, grab coins and power-ups and catch the outlaw in a free 3D runner. Play in your browser.",
+    keywords: ["train runner game", "3d runner game online", "toy train game", "endless runner browser game", "train roof running game", "western runner game", "jump and slide runner", "3d lane runner game"],
+    updated: "2026-11-30",
+  },
   "crumble-crew": {
     title: "Crumble Crew — Free 3D Voxel Destruction Heist Game, Smash & Grab",
     description: "Smash into blocky buildings with a mallet, drill, guns and bombs, grab the gold and fight off robot security in a free 3D voxel destruction game. Play in your browser.",

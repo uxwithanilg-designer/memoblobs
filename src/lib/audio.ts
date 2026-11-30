@@ -170,6 +170,12 @@ export type ArcadeSfx =
   | "crumble_fire_smg" | "crumble_fire_scatter" | "crumble_fire_laser" | "crumble_fire_plasma" | "crumble_fire_minigun" | "crumble_fire_swarm"
   | "crumble_fire_omega" | "crumble_fire_wrecker" | "crumble_fire_storm" | "crumble_reload" | "crumble_reloaded" | "crumble_emp"
   | "crumble_fireBomb" | "crumble_gravity" | "crumble_bombPick" | "crumble_gunPick"
+  // Runaway Toy Express (scripts/gen_express_audio.py)
+  | "express_step" | "express_step_iron" | "express_jump" | "express_land" | "express_slide" | "express_swish" | "express_coin" | "express_heart" | "express_power" | "express_magnet"
+  | "express_shield" | "express_shield_pop" | "express_boots" | "express_turbo" | "express_double" | "express_ticket" | "express_hit" | "express_fall" | "express_life" | "express_whistle"
+  | "express_bell" | "express_clatter" | "express_brake" | "express_steam" | "express_zip" | "express_cow" | "express_smash" | "express_barrel" | "express_fuse" | "express_boom"
+  | "express_rock" | "express_thunder" | "express_lasso" | "express_lasso_hit" | "express_laugh" | "express_outlaw_down" | "express_banner" | "express_leg_clear" | "express_stage_clear" | "express_start"
+  | "express_warn" | "express_crane" | "express_cheer" | "express_tap" | "express_open" | "express_buy" | "express_upgrade" | "express_equip" | "express_fail"
   // Rumble Rally (scripts/gen_rumble_audio.py)
   | "rumble_coin" | "rumble_coinBig" | "rumble_gem" | "rumble_fuel" | "rumble_heart" | "rumble_power" | "rumble_nitro" | "rumble_shield" | "rumble_magnet"
   | "rumble_rocketPick" | "rumble_launch" | "rumble_blast" | "rumble_hit" | "rumble_ram" | "rumble_shieldHit" | "rumble_land" | "rumble_landHard"

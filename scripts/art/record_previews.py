@@ -207,6 +207,21 @@ AUTO_JS = r"""(stage) => {
     on(); window.__autoT = setInterval(() => { try { on(); } catch (e) {} }, 500);
     return 'vine-bot';
   }
+  // Runaway Toy Express: its own autopilot runs the roofs (from a canyon leg: rock walls, arches, falling rocks); a
+  // card clip shows a clean run, so bumps don't count
+  if (window.__express) {
+    const g = window.__express;
+    try {
+      // loaded quietly (no "started!" banners over the clip), straight into the run
+      g.load(3, 0, 'attract');
+      let i = g.plan.legs.findIndex((l) => l.set === 'canyon'); if (i < 0) i = g.plan.legs.findIndex((l) => l.set === 'bridge');
+      g.load(3, Math.max(0, i), 'attract');
+      g.cine = null; g.mode = 'play'; g.skipTo(g.leg.end * 0.12);
+    } catch (e) {}
+    const on = () => { const x = window.__express; if (!x) return; x.autopilot = true; x.hit = () => {}; };
+    on(); window.__autoT = setInterval(() => { try { on(); } catch (e) {} }, 400);
+    return 'act:express';
+  }
   // action games keep their game object on window: a bot plays them for real (aim at the nearest enemy, turn to it,
   // fire when lined up, close in and strafe; a rider that follows the track and jumps the gaps), so the clip shows action
   const ACT = (() => {
