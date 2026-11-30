@@ -191,6 +191,16 @@ GAME_BUTTONS = r"""() => {
 # Many games expose a test hook (window.__<engine>) with their own hint / solver: drive those games with real, good moves
 # (and jump to a later, richer stage first). One step every ~0.65 s; two-tap moves are queued.
 AUTO_JS = r"""(stage) => {
+  // Gin Rummy Lounge: the Hard player takes your seat at a table (again after every new match)
+  if (window.__gin && typeof window.__gin.start === 'function') {
+    window.__gin.speed('normal');
+    if (window.__gin.screen() !== 'table') window.__gin.start(Math.max(1, stage));
+    window.__autoT = setInterval(() => { try {
+      if (window.__gin.screen() === 'result') window.__gin.start(Math.max(1, stage));
+      if (window.__ginTable) window.__ginTable.auto(true);
+    } catch (e) {} }, 700);
+    return 'gin-bot';
+  }
   // games with a bot of their own: switch it on (again after every restart)
   if (window.__vine && typeof window.__vine.setAutopilot === 'function') {
     const on = () => { const v = window.__vine; if (v && !v.auto) v.setAutopilot(true); };

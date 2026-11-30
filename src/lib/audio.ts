@@ -239,7 +239,11 @@ export type ArcadeSfx =
   | "harvest_open"
   // Chop Hop pack (scripts/gen_chop_audio.py)
   | "chop_flip" | "chop_air" | "chop_slice" | "chop_stick" | "chop_clank" | "chop_spike" | "chop_fall" | "chop_pad"
-  | "chop_line" | "chop_cash" | "chop_win" | "chop_lose" | "chop_star" | "chop_world" | "chop_open" | "chop_buy";
+  | "chop_line" | "chop_cash" | "chop_win" | "chop_lose" | "chop_star" | "chop_world" | "chop_open" | "chop_buy"
+  // Gin Rummy Lounge pack (scripts/gen_gin_audio.py)
+  | "gin_shuffle" | "gin_deal" | "gin_flip" | "gin_pick" | "gin_slide" | "gin_drop" | "gin_snap" | "gin_knock" | "gin_gin" | "gin_biggin"
+  | "gin_undercut" | "gin_win" | "gin_lose" | "gin_match" | "gin_matchlose" | "gin_click" | "gin_coin" | "gin_deny" | "gin_hint" | "gin_select"
+  | "gin_turn" | "gin_dead" | "gin_layoff";
 
 /** "a:<arcade sfx>" or "v:<character>_<mood>" (file: /audio/arcade/voice_<x>.mp3) */
 export type Sound = SfxName | `a:${ArcadeSfx}` | `v:${string}`;
@@ -719,6 +723,15 @@ const MUSIC_META: Record<string, { loop: number; gain?: number }> = {
   "a:melon_night_action": { loop: 43.636364 },
   "a:melon_green_action": { loop: 39.183673 },
   "a:melon_vine_action": { loop: 34.285714 },
+  // Gin Rummy Lounge (scripts/gen_gin_audio.py)
+  "a:gin_lobby_calm": { loop: 87.272727 },
+  "a:gin_smoky_action": { loop: 87.272727 },
+  "a:gin_bossa_action": { loop: 84.705882 },
+  "a:gin_ballad_action": { loop: 87.272727 },
+  "a:gin_waltz_action": { loop: 73.846154 },
+  "a:gin_shuffle_action": { loop: 77.142857 },
+  "a:gin_velvet_action": { loop: 97.627119 },
+  "a:gin_rain_action": { loop: 91.428571 },
   // Marble Merge 2048 (scripts/gen_marble_audio.py)
   "a:marble_title_calm": { loop: 20.869565 },
   "a:marble_toy_action": { loop: 34.285714 },

@@ -249,6 +249,11 @@ export const GAME_SEO: Record<string, GameSeo> = {
     description: "Swipe to slice flying fruits and vegetables in juicy 3D: chain combos, dodge the thorn bombs and hit every stage's goal. A free slicing game with 1000+ stages.",
     keywords: ["fruit slicing game", "fruit cutting game", "slice fruit online", "3d fruit game", "vegetable cutting game", "swipe game", "slicing game"],
   },
+  "gin-rummy-lounge": {
+    title: "Gin Rummy Lounge — Free Gin Rummy Card Game vs Computer",
+    description: "Play classic Gin Rummy against Easy, Medium or Hard computer players: knock, go Gin and undercut. Oklahoma, Hollywood and more — free in your browser.",
+    keywords: ["gin rummy", "gin rummy online", "gin rummy free", "gin rummy vs computer", "rummy card game", "card games online", "oklahoma gin", "hollywood gin rummy"],
+  },
   "flutter-pairs": {
     title: "Flutter Pairs — Free 3D Stack Match Puzzle Online, 1000+ Levels",
     description: "Drop felt blocks on the stacks: matching pairs sprout wings and fly away, but never let a stack pass the rope. A cosy, hard 3D stack puzzle with 1000+ levels — play free.",

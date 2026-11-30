@@ -66,6 +66,7 @@ const SkyriftApp = dynamic(() => import("@/skyrift/ui/SkyriftApp"), { ssr: false
 const FlutterApp = dynamic(() => import("@/flutter/ui/FlutterApp"), { ssr: false });
 const HarvestApp = dynamic(() => import("@/harvest/ui/HarvestApp"), { ssr: false });
 const ChopApp = dynamic(() => import("@/chop/ui/ChopApp"), { ssr: false });
+const GinApp = dynamic(() => import("@/gin/ui/GinApp"), { ssr: false });
 const ArcadeHost = dynamic(() => import("@/arcade/ArcadeHost").then((m) => m.ArcadeHost), { ssr: false });
 
 /** each engine's code (the same chunks the players below load) */
@@ -124,6 +125,7 @@ const ENGINE_CODE: Record<string, () => Promise<unknown>> = {
   flutter: () => import("@/flutter/ui/FlutterApp"),
   harvest: () => import("@/harvest/ui/HarvestApp"),
   chop: () => import("@/chop/ui/ChopApp"),
+  gin: () => import("@/gin/ui/GinApp"),
   arcade: () => import("@/arcade/ArcadeHost"),
 };
 
@@ -212,6 +214,7 @@ export function GameView({ game: g, mode }: { game: Game; mode?: Difficulty }) {
     case "flutter": return <FlutterApp slug={slug} title={g.title} />;
     case "harvest": return <HarvestApp slug={slug} title={g.title} />;
     case "chop": return <ChopApp slug={slug} title={g.title} />;
+    case "gin": return <GinApp slug={slug} title={g.title} />;
     default: return <Arcade g={g} />;
   }
 }

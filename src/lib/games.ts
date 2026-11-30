@@ -31,7 +31,7 @@ export interface Game {
   released?: string;
   /** "cover" = screenshot cover art, "character" = clay character on a colour card */
   art?: "cover" | "character";
-  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop";
+  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin";
   host?: string;
 }
 
@@ -2589,6 +2589,53 @@ export const GAMES: Game[] = [
     released: "2026-11-30",
     art: "cover",
     engine: "chop",
+  },
+  {
+    slug: "gin-rummy-lounge",
+    title: "Gin Rummy Lounge",
+    short: "Classic Gin Rummy against the computer: knock, go Gin and undercut. Easy, Medium and Hard players, four variants and 1200 named tables",
+    tagline: "Knock, go Gin, climb the lounges. Classic tournament Gin Rummy.",
+    description:
+      "Gin Rummy Lounge is a free online Gin Rummy card game against the computer, played on a felt table with every standard tournament rule. You and your opponent get ten cards each. On your turn draw from the deck or take the top discard, then throw a card away, building sets (three or four of a kind) and runs (three or more in a row of one suit — aces are low, so A-2-3 counts but Q-K-A doesn't). The game always finds the arrangement of your melds with the least deadwood and shows it live as you play. Knock when your unmatched cards add up to 10 or less, or hold on for Gin: 25 bonus points plus your opponent's deadwood, and they can't lay off. Big Gin — all eleven cards melded after a draw — is worth 31. When you knock, your opponent lays off cards on your sets and runs, chains included; if their deadwood ends up equal or lower, it's an undercut and they score the difference plus 25. The first card can be taken by the non-dealer, then the dealer; if both pass, the deck is drawn. Two cards left in the deck with no knock makes a draw. Matches go to 100, 150 or 250 with the 100-point game bonus, 25 points for every hand won and a doubled shutout, and a score sheet after every hand. Play Classic, Oklahoma (the first up-card sets the knock limit and a spade doubles the hand), Straight Gin (no knocking) or Hollywood (three games scored at once), and set your own Gin, undercut and Big Gin bonuses. Choose Easy, Medium or Hard opponents: Hard players track every card you pick up and throw away, avoid feeding you and time their knocks to dodge your undercuts. The Lounge Circuit is twelve lounges with 1200 named tables, each a full match with a bonus mission and coins, then endless remix tables. Hints, sorting by suit or rank, automatic meld grouping, drag and drop or tap, stats, challenges and card backs are all included, and your match is saved mid-hand on your device.",
+    status: "live",
+    category: "brain",
+    ages: "",
+    accent: "#1E7A52",
+    accent2: "#E9C46A",
+    cover: "/games/gin-rummy-lounge/card.webp",
+    hero: "/games/gin-rummy-lounge/cover.webp",
+    character: "/games/gin-rummy-lounge/cover.webp",
+    shots: [],
+    modes: [
+      { id: "easy", label: "Easy", color: "#2E9D63", desc: "A relaxed opponent who makes simple mistakes", coins: 0 },
+      { id: "medium", label: "Medium", color: "#D49A2A", desc: "Melds well, discards safely and knocks sensibly", coins: 0 },
+      { id: "hard", label: "Hard", color: "#C2453F", desc: "Tracks every card, avoids feeding you and dodges undercuts", coins: 0 },
+    ],
+    howTo: [
+      { title: "Draw and discard", text: "Tap the deck or the top discard to draw (or drag it to your hand), then tap a card twice or drag it onto the pile to discard." },
+      { title: "Make melds", text: "Sets are 3–4 cards of a rank, runs 3+ in a row of one suit. Melds are grouped and underlined for you; the deadwood counter shows what's left." },
+      { title: "Knock or go Gin", text: "With 10 or less deadwood press Knock and pick the card to put face down — or keep going for Gin and its 25-point bonus." },
+      { title: "Win the match", text: "Score the deadwood difference, avoid undercuts and reach 100 first. The score sheet adds the game bonus, box bonuses and shutouts." },
+    ],
+    controls: [
+      { keys: "Tap / Click", action: "Draw, pick a card, discard" },
+      { keys: "Drag", action: "Discard, draw or rearrange your hand" },
+      { keys: "Space / D", action: "Draw from the deck" },
+      { keys: "← → + Enter", action: "Choose and discard a card" },
+      { keys: "K / G / H", action: "Knock / Gin / Hint" },
+      { keys: "Esc", action: "Pause" },
+    ],
+    faq: [
+      { q: "Is Gin Rummy Lounge free?", a: "Yes. Gin Rummy Lounge is free to play in your browser with no sign-up and nothing to download." },
+      { q: "What rules does it use?", a: "Standard tournament Gin: knock with 10 or less, Gin bonus 25, Big Gin 31, undercut bonus 25, lay-offs (chains too), the first-card offer, a draw at two cards left, and matches to 100 with game, box and shutout bonuses. Oklahoma, Straight Gin and Hollywood are included, and you can change the bonuses in Quick match." },
+      { q: "How strong is the computer?", a: "Easy makes simple mistakes, Medium melds and knocks sensibly, and Hard tracks every card you pick up and throw away, avoids feeding you, times its knocks and avoids undercuts." },
+      { q: "Can I play against friends?", a: "Gin Rummy Lounge is played against computer opponents: quick matches at any level and the 1200-table Lounge Circuit." },
+      { q: "Does it work on phones?", a: "Yes. The table fits phones in portrait and landscape as well as computers, with tap, drag-and-drop and keyboard controls, and your match is saved on the device." },
+    ],
+    skills: ["Strategy", "Memory", "Probability", "Planning"],
+    released: "2026-11-30",
+    art: "cover",
+    engine: "gin",
   },
 ];
 
