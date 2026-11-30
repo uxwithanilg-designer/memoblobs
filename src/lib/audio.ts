@@ -221,7 +221,11 @@ export type ArcadeSfx =
   // Flutter Pairs pack (scripts/gen_flutter_audio.py)
   | "flutter_hop" | "flutter_land" | "flutter_pop" | "flutter_flap" | "flutter_topple" | "flutter_erase" | "flutter_belt"
   | "flutter_select" | "flutter_swap" | "flutter_deny" | "flutter_hint" | "flutter_undo" | "flutter_win" | "flutter_lose"
-  | "flutter_star" | "flutter_world" | "flutter_open";
+  | "flutter_star" | "flutter_world" | "flutter_open"
+  // Blade Harvest pack (scripts/gen_harvest_audio.py)
+  | "harvest_whoosh" | "harvest_slice" | "harvest_splat" | "harvest_toss" | "harvest_bomb" | "harvest_fuse" | "harvest_frost"
+  | "harvest_frenzy" | "harvest_gold" | "harvest_combo" | "harvest_win" | "harvest_lose" | "harvest_star" | "harvest_world"
+  | "harvest_open";
 
 /** "a:<arcade sfx>" or "v:<character>_<mood>" (file: /audio/arcade/voice_<x>.mp3) */
 export type Sound = SfxName | `a:${ArcadeSfx}` | `v:${string}`;
@@ -491,6 +495,28 @@ const MUSIC_META: Record<string, { loop: number; gain?: number }> = {
   "a:rope_lantern_action": { loop: 43.636364 },
   "a:rope_snow_action": { loop: 40.0 },
   "a:rope_neon_action": { loop: 34.909091 },
+  // Blade Harvest (scripts/gen_harvest_audio.py)
+  "a:harvest_title_calm": { loop: 20.869565 },
+  "a:harvest_sunrise_action": { loop: 30.47619 },
+  "a:harvest_patch_action": { loop: 29.090909 },
+  "a:harvest_melon_action": { loop: 27.826087 },
+  "a:harvest_berry_action": { loop: 31.47541 },
+  "a:harvest_tropic_action": { loop: 26.666667 },
+  "a:harvest_market_action": { loop: 30.0 },
+  "a:harvest_citrus_action": { loop: 25.6 },
+  "a:harvest_pumpkin_action": { loop: 32.542373 },
+  "a:harvest_garden_action": { loop: 28.235294 },
+  "a:harvest_moon_action": { loop: 27.428571 },
+  "a:harvest_festival_action": { loop: 29.090909 },
+  "a:harvest_jungle_action": { loop: 27.826087 },
+  "a:harvest_frost_action": { loop: 26.666667 },
+  "a:harvest_desert_action": { loop: 30.0 },
+  "a:harvest_cherry_action": { loop: 25.6 },
+  "a:harvest_storm_action": { loop: 28.656716 },
+  "a:harvest_rainbow_action": { loop: 24.615385 },
+  "a:harvest_volcano_action": { loop: 30.967742 },
+  "a:harvest_isle_action": { loop: 27.042254 },
+  "a:harvest_grand_action": { loop: 26.30137 },
   // Flutter Pairs (scripts/gen_flutter_audio.py)
   "a:flutter_title_calm": { loop: 20.869565 },
   "a:flutter_meadow_action": { loop: 38.4 },

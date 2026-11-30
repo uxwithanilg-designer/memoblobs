@@ -306,6 +306,19 @@ AUTO_JS = r"""(stage) => {
       } catch (e) {} }, 40);
       return 'act:obby';
     }
+    // Blade Harvest: open a stage, press start, and let the game's own slicing bot play (it cuts the produce in
+    // combos and swipes around the thorn bombs); a stage clear or a new stage's card: start the next one too
+    if (window.__harvest) {
+      try { window.__harvest.start(stage); } catch (e) {}
+      window.__autoT = setInterval(() => { try {
+        const g = window.__harvest;
+        const cb = [...document.querySelectorAll('button')].find((b) => /^\W*(got it|let.?s slice|level \d+( in \d+)?)\W*$/i.test((b.innerText || '').trim().split('\n')[0]));
+        g.bot(true);
+        if (cb) { cb.click(); return; }
+        if (g.phase && g.phase() === 'ready' && g.def()) g.go();
+      } catch (e) {} }, 400);
+      return 'act:harvest';
+    }
     return null;
   })();
   if (ACT) return ACT;

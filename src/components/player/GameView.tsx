@@ -63,6 +63,7 @@ const WiggleApp = dynamic(() => import("@/wiggle/ui/WiggleApp"), { ssr: false })
 const PedalApp = dynamic(() => import("@/pedal/ui/PedalApp"), { ssr: false });
 const SkyriftApp = dynamic(() => import("@/skyrift/ui/SkyriftApp"), { ssr: false });
 const FlutterApp = dynamic(() => import("@/flutter/ui/FlutterApp"), { ssr: false });
+const HarvestApp = dynamic(() => import("@/harvest/ui/HarvestApp"), { ssr: false });
 const ArcadeHost = dynamic(() => import("@/arcade/ArcadeHost").then((m) => m.ArcadeHost), { ssr: false });
 
 /** each engine's code (the same chunks the players below load) */
@@ -118,6 +119,7 @@ const ENGINE_CODE: Record<string, () => Promise<unknown>> = {
   pedal: () => import("@/pedal/ui/PedalApp"),
   skyrift: () => import("@/skyrift/ui/SkyriftApp"),
   flutter: () => import("@/flutter/ui/FlutterApp"),
+  harvest: () => import("@/harvest/ui/HarvestApp"),
   arcade: () => import("@/arcade/ArcadeHost"),
 };
 
@@ -203,6 +205,7 @@ export function GameView({ game: g, mode }: { game: Game; mode?: Difficulty }) {
     case "pedal": return <PedalApp slug={slug} title={g.title} />;
     case "skyrift": return <SkyriftApp slug={slug} title={g.title} />;
     case "flutter": return <FlutterApp slug={slug} title={g.title} />;
+    case "harvest": return <HarvestApp slug={slug} title={g.title} />;
     default: return <Arcade g={g} />;
   }
 }

@@ -31,7 +31,7 @@ export interface Game {
   released?: string;
   /** "cover" = screenshot cover art, "character" = clay character on a colour card */
   art?: "cover" | "character";
-  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal";
+  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest";
   host?: string;
 }
 
@@ -2459,6 +2459,46 @@ export const GAMES: Game[] = [
     released: "2026-11-28",
     art: "cover",
     engine: "flutter",
+  },
+  {
+    slug: "blade-harvest",
+    title: "Blade Harvest: Fruit Slice 3D",
+    short: "Swipe to slice flying fruits and vegetables in juicy 3D — combos, thorn bombs and stage goals, with endless levels",
+    tagline: "Swipe, slice, combo. A juicy 3D fruit and vegetable slicing game at a sunset market.",
+    description:
+      "Blade Harvest is a free online 3D fruit and vegetable slicing game. Apples, watermelons, pineapples, bananas, strawberries, carrots, corn, peppers, eggplants, pumpkins and more are tossed up in front of a glowing sunset orchard market — swipe to cut them in half and watch the real 3D halves tumble apart in a splash of juice. Slice three or more in one swipe for a combo, with a slow-motion close-up from the cinematic camera. Never touch the dark thorn bombs: one touch ends the stage. Ice fruit slows time, golden pumpkins take five cuts for big points, and harvest baskets burst into a frenzy of fruit. Every stage has its own goal — slice a number of pieces, a number of one kind, or reach a score — and the throws get faster, busier and trickier as you go. Stages never end and arrive one after another: 1000 designed stages across twenty markets and orchards — Sunrise Orchard, Veggie Patch, Melon Fields, Berry Hollow, Tropic Cove, Lantern Market and more, up to the Grand Harvest — each with its own produce, colours and festival music, a long round halfway and a finale. After stage 1000 the stages keep coming forever as remixes. Every stage is checked so each fruit has a clean moment to be sliced away from the bombs. Frost and Shield boosters and saved progress help along the way.",
+    status: "live",
+    category: "reflex",
+    ages: "",
+    accent: "#FF6A3A",
+    accent2: "#5AD04A",
+    cover: "/games/blade-harvest/card.webp",
+    hero: "/games/blade-harvest/cover.webp",
+    character: "/games/blade-harvest/cover.webp",
+    shots: [],
+    modes: [
+      { id: "stages", label: "Endless stages", color: "#FF6A3A", desc: "1000 designed slicing stages across twenty markets, then endless remixes", coins: 0 },
+    ],
+    howTo: [
+      { title: "Swipe to slice", text: "Swipe across the screen to cut the fruits and vegetables flying up." },
+      { title: "Chain combos", text: "Slice three or more in one swipe for a combo, big points and a slow-motion moment." },
+      { title: "Dodge the bombs", text: "Never touch a dark thorn bomb: it ends the stage." },
+      { title: "Hit the goal", text: "Each stage has a goal. Ice fruit slows time, golden pumpkins need five cuts, baskets burst with fruit." },
+    ],
+    controls: [
+      { keys: "Swipe / Drag", action: "Slice" },
+    ],
+    faq: [
+      { q: "Is Blade Harvest free?", a: "Yes. Blade Harvest is free to play in your browser with no sign-up and nothing to download." },
+      { q: "How do combos work?", a: "Cut three or more pieces of produce in a single swipe. Each combo multiplies the points and the camera slows down for a close-up." },
+      { q: "What are the specials?", a: "Ice fruit slows time, a golden pumpkin needs five slices and pays big, and a harvest basket bursts into a frenzy of fruit." },
+      { q: "How many stages are there?", a: "1000 designed stages across twenty markets and orchards, and after that the stages keep coming forever as fresh remixes." },
+      { q: "Does it work on phones?", a: "Yes. Blade Harvest is a light 3D game made for touch screens as well as mouse, and it saves your stage on the device." },
+    ],
+    skills: ["Reflexes", "Focus", "Timing", "Hand-eye coordination"],
+    released: "2026-11-30",
+    art: "cover",
+    engine: "harvest",
   },
 ];
 
