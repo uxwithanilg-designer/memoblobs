@@ -439,6 +439,19 @@ AUTO_JS = r"""(stage) => {
       } catch (e) {} }, 50);
       return 'act:trove';
     }
+    // Chop Hop: open a stage, press start, and let the game's own planner flip the knife (it slices on the way, stays
+    // clear of the spikes and goes for the big multiplier pads); clears and retries roll on to the next run
+    if (window.__chop) {
+      try { window.__chop.start(stage); } catch (e) {}
+      window.__autoT = setInterval(() => { try {
+        const g = window.__chop;
+        const cb = [...document.querySelectorAll('button')].find((b) => /^\W*(got it|let.?s chop!?|level \d+( in \d+)?|try again)\W*$/i.test((b.innerText || '').trim().split('\n')[0]));
+        g.bot(true);
+        if (cb) { cb.click(); return; }
+        if (g.phase && g.phase() === 'ready' && g.def()) g.go();
+      } catch (e) {} }, 400);
+      return 'act:chop';
+    }
     return null;
   })();
   if (ACT) return ACT;

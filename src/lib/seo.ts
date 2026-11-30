@@ -239,6 +239,11 @@ export const GAME_SEO: Record<string, GameSeo> = {
     description: "Drive a monster truck with a loose load and deliver as much as you can over bumps, mud and bridges. A free 2D cargo truck game — play in your browser.",
     keywords: ["monster truck delivery game", "cargo truck game", "truck delivery game", "monster truck game", "2d truck physics game", "cargo transport game", "delivery driving game"],
   },
+  "chop-hop": {
+    title: "Chop Hop — Free 3D Knife Flip Slicing Game Online, 1000+ Stages",
+    description: "Tap to flip a chef's knife along a 3D track: slice fruit, food and cash, hop the pink spikes and stick the landing on the ×50 pad. A free knife flip game with 1000+ stages.",
+    keywords: ["knife flip game", "slice game", "knife game online", "flip knife", "3d slicing game", "one tap game", "knife hit game", "slicing games"],
+  },
   "blade-harvest": {
     title: "Blade Harvest — Free 3D Fruit Slicing Game Online, 1000+ Stages",
     description: "Swipe to slice flying fruits and vegetables in juicy 3D: chain combos, dodge the thorn bombs and hit every stage's goal. A free slicing game with 1000+ stages.",

@@ -236,7 +236,10 @@ export type ArcadeSfx =
   // Blade Harvest pack (scripts/gen_harvest_audio.py)
   | "harvest_whoosh" | "harvest_slice" | "harvest_splat" | "harvest_toss" | "harvest_bomb" | "harvest_fuse" | "harvest_frost"
   | "harvest_frenzy" | "harvest_gold" | "harvest_combo" | "harvest_win" | "harvest_lose" | "harvest_star" | "harvest_world"
-  | "harvest_open";
+  | "harvest_open"
+  // Chop Hop pack (scripts/gen_chop_audio.py)
+  | "chop_flip" | "chop_air" | "chop_slice" | "chop_stick" | "chop_clank" | "chop_spike" | "chop_fall" | "chop_pad"
+  | "chop_line" | "chop_cash" | "chop_win" | "chop_lose" | "chop_star" | "chop_world" | "chop_open" | "chop_buy";
 
 /** "a:<arcade sfx>" or "v:<character>_<mood>" (file: /audio/arcade/voice_<x>.mp3) */
 export type Sound = SfxName | `a:${ArcadeSfx}` | `v:${string}`;
@@ -528,6 +531,28 @@ const MUSIC_META: Record<string, { loop: number; gain?: number }> = {
   "a:harvest_volcano_action": { loop: 30.967742 },
   "a:harvest_isle_action": { loop: 27.042254 },
   "a:harvest_grand_action": { loop: 26.30137 },
+  // Chop Hop (scripts/gen_chop_audio.py)
+  "a:chop_title_calm": { loop: 19.591837 },
+  "a:chop_meadow_action": { loop: 30.967742 },
+  "a:chop_candy_action": { loop: 29.090909 },
+  "a:chop_veggie_action": { loop: 32.542373 },
+  "a:chop_beach_action": { loop: 34.285714 },
+  "a:chop_snow_action": { loop: 32.0 },
+  "a:chop_burger_action": { loop: 30.0 },
+  "a:chop_autumn_action": { loop: 33.103448 },
+  "a:chop_sushi_action": { loop: 31.47541 },
+  "a:chop_desert_action": { loop: 30.47619 },
+  "a:chop_night_action": { loop: 34.909091 },
+  "a:chop_berry_action": { loop: 28.656716 },
+  "a:chop_mushroom_action": { loop: 32.0 },
+  "a:chop_bakery_action": { loop: 30.47619 },
+  "a:chop_tropic_action": { loop: 32.542373 },
+  "a:chop_crystal_action": { loop: 30.0 },
+  "a:chop_sakura_action": { loop: 33.684211 },
+  "a:chop_volcano_action": { loop: 27.428571 },
+  "a:chop_rainbow_action": { loop: 27.826087 },
+  "a:chop_cloud_action": { loop: 33.103448 },
+  "a:chop_vault_action": { loop: 25.6 },
   // Flutter Pairs (scripts/gen_flutter_audio.py)
   "a:flutter_title_calm": { loop: 20.869565 },
   "a:flutter_meadow_action": { loop: 38.4 },

@@ -31,7 +31,7 @@ export interface Game {
   released?: string;
   /** "cover" = screenshot cover art, "character" = clay character on a colour card */
   art?: "cover" | "character";
-  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove";
+  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop";
   host?: string;
 }
 
@@ -2547,6 +2547,48 @@ export const GAMES: Game[] = [
     released: "2026-11-30",
     art: "cover",
     engine: "harvest",
+  },
+  {
+    slug: "chop-hop",
+    title: "Chop Hop: Knife Flip 3D",
+    short: "Tap to flip a chef's knife along a 3D track — slice fruit, food and cash, hop the spikes and land the ×50 pad",
+    tagline: "Tap, flip, slice. Stick the landing and hit the big multiplier.",
+    description:
+      "Chop Hop is a free online 3D knife flipping and slicing game. One tap makes a chef's knife jump and do a forward flip along a long white track; tap again in the air for a higher, longer hop. Land the knife tip first and it sticks into the track — land it on the handle and it bounces off. Everything the knife passes through gets sliced into real 3D halves: watermelons, apples, pineapples, bananas, carrots, corn and peppers, but also burgers, donuts, cakes, cheese, sushi, pizza, stacks of cash and gold bars — every slice is coins. Pink crystal spikes, gaps, steps, pillar hops and spikes hanging from above stand in the way: one touch of a spike or a fall off the track ends the run, with one second chance. Past the finish line the knife's landing picks a multiplier pad — ×2, ×3, ×5, ×10, ×25 or the tiny ×50 — and later stages hide ÷2 pads among them. The cinematic camera flies over each stage before you start, follows every flip, slows down over the pads and punches in on the landing. Stages never end and arrive one after another: 1000 designed stages across twenty worlds — Meadow Run, Candy Cliffs, Veggie Valley, Sunny Beach, Snow Peaks, Burger Bay, Night Market, Crystal Caves, Volcano Rim and more, up to the Golden Vault — each with its own scenery and music, a bonus cash run every ten stages and a finale; after stage 1000 they keep coming as remixes. Every stage is played by a solver first, so every stage can be beaten. Bank your coins to unlock twelve knives, from the Chef's Knife and Big Cleaver to the Sky Katana and the Laser Slicer.",
+    status: "live",
+    category: "reflex",
+    ages: "",
+    accent: "#FF4A9A",
+    accent2: "#3AB0F0",
+    cover: "/games/chop-hop/card.webp",
+    hero: "/games/chop-hop/cover.webp",
+    character: "/games/chop-hop/cover.webp",
+    shots: [],
+    modes: [
+      { id: "stages", label: "Endless stages", color: "#FF4A9A", desc: "1000 designed knife-flip stages across twenty worlds, then endless remixes", coins: 0 },
+    ],
+    howTo: [
+      { title: "Tap to flip", text: "Each tap makes the knife jump and flip forward. Tap again in the air to hop higher and further." },
+      { title: "Stick the tip", text: "Land tip first to stick into the track; handle first and the knife bounces off." },
+      { title: "Slice everything", text: "Fruit, vegetables, food, cash and gold bars on the track are sliced as the knife passes through — every slice is coins." },
+      { title: "Hit the big pad", text: "Avoid pink spikes and gaps, then land past the finish on a multiplier pad: up to ×50 your coins." },
+    ],
+    controls: [
+      { keys: "Tap / Click", action: "Jump and flip" },
+      { keys: "Space", action: "Jump and flip" },
+    ],
+    faq: [
+      { q: "Is Chop Hop free?", a: "Yes. Chop Hop is free to play in your browser with no sign-up and nothing to download." },
+      { q: "Why does my knife bounce?", a: "The knife only sticks when it lands tip first. If the handle or the flat of the blade hits the track first, it bounces off and keeps spinning — time your taps so the flip ends tip down." },
+      { q: "How do the multipliers work?", a: "Past the finish line, the first pad the knife sticks into multiplies all the coins of that run — ×2 up to ×50. The bigger the multiplier, the narrower and further away the pad. Later stages also have ÷2 pads." },
+      { q: "How many stages are there?", a: "1000 designed stages across twenty worlds, and after that the stages keep coming forever as fresh remixes. Every stage is checked by a solver so it can always be beaten." },
+      { q: "What are the coins for?", a: "Coins from your runs are banked to unlock twelve knives, from the Chef's Knife and Big Cleaver to the Sky Katana, Crystal Edge and Laser Slicer." },
+      { q: "Does it work on phones?", a: "Yes. Chop Hop is a light one-tap 3D game made for touch screens as well as mouse and keyboard, and it saves your progress on the device." },
+    ],
+    skills: ["Timing", "Reflexes", "Focus", "Precision"],
+    released: "2026-11-30",
+    art: "cover",
+    engine: "chop",
   },
 ];
 
