@@ -113,6 +113,17 @@ export type ArcadeSfx =
   | "clash_clear" | "clash_worldClear" | "clash_stageStart" | "clash_wave" | "clash_beep" | "clash_tap" | "clash_open" | "clash_buy" | "clash_upgrade" | "clash_whoosh"
   | "clash_birdA" | "clash_birdB" | "clash_wind" | "clash_gull" | "clash_owl" | "clash_crickets" | "clash_lava" | "clash_chimes" | "clash_frog" | "clash_beeps"
   | "clash_bells" | "clash_crow" | "clash_bubbles"
+  // Treasure Smash (scripts/gen_trove_audio.py)
+  | "trove_swing" | "trove_smashSoft" | "trove_smashWood" | "trove_smashStone" | "trove_clang" | "trove_chip" | "trove_pistol" | "trove_smg" | "trove_shotgun"
+  | "trove_rocket" | "trove_laser" | "trove_dry" | "trove_reload" | "trove_breakSoft" | "trove_breakWood" | "trove_breakStone" | "trove_breakMetal" | "trove_breakGlass"
+  | "trove_breakPot" | "trove_boom" | "trove_boomBig" | "trove_collapse" | "trove_crumble" | "trove_fuse" | "trove_throw" | "trove_gold" | "trove_diamond"
+  | "trove_reveal" | "trove_map" | "trove_glint" | "trove_scan" | "trove_scanHit" | "trove_beep" | "trove_chestLocked" | "trove_chestOpen" | "trove_allFound"
+  | "trove_vault" | "trove_coin" | "trove_ammo" | "trove_bomb" | "trove_health" | "trove_power" | "trove_shield" | "trove_shieldPop" | "trove_scuttle"
+  | "trove_flap" | "trove_rattle" | "trove_mimicBite" | "trove_mimicWake" | "trove_crabSnap" | "trove_stomp" | "trove_growl" | "trove_enemyDie" | "trove_enemyDieBig"
+  | "trove_hit" | "trove_roar" | "trove_urnBreak" | "trove_urnSpawn" | "trove_hurt" | "trove_down" | "trove_jump" | "trove_land" | "trove_go"
+  | "trove_stageStart" | "trove_clear" | "trove_worldClear" | "trove_whoosh" | "trove_tap" | "trove_open" | "trove_buy" | "trove_upgrade" | "trove_supply"
+  | "trove_warn" | "trove_birdA" | "trove_birdB" | "trove_wind" | "trove_gull" | "trove_owl" | "trove_crickets" | "trove_lava" | "trove_bubbles"
+  | "trove_drip" | "trove_chimes" | "trove_frog" | "trove_gears" | "trove_beeps" | "trove_crow" | "trove_drums" | "trove_waves"
   // Obby Bike Blaster (scripts/gen_pedal_audio.py)
   | "pedal_tick" | "pedal_roll" | "pedal_jump" | "pedal_land" | "pedal_landHard" | "pedal_bell" | "pedal_bounce"
   | "pedal_boost" | "pedal_coin" | "pedal_gem" | "pedal_oil" | "pedal_heart" | "pedal_power" | "pedal_shield"

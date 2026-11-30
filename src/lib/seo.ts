@@ -224,6 +224,11 @@ export const GAME_SEO: Record<string, GameSeo> = {
     description: "Ride a pixel BMX through sky obby courses: jump gaps, dodge kill blocks and blast targets to open bridges. A free 3D bike obby game — play in your browser.",
     keywords: ["obby bike game", "bike obby", "obby on a bike", "3d obby game", "bicycle obby", "obby parkour game", "pixel obby game", "obby games online"],
   },
+  "treasure-smash": {
+    title: "Treasure Smash — 3D Treasure Hunt: Find Hidden Gold & Diamonds",
+    description: "Smash, shoot and blast blocks to find gold and diamonds hidden in walls, crates and deep underground. A free 3D pixel treasure hunt game in your browser.",
+    keywords: ["treasure hunt game", "hidden treasure game", "gold mining game", "diamond hunter game", "smash and dig game", "3d pixel treasure game", "voxel digging game", "treasure hunt games online"],
+  },
   blockstorm: {
     title: "Blockstorm — Free 3D Pixel Block Shooter, 1000+ Stages",
     description: "Blast blocky monsters and tear block towers down onto them in a free 3D pixel shooter with bosses, friends and 1000+ stages. Play in your browser.",

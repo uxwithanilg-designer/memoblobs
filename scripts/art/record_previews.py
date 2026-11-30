@@ -319,6 +319,126 @@ AUTO_JS = r"""(stage) => {
       } catch (e) {} }, 400);
       return 'act:harvest';
     }
+    // Treasure Smash: a real dig on a bright, rich stage — scan for the hoard, walk to the nearest piece hidden in a wall,
+    // a crate or a pot and smash it out with the hammer (a far one gets a stick of dynamite); guardians that come close
+    // get the guns or the hammer
+    if (window.__trove) {
+      const CLIP_STAGE = 64;
+      const SHOW = { wall: 1, box: 1, safe: 1, nature: 1 };
+      const st = { loaded: false, placed: false, tgt: -1, tgtT: 0, lx: 0, lz: 0, stuck: 0, side: 1, scanT: 2.5, bombT: 4, bombing: 0, back: 0, introT: 0, bad: new Set() };
+      window.__autoT = setInterval(() => { try {
+        const g = window.__trove; if (!g) return;
+        if (!st.loaded) { if (g.mode === 'attract') return; st.loaded = true; if (g.stage !== CLIP_STAGE) { g.load(CLIP_STAGE, 'intro'); return; } }
+        if (g.mode === 'intro') { if ((st.introT += 0.05) > 2.2) g.skipIntro(); return; }
+        if (g.mode !== 'play') { g.setUse(false); g.setMove(0, 0); return; }
+        const p = g.p, S = g.site, V = S.vox, N = S.size, T = S.treasures;
+        // a desktop player has the mouse locked to the game: no "click to aim" hint under the crosshair
+        if (!Object.getOwnPropertyDescriptor(g, 'pointerLocked')) Object.defineProperty(g, 'pointerLocked', { get: () => true, configurable: true });
+        p.hp = p.maxHp; // a clip of a good run: the hunter doesn't go down, and the kit stays stocked
+        for (const k in g.ammo) if (g.ammo[k] < 30) g.ammo[k] = 60;
+        if ((g.bombs.dynamite || 0) < 2) g.bombs.dynamite = 2;
+        // the camera ray runs through a point just right of the shoulder: turn it to run through (x, y, z)
+        const aim = (x, y, z, k) => {
+          let yaw = g.camYaw, px = p.x, pz = p.z;
+          for (let i = 0; i < 3; i++) { px = p.x - Math.cos(yaw) * 0.85; pz = p.z + Math.sin(yaw) * 0.85; yaw = Math.atan2(x - px, z - pz); }
+          const pitch = Math.max(-1.2, Math.min(0.7, Math.atan2(y - (p.y + 1.8), Math.hypot(x - px, z - pz))));
+          g.camYaw += ang(yaw - g.camYaw) * k; g.camPitch += (pitch - g.camPitch) * k;
+          return Math.abs(ang(yaw - g.camYaw)) + Math.abs(pitch - g.camPitch);
+        };
+        // the dig picks up where the hoard is thickest: a few steps from the richest cluster of pieces hidden in crates,
+        // pots and walls (a real spot of this stage, so the clip isn't the walk out of camp)
+        if (!st.placed) {
+          st.placed = true;
+          const cand = T.filter((t) => { const gh = S.ground[t.z * N + t.x]; return (t.hide === 'box' || t.hide === 'wall') && t.y - gh <= 2 && t.y >= gh - 1 && g.blockDmg(V.get(t.x, t.y, t.z), 'hammer') > 0; });
+          let hub = null, hn = 0;
+          for (const a of cand) { const n = cand.filter((b) => Math.hypot(a.x - b.x, a.z - b.z) < 9).length; if (n > hn) { hn = n; hub = a; } }
+          if (hub) for (let k = 0; k < 16; k++) {
+            const a = k * 2.4, x = Math.floor(hub.x + Math.sin(a) * 4.5), z = Math.floor(hub.z + Math.cos(a) * 4.5);
+            if (x < 3 || z < 3 || x > N - 4 || z > N - 4) continue;
+            const gh = S.ground[z * N + x];
+            if (!V.get(x, gh - 1, z) || V.get(x, gh, z) || V.get(x, gh + 1, z) || V.get(x, gh + 2, z)) continue;
+            p.x = x + 0.5; p.z = z + 0.5; p.y = gh + 0.01; p.vx = p.vy = p.vz = 0;
+            g.camYaw = Math.atan2(hub.x - x, hub.z - z); st.lx = p.x; st.lz = p.z;
+            break;
+          }
+          return;
+        }
+        const moved = Math.hypot(p.x - st.lx, p.z - st.lz); st.lx = p.x; st.lz = p.z;
+        if ((st.scanT -= 0.05) <= 0) { st.scanT = 10; g.scan(); }
+        // a guardian close by: guns at range, the hammer up close
+        let foe = null, fd = 10;
+        for (const e of g.guards) { if (!e.alive || e.rise < 1 || Math.abs(e.y - p.y) > 4) continue; const d = Math.hypot(e.x - p.x, e.z - p.z); if (d < fd) { fd = d; foe = e; } }
+        if (foe) {
+          const tools = g.toolsNow();
+          g.setTool(fd < 2.4 ? 'hammer' : tools.includes('shotgun') && fd < 6 ? 'shotgun' : tools.includes('smg') ? 'smg' : 'pistol');
+          const err = aim(foe.x, foe.y + (foe.h || 1) * 0.55, foe.z, 0.3);
+          g.setMove(0, fd < 1.6 ? -0.6 : 0); g.setSprint(false);
+          g.setUse(err < 0.22);
+          return;
+        }
+        // the treasure to dig out next: the nearest one in a crate, a barrel or a pot, or in a wall or a tree with a face
+        // to the open air, at about ground height, that the hammer breaks and with at most a wall in the way (nothing deep
+        // inside a pyramid or a fort); one that takes too long is left for later
+        if (st.tgt < 0 || T[st.tgt].found || (st.tgtT += 0.05) > 18) {
+          if (st.tgt >= 0 && !T[st.tgt].found) st.bad.add(st.tgt);
+          const open = (t) => [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dz]) => !V.get(t.x + dx, t.y, t.z + dz) && !V.get(t.x + dx, t.y + 1, t.z + dz));
+          const walls = (t) => {
+            const dx = t.x + 0.5 - p.x, dz = t.z + 0.5 - p.z, L = Math.hypot(dx, dz);
+            let n = 0;
+            for (let s = 1; s < L - 1.2; s += 0.5) {
+              const x = Math.floor(p.x + dx / L * s), z = Math.floor(p.z + dz / L * s), gh = S.ground[z * N + x];
+              if (V.get(x, gh, z) && V.get(x, gh + 1, z)) n++;
+            }
+            return n;
+          };
+          let best = -1, bd = 1e9;
+          T.forEach((t, i) => {
+            if (t.found || st.bad.has(i) || !SHOW[t.hide]) return;
+            const gh = S.ground[t.z * N + t.x];
+            if (t.y - gh > 2 || t.y < gh - 1 || !(g.blockDmg(V.get(t.x, t.y, t.z), 'hammer') > 0)) return;
+            if (t.hide !== 'box' && !open(t)) return;
+            const d = Math.hypot(t.x + 0.5 - p.x, t.z + 0.5 - p.z);
+            if (d > 45) return;
+            const w = walls(t);
+            if (w > 4) return;
+            const sc = d + w * 3 + Math.abs(t.y - p.y) * 2 - (t.hide === 'box' ? 5 : 0);
+            if (sc < bd) { bd = sc; best = i; }
+          });
+          st.tgt = best; st.tgtT = 0;
+        }
+        if (st.tgt < 0) { g.setUse(false); g.setMove(0, 0.7); g.camYaw += 0.01; return; }
+        const t = T[st.tgt], cx = t.x + 0.5, cy = t.y + 0.5, cz = t.z + 0.5;
+        const dh = Math.hypot(cx - p.x, cz - p.z), dd = Math.hypot(cx - p.x, cy - p.y - 1, cz - p.z);
+        // back off from a lit stick of dynamite
+        if (st.back > 0) { st.back -= 0.05; g.setUse(false); g.setMove(0, -1); return; }
+        if (st.bombing > 0) {
+          st.bombing -= 0.05;
+          const err = aim(cx, cy - 1.2, cz, 0.3);
+          g.setMove(0, 0); g.setUse(false);
+          if (err < 0.1) { g.throwBomb(); st.bombing = 0; st.back = 1.2; st.bombT = 9; }
+          return;
+        }
+        // now and then a stick of dynamite at a piece a few steps off: the blast digs it out
+        if ((st.bombT -= 0.05) <= 0 && dh > 3.5 && dh < 9) { st.bombing = 1.5; st.bombT = 9; return; }
+        g.setTool('hammer');
+        if (dd < 2.9) {
+          // in reach: face the block it hides in and smash (a step back first when it's right underfoot)
+          const err = aim(cx, cy, cz, 0.35);
+          g.setMove(0, dh < 1.4 && cy < p.y + 1.2 ? -0.7 : 0); g.setSprint(false);
+          g.setUse(err < 0.2);
+          return;
+        }
+        // walk to it, swinging at whatever is in the way
+        g.camYaw += ang(Math.atan2(cx - p.x, cz - p.z) - g.camYaw) * 0.15;
+        g.camPitch += (-0.14 - g.camPitch) * 0.15;
+        st.stuck = moved < 0.03 ? st.stuck + 0.05 : Math.max(0, st.stuck - 0.1);
+        if (st.stuck > 1.2 && st.stuck < 1.26) g.jump();
+        if (st.stuck > 2.6) { st.side = -st.side; st.stuck = 0.6; }
+        g.setMove(st.stuck > 1.6 ? st.side : 0, 1); g.setSprint(dh > 8);
+        g.setUse(st.stuck > 0.4 && g.cursor.visible);
+      } catch (e) {} }, 50);
+      return 'act:trove';
+    }
     return null;
   })();
   if (ACT) return ACT;

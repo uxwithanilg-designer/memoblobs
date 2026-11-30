@@ -31,7 +31,7 @@ export interface Game {
   released?: string;
   /** "cover" = screenshot cover art, "character" = clay character on a colour card */
   art?: "cover" | "character";
-  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest";
+  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove";
   host?: string;
 }
 
@@ -2376,6 +2376,54 @@ export const GAMES: Game[] = [
     released: "2026-11-27",
     art: "cover",
     engine: "pedal",
+  },
+  {
+    slug: "treasure-smash",
+    title: "Treasure Smash",
+    short: "A 3D pixel treasure hunt: smash, shoot and blast blocks to find hidden gold and diamonds across 1,200 dig sites",
+    tagline: "Smash every wall, dig every hole — the gold is hidden somewhere.",
+    description:
+      "Treasure Smash is a free 3D treasure hunting game in a blocky pixel style. You are Dusty, a treasure hunter with a miner's helmet and the Gem Hammer, and every stage is a huge dig site where gold and diamonds are hidden inside the blocks themselves: in house walls and pyramid stones, in crates, barrels, clay pots and hay bales, in tree trunks, rocks and statues, inside little iron safes, under the ground and deep in the hard rock below. Smash the right block and the treasure pops out. Finding it all is the challenge: a metal detector beeps faster as you get close, the Gold Sense scanner sends out a pulse that shows every hidden piece in range through the walls for a few seconds and then has to recharge, and the odd piece glints where it touches the air. Each site is split into named zones — villages, farms, pyramids, temples, ruins, quarries, mine shafts, forts, graveyards, manors, markets, harbours, shipwrecks, pagodas, saloons and longhouses — and every zone tells you how much is still hidden in it. Three torn map pieces lead to the Grand Diamond Chest, sealed in a buried vault of iron and gold-steel, and it only opens once every piece of gold and every diamond on the site has been found. The hammer smashes soil, sand, wood and pots but only chips stone and bounces off granite and iron, so you also get the Pebble Pistol, the Rattler, the Boomstick shotgun, the Rock Breaker rocket tube and the Gem Laser, plus dynamite, cluster bombs and Mega TNT — collect the ammo and bombs on the site and from crates, or refill at the camp. Guardians roam every zone: scarabs, cave bats, skeleton diggers, mimics that look like crates, armoured rock crabs and clay golems, called up by cursed urns until you smash them, and every tenth stage the Vault Warden guards the chest. Stages are long — half an hour and more each, growing bigger and harder — and there are 1,200 of them across twenty worlds: Sunny Meadows, Pharaoh Sands, Pirate Bay, Frostpeak Mines, Jungle Temples, Volcano Forge, Mushroom Grotto, Haunted Manor, Crystal Caverns, Sakura Gardens, Wild West Canyon, Viking Fjord, Sunken Atlantis, Candy Kingdom, Clockwork City, the low-gravity Moonbase Dig, Sky Castle, Dragon Peaks, Neon Arcade and the Golden Citadel, each with its own buildings, backdrop, weather, times of day and music. Every site opens with a cinematic fly-over, and when the chest bursts open the next site starts by itself; after stage 1,200 the remixes never end. Spend coins on upgrades, supplies and new hunters. Your dig is saved on your device, so you come back to the same site with everything you found.",
+    status: "live",
+    category: "shoot",
+    ages: "",
+    accent: "#FFC23D",
+    accent2: "#7CF5FF",
+    cover: "/games/treasure-smash/card.webp",
+    hero: "/games/treasure-smash/cover.webp",
+    character: "/games/treasure-smash/cover.webp",
+    shots: [],
+    modes: [
+      { id: "digs", label: "Treasure hunt", color: "#FFC23D", desc: "1,200 dig sites across 20 worlds, then endless remixes", coins: 0 },
+    ],
+    howTo: [
+      { title: "Smash and dig", text: "Aim at a block and USE (or click): the Gem Hammer smashes soil, sand, wood, pots and crates. Dig down, break into houses, knock over statues — every block can be broken." },
+      { title: "Find what's hidden", text: "The detector beeps faster near hidden gold and diamonds. SCAN (or R) shows everything in range through the walls for a few seconds. Each zone tells you how much it still hides." },
+      { title: "Shoot and blast", text: "Stone, granite and iron need more than a hammer: switch to a gun, fire rockets or throw bombs (G or right-click). Pick up ammo and dynamite on the site or refill at camp." },
+      { title: "Open the Grand Chest", text: "Three map pieces lead to the Grand Diamond Chest in its buried vault. Find every piece of gold and every diamond, then open it — and the next site starts." },
+    ],
+    controls: [
+      { keys: "Left thumb / WASD", action: "Move (Shift to sprint)" },
+      { keys: "Right thumb / mouse", action: "Look and aim (click to lock the mouse)" },
+      { keys: "USE / left click", action: "Swing the hammer or fire the gun" },
+      { keys: "SWAP / Q, E, 1–6", action: "Switch tools" },
+      { keys: "BOMB / G or right click", action: "Throw a bomb" },
+      { keys: "SCAN / R", action: "Gold Sense scan" },
+      { keys: "JUMP / Space", action: "Jump" },
+      { keys: "F", action: "Open the chest or take supplies" },
+    ],
+    faq: [
+      { q: "Is Treasure Smash free?", a: "Yes. Treasure Smash is free to play in your browser with no sign-up and nothing to download." },
+      { q: "How do I find the hidden treasure?", a: "Listen to the metal detector — it beeps faster the closer you get — and watch its bars. Use the Gold Sense scan to see every treasure in range through the walls for a few seconds, look for glints, and check the zone counter to know where pieces are still hidden. Crates, pots, walls, trees, rocks, statues, safes and the ground itself can all hide something." },
+      { q: "Why won't my hammer break a block?", a: "Some blocks are too hard for it: granite and obsidian need a gun, a rocket or a bomb, and iron safes and the vault need rockets, the Gem Laser or dynamite (the vault takes two sticks, or one Mega TNT). The outline on the block turns red when your tool can't break it." },
+      { q: "How long is a stage?", a: "Each dig site is big — about half an hour at the start, growing past an hour later on — with more zones, more treasure, deeper hiding places and more guardians as you go. Your progress is saved, so you can stop and come back to the same site." },
+      { q: "How many stages are there?", a: "1,200 stages across twenty worlds, and after that the remix stages never end — each mixes two worlds with twists like night digs, fog, guardian swarms and deep digs." },
+      { q: "Does it work on phones?", a: "Yes. Treasure Smash is made for touch screens first — a thumb stick to move, drag to look, and big USE, JUMP, BOMB and SCAN buttons — and works with keyboard and mouse on computers." },
+    ],
+    skills: ["Exploration", "Aim", "Planning", "Observation"],
+    released: "2026-11-30",
+    art: "cover",
+    engine: "trove",
   },
   {
     slug: "skyrift-gems",
