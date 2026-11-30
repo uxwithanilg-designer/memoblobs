@@ -167,6 +167,28 @@ The step-by-step recipe — write, register, files, test, commit, push, check it
 5. **Mobile first:** it must work one-handed on a 390×844 phone (big buttons, safe areas, portrait), then on desktop
    with keyboard and mouse.
 6. **Difficulty:** start gentle and ramp slowly. Levels must not repeat noticeably.
+7. **Home hero:** the slider at the top of the home page is a fixed set of 3D games the owner picked
+   (`HERO_SLUGS` in `src/lib/lists.ts`). A new game is not added to it — it shows in the New games row. Change the
+   list only when the owner asks.
+
+### The site's look ("arena")
+
+Site pages (everything inside `AppShell`) use a navy esports-dashboard look: navy panels, yellow main buttons, cyan
+second buttons, uppercase Chakra Petch headings, Manrope text. Build new site UI from the classes in
+`src/app/globals.css` instead of new one-off styles:
+- surfaces: `panel`, `panel-2`; headings: `h-arena` (big), `sec-title` (section), `kicker` (small caps label);
+- buttons: `btn-y` (yellow), `btn-c` (cyan), `btn-g` (ghost), sizes `btn-sm` / `btn-lg`, `btn-icon`; `icon-btn`,
+  `arrow-btn`;
+- labels: `tag` (+ `tag-y`, `tag-3d`, `tag-new`, `tag-live`); pill tabs: `tabs` + `tab` (`on` / `aria-current`);
+  numbers: `stat-n` + `stat-l`;
+- section headers with arrows and See all: `RowTitle` / `GameRow` (`src/components/home/GameRow.tsx`); game cards:
+  `GameTile`.
+- category art: each category has a 3D picture (`public/brand/cats/<id>.webp`, rendered by
+  `scripts/art/cat_icons/render.py`); a new category needs one.
+
+The look is scoped to `.app` (its colours and fonts are set there; the fonts load in `src/app/(site)/layout.tsx`), so
+games — run in a frame on game pages, and on `/play` without the site frame — keep the brand fonts, colours and
+`btn-clay` look. Never restyle a game's own UI from the site's CSS.
 
 ## 7. Before you say you're done
 

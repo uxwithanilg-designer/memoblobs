@@ -17,7 +17,7 @@ export default function GamesPage() {
   const firstPage = ALL_PLAYABLE.slice(0, PAGE_SIZE);
   return (
     <div className="page">
-      <ListHeader title="All games" icon={<Gamepad2 className="size-6" />} count={ALL_PLAYABLE.length} blurb="Search, sort and filter every game." />
+      <ListHeader title="All games" icon={<Gamepad2 className="size-6" />} count={ALL_PLAYABLE.length} blurb="Search, sort and filter every game." games={ALL_PLAYABLE.slice(0, 3)} />
       <Suspense fallback={<GameGrid games={firstPage} />}>
         <GamesBrowser firstPage={firstPage} total={ALL_PLAYABLE.length} />
       </Suspense>

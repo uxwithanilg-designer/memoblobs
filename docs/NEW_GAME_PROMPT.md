@@ -70,6 +70,8 @@ round-based games can instead use the shared arcade engine; see "Arcade games" a
 Rules the build enforces:
 - Browser code (`"use client"` files, the engine) never imports `@/lib/games` or `@/lib/lists`.
 - Add no new page, route or site file for the game. It gets exactly one page, `/games/<slug>`, built for you.
+- Don't add the game to the home hero: it's a fixed list (`HERO_SLUGS` in `src/lib/lists.ts`) the owner picks. A
+  new game shows in the New games row by itself.
 - Link to a game's page with a plain `<a href={gameHref(g)}>`, never `next/link`. Link to the player with
   `playHref(slug)`.
 
@@ -97,10 +99,11 @@ Everything goes under `public/` and is committed to git. When you push, GitHub u
   Look at the contact sheet; if it shows a menu, a dialog, a miss ("Oops", "Try again") or nothing happening, record
   it again (or tune the game's inputs in the script) — only real, well-played, good-looking play goes on a card. When
   the rounds are so short that every stretch shows a card, record with `--keep <dir>` and cut a clean moment yourself
-  with `--cut <dir>/<slug>.webm <seconds> <slug>`. Puzzle, quiz and board games need right moves, not random taps:
-  give the game a dev-only test hook (`window.__<engine>` with `start(stage)`, `busy()` and a move helper such as
-  `best()`, `next()` or `hint()`, as `src/marble` does) and add its move to `AUTO_JS` in the script. A card without a
-  clip just shows its cover.
+  with `--cut <dir>/<slug>.mp4 <seconds> <slug>`. Puzzle, quiz and board games need right moves, not random taps: give
+  the game a dev-only test hook (`window.__<engine>` with `start(stage)`, `busy()` and a move helper such as `best()`,
+  `next()` or `hint()`, as `src/marble` does) and add its move to `AUTO_JS` in the script. Action games get a bot
+  there too (aim at the nearest enemy and fire; follow the track and jump the gaps) driving the game object the engine
+  keeps on `window`, so the clip shows real action. A card without a clip just shows its cover.
 - `public/audio/arcade/sfx_<family>_<name>.mp3` and `music_<family>_<name>.mp3`, from a
   `scripts/gen_<family>_audio.py` (copy `scripts/gen_marble_audio.py`). Don't change any other game's files. If a
   generator rewrote some, restore them with `git checkout -- <file>`.

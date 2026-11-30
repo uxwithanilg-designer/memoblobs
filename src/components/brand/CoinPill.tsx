@@ -26,7 +26,7 @@ export function CoinPill({ href = "/rewards", compact = false }: { href?: string
   const shown = useAnimatedNumber(ok ? coins : 0);
   const body = (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full bg-gradient-to-b from-[#3a2470] to-[#2a1958] py-1 pr-3 pl-1 font-display tabular-nums text-sun ring-1 ring-sun/30 shadow-[inset_0_1px_0_rgb(255_255_255/0.15)] ${compact ? "text-base" : "text-lg"}`}
+      className={`inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-b from-[#1f2b45] to-[#172036] py-1 pr-3 pl-1 font-display font-bold tabular-nums text-[#ffd84a] ring-1 ring-[#ffc21a]/30 shadow-[inset_0_1px_0_rgb(255_255_255/0.08)] ${compact ? "text-[15px]" : "text-lg"}`}
       aria-label={`${coins} coins`}
     >
       <CoinIcon size={compact ? 24 : 28} />

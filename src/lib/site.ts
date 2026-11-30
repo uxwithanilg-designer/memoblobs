@@ -7,7 +7,7 @@ export const SITE = {
   description:
     "Play free online games at MOMOBLOBS: 3D runners, racing, action, brain and puzzle games starring Momo and the clay crew. No download, no sign-up — works on phones, tablets and computers.",
   locale: "en_US",
-  themeColor: "#160C33",
+  themeColor: "#0B1120",
   social: {
     youtube: "https://www.youtube.com/@momoblobs",
     instagram: "https://www.instagram.com/momoblobs",

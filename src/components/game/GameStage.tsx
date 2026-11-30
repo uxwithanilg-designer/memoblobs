@@ -111,11 +111,11 @@ export function GameStage({ game: g }: { game: GameCard }) {
     toast(on ? { title: "Saved", body: `${g.title} is in your saved games`, icon: "🔖", tone: "gold" } : { title: "Removed from saved", icon: "🔖", tone: "plain" });
   };
 
-  const btn = "group relative grid size-10 place-items-center rounded-xl text-white/75 transition hover:bg-white/[0.09] hover:text-white active:scale-90";
+  const btn = "group relative grid size-10 place-items-center rounded-xl border border-transparent text-white/70 transition hover:border-[var(--line)] hover:bg-white/[0.06] hover:text-white active:scale-90";
   const tip = "pointer-events-none absolute bottom-full left-1/2 mb-2 -translate-x-1/2 rounded-md bg-black/90 px-2 py-1 text-xs font-semibold whitespace-nowrap text-white opacity-0 transition group-hover:opacity-100";
 
   return (
-    <div className="overflow-hidden rounded-2xl bg-[#140b2c] ring-1 ring-white/[0.07]">
+    <div className="overflow-hidden rounded-[22px] border border-[var(--line)] bg-[#121a2c] shadow-[0_30px_60px_-34px_rgb(0_0_0/0.9)]">
       <div ref={box} className="stage-box relative aspect-video max-h-[calc(100dvh-9rem)] w-full overflow-hidden bg-black">
         {playing ? (
           <iframe
@@ -130,13 +130,14 @@ export function GameStage({ game: g }: { game: GameCard }) {
         ) : (
           <button onClick={() => start()} className="group absolute inset-0 block w-full cursor-pointer text-left" aria-label={`Play ${g.title}`}>
             <Image src={thumbOf(g)} alt="" fill priority sizes="(max-width: 1280px) 100vw, 70vw" className="scale-110 object-cover opacity-60 blur-2xl" />
-            <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-black/30 to-black/70" />
+            <div className="absolute inset-0 bg-gradient-to-b from-[#0b1120]/30 via-[#0b1120]/40 to-[#0b1120]/85" />
+            <div className="hero-stripes absolute inset-0 opacity-70" />
             <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-4 sm:gap-5">
-              <div className="relative aspect-video w-[min(62%,460px)] overflow-hidden rounded-2xl shadow-[0_30px_60px_-20px_rgb(0_0_0/0.9)] ring-2 ring-white/15 transition duration-300 group-hover:scale-[1.03] group-hover:ring-sun/70">
+              <div className="relative aspect-video w-[min(62%,460px)] overflow-hidden rounded-2xl shadow-[0_30px_60px_-20px_rgb(0_0_0/0.9)] ring-2 ring-white/15 transition duration-300 group-hover:scale-[1.03] group-hover:ring-[#ffc21a]/80">
                 <Image src={thumbOf(g)} alt={`${g.title} cover`} fill priority sizes="460px" className="object-cover" />
               </div>
-              <span className="flex items-center gap-2.5 rounded-full bg-sun px-7 py-3 text-lg font-bold text-ink shadow-[0_10px_30px_-8px_rgb(255_210_90/0.7)] transition group-hover:scale-105 group-hover:brightness-105 sm:px-9 sm:py-3.5 sm:text-xl">
-                <Play className="size-5 fill-current sm:size-6" /> Play now
+              <span className="btn-y btn-lg btn-play transition group-hover:scale-105">
+                <Play className="size-5 fill-current" /> Play now
               </span>
             </div>
           </button>
@@ -144,13 +145,13 @@ export function GameStage({ game: g }: { game: GameCard }) {
       </div>
 
       {/* control bar */}
-      <div className="flex h-14 items-center gap-2 border-t border-white/[0.06] px-2 sm:h-16 sm:px-3">
+      <div className="flex h-14 items-center gap-2 border-t border-[var(--line)] bg-[#0f1626] px-2 sm:h-16 sm:px-3">
         <div className="relative size-9 shrink-0 overflow-hidden rounded-lg ring-1 ring-white/10 sm:size-10">
           <Image src={thumbOf(g)} alt="" fill sizes="40px" className="object-cover" />
         </div>
         <div className="min-w-0 flex-1">
-          <p className="truncate text-[15px] leading-tight font-bold text-white sm:text-base">{g.title}</p>
-          <p className="truncate text-xs text-faint">by MOMOBLOBS</p>
+          <p className="truncate font-display text-[15px] leading-tight font-bold text-white sm:text-base">{g.title}</p>
+          <p className="truncate text-xs font-semibold text-white/45">by MOMOBLOBS</p>
         </div>
         <div className="flex items-center gap-0.5">
           <button onClick={() => useLibrary.getState().vote(slug, 1)} aria-pressed={ok && vote === 1} aria-label="Like" className={btn}>

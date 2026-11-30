@@ -276,14 +276,14 @@ export function GamePlayer({ game, children, embedded = false, onExit }: { game:
         {/* loading splash */}
         <AnimatePresence>
           {loading && (
-            <motion.div exit={{ opacity: 0, scale: 1.04 }} transition={{ duration: 0.45 }} className="absolute inset-0 z-40 grid place-items-center bg-night">
-              <div className="sunburst absolute inset-0 animate-[spin-slow_60s_linear_infinite] opacity-60" style={{ transformOrigin: "50% 50%", scale: 2 }} />
+            <motion.div exit={{ opacity: 0, scale: 1.04 }} transition={{ duration: 0.45 }} className="absolute inset-0 z-40 grid place-items-center bg-[#0e1526]" style={{ background: "radial-gradient(70% 60% at 50% 35%, rgb(124 58 237 / 0.28), transparent 70%), #0e1526" }}>
+              <div className="sunburst absolute inset-0 animate-[spin-slow_60s_linear_infinite] opacity-40" style={{ transformOrigin: "50% 50%", scale: 2 }} />
               <div className="relative flex w-[min(86vw,420px)] flex-col items-center text-center">
                 <Logo size={64} href={null} />
                 <Image src="/brand/momo-wave.webp" alt="" width={260} height={193} priority className={`mt-6 animate-[bob_1.2s_ease-in-out_infinite] drop-shadow-2xl ${embedded ? "w-28" : "w-40"}`} />
                 <p className="mt-6 font-display text-2xl">{game.title}</p>
-                <div className="mt-4 h-4 w-full overflow-hidden rounded-full bg-white/10 ring-1 ring-white/15">
-                  <motion.div className="shine h-full rounded-full bg-gradient-to-r from-sun via-momo to-bubble" animate={{ width: `${Math.max(6, loading.p * 100)}%` }} transition={{ type: "spring", stiffness: 120, damping: 20 }} />
+                <div className="mt-4 h-3 w-full overflow-hidden rounded-full bg-white/10 ring-1 ring-white/15">
+                  <motion.div className="shine h-full rounded-full bg-gradient-to-r from-[#ff7a1a] to-[#ffd43b]" animate={{ width: `${Math.max(6, loading.p * 100)}%` }} transition={{ type: "spring", stiffness: 120, damping: 20 }} />
                 </div>
                 <p className="mt-3 h-5 text-sm font-semibold text-muted">{loading.label}</p>
                 <p className="mt-6 min-h-12 text-sm text-faint">{TIPS[tip]}</p>

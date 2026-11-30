@@ -46,24 +46,24 @@ export function GamesBrowser({ firstPage, total }: { firstPage: GameCard[]; tota
   return (
     <div>
       <div className="mb-4 flex flex-col gap-3 md:flex-row md:items-center">
-        <label className="flex h-11 flex-1 items-center gap-2 rounded-full bg-white/[0.07] px-4 ring-1 ring-white/[0.06] focus-within:ring-sun/50">
-          <Search className="size-5 text-faint" />
+        <label className="flex h-11 flex-1 items-center gap-2 rounded-xl border border-[var(--line)] bg-white/[0.035] px-4 focus-within:border-[#ffc21a]/60">
+          <Search className="size-5 text-[#ffc21a]" />
           <input defaultValue={q} onChange={(e) => set("q", e.target.value || null)} placeholder="Search games…" aria-label="Search games" className="h-full flex-1 bg-transparent font-medium outline-none placeholder:text-faint" />
           {q && <button onClick={() => set("q", null)} aria-label="Clear search"><X className="size-4" /></button>}
         </label>
-        <div role="radiogroup" aria-label="Sort" className="flex rounded-full bg-white/[0.07] p-1 ring-1 ring-white/[0.06]">
+        <div role="radiogroup" aria-label="Sort" className="tabs">
           {[["top", "Top picks"], ["new", "Newest"], ["az", "A–Z"]].map(([v, l]) => (
-            <button key={v} role="radio" aria-checked={sort === v} onClick={() => set("sort", v === "top" ? null : v)} className={`rounded-full px-4 py-1.5 text-sm font-bold transition ${sort === v ? "bg-sun text-ink" : "text-muted hover:text-white"}`}>{l}</button>
+            <button key={v} role="radio" aria-checked={sort === v} onClick={() => set("sort", v === "top" ? null : v)} className={`tab ${sort === v ? "on" : ""}`}>{l}</button>
           ))}
         </div>
       </div>
       <div className="no-scrollbar -mx-4 mb-5 flex gap-2 overflow-x-auto px-4 sm:-mx-6 sm:px-6 lg:mx-0 lg:flex-wrap lg:px-0">
-        <button aria-pressed={!cat} onClick={() => set("category", null)} className={`shrink-0 rounded-full px-4 py-2 text-sm font-semibold ring-1 transition ${!cat ? "bg-white text-ink ring-white" : "bg-white/[0.06] text-white/80 ring-white/[0.06] hover:bg-white/[0.1]"}`}>All</button>
+        <button aria-pressed={!cat} onClick={() => set("category", null)} className={`h-9 shrink-0 rounded-[10px] border px-4 font-display text-[13px] font-semibold transition ${!cat ? "border-transparent bg-gradient-to-br from-[#ffd43b] to-[#ff7a1a] text-[#2a1000]" : "border-[var(--line)] bg-white/[0.04] text-white/75 hover:bg-white/[0.08]"}`}>All</button>
         {CATEGORIES.map((c) => {
           const { icon: Icon, color } = CATEGORY_ICON[c.id];
           const on = cat === c.id;
           return (
-            <button key={c.id} aria-pressed={on} onClick={() => set("category", on ? null : c.id)} className={`flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold ring-1 transition ${on ? "bg-white text-ink ring-white" : "bg-white/[0.06] text-white/80 ring-white/[0.06] hover:bg-white/[0.1]"}`}>
+            <button key={c.id} aria-pressed={on} onClick={() => set("category", on ? null : c.id)} className={`flex h-9 shrink-0 items-center gap-1.5 rounded-[10px] border px-3.5 font-display text-[13px] font-semibold transition ${on ? "border-transparent bg-gradient-to-br from-[#ffd43b] to-[#ff7a1a] text-[#2a1000]" : "border-[var(--line)] bg-white/[0.04] text-white/75 hover:bg-white/[0.08]"}`}>
               <Icon className="size-4" style={{ color: on ? undefined : color }} /> {c.label}
             </button>
           );
@@ -71,22 +71,22 @@ export function GamesBrowser({ firstPage, total }: { firstPage: GameCard[]; tota
       </div>
       {visible === null ? (
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6" aria-busy="true">
-          {Array.from({ length: 10 }, (_, i) => <div key={i} className="aspect-[16/13] animate-pulse rounded-2xl bg-white/[0.05]" />)}
+          {Array.from({ length: 10 }, (_, i) => <div key={i} className="aspect-[4/5] animate-pulse rounded-[18px] bg-white/[0.04]" />)}
         </div>
       ) : visible.length > 0 ? (
         <>
           <GameGrid games={visible} />
           {left > 0 && (
             <div className="mt-6 flex justify-center">
-              <button onClick={() => setPage({ view, n: n + PAGE_SIZE })} className="rounded-full bg-white/[0.08] px-6 py-3 font-bold text-white ring-1 ring-white/[0.08] transition hover:bg-white/[0.14] active:scale-95">
-                {n > PAGE_SIZE && !catalog ? "Loading…" : "Show more games"} <span className="text-faint">({left})</span>
+              <button onClick={() => setPage({ view, n: n + PAGE_SIZE })} className="btn-g">
+                {n > PAGE_SIZE && !catalog ? "Loading…" : "Show more games"} <span className="text-white/45">({left})</span>
               </button>
             </div>
           )}
         </>
       ) : (
-        <div className="rounded-2xl bg-white/[0.04] p-10 text-center ring-1 ring-white/[0.06]">
-          <p className="text-lg font-bold">No games found</p>
+        <div className="panel p-10 text-center">
+          <p className="sec-title text-white">No games found</p>
           <p className="mt-1 text-sm text-muted">Try another word or category.</p>
         </div>
       )}

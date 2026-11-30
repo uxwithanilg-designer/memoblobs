@@ -1,17 +1,22 @@
 "use client";
-// The portal frame around every page: a top bar (menu, logo, search, coins, profile), a side menu that folds to an icon
-// rail on desktop, a slide-in drawer and an app-style bottom tab bar on phones.
+// The portal frame around every site page ("arena" look):
+//   - computers: a side panel (greeting, menu groups with game counts, the app card) that folds away, and a top bar
+//     (logo when the panel is folded, page name, tabs, search, coins, profile);
+//   - phones: a top bar, a slide-in drawer with the same panel, and an app-style bottom bar with a raised random-game
+//     button in the middle.
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
+import { memo, useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Bookmark, Dices, House, LayoutGrid, Menu, Search, UserRound, X } from "lucide-react";
-import { Logo } from "@/components/brand/Logo";
-import { BuBirdLink } from "@/components/brand/BuBird";
+import {
+  Bookmark, Box, ChevronDown, Dices, Download, Flame, Gamepad2, House, LayoutGrid, Menu, PanelLeftClose, Search, Sparkles,
+  UserRound, X,
+} from "lucide-react";
+import { AppIcon, Logo } from "@/components/brand/Logo";
 import { CoinPill } from "@/components/brand/CoinPill";
 import { SearchDialog } from "@/components/layout/SearchDialog";
-import { CATEGORY_ICON, FOOTER_LINKS, NAV_MAIN, NAV_ME, type NavItem } from "@/components/layout/nav";
+import { ALL_PAGES, CATEGORY_ICON, FOOTER_LINKS, NAV_MAIN, NAV_ME, type NavItem } from "@/components/layout/nav";
 import { CATEGORIES } from "@/lib/game-index";
 import { categoryHref, goToGame } from "@/lib/catalog";
 import { loadCatalog } from "@/lib/catalog-data";
@@ -24,76 +29,135 @@ const SB_KEY = "momoblobs-sidebar";
 const sbSub = (cb: () => void) => { window.addEventListener("momoblobs-sb", cb); window.addEventListener("storage", cb); return () => { window.removeEventListener("momoblobs-sb", cb); window.removeEventListener("storage", cb); }; };
 const sbGet = (): SbState => { try { const v = localStorage.getItem(SB_KEY); return v === "open" || v === "closed" ? v : "auto"; } catch { return "auto"; } };
 
-function Avatar({ size = 36 }: { size?: number }) {
+const isActive = (path: string, href: string) => (href === "/" || href === "/games" ? path === href : path === href || path.startsWith(`${href}/`));
+
+/** the page's name for the top bar */
+function pageName(path: string) {
+  if (path === "/") return "Home";
+  if (path.startsWith("/games/")) return "Game";
+  if (path.startsWith("/c/")) {
+    const id = path.split("/")[2];
+    return id === "3d" ? "3D games" : `${CATEGORIES.find((c) => c.id === id)?.label ?? "Category"} games`;
+  }
+  if (path === "/categories") return "Explore";
+  return ALL_PAGES.find((p) => p.href === path)?.label ?? "MOMOBLOBS";
+}
+
+const TOP_TABS = [
+  { href: "/", label: "Home", icon: House },
+  { href: "/new", label: "New", icon: Sparkles },
+  { href: "/top", label: "Top picks", icon: Flame },
+  { href: "/c/3d", label: "3D", icon: Box },
+  { href: "/games", label: "All games", icon: Gamepad2 },
+];
+
+function Avatar({ size = 36, ring = true }: { size?: number; ring?: boolean }) {
   const ok = useHydrated();
   const id = useProfile((s) => s.avatar);
   const a = AVATARS.find((x) => x.id === (ok ? id : "momo")) ?? AVATARS[0];
   return (
-    <Link href="/profile" aria-label="My profile" className="relative grid place-items-center overflow-hidden rounded-full bg-gradient-to-b from-violet to-cup ring-2 ring-white/15 transition hover:ring-sun/60 active:scale-95" style={{ width: size, height: size }}>
+    <span className={`relative grid shrink-0 place-items-center overflow-hidden rounded-full bg-gradient-to-b from-[#3b4a7a] to-[#1b2540] ${ring ? "ring-2 ring-[#ffc21a]/70" : ""}`} style={{ width: size, height: size }}>
       <Image src={a.src} alt="" width={size * 2} height={size * 2} className="h-[115%] w-[115%] object-contain pt-1" />
-    </Link>
+    </span>
   );
 }
 
-const isActive = (path: string, href: string) => (href === "/" || href === "/games" ? path === href : path === href || path.startsWith(`${href}/`));
+function useGreeting() {
+  const ok = useHydrated();
+  if (!ok) return "Welcome";
+  const h = new Date().getHours();
+  return h < 5 ? "Good night" : h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening";
+}
 
-function Item({ item, path, onNav }: { item: NavItem; path: string; onNav?: () => void }) {
+function Nick({ className = "" }: { className?: string }) {
+  const ok = useHydrated();
+  const name = useProfile((s) => s.nickname);
+  return <span className={className}>{ok ? name : "Player"}</span>;
+}
+
+function Item({ item, path, count, onNav }: { item: NavItem; path: string; count?: number; onNav?: () => void }) {
   const on = isActive(path, item.href);
   const Icon = item.icon;
   return (
-    <Link
-      href={item.href}
-      onClick={onNav}
-      title={item.label}
-      aria-current={on ? "page" : undefined}
-      className={`sb-item group relative flex h-11 items-center gap-3.5 rounded-xl px-3 font-semibold transition-colors ${on ? "bg-white/[0.09] text-white" : "text-white/75 hover:bg-white/[0.05] hover:text-white"}`}
-    >
-      {on && <span className="absolute top-2 bottom-2 left-0 w-1 rounded-full" style={{ background: item.color }} />}
-      <Icon className="size-[22px] shrink-0 transition-transform group-hover:scale-110" style={{ color: item.color }} strokeWidth={2.2} />
-      <span className="sb-label truncate text-[15px]">{item.label}</span>
+    <Link href={item.href} onClick={onNav} aria-current={on ? "page" : undefined}
+      className="sb-item group flex h-10 items-center gap-3 rounded-xl px-3 text-[14px] font-semibold text-white/68 transition-colors hover:bg-white/[0.045] hover:text-white">
+      <Icon className="sb-ico size-[18px] shrink-0 text-white/50 transition-colors group-hover:text-white/85" strokeWidth={2.2} />
+      <span className="min-w-0 flex-1 truncate">{item.label}</span>
+      {count != null && <span className="rounded-md bg-white/[0.06] px-1.5 py-px text-[11px] font-bold text-white/55 tabular-nums">{count}</span>}
     </Link>
   );
 }
 
-function SideMenu({ path, onNav }: { path: string; onNav?: () => void }) {
-  const cats: NavItem[] = CATEGORIES.map((c) => ({ href: categoryHref(c.id), label: c.label, ...CATEGORY_ICON[c.id] }));
+function Group({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <nav aria-label="Side menu" className="flex flex-col gap-0.5 px-2.5 py-3">
-      {NAV_MAIN.map((i) => <Item key={i.href} item={i} path={path} onNav={onNav} />)}
-      <div className="mx-3 my-2.5 h-px bg-white/[0.08]" />
-      <p className="sb-label px-3 pt-1 pb-1.5 text-[11px] font-bold tracking-[0.14em] text-faint uppercase">Categories</p>
-      {cats.map((i) => <Item key={i.href} item={i} path={path} onNav={onNav} />)}
-      <div className="mx-3 my-2.5 h-px bg-white/[0.08]" />
-      {NAV_ME.map((i) => <Item key={i.href} item={i} path={path} onNav={onNav} />)}
-      <div className="sb-label mt-4 px-3 pb-2">
-        <div className="flex flex-wrap gap-x-3 gap-y-1.5 text-[13px] font-medium text-faint">
-          {FOOTER_LINKS.map((l) => <Link key={l.href} href={l.href} onClick={onNav} className="hover:text-white">{l.label}</Link>)}
-        </div>
-        <div className="mt-3 flex gap-2 text-[13px] font-semibold">
-          <a href={SITE.social.youtube} target="_blank" rel="noopener noreferrer" className="rounded-lg bg-white/[0.06] px-2.5 py-1 text-white/75 hover:bg-white/10 hover:text-white">YouTube</a>
-          <a href={SITE.social.instagram} target="_blank" rel="noopener noreferrer" className="rounded-lg bg-white/[0.06] px-2.5 py-1 text-white/75 hover:bg-white/10 hover:text-white">Instagram</a>
-        </div>
-        <p className="mt-3 text-xs text-faint/80">© MOMOBLOBS</p>
-      </div>
-    </nav>
+    <div className="grid gap-0.5">
+      <p className="kicker px-3 pt-4 pb-1.5 text-[10.5px] text-white/35">{label}</p>
+      {children}
+    </div>
   );
 }
 
-const TABS = [
-  { href: "/", label: "Home", icon: House },
-  { href: "/categories", label: "Explore", icon: LayoutGrid },
-  { href: "#search", label: "Search", icon: Search },
-  { href: "/saved", label: "Saved", icon: Bookmark },
-  { href: "/profile", label: "Me", icon: UserRound },
-];
+type BIP = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: string }> };
 
-export function AppShell({ children }: { children: React.ReactNode }) {
+/** the side panel: greeting card, the menu in groups, the app card and the small print (memo: opening and closing the
+ * panel doesn't re-render its long menu) */
+const PanelBody = memo(function PanelBody({ path, counts, onNav, install, installHelp }: { path: string; counts: Record<string, number>; onNav?: () => void; install: () => void; installHelp: boolean }) {
+  const hello = useGreeting();
+  const cats: NavItem[] = CATEGORIES.map((c) => ({ href: categoryHref(c.id), label: c.label, ...CATEGORY_ICON[c.id] }));
+  return (
+    <div className="flex min-h-full flex-col px-3 pb-4">
+      <Link href="/profile" onClick={onNav} className="group mt-3 flex items-center gap-3 rounded-2xl p-2.5 transition hover:bg-white/[0.04]">
+        <Avatar size={46} />
+        <span className="min-w-0">
+          <span className="block text-xs font-semibold text-white/50">{hello}</span>
+          <Nick className="block truncate font-display text-[17px] leading-tight font-bold text-white" />
+        </span>
+      </Link>
+      <div className="mt-1 flex items-center gap-2 px-2.5"><CoinPill compact /></div>
+
+      <Group label="Navigation">{NAV_MAIN.map((i) => <Item key={i.href} item={i} path={path} count={counts[i.href]} onNav={onNav} />)}</Group>
+      <Group label="Categories">{cats.map((i) => <Item key={i.href} item={i} path={path} count={counts[i.href]} onNav={onNav} />)}</Group>
+      <Group label="You">{NAV_ME.map((i) => <Item key={i.href} item={i} path={path} count={counts[i.href]} onNav={onNav} />)}</Group>
+
+      {/* the app card (like a membership card) */}
+      <div className="relative mt-6 overflow-hidden rounded-2xl border border-[#2fb2ff]/25 bg-gradient-to-b from-[#123a5c] to-[#14223a] p-4">
+        <span className="pointer-events-none absolute -top-10 -right-8 size-28 rounded-full bg-[#2fb2ff]/25 blur-2xl" />
+        <AppIcon size={34} className="relative ring-1 ring-white/20" />
+        <p className="relative mt-3 font-display text-[15px] leading-tight font-bold text-white">Play MOMOBLOBS like an app</p>
+        <p className="relative mt-1 text-xs leading-snug text-white/60">
+          {installHelp ? "iPhone: Share → Add to Home Screen. Android: browser menu → Install app." : "Full screen, one tap away on your home screen."}
+        </p>
+        <button onClick={install} className="btn-c btn-sm relative mt-3 w-full"><Download className="size-4" /> Get the app</button>
+      </div>
+
+      <div className="mt-5 px-2">
+        <div className="flex flex-wrap gap-x-3 gap-y-1.5 text-[12.5px] font-medium text-white/40">
+          {FOOTER_LINKS.map((l) => <Link key={l.href} href={l.href} onClick={onNav} className="hover:text-white">{l.label}</Link>)}
+        </div>
+        <div className="mt-3 flex gap-2 text-[12px] font-semibold">
+          <a href={SITE.social.youtube} target="_blank" rel="noopener noreferrer" className="rounded-lg bg-white/[0.05] px-2.5 py-1 text-white/65 hover:bg-white/10 hover:text-white">YouTube</a>
+          <a href={SITE.social.instagram} target="_blank" rel="noopener noreferrer" className="rounded-lg bg-white/[0.05] px-2.5 py-1 text-white/65 hover:bg-white/10 hover:text-white">Instagram</a>
+        </div>
+        <p className="mt-3 text-[11px] text-white/30">© MOMOBLOBS</p>
+      </div>
+    </div>
+  );
+});
+
+export function AppShell({ children, counts = {} }: { children: React.ReactNode; counts?: Record<string, number> }) {
   const path = usePathname();
   const sb = useSyncExternalStore(sbSub, sbGet, () => "auto" as SbState);
   const [drawer, setDrawer] = useState(false);
   const [search, setSearch] = useState(false);
+  const [bip, setBip] = useState<BIP | null>(null);
+  const [installHelp, setInstallHelp] = useState(false);
 
+  // opening / closing the side panel: the panel slides (CSS), and the page is laid out once at its new width and then
+  // slid into place from where it was (a transform: no layout on every frame, so it stays smooth on a busy page)
+  const mainRef = useRef<HTMLElement>(null);
+  const padBefore = useRef<number | null>(null);
   const toggleSb = () => {
+    if (mainRef.current) padBefore.current = parseFloat(getComputedStyle(mainRef.current).paddingLeft) || 0;
     const wide = window.matchMedia("(min-width: 1280px)").matches && !window.location.pathname.startsWith("/games/");
     const shownOpen = sb === "open" || (sb === "auto" && wide);
     try { localStorage.setItem(SB_KEY, shownOpen ? "closed" : "open"); } catch { /* storage blocked */ }
@@ -120,117 +184,144 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     document.documentElement.style.overflow = drawer ? "hidden" : "";
     return () => { document.documentElement.style.overflow = ""; };
   }, [drawer]);
+  // "Get the app": the browser's own install prompt where it offers one, else how to add it by hand
+  useEffect(() => {
+    const on = (e: Event) => { e.preventDefault(); setBip(e as BIP); };
+    window.addEventListener("beforeinstallprompt", on);
+    return () => window.removeEventListener("beforeinstallprompt", on);
+  }, []);
+  const install = useCallback(async () => {
+    if (bip) { await bip.prompt(); await bip.userChoice.catch(() => null); setBip(null); } else setInstallHelp(true);
+  }, [bip]);
 
   // a random game: the games list loads on the first press (it isn't part of the site's code)
   const random = useCallback(() => {
     loadCatalog().then(({ games }) => { if (games.length) goToGame(games[Math.floor(Math.random() * games.length)]); }).catch(() => {});
   }, []);
 
-  const iconBtn = "grid size-10 place-items-center rounded-full bg-white/[0.07] text-white/85 transition hover:bg-white/[0.13] hover:text-white active:scale-95";
-
-  // game pages fold the menu to its icon rail (unless the player opened it) so the game gets the room
+  // game pages fold the panel away (unless the player opened it) so the game gets the room
   const gamePage = path.startsWith("/games/");
+  const panelOpen = (gamePage && sb === "auto" ? "closed" : sb);
+  useLayoutEffect(() => {
+    const m = mainRef.current, before = padBefore.current;
+    padBefore.current = null;
+    if (!m || before === null || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const d = before - (parseFloat(getComputedStyle(m).paddingLeft) || 0);
+    if (d) m.animate([{ transform: `translateX(${d}px)` }, { transform: "translateX(0)" }], { duration: 320, easing: "cubic-bezier(0.22, 0.8, 0.24, 1)" });
+  }, [panelOpen]);
   return (
-    <div data-sb={gamePage && sb === "auto" ? "closed" : sb} className="app">
+    <div data-sb={panelOpen} className="app">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-xl focus:bg-sun focus:px-4 focus:py-2 focus:font-bold focus:text-ink">Skip to content</a>
 
+      {/* ── computers: the side panel */}
+      <aside aria-label="Side menu" className="app-panel no-scrollbar fixed inset-y-0 left-0 z-40 w-[var(--panel-w)] flex-col overflow-y-auto border-r border-[var(--line)] bg-[#0f1828]">
+        <div className="flex h-[4.25rem] shrink-0 items-center gap-2 border-b border-[var(--line)] px-4">
+          <Logo size={30} byline />
+          <button onClick={toggleSb} aria-label="Hide menu" title="Hide menu" className="ml-auto grid size-8 place-items-center rounded-lg text-white/45 transition hover:bg-white/[0.06] hover:text-white"><PanelLeftClose className="size-[18px]" /></button>
+        </div>
+        <PanelBody path={path} counts={counts} install={install} installHelp={installHelp} />
+      </aside>
+
       {/* ── top bar */}
-      <header className="app-top fixed inset-x-0 top-0 z-50 border-b border-white/[0.06] bg-[#110a26]/92 backdrop-blur-xl" style={{ paddingTop: "var(--safe-top)" }}>
-        <div className="flex h-16 items-center gap-2 px-3 sm:gap-3 lg:px-4">
-          <button onClick={menu} aria-label="Menu" className="grid size-10 shrink-0 place-items-center rounded-xl text-white/85 transition hover:bg-white/[0.08] active:scale-95">
-            <Menu className="size-6" />
-          </button>
-          <Logo size={34} byline className="mr-1" />
-          <button
-            onClick={() => setSearch(true)}
-            className="mx-auto hidden h-11 w-full max-w-xl items-center gap-3 rounded-full bg-white/[0.07] px-5 text-[15px] font-medium text-white/50 ring-1 ring-white/[0.06] transition hover:bg-white/[0.1] hover:text-white/70 md:flex"
-          >
-            <span className="flex-1 text-left">Search games and categories</span>
-            <Search className="size-5" />
-          </button>
-          <div className="ml-auto flex items-center gap-2 md:ml-0">
-            <button onClick={() => setSearch(true)} aria-label="Search" className={`${iconBtn} md:hidden`}><Search className="size-5" /></button>
-            <button onClick={random} aria-label="Random game" title="Random game" className={`${iconBtn} hidden md:grid`}><Dices className="size-5" /></button>
-            <Link href="/saved" aria-label="Saved games" title="Saved games" className={`${iconBtn} hidden md:grid`}><Bookmark className="size-5" /></Link>
-            <BuBirdLink />
+      <header className="app-top fixed top-0 right-0 z-30 border-b border-[var(--line)] bg-[#0b1120]/88 backdrop-blur-xl" style={{ paddingTop: "var(--safe-top)" }}>
+        <div className="flex h-[4.25rem] items-center gap-2 px-3 sm:gap-3 lg:px-5">
+          <button onClick={menu} aria-label="Menu" className="icon-btn lg:hidden"><Menu className="size-5" /></button>
+          {panelOpen !== "open" && (
+            <button onClick={menu} aria-label="Show menu" title="Menu" className={`icon-btn hidden lg:grid ${panelOpen === "auto" ? "xl:hidden" : ""}`}><Menu className="size-5" /></button>
+          )}
+          <Logo size={30} byline className={panelOpen === "open" ? "lg:hidden" : panelOpen === "auto" ? "xl:hidden" : ""} />
+          <p className="ml-2 hidden min-w-0 items-center gap-2 font-display text-[13px] font-semibold text-white/45 lg:flex">
+            <span className="truncate">MOMOBLOBS</span><span className="text-white/25">›</span><span className="truncate text-white/90">{pageName(path)}</span>
+          </p>
+
+          <nav aria-label="Sections" className="tabs mx-auto hidden 2xl:inline-flex">
+            {TOP_TABS.map((t) => (
+              <Link key={t.href} href={t.href} aria-current={isActive(path, t.href) ? "page" : undefined} className="tab"><t.icon className="size-4" />{t.label}</Link>
+            ))}
+          </nav>
+
+          <div className="ml-auto flex items-center gap-2 2xl:ml-0">
+            <button onClick={() => setSearch(true)} className="hidden h-10 w-56 items-center gap-2.5 rounded-xl border border-[var(--line)] bg-white/[0.035] px-3.5 text-sm font-medium text-white/45 transition hover:bg-white/[0.07] hover:text-white/70 md:flex xl:w-64">
+              <Search className="size-4" /><span className="flex-1 text-left">Search games…</span>
+              <kbd className="rounded-md bg-white/[0.07] px-1.5 py-0.5 font-sans text-[10.5px] font-bold text-white/45">Ctrl K</kbd>
+            </button>
+            <button onClick={() => setSearch(true)} aria-label="Search" className="icon-btn md:hidden"><Search className="size-5" /></button>
+            <button onClick={random} aria-label="Random game" title="Random game" className="icon-btn hidden md:grid"><Dices className="size-5" /></button>
+            <Link href="/saved" aria-label="Saved games" title="Saved games" className="icon-btn hidden md:grid"><Bookmark className="size-5" /></Link>
             <CoinPill compact />
-            <span className="hidden lg:block"><Avatar /></span>
+            <Link href="/profile" aria-label="My profile" className="hidden items-center gap-2 rounded-xl py-1 pr-2 pl-1 transition hover:bg-white/[0.06] lg:flex">
+              <Avatar size={34} />
+              <Nick className="max-w-[9rem] truncate font-display text-sm font-bold text-white" />
+              <ChevronDown className="size-4 text-white/45" />
+            </Link>
+            <Link href="/profile" aria-label="My profile" className="lg:hidden"><Avatar size={34} /></Link>
           </div>
         </div>
       </header>
-
-      {/* ── desktop side menu */}
-      <aside className="app-sb no-scrollbar fixed bottom-0 left-0 z-40 hidden overflow-y-auto border-r border-white/[0.05] bg-[#0f0822] lg:block" style={{ top: "calc(4rem + var(--safe-top))" }}>
-        <SideMenu path={path} />
-      </aside>
 
       {/* ── phone drawer */}
       <AnimatePresence>
         {drawer && (
           <motion.div className="fixed inset-0 z-[70] lg:hidden" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-            <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setDrawer(false)} />
+            <div className="absolute inset-0 bg-black/65" onClick={() => setDrawer(false)} />
             <motion.aside
-              initial={{ x: "-100%" }}
-              animate={{ x: 0 }}
-              exit={{ x: "-100%" }}
+              initial={{ x: "-100%" }} animate={{ x: 0 }} exit={{ x: "-100%" }}
               transition={{ type: "spring", stiffness: 420, damping: 40 }}
-              className="no-scrollbar absolute top-0 bottom-0 left-0 w-[84vw] max-w-[320px] overflow-y-auto bg-[#0f0822] shadow-2xl"
+              className="no-scrollbar absolute top-0 bottom-0 left-0 w-[86vw] max-w-[320px] overflow-y-auto border-r border-[var(--line)] bg-[#0f1828] shadow-2xl"
               style={{ paddingTop: "var(--safe-top)", paddingBottom: "var(--safe-bottom)" }}
             >
-              <div className="flex h-16 items-center gap-2 border-b border-white/[0.06] px-3">
-                <Logo size={34} byline />
-                <button onClick={() => setDrawer(false)} aria-label="Close menu" className="ml-auto grid size-10 place-items-center rounded-full bg-white/[0.07]"><X className="size-5" /></button>
+              <div className="flex h-16 items-center gap-2 border-b border-[var(--line)] px-4">
+                <Logo size={30} byline />
+                <button onClick={() => setDrawer(false)} aria-label="Close menu" className="icon-btn ml-auto"><X className="size-5" /></button>
               </div>
-              <div className="flex items-center gap-3 border-b border-white/[0.06] px-4 py-3">
-                <Avatar size={40} />
-                <div className="min-w-0 flex-1"><Nick /></div>
-                <button onClick={random} className="flex items-center gap-1.5 rounded-full bg-white/[0.07] px-3 py-2 text-sm font-semibold"><Dices className="size-4" /> Random</button>
-              </div>
-              <SideMenu path={path} onNav={() => setDrawer(false)} />
+              <PanelBody path={path} counts={counts} onNav={() => setDrawer(false)} install={install} installHelp={installHelp} />
             </motion.aside>
           </motion.div>
         )}
       </AnimatePresence>
 
       {/* ── page */}
-      <main id="main" className="app-main">
+      <main id="main" ref={mainRef} className="app-main">
         {children}
       </main>
 
-      {/* ── phone tab bar */}
-      <nav aria-label="Tabs" className="fixed inset-x-0 bottom-0 z-50 border-t border-white/[0.07] bg-[#110a26]/95 backdrop-blur-xl lg:hidden" style={{ paddingBottom: "var(--safe-bottom)" }}>
-        <div className="mx-auto flex h-16 max-w-lg items-stretch justify-around px-1">
-          {TABS.map((t) => {
-            const Icon = t.icon;
-            const on = t.href !== "#search" && isActive(path, t.href);
-            const cls = "relative flex flex-1 flex-col items-center justify-center gap-1 active:scale-95";
-            const inner = (
-              <>
-                {on && <motion.span layoutId="tab-dot" className="absolute top-0 h-[3px] w-8 rounded-b-full bg-sun" transition={{ type: "spring", stiffness: 500, damping: 38 }} />}
-                <Icon className={`size-6 ${on ? "text-sun" : "text-white/60"}`} strokeWidth={on ? 2.5 : 2} />
-                <span className={`text-[11px] font-semibold ${on ? "text-white" : "text-white/55"}`}>{t.label}</span>
-              </>
-            );
-            return t.href === "#search"
-              ? <button key={t.href} onClick={() => setSearch(true)} className={cls}>{inner}</button>
-              : <Link key={t.href} href={t.href} aria-current={on ? "page" : undefined} className={cls}>{inner}</Link>;
-          })}
+      {/* ── phone bottom bar: a raised random-game button in the middle */}
+      <nav aria-label="Tabs" className="fixed inset-x-0 bottom-0 z-50 lg:hidden" style={{ paddingBottom: "var(--safe-bottom)" }}>
+        <div className="relative mx-auto max-w-lg">
+          <div className="absolute inset-0 rounded-t-[22px] border-t border-[var(--line)] bg-[#0f1828]/96 shadow-[0_-12px_30px_-12px_rgb(0_0_0/0.7)] backdrop-blur-xl" />
+          <div className="relative grid h-[4.25rem] grid-cols-5 items-stretch px-1">
+            {[
+              { href: "/", label: "Home", icon: House },
+              { href: "/categories", label: "Explore", icon: LayoutGrid },
+              null,
+              { href: "/saved", label: "Saved", icon: Bookmark },
+              { href: "/profile", label: "Me", icon: UserRound },
+            ].map((t, k) => {
+              if (!t) {
+                return (
+                  <div key="mid" className="relative flex justify-center">
+                    <button onClick={random} aria-label="Play a random game" className="absolute -top-5 grid size-14 place-items-center rounded-full bg-gradient-to-br from-[#ffd43b] to-[#ff7a1a] text-[#2a1000] shadow-[0_10px_24px_-8px_rgb(255_196_26/0.9),0_0_0_5px_#0b1120] transition active:scale-95">
+                      <Dices className="size-6" strokeWidth={2.4} />
+                    </button>
+                    <span className="mt-auto mb-2 text-[10.5px] font-bold text-white/55">Random</span>
+                  </div>
+                );
+              }
+              const Icon = t.icon;
+              const on = isActive(path, t.href);
+              return (
+                <Link key={k} href={t.href} aria-current={on ? "page" : undefined} className="relative flex flex-col items-center justify-center gap-1 active:scale-95">
+                  {on && <motion.span layoutId="tab-dot" className="absolute top-0 h-[3px] w-8 rounded-b-full bg-[#ffc21a]" transition={{ type: "spring", stiffness: 500, damping: 38 }} />}
+                  <Icon className={`size-[22px] ${on ? "text-[#ffc21a]" : "text-white/55"}`} strokeWidth={on ? 2.5 : 2} />
+                  <span className={`text-[10.5px] font-bold ${on ? "text-white" : "text-white/50"}`}>{t.label}</span>
+                </Link>
+              );
+            })}
+          </div>
         </div>
       </nav>
 
       <SearchDialog open={search} onClose={() => setSearch(false)} />
     </div>
-  );
-}
-
-function Nick() {
-  const ok = useHydrated();
-  const name = useProfile((s) => s.nickname);
-  const coins = useProfile((s) => s.coins);
-  return (
-    <>
-      <p className="truncate font-semibold">{ok ? name : "Player"}</p>
-      <p className="text-xs text-faint">{ok ? `${coins.toLocaleString()} coins` : " "}</p>
-    </>
   );
 }

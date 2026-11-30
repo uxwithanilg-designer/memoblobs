@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: "Top Picks — Best Free Online Games
 export default function TopPage() {
   return (
     <div className="page">
-      <ListHeader title="Top picks" icon={<Flame className="size-6" />} color="#FF8A3D" count={ALL_PLAYABLE.length} blurb="Our best games first." />
+      <ListHeader title="Top picks" icon={<Flame className="size-6" />} color="#FF8A3D" count={ALL_PLAYABLE.length} blurb="Our best games first." games={ALL_PLAYABLE} />
       <GameGridMore games={ALL_PLAYABLE.slice(0, PAGE_SIZE)} total={ALL_PLAYABLE.length} list="top" priority />
     </div>
   );

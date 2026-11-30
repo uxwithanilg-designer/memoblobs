@@ -35,7 +35,7 @@ async function List({ params }: { params: PageProps<"/c/[category]">["params"] }
   const Icon = meta.icon;
   return (
     <>
-      <ListHeader title={`${c.label} games`} icon={<Icon className="size-6" />} color={meta.color} count={games.length} blurb={c.blurb} />
+      <ListHeader title={`${c.label} games`} icon={<Icon className="size-6" />} color={meta.color} count={games.length} blurb={c.blurb} games={games} />
       <GameGridMore games={games.slice(0, PAGE_SIZE)} total={games.length} list={category === "3d" ? "3d" : `c:${category}`} priority />
       <div className="mt-10"><GameRow title="More games you might like" href="/top" games={ALL_PLAYABLE.filter((g) => !games.includes(g)).slice(0, Math.min(16, ROW_SIZE))} /></div>
     </>

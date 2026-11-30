@@ -62,7 +62,7 @@ export function RewardsClient() {
       </section>
 
       <section>
-        <h2 className="mb-4 font-display text-3xl sm:text-4xl">Trophy room</h2>
+        <h2 className="sec-title mb-4 text-white">Trophy room</h2>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
           {TROPHIES.map((t, i) => {
             const won = ok && !!p.trophies[t.id];
@@ -87,7 +87,7 @@ export function RewardsClient() {
 
       <section>
         <div className="mb-4 flex items-end justify-between">
-          <h2 className="font-display text-3xl sm:text-4xl">Cup shop</h2>
+          <h2 className="sec-title text-white">Cup shop</h2>
           <p className="text-sm text-muted">New colours show up in Momo Shuffle</p>
         </div>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">

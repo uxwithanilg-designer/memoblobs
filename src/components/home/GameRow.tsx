@@ -1,5 +1,5 @@
 "use client";
-// A titled row of game tiles that scrolls sideways (arrow buttons on desktop, swipe on phones).
+// A titled row of game tiles that scrolls sideways (arrow buttons beside the title on computers, swipe on phones).
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -8,54 +8,80 @@ import { GameTile } from "@/components/ui/GameTile";
 import { PAGE_SIZE } from "@/lib/catalog";
 import { listOf, useCatalog, type ListName } from "@/lib/catalog-data";
 
-export function RowTitle({ title, href, icon, tick }: { title: string; href?: string; icon?: React.ReactNode; tick?: string }) {
+/** a section header: an uppercase title with a line about it, then arrows and "See all" on the right */
+export function RowTitle({ title, sub, href, icon, tick, children }: { title: string; sub?: string; href?: string; icon?: React.ReactNode; tick?: string; children?: React.ReactNode }) {
   return (
-    <div className="mb-4 flex items-center gap-2.5 px-0.5">
-      {icon && <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-gradient-to-b from-white/[0.12] to-white/[0.03] shadow-[0_6px_16px_-8px_rgb(0_0_0/0.8)] ring-1 ring-white/[0.1]">{icon}</span>}
-      <h2 className="row-title min-w-0 truncate font-display text-xl tracking-wide text-white sm:text-[26px]" style={tick ? ({ "--tick": tick } as React.CSSProperties) : undefined}>{title}</h2>
-      {href && (
-        <Link href={href} className="group ml-auto flex shrink-0 items-center gap-0.5 rounded-full bg-white/[0.06] py-1.5 pr-2 pl-3 text-[13px] font-bold text-white/80 ring-1 ring-white/[0.06] transition hover:bg-white/[0.12] hover:text-white">
-          See all <ChevronRight className="size-4 transition group-hover:translate-x-0.5" />
-        </Link>
-      )}
+    <div className="mb-4 flex items-end gap-3 px-0.5">
+      {icon && <span className="mb-0.5 hidden size-10 shrink-0 place-items-center rounded-xl border border-[var(--line)] bg-white/[0.04] sm:grid" style={tick ? { boxShadow: `inset 0 -2px 0 ${tick}` } : undefined}>{icon}</span>}
+      <div className="min-w-0 flex-1">
+        <h2 className="sec-title truncate text-white">{title}</h2>
+        {sub && <p className="mt-1 truncate text-[13px] font-medium text-white/50">{sub}</p>}
+      </div>
+      <div className="flex shrink-0 items-center gap-1.5">
+        {children}
+        {href && (
+          <Link href={href} className="group flex h-8 items-center gap-0.5 rounded-[9px] border border-[var(--line)] bg-white/[0.04] pr-1.5 pl-2.5 font-display text-[12.5px] font-semibold text-white/75 transition hover:bg-white/[0.09] hover:text-white">
+            See all <ChevronRight className="size-4 transition group-hover:translate-x-0.5" />
+          </Link>
+        )}
+      </div>
     </div>
   );
 }
 
-/** a sideways row of tiles; `ranked` = a Top 10 with big outlined numbers beside the cards */
-export function GameRow({ title, games, href, icon, priority = false, variant = "card", ranked = false, tick }: { title: string; games: GameCard[]; href?: string; icon?: React.ReactNode; priority?: boolean; variant?: "card" | "wide"; ranked?: boolean; tick?: string }) {
+/**
+ * A sideways row of tiles; `ranked` = a Top 10 with big outlined numbers beside the cards.
+ * `list` + `total`: the row holds the whole list. The page comes with the first cards (server-built pages stay small
+ * however many games there are); scrolling towards the end loads the browser's games list and the rest join the row.
+ */
+export function GameRow({ title, sub, games, href, icon, priority = false, variant = "card", ranked = false, tick, list, total = 0, exclude }: { title: string; sub?: string; games: GameCard[]; href?: string; icon?: React.ReactNode; priority?: boolean; variant?: "card" | "wide"; ranked?: boolean; tick?: string; list?: ListName; total?: number; exclude?: string }) {
   const box = useRef<HTMLDivElement>(null);
   const [edge, setEdge] = useState({ l: false, r: true });
+  const more = !!list && total > games.length;
+  const [want, setWant] = useState(false);
+  const catalog = useCatalog(want);
+  const full = more && list && catalog ? listOf(catalog, list).filter((g) => g.slug !== exclude) : null;
+  const shown = full && full.length > games.length ? full : games;
   useEffect(() => {
     const el = box.current;
     if (!el) return;
     const on = () => setEdge({ l: el.scrollLeft > 4, r: el.scrollLeft + el.clientWidth < el.scrollWidth - 4 });
+    // the visitor scrolled to a screen and a half from the end: bring in the rest of the list (only on a real scroll,
+    // so a page view alone never loads the games list)
+    const scrolled = () => {
+      on();
+      if (more && el.scrollLeft > 4 && el.scrollLeft + el.clientWidth > el.scrollWidth - el.clientWidth * 1.5) setWant(true);
+    };
     const raf = requestAnimationFrame(on);
-    el.addEventListener("scroll", on, { passive: true });
+    el.addEventListener("scroll", scrolled, { passive: true });
     window.addEventListener("resize", on);
-    return () => { cancelAnimationFrame(raf); el.removeEventListener("scroll", on); window.removeEventListener("resize", on); };
-  }, []);
-  const go = (d: number) => { const el = box.current; if (el) el.scrollBy({ left: d * el.clientWidth * 0.85, behavior: "smooth" }); };
+    return () => { cancelAnimationFrame(raf); el.removeEventListener("scroll", scrolled); window.removeEventListener("resize", on); };
+  }, [more, shown.length]);
+  const go = (d: number) => {
+    const el = box.current;
+    if (d > 0 && more) setWant(true);
+    if (el) el.scrollBy({ left: d * el.clientWidth * 0.85, behavior: "smooth" });
+  };
   if (!games.length) return null;
-  const arrow = "absolute top-0 bottom-0 z-20 hidden w-12 items-center justify-center bg-gradient-to-r opacity-0 transition group-hover/row:opacity-100 md:flex";
   return (
-    <section className="group/row relative">
-      <RowTitle title={title} href={href} icon={icon} tick={tick} />
-      <div className="relative">
-        <div ref={box} className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-4 px-4 pt-2 pb-4 sm:-mx-6 sm:scroll-px-6 sm:px-6 sm:gap-4">
-          {games.map((g, i) => ranked ? (
-            <div key={g.slug} className="flex w-[62%] shrink-0 snap-start items-end xs:w-[54%] sm:w-[40%] md:w-[31%] lg:w-[25%] 2xl:w-[20.5%]" style={{ "--acc": g.accent } as React.CSSProperties}>
-              <span aria-hidden className="rank-num -mr-3 shrink-0 self-center text-[88px] sm:-mr-4 sm:text-[112px]">{i + 1}</span>
-              <div className="relative min-w-0 flex-1"><GameTile g={g} variant={variant} priority={priority && i < 4} /></div>
-            </div>
-          ) : (
-            <div key={g.slug} className={`shrink-0 snap-start ${variant === "wide" ? "w-[62%] xs:w-[52%] sm:w-[38%] md:w-[30%] lg:w-[23%] 2xl:w-[18.6%]" : "w-[45%] xs:w-[41%] sm:w-[30%] md:w-[23%] lg:w-[18.6%] 2xl:w-[15.5%]"}`}>
-              <GameTile g={g} variant={variant} priority={priority && i < 4} />
-            </div>
-          ))}
-        </div>
-        {edge.l && <button onClick={() => go(-1)} aria-label="Scroll left" className={`${arrow} -left-4 from-[#0b0619] to-transparent sm:-left-6`}><span className="grid size-9 place-items-center rounded-full bg-white/90 text-ink shadow-lg"><ChevronLeft className="size-5" /></span></button>}
-        {edge.r && <button onClick={() => go(1)} aria-label="Scroll right" className={`${arrow} -right-4 from-transparent to-[#0b0619] sm:-right-6`}><span className="grid size-9 place-items-center rounded-full bg-white/90 text-ink shadow-lg"><ChevronRight className="size-5" /></span></button>}
+    <section className="relative">
+      <RowTitle title={title} sub={sub} href={href} icon={icon} tick={tick}>
+        <span className="hidden gap-1.5 md:flex">
+          <button onClick={() => go(-1)} disabled={!edge.l} aria-label="Scroll left" className="arrow-btn"><ChevronLeft className="size-4" /></button>
+          <button onClick={() => go(1)} disabled={!edge.r} aria-label="Scroll right" className="arrow-btn"><ChevronRight className="size-4" /></button>
+        </span>
+      </RowTitle>
+      <div ref={box} className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-4 px-4 pt-2 pb-5 sm:-mx-6 sm:scroll-px-6 sm:px-6 sm:gap-4">
+        {shown.map((g, i) => ranked ? (
+          <div key={g.slug} className="flex w-[66%] shrink-0 snap-start items-end xs:w-[56%] sm:w-[42%] md:w-[33%] lg:w-[27%] 2xl:w-[21%]" style={{ "--acc": g.accent } as React.CSSProperties}>
+            <span aria-hidden className="rank-num -mr-3 shrink-0 self-center text-[84px] sm:-mr-4 sm:text-[104px]">{i + 1}</span>
+            <div className="relative min-w-0 flex-1"><GameTile g={g} variant={variant} priority={priority && i < 4} /></div>
+          </div>
+        ) : (
+          <div key={g.slug} className={`shrink-0 snap-start ${variant === "wide" ? "w-[64%] xs:w-[54%] sm:w-[40%] md:w-[31%] lg:w-[24%] 2xl:w-[19%]" : "w-[47%] xs:w-[42%] sm:w-[31%] md:w-[24%] lg:w-[19.4%] 2xl:w-[16%]"}`}>
+            <GameTile g={g} variant={variant} priority={priority && i < 4} />
+          </div>
+        ))}
       </div>
     </section>
   );
@@ -85,12 +111,9 @@ export function GameGridMore({ games, total, list, priority = false }: { games: 
     <>
       <GameGrid games={visible} priority={priority} />
       {left > 0 && (
-        <div className="mt-6 flex justify-center">
-          <button
-            onClick={() => { setWant(true); setShown((n) => Math.max(n, visible.length) + PAGE_SIZE); }}
-            className="rounded-full bg-white/[0.08] px-6 py-3 font-bold text-white ring-1 ring-white/[0.08] transition hover:bg-white/[0.14] active:scale-95"
-          >
-            {want && !catalog ? "Loading…" : `Show more games`} <span className="text-faint">({left})</span>
+        <div className="mt-7 flex justify-center">
+          <button onClick={() => { setWant(true); setShown((n) => Math.max(n, visible.length) + PAGE_SIZE); }} className="btn-g">
+            {want && !catalog ? "Loading…" : "Show more games"} <span className="text-white/45">({left})</span>
           </button>
         </div>
       )}

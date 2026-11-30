@@ -17,7 +17,7 @@ export function ContinueRow() {
   const recent = useLibrary((s) => s.recent);
   const catalog = useCatalog(ok && recent.length > 0);
   if (!ok || !recent.length || !catalog) return null;
-  return <GameRow title="Continue playing" href="/recent" games={cardsOf(catalog, recent.map((r) => r.slug)).slice(0, ROW_SIZE)} icon={<Clock className="size-5 text-white/70" />} variant="wide" />;
+  return <GameRow title="Continue playing" sub="Jump back into your games" href="/recent" games={cardsOf(catalog, recent.map((r) => r.slug)).slice(0, ROW_SIZE)} icon={<Clock className="size-5 text-white/70" />} variant="wide" />;
 }
 
 export function SavedRow() {
@@ -25,7 +25,7 @@ export function SavedRow() {
   const saved = useLibrary((s) => s.saved);
   const catalog = useCatalog(ok && saved.length > 0);
   if (!ok || !saved.length || !catalog) return null;
-  return <GameRow title="Your saved games" href="/saved" games={cardsOf(catalog, saved).slice(0, ROW_SIZE)} icon={<Bookmark className="size-5 text-bubble" />} />;
+  return <GameRow title="Your saved games" sub="Games you bookmarked" href="/saved" games={cardsOf(catalog, saved).slice(0, ROW_SIZE)} icon={<Bookmark className="size-5 text-bubble" />} />;
 }
 
 type BIP = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: string }> };
@@ -46,18 +46,20 @@ export function AppCard() {
     else setHelp(true);
   };
   return (
-    <section className="relative overflow-hidden rounded-[1.75rem] bg-gradient-to-r from-[#5b2fd6] via-[#7b3fe4] to-[#c2489e] p-4 sm:p-6">
-      <div className="pointer-events-none absolute -top-10 -right-6 size-48 rounded-full bg-white/10 blur-2xl" />
-      <button onClick={() => setGone(true)} aria-label="Hide" className="absolute top-2 right-2 z-10 grid size-8 place-items-center rounded-full text-white/70 hover:bg-white/10"><X className="size-4" /></button>
-      <div className="relative flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
-        <div className="flex items-center gap-3 pr-8 sm:contents">
-          <AppIcon size={56} className="shadow-[0_8px_20px_-6px_rgb(0_0_0/0.5)] ring-2 ring-white/30" />
+    <section className="relative overflow-hidden rounded-[22px] border border-[#2fb2ff]/25 bg-gradient-to-r from-[#0f3554] via-[#152a4a] to-[#2a1d5c] p-5 sm:p-7">
+      <div className="hero-stripes pointer-events-none absolute inset-0 opacity-60" />
+      <div className="pointer-events-none absolute -top-16 right-10 size-56 rounded-full bg-[#2fb2ff]/25 blur-3xl" />
+      <button onClick={() => setGone(true)} aria-label="Hide" className="absolute top-3 right-3 z-10 grid size-8 place-items-center rounded-lg text-white/60 hover:bg-white/10 hover:text-white"><X className="size-4" /></button>
+      <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-5">
+        <div className="flex items-center gap-4 pr-8 sm:contents">
+          <AppIcon size={60} className="shadow-[0_10px_24px_-8px_rgb(0_0_0/0.6)] ring-2 ring-white/25" />
           <div className="min-w-0 sm:flex-1">
-            <p className="text-lg leading-tight font-bold text-white sm:text-xl">Play MOMOBLOBS like an app</p>
-            <p className="mt-0.5 text-sm text-white/80">{help ? "On iPhone: tap Share → Add to Home Screen. On Android: open the browser menu → Install app." : "Add it to your home screen — full screen, one tap away."}</p>
+            <p className="kicker text-[#4ff0d6]">Momoblobs app</p>
+            <p className="h-arena mt-1 text-xl text-white sm:text-[26px]">Play MOMOBLOBS like an app</p>
+            <p className="mt-1 text-sm text-white/70">{help ? "On iPhone: tap Share → Add to Home Screen. On Android: open the browser menu → Install app." : "Add it to your home screen — full screen, one tap away, every game ready."}</p>
           </div>
         </div>
-        <button onClick={install} className="flex items-center justify-center gap-2 rounded-full bg-sun px-5 py-2.5 font-bold text-ink shadow-lg transition hover:brightness-105 active:scale-95 sm:mr-8"><Download className="size-4" /> {evt ? "Install" : "How to add"}</button>
+        <button onClick={install} className="btn-c sm:mr-8"><Download className="size-4" /> {evt ? "Install" : "Get the app"}</button>
       </div>
     </section>
   );

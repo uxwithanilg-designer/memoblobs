@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: "New Games — Latest Free Online Gam
 export default function NewPage() {
   return (
     <div className="page">
-      <ListHeader title="New games" icon={<Sparkles className="size-6" />} color="#7FF0E6" count={NEW_GAMES.length} blurb="The latest games, newest first." />
+      <ListHeader title="New games" icon={<Sparkles className="size-6" />} color="#7FF0E6" count={NEW_GAMES.length} blurb="The latest games, newest first." games={NEW_GAMES} />
       <GameGridMore games={NEW_GAMES.slice(0, PAGE_SIZE)} total={NEW_GAMES.length} list="new" priority />
     </div>
   );

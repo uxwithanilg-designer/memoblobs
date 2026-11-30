@@ -58,10 +58,10 @@ export function PlayClient() {
     return () => clearTimeout(t);
   }, [live, g, slug, embed]);
 
-  if (alias || !current) return <div className="fixed inset-0 bg-night" />;
+  if (alias || !current) return <div className="fixed inset-0 bg-[#0e1526]" />;
   if (current.failed) {
     return (
-      <div className="fixed inset-0 grid place-items-center bg-night p-6 text-center">
+      <div className="fixed inset-0 grid place-items-center bg-[#0e1526] p-6 text-center">
         <div>
           <p className="font-display text-3xl">Couldn&apos;t load the game</p>
           <p className="mt-2 text-muted">Check your connection and try again.</p>
@@ -72,7 +72,7 @@ export function PlayClient() {
   }
   if (!g || !live) {
     return (
-      <div className="fixed inset-0 grid place-items-center bg-night p-6 text-center">
+      <div className="fixed inset-0 grid place-items-center bg-[#0e1526] p-6 text-center">
         <div>
           <p className="font-display text-3xl">Game not found</p>
           <p className="mt-2 text-muted">This game isn&apos;t here (yet). Pick another one!</p>

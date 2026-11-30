@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PageHero } from "@/components/ui/PageHero";
+import { Breadcrumbs } from "@/components/ui/PageHero";
 import { ProfileClient } from "@/components/profile/ProfileClient";
 
 export const metadata: Metadata = {
@@ -11,11 +11,9 @@ export const metadata: Metadata = {
 
 export default function ProfilePage() {
   return (
-    <>
-      <PageHero kicker="Player card" title="My profile" crumbs={[{ name: "Profile", href: "/profile" }]} />
-      <div className="mx-auto max-w-5xl px-5 lg:px-6">
-        <ProfileClient />
-      </div>
-    </>
+    <div className="mx-auto max-w-5xl px-4 pt-5 pb-8 sm:px-6">
+      <Breadcrumbs items={[{ name: "Profile", href: "/profile" }]} />
+      <ProfileClient />
+    </div>
   );
 }

@@ -6,7 +6,7 @@ import { RenamedGameRedirect } from "@/components/RenamedGameRedirect";
 
 export default function NotFound() {
   return (
-    <main className="grid min-h-dvh place-items-center px-6 text-center">
+    <main className="grid min-h-dvh place-items-center bg-[#0b1120] px-6 text-center">
       <RenamedGameRedirect />
       <div>
         <div className="relative mx-auto w-fit">

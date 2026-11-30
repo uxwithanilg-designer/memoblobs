@@ -20,17 +20,17 @@ export function ConsentBanner() {
   if (!open) return null;
   const pick = (v: Consent) => { saveConsent(v); setOpen(false); };
   return (
-    <div role="dialog" aria-label="Cookie choices" className="fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom)+5rem)] z-[90] mx-auto max-w-xl rounded-2xl bg-[#1d1240]/95 p-4 shadow-[0_20px_60px_-15px_rgb(0_0_0/0.8)] ring-1 ring-white/15 backdrop-blur sm:bottom-6 sm:p-5">
+    <div role="dialog" aria-label="Cookie choices" className="fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom)+5rem)] z-[90] mx-auto max-w-xl rounded-[18px] bg-[#131b2d]/97 p-4 shadow-[0_20px_60px_-15px_rgb(0_0_0/0.8)] ring-1 ring-[rgb(148_163_205/0.22)] backdrop-blur sm:bottom-6 sm:p-5">
       <p className="font-bold text-white">Cookies on MOMOBLOBS</p>
       <p className="mt-1 text-sm leading-relaxed text-muted">
         We use Google Analytics cookies to see which games people play and to keep the site fast. Your game progress stays on
         your device either way. <Link href="/privacy#cookies" className="font-semibold text-sun underline-offset-2 hover:underline">Learn more</Link>
       </p>
       <div className="mt-3 flex flex-wrap justify-end gap-2">
-        <button type="button" onClick={() => pick("denied")} className="rounded-full bg-white/10 px-4 py-2 text-sm font-bold text-white ring-1 ring-white/15 hover:bg-white/15">
+        <button type="button" onClick={() => pick("denied")} className="rounded-[10px] bg-white/[0.06] px-4 py-2 text-sm font-bold text-white ring-1 ring-white/15 hover:bg-white/10">
           Decline
         </button>
-        <button type="button" onClick={() => pick("granted")} className="rounded-full bg-sun px-5 py-2 text-sm font-bold text-ink hover:brightness-105">
+        <button type="button" onClick={() => pick("granted")} className="rounded-[10px] bg-gradient-to-br from-[#ffd43b] to-[#ff7a1a] px-5 py-2 text-sm font-bold text-[#2a1000] hover:brightness-105">
           Accept
         </button>
       </div>
@@ -50,7 +50,7 @@ export function CookieSettingsButton() {
   return (
     <span className="not-prose inline-flex flex-wrap items-center gap-3">
       <button type="button" onClick={() => window.dispatchEvent(new Event(OPEN_CONSENT_EVENT))}
-        className="rounded-full bg-white/10 px-4 py-2 text-sm font-bold text-white ring-1 ring-white/15 hover:bg-white/15">
+        className="rounded-[10px] bg-white/[0.06] px-4 py-2 text-sm font-bold text-white ring-1 ring-white/15 hover:bg-white/10">
         Cookie settings
       </button>
       <span className="text-sm text-muted">Analytics: {c === "denied" ? "off" : c === "granted" ? "on" : "default for your region"}</span>

@@ -59,16 +59,19 @@ export function AppIcon({ size = 34, className = "" }: { size?: number; classNam
   );
 }
 
-/** the MOMOBLOBS logo: the app icon + the stacked wordmark (compact = icon only); byline adds "from BuBird" under it */
+/** the MOMOBLOBS logo: the app icon + the wordmark on one line (compact = icon only); byline adds "from BuBird" under
+ * the wordmark */
 export function Logo({ size = 34, compact = false, byline = false, className = "", href = "/" }: { size?: number; compact?: boolean; byline?: boolean; className?: string; href?: string | null }) {
   const body = (
     <span className={`inline-flex shrink-0 items-center gap-2 ${className}`}>
       <AppIcon size={size} className="shadow-[0_4px_12px_-2px_rgb(255_90_60/0.45)]" />
       {!compact && (
-        <span className="flex flex-col font-display leading-[0.86] tracking-[0.03em]" style={{ fontSize: Math.round(size * 0.44) }}>
-          <span className="bg-gradient-to-r from-sun to-momo bg-clip-text text-transparent [filter:drop-shadow(0_1.5px_0_#22104F)]">MOMO</span>
-          <span className="text-white [text-shadow:0_1.5px_0_#22104F]">BLOBS</span>
-          {byline && <span className="mt-[3px]"><FromBuBird size={Math.max(8, Math.round(size * 0.25))} /></span>}
+        <span className="flex flex-col justify-center">
+          <span className="logo-word font-display leading-none tracking-[0.03em] whitespace-nowrap [.app_&]:font-bold" style={{ fontSize: Math.round(size * 0.58) }}>
+            <span className="logo-momo bg-gradient-to-r from-[#ffc21a] to-[#ff7a2a] bg-clip-text text-transparent">MOMO</span>
+            <span className="text-white">BLOBS</span>
+          </span>
+          {byline && <span className="mt-[3px] leading-none"><FromBuBird size={Math.max(8, Math.round(size * 0.27))} /></span>}
         </span>
       )}
     </span>

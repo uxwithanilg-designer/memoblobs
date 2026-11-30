@@ -1,27 +1,42 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
+import type { GameCard } from "@/lib/game-index";
+import { thumbOf } from "@/lib/catalog";
 
-/** the header of a list page: breadcrumb, icon, title, count and a line about it */
-export function ListHeader({ title, icon, color = "#FFD25A", count, blurb, crumb = true }: { title: string; icon: React.ReactNode; color?: string; count?: number; blurb?: string; crumb?: boolean }) {
+/** the header of a list page: breadcrumb, then an arena banner — icon, big title, game count, a line about it and a
+ * fan of three of the list's own covers */
+export function ListHeader({ title, icon, color = "#FFD25A", count, blurb, crumb = true, games = [] }: { title: string; icon: React.ReactNode; color?: string; count?: number; blurb?: string; crumb?: boolean; games?: GameCard[] }) {
+  const fan = games.slice(0, 3);
   return (
-    <header className="mb-5">
+    <header className="mb-7">
       {crumb && (
-        <nav aria-label="Breadcrumb" className="mb-3 flex items-center gap-1 text-sm font-medium text-faint">
+        <nav aria-label="Breadcrumb" className="mb-3 flex items-center gap-1 font-display text-[13px] font-semibold text-white/40">
           <Link href="/" className="hover:text-white">Home</Link><ChevronRight className="size-3.5" /><span className="text-white/80">{title}</span>
         </nav>
       )}
-      <div className="relative flex items-center gap-4 overflow-hidden rounded-[1.5rem] p-4 ring-1 ring-white/[0.07] sm:p-6" style={{ background: `radial-gradient(90% 160% at 0% 0%, ${color}33, transparent 60%), linear-gradient(135deg, #1d1240, #120a2a)` }}>
-        <span className="pointer-events-none absolute -right-10 -bottom-16 size-56 rounded-full opacity-20 blur-3xl" style={{ background: color }} />
-        <span className="relative grid size-14 shrink-0 place-items-center rounded-2xl ring-1 ring-white/10 sm:size-16" style={{ background: `${color}26`, color }}>{icon}</span>
-        <div className="relative min-w-0">
-          <h1 className="font-display text-3xl leading-none text-white sm:text-4xl">{title}</h1>
+      <div className="relative isolate flex min-h-[148px] items-center gap-5 overflow-hidden rounded-[24px] border border-[var(--line)] p-5 sm:min-h-[180px] sm:p-8"
+        style={{ background: `radial-gradient(70% 140% at 0% 0%, ${color}33, transparent 60%), radial-gradient(60% 120% at 100% 100%, #7c3aed33, transparent 60%), linear-gradient(115deg, #121a2e, #17183a)` }}>
+        <div aria-hidden className="hero-stripes absolute inset-0 -z-10" />
+        <span className="relative grid size-14 shrink-0 place-items-center rounded-2xl border border-white/10 sm:size-[72px]" style={{ background: `linear-gradient(180deg, ${color}30, ${color}10)`, color, boxShadow: `0 16px 34px -18px ${color}` }}>{icon}</span>
+        <div className="relative min-w-0 flex-1">
+          <h1 className="h-arena text-[clamp(28px,4.2vw,48px)] text-white">{title}</h1>
           {(count != null || blurb) && (
-            <p className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted">
-              {count != null && <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-xs font-bold text-white">{count} games</span>}
-              {blurb && <span>{blurb}</span>}
-            </p>
+            <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1.5">
+              {count != null && <span className="tag tag-y">{count} games</span>}
+              {blurb && <span className="text-[14.5px] text-white/65">{blurb}</span>}
+            </div>
           )}
         </div>
+        {fan.length > 0 && (
+          <div aria-hidden className="relative mr-4 hidden h-[118px] w-[260px] shrink-0 lg:block">
+            {fan.map((g, k) => (
+              <span key={g.slug} className={`absolute block aspect-video w-[170px] overflow-hidden rounded-xl shadow-[0_18px_34px_-12px_rgb(0_0_0/0.9)] ring-1 ring-white/20 ${["top-0 left-[45px] z-10", "top-5 left-0 -rotate-[8deg]", "top-5 right-0 rotate-[8deg]"][k]}`}>
+                <Image src={thumbOf(g)} alt="" fill sizes="170px" className="object-cover" />
+              </span>
+            ))}
+          </div>
+        )}
       </div>
     </header>
   );

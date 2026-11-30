@@ -8,7 +8,7 @@ export function Breadcrumbs({ items }: { items: { name: string; href: string }[]
   const all = [{ name: "Home", href: "/" }, ...items];
   return (
     <>
-      <nav aria-label="Breadcrumb" className="mb-3 flex flex-wrap items-center gap-1 text-sm font-semibold text-faint">
+      <nav aria-label="Breadcrumb" className="mb-3 flex flex-wrap items-center gap-1 font-display text-[13px] font-semibold text-white/40">
         {all.map((b, i) => (
           <span key={b.href} className="flex items-center gap-1">
             {i > 0 && <ChevronRight className="size-3.5" />}
@@ -34,15 +34,17 @@ export function PageHero({
   return (
     <section className="relative mx-auto max-w-7xl px-4 pt-5 pb-7 sm:px-6 lg:pt-7">
       {crumbs && <Breadcrumbs items={crumbs} />}
-      <div className="flex items-end gap-4">
-        <div className="min-w-0 flex-1">
-          {kicker && <p className="mb-1.5 text-xs font-bold tracking-[0.18em] text-momo uppercase">{kicker}</p>}
-          <h1 className="text-3xl leading-tight font-bold text-white sm:text-4xl lg:text-5xl">{title}</h1>
-          {intro && <div className="mt-3 max-w-2xl text-[17px] text-muted">{intro}</div>}
+      <div className="relative isolate flex items-end gap-4 overflow-hidden rounded-[24px] border border-[var(--line)] p-5 sm:p-8"
+        style={{ background: "radial-gradient(70% 140% at 0% 0%, rgb(255 194 26 / 0.14), transparent 60%), radial-gradient(60% 120% at 100% 100%, rgb(124 58 237 / 0.22), transparent 60%), linear-gradient(115deg, #121a2e, #17183a)" }}>
+        <div aria-hidden className="hero-stripes absolute inset-0 -z-10" />
+        <div className="relative min-w-0 flex-1">
+          {kicker && <p className="kicker mb-2 text-[#ffc21a]">{kicker}</p>}
+          <h1 className="h-arena text-[clamp(28px,4.4vw,52px)] text-white">{title}</h1>
+          {intro && <div className="mt-3 max-w-2xl text-[16px] text-white/65">{intro}</div>}
           {children}
         </div>
         {art && (
-          <Image src={art.src} alt="" width={art.w} height={art.h} priority className="pointer-events-none -mb-2 hidden w-28 shrink-0 object-contain drop-shadow-[0_20px_30px_rgb(0_0_0/0.5)] sm:block lg:w-40" />
+          <Image src={art.src} alt="" width={art.w} height={art.h} priority className="pointer-events-none relative -mb-3 hidden w-28 shrink-0 object-contain drop-shadow-[0_20px_30px_rgb(0_0_0/0.6)] sm:block lg:w-40" />
         )}
       </div>
     </section>
@@ -53,11 +55,11 @@ export function SectionTitle({ title, kicker, action }: { title: string; kicker?
   return (
     <div className="mb-5 flex items-end justify-between gap-4">
       <div>
-        {kicker && <p className="mb-1 text-xs font-bold tracking-[0.2em] text-momo uppercase">{kicker}</p>}
-        <h2 className="text-2xl leading-tight font-bold text-white sm:text-[1.7rem]">{title}</h2>
+        {kicker && <p className="kicker mb-1.5 text-[#ffc21a]">{kicker}</p>}
+        <h2 className="sec-title text-white">{title}</h2>
       </div>
       {action && (
-        <Link href={action.href} className="flex shrink-0 items-center gap-1 rounded-full bg-white/8 px-3.5 py-2 text-sm font-bold text-muted ring-1 ring-white/10 transition hover:bg-white/14 hover:text-text">
+        <Link href={action.href} className="flex h-8 shrink-0 items-center gap-0.5 rounded-[9px] border border-[var(--line)] bg-white/[0.04] pr-1.5 pl-2.5 font-display text-[12.5px] font-semibold text-white/75 transition hover:bg-white/[0.09] hover:text-white">
           {action.label} <ChevronRight className="size-4" />
         </Link>
       )}

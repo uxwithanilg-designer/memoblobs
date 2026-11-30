@@ -79,27 +79,73 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* ───────────────────────── portal frame (AppShell: top bar, side menu, tab bar) ───────────────────────── */
-.app-main {
-  padding-top: calc(4rem + var(--safe-top));
-  padding-bottom: calc(4rem + var(--safe-bottom));
+/* ───────────────────────── the site's look: "arena" (navy panels, yellow + cyan accents) ─────────────────────────
+   Scoped to the site frame (.app, AppShell). Games never render inside it (the game page runs them in a frame, the
+   player page has no AppShell), so they keep the brand colours and fonts above. */
+.app {
+  --color-ink: #0a0f1c;
+  --color-night: #0f1626;
+  --color-plum: #152036;
+  --color-grape: #1b2842;
+  --color-dusk: #26365a;
+  --color-text: #eef2fb;
+  --color-muted: #a3aec6;
+  --color-faint: #6f7c99;
+  --font-display: var(--font-chakra), "Chakra Petch", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-manrope), "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --bg: #0b1120;
+  --panel: #131b2d;
+  --panel-2: #1a2438;
+  --panel-3: #222e46;
+  --line: rgb(148 163 205 / 0.12);
+  --line-2: rgb(148 163 205 / 0.2);
+  --y1: #ffe36b;
+  --y2: #ffc21a;
+  --btn-a: #ffd43b;
+  --btn-b: #ff7a1a;
+  --cy1: #4ff0d6;
+  --cy2: #2fb2ff;
+  --rail: 0px;
+  --panel-w: 252px;
+  --sbw: 0px;
+  font-family: var(--font-sans);
+  background:
+    radial-gradient(60rem 28rem at 85% -6rem, rgb(124 58 237 / 0.16), transparent 70%),
+    radial-gradient(40rem 24rem at 10% 10rem, rgb(47 178 255 / 0.07), transparent 70%),
+    var(--bg);
   min-height: 100dvh;
 }
-.app-sb { width: 76px; }
+html:has(.app), html:has(.app) body { background: #0b1120; }
+
+/* ───────────────────────── portal frame (AppShell: side panel, top bar, phone tab bar) ───────────── */
+/* The side panel slides in and out (transform, on the GPU) while the top bar and the page move over in step, on the
+   same curve and timing (AppShell slides the page), so opening and closing the menu is one smooth movement. */
+.app { --sb-ease: cubic-bezier(0.22, 0.8, 0.24, 1); --sb-time: 0.32s; }
+.app-main {
+  padding-top: calc(4.25rem + var(--safe-top));
+  padding-bottom: calc(5rem + var(--safe-bottom));
+  padding-left: var(--sbw);
+  min-height: 100dvh;
+}
+.app-top { left: var(--sbw); }
+.app-panel { display: none; }
 @media (min-width: 1024px) {
-  .app-main { padding-left: 76px; padding-bottom: 0; }
-  [data-sb="closed"] .app-sb .sb-label, [data-sb="auto"] .app-sb .sb-label { display: none; }
-  [data-sb="closed"] .app-sb .sb-item, [data-sb="auto"] .app-sb .sb-item { justify-content: center; padding: 0; }
-  [data-sb="open"] .app-main { padding-left: 248px; }
-  [data-sb="open"] .app-sb { width: 248px; }
+  .app { --sbw: var(--rail); }
+  .app-main { padding-bottom: 0; }
+  .app-panel {
+    display: flex; transform: translateX(-100%); visibility: hidden; box-shadow: none;
+    transition: transform var(--sb-time) var(--sb-ease), box-shadow var(--sb-time) ease, visibility 0s linear var(--sb-time);
+    will-change: transform;
+  }
+  [data-sb="open"] { --sbw: calc(var(--rail) + var(--panel-w)); }
+  [data-sb="open"] .app-panel { transform: none; visibility: visible; transition: transform var(--sb-time) var(--sb-ease), box-shadow var(--sb-time) ease, visibility 0s; }
 }
 @media (min-width: 1280px) {
-  [data-sb="auto"] .app-main { padding-left: 248px; }
-  [data-sb="auto"] .app-sb { width: 248px; }
-  [data-sb="auto"] .app-sb .sb-label { display: block; }
-  [data-sb="auto"] .app-sb .sb-item { justify-content: flex-start; padding: 0 0.75rem; }
+  [data-sb="auto"] { --sbw: calc(var(--rail) + var(--panel-w)); }
+  [data-sb="auto"] .app-panel { transform: none; visibility: visible; transition: transform var(--sb-time) var(--sb-ease), box-shadow var(--sb-time) ease, visibility 0s; }
 }
-.app-main, .app-sb { transition: padding-left 0.2s ease, width 0.2s ease; }
+/* the top bar is light: its edge moves with the panel; the page itself is slid in AppShell (one layout, then a transform) */
+.app-top { transition: left var(--sb-time) var(--sb-ease); }
 
 /* the game box on a game page: full screen drops the 16:9 frame */
 .stage-box:fullscreen { width: 100vw; height: 100vh; max-height: none; aspect-ratio: auto; }
@@ -253,23 +299,130 @@ html.perf-lite *::after {
   backdrop-filter: none !important;
 }
 
-/* ---- Game cards (src/components/ui/GameTile.tsx): a dark frame lit in the game's colours on hover, and the gameplay
-   clip (PreviewPlayer) fading in over the cover. --acc / --acc2 = the game's two colours. */
+/* ───────────────────────── arena building blocks (site pages) ───────────────────────── */
+@layer components {
+  .panel {
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.03), rgb(255 255 255 / 0.008)), var(--panel, #131b2d);
+    border: 1px solid var(--line, rgb(148 163 205 / 0.12));
+    border-radius: 20px;
+  }
+  .panel-2 { background: var(--panel-2, #1a2438); border: 1px solid var(--line, rgb(148 163 205 / 0.12)); border-radius: 14px; }
+  .h-arena { font-family: var(--font-display); font-weight: 700; text-transform: uppercase; letter-spacing: 0.005em; line-height: 0.95; }
+  .kicker { font-family: var(--font-display); font-weight: 600; text-transform: uppercase; letter-spacing: 0.16em; font-size: 11px; }
+
+  /* buttons: yellow (main action), cyan (second action), ghost */
+  .btn-y, .btn-c, .btn-g {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    height: 2.75rem; padding: 0 1.25rem; border-radius: 12px; white-space: nowrap;
+    font-family: var(--font-display); font-weight: 700; font-size: 14px; letter-spacing: 0.05em; text-transform: uppercase;
+    transition: filter 0.15s ease, transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+    user-select: none; -webkit-user-select: none; touch-action: manipulation;
+  }
+  .btn-y { color: #2a1000; background: linear-gradient(120deg, var(--btn-a, #ffd43b) 0%, #ffad1f 48%, var(--btn-b, #ff7a1a) 100%); box-shadow: 0 10px 26px -12px rgb(255 122 26 / 0.85), inset 0 1px 0 rgb(255 255 255 / 0.5); }
+  .btn-c { color: #032430; background: linear-gradient(120deg, var(--cy1, #4ff0d6), var(--cy2, #2fb2ff)); box-shadow: 0 10px 24px -12px rgb(47 178 255 / 0.8), inset 0 1px 0 rgb(255 255 255 / 0.5); }
+  .btn-g { color: var(--color-text); background: rgb(255 255 255 / 0.05); border: 1px solid var(--line-2, rgb(148 163 205 / 0.2)); }
+  .btn-y:hover, .btn-c:hover { filter: brightness(1.07) saturate(1.05); transform: translateY(-1px); }
+  .btn-g:hover { background: rgb(255 255 255 / 0.1); border-color: rgb(255 255 255 / 0.28); }
+  .btn-y:active, .btn-c:active, .btn-g:active { transform: translateY(1px); filter: none; }
+  .btn-sm { height: 2.25rem; padding: 0 0.85rem; font-size: 12.5px; border-radius: 10px; }
+  .btn-lg { height: 3.25rem; padding: 0 1.7rem; font-size: 16px; border-radius: 14px; }
+  .btn-icon { width: 2.75rem; padding: 0; }
+
+  /* small labels on art and in headers */
+  .tag {
+    display: inline-flex; align-items: center; gap: 0.35rem; height: 1.5rem; padding: 0 0.5rem; border-radius: 7px;
+    font-family: var(--font-display); font-weight: 600; font-size: 11px; letter-spacing: 0.07em; text-transform: uppercase; white-space: nowrap;
+    color: #e8eefb; background: rgb(9 13 24 / 0.72); border: 1px solid rgb(255 255 255 / 0.12);
+  }
+  .tag-y { color: #2a1000; background: linear-gradient(120deg, #ffd43b, #ff8a1f); border-color: transparent; }
+  .tag-3d { color: #fff; background: #6c5cff; border-color: transparent; }
+  .tag-new { color: #04301a; background: #3ee08f; border-color: transparent; }
+  .tag-live { color: #fff; background: #ff3d6e; border-color: transparent; }
+
+  .icon-btn {
+    display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 12px; flex-shrink: 0;
+    color: rgb(238 242 251 / 0.82); background: rgb(255 255 255 / 0.04); border: 1px solid var(--line, rgb(148 163 205 / 0.12));
+    transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+  }
+  .icon-btn:hover { background: rgb(255 255 255 / 0.1); color: #fff; }
+  .icon-btn:active { transform: scale(0.94); }
+  .arrow-btn {
+    display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 9px;
+    color: #dfe6f5; background: var(--panel-2, #1a2438); border: 1px solid var(--line, rgb(148 163 205 / 0.12));
+    transition: background-color 0.15s ease, opacity 0.15s ease;
+  }
+  .arrow-btn:hover { background: var(--panel-3, #222e46); }
+  .arrow-btn:disabled { opacity: 0.35; cursor: default; }
+
+  /* section header: uppercase title, a line of text under it, arrows / See all on the right */
+  .sec-title { font-family: var(--font-display); font-weight: 700; text-transform: uppercase; letter-spacing: 0.01em; font-size: 1.3rem; line-height: 1.1; }
+  @media (min-width: 640px) { .sec-title { font-size: 1.5rem; } }
+
+  /* pill tabs (top bar, game page) */
+  .tabs { display: inline-flex; gap: 0.25rem; padding: 0.25rem; border-radius: 14px; background: rgb(255 255 255 / 0.035); border: 1px solid var(--line, rgb(148 163 205 / 0.12)); }
+  .tab {
+    display: inline-flex; align-items: center; gap: 0.45rem; height: 2.25rem; padding: 0 0.9rem; border-radius: 10px; white-space: nowrap;
+    font-family: var(--font-display); font-weight: 600; font-size: 13.5px; color: rgb(238 242 251 / 0.62);
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+  .tab:hover { color: #fff; background: rgb(255 255 255 / 0.05); }
+  .tab[aria-current="page"], .tab.on { color: #fff; background: var(--panel-3, #222e46); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06); }
+  .tab[aria-current="page"] svg, .tab.on svg { color: var(--y2, #ffc21a); }
+
+  /* the brand's clay pieces, re-dressed for site pages (games outside .app keep the clay look) */
+  .app .glass, .app .glass-strong {
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.03), rgb(255 255 255 / 0.008)), #131b2d;
+    border: 1px solid var(--line); box-shadow: 0 20px 40px -30px rgb(0 0 0 / 0.9);
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+  .app .btn-clay {
+    border-radius: 12px; font-family: var(--font-display); font-weight: 700; font-size: 15px; letter-spacing: 0.05em; text-transform: uppercase;
+    background: linear-gradient(180deg, color-mix(in oklab, var(--b) 78%, white), var(--b));
+    box-shadow: 0 12px 26px -14px color-mix(in oklab, var(--b) 85%, transparent), inset 0 1px 0 rgb(255 255 255 / 0.45);
+  }
+  .app .btn-clay::after { display: none; }
+  .app .btn-clay:hover { transform: translateY(-1px); }
+  .app .btn-clay:active { transform: translateY(1px); box-shadow: 0 6px 14px -10px color-mix(in oklab, var(--b) 85%, transparent); }
+  .app .btn-clay.sun { --b: #ff9a1f; --t: #2a1000; }
+  .app .btn-clay.ghost { background: rgb(255 255 255 / 0.05); border: 1px solid var(--line-2); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .app .btn-clay.lg { border-radius: 14px; font-size: 16px; }
+  .app .btn-clay.sm { border-radius: 10px; font-size: 12.5px; }
+  .app .chip { border-radius: 9px; font-family: var(--font-display); font-weight: 600; background: rgb(255 255 255 / 0.05); border-color: var(--line); }
+  .app .chip[aria-pressed="true"], .app .chip.active { background: var(--y2); color: #1d1400; }
+  .app .text-clay, .app .text-clay-sm { font-weight: 700; text-transform: uppercase; -webkit-text-stroke: 0; text-shadow: 0 6px 28px rgb(0 0 0 / 0.45); }
+  .app .text-gradient { background: linear-gradient(92deg, var(--y1), var(--y2) 45%, #ff8a3d); -webkit-background-clip: text; background-clip: text; }
+  .app .prose-page h2 { font-weight: 700; text-transform: uppercase; font-size: 1.45rem; }
+  .app .prose-page h3 { font-family: var(--font-display); }
+  .app .prose-page li::before { content: ""; width: 7px; height: 7px; top: 0.6rem; left: 0.35rem; border-radius: 2px; background: var(--y2); transform: rotate(45deg); }
+  .app .prose-page a { color: #ffd84a; }
+
+  /* stat block: icon, a big number and a yellow caption (hero, game page, profile) */
+  .stat-n { font-family: var(--font-display); font-weight: 700; font-size: 1.35rem; line-height: 1; color: #fff; }
+  .stat-l { font-family: var(--font-display); font-weight: 600; font-size: 11.5px; letter-spacing: 0.04em; color: var(--y2, #ffc21a); }
+}
+
+/* ---- Game cards (src/components/ui/GameTile.tsx): a navy card with the cover in a rounded frame, lit in the game's
+   colours on hover, and the gameplay clip (PreviewPlayer) fading in over the cover. --acc / --acc2 = the game's colours. */
 .gcard {
+  position: relative;
   border-radius: 18px;
-  padding: 5px;
-  background: linear-gradient(160deg, rgb(255 255 255 / 0.07), rgb(255 255 255 / 0.015) 40%), #140c2c;
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08), 0 10px 24px -18px rgb(0 0 0 / 0.9);
-  transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.3, 1.2), box-shadow 0.28s ease;
+  padding: 7px;
+  background: linear-gradient(180deg, #1a2439, #141c2e);
+  border: 1px solid rgb(148 163 205 / 0.12);
+  box-shadow: 0 16px 30px -24px rgb(0 0 0 / 0.95);
+  transition: transform 0.26s cubic-bezier(0.2, 0.8, 0.3, 1.1), box-shadow 0.26s ease, border-color 0.26s ease;
   isolation: isolate;
 }
 .gcard-wide, .gcard-feature { padding: 0; overflow: hidden; }
-.gcard-feature { border-radius: 26px; }
-.gcard-media { border-radius: 13px; background: #1e1340; }
+.gcard-feature { border-radius: 22px; }
+.gcard-media { border-radius: 12px; background: #0f1626; }
 .gcard-wide .gcard-media, .gcard-feature .gcard-media { border-radius: inherit; }
 .gcard-img { transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.3, 1); }
-.gcard-play { opacity: 0; transform: translateY(6px) scale(0.9); transition: opacity 0.22s ease, transform 0.22s ease; box-shadow: 0 6px 18px -4px rgb(255 210 90 / 0.7); }
+.gcard-play { opacity: 0; transform: translateY(6px) scale(0.9); transition: opacity 0.22s ease, transform 0.22s ease; box-shadow: 0 6px 18px -4px rgb(255 200 40 / 0.7); }
 .gcard-bar { background: linear-gradient(90deg, var(--acc), var(--acc2)); transform-origin: left; transform: scaleX(0); opacity: 0; }
+/* a link that covers the whole card (the card's own buttons sit above it) */
+.gcard-link::after { content: ""; position: absolute; inset: 0; z-index: 4; border-radius: 18px; }
+.gcard-btns { position: relative; z-index: 5; }
 .pv-video { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.35s ease; pointer-events: none; }
 .gcard[data-pv-on] .pv-video { opacity: 1; }
 .gcard[data-pv-on] .gcard-bar { opacity: 1; animation: pv-bar 4.5s linear infinite; }
@@ -278,18 +431,20 @@ html.perf-lite *::after {
 @media (hover: hover) and (pointer: fine) {
   .gcard:hover {
     z-index: 10;
-    transform: translateY(-4px) scale(1.025);
-    box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--acc) 80%, white 20%), 0 0 0 1px color-mix(in srgb, var(--acc) 35%, transparent),
-      0 22px 44px -16px color-mix(in srgb, var(--acc) 75%, transparent);
+    transform: translateY(-5px);
+    border-color: color-mix(in srgb, var(--acc) 60%, white 10%);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--acc) 30%, transparent), 0 24px 44px -18px color-mix(in srgb, var(--acc) 70%, transparent);
   }
   .gcard:hover .gcard-img { transform: scale(1.06); }
   .gcard:hover .gcard-play { opacity: 1; transform: none; }
 }
 /* phones: the card that's playing gets the glow */
 .gcard[data-pv-on] {
-  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--acc) 80%, white 20%), 0 18px 36px -16px color-mix(in srgb, var(--acc) 75%, transparent);
+  border-color: color-mix(in srgb, var(--acc) 60%, white 10%);
+  box-shadow: 0 20px 38px -18px color-mix(in srgb, var(--acc) 70%, transparent);
 }
-.gcard:focus-visible { outline: 3px solid var(--color-sun); outline-offset: 2px; }
+.gcard-link:focus-visible { outline: none; }
+.gcard:has(.gcard-link:focus-visible), a.gcard:focus-visible { outline: 3px solid var(--color-sun); outline-offset: 2px; }
 
 /* a small pulsing "live" dot (featured labels) */
 .live-dot { width: 7px; height: 7px; border-radius: 999px; background: #ff4d6d; box-shadow: 0 0 0 0 rgb(255 77 109 / 0.7); animation: live-pulse 1.6s ease-out infinite; }
@@ -298,34 +453,53 @@ html.perf-lite *::after {
 /* the big yellow play button: a light sweep every few seconds */
 .btn-play {
   position: relative; overflow: hidden;
-  background: linear-gradient(180deg, #ffe27a, var(--color-sun) 45%, #ffb81f);
-  box-shadow: 0 4px 0 #c98a00, 0 14px 30px -8px rgb(255 196 50 / 0.75), inset 0 1px 0 rgb(255 255 255 / 0.6);
+  background: linear-gradient(120deg, #ffd43b 0%, #ffad1f 48%, #ff7a1a 100%);
+  box-shadow: 0 12px 30px -12px rgb(255 122 26 / 0.85), inset 0 1px 0 rgb(255 255 255 / 0.55);
 }
 .btn-play::after {
   content: ""; position: absolute; inset: 0; transform: translateX(-120%) skewX(-20deg);
   background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.55), transparent);
   animation: play-sweep 3.6s ease-in-out infinite;
 }
-.btn-play:active { transform: translateY(3px); box-shadow: 0 1px 0 #c98a00, 0 8px 18px -8px rgb(255 196 50 / 0.75); }
 @keyframes play-sweep { 0%, 60% { transform: translateX(-120%) skewX(-20deg); } 85%, 100% { transform: translateX(220%) skewX(-20deg); } }
 
 /* Top 10: big outlined numbers beside the cards */
 .rank-num {
   font-family: var(--font-display);
+  font-weight: 700;
   line-height: 0.8;
-  color: #0c061f;
-  -webkit-text-stroke: 3px color-mix(in srgb, var(--acc, #ffd25a) 85%, white 15%);
+  color: #0b1120;
+  -webkit-text-stroke: 2.5px color-mix(in srgb, var(--acc, #ffd25a) 80%, white 20%);
   paint-order: stroke fill;
-  text-shadow: 0 0 22px color-mix(in srgb, var(--acc, #ffd25a) 45%, transparent);
+  text-shadow: 0 0 24px color-mix(in srgb, var(--acc, #ffd25a) 40%, transparent);
 }
 
-/* section titles: a neon tick under the heading */
-.row-title { position: relative; }
-.row-title::after {
-  content: ""; position: absolute; left: 0; bottom: -6px; width: 34px; height: 3px; border-radius: 3px;
-  background: linear-gradient(90deg, var(--tick, var(--color-sun)), transparent);
+/* the home hero (HeroSlider) */
+.hero-art { mask-image: linear-gradient(90deg, transparent 0%, black 45%); -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 45%); }
+@media (max-width: 767px) {
+  .hero-art { mask-image: linear-gradient(180deg, black 60%, transparent 100%); -webkit-mask-image: linear-gradient(180deg, black 60%, transparent 100%); }
 }
+.hero-title { font-family: var(--font-display); font-weight: 700; text-transform: uppercase; line-height: 0.92; letter-spacing: 0.005em; text-wrap: balance; }
+.hero-stripes { background: repeating-linear-gradient(115deg, rgb(255 255 255 / 0.045) 0 2px, transparent 2px 26px); }
+@keyframes hero-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.hero-in { animation: hero-in 0.5s ease-out both; }
+@keyframes hero-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* the categories' 3D art: a slow float and sway (CategoryTiles) */
+@keyframes cat-float { 0%, 100% { transform: translateY(0) rotate(-2.5deg); } 50% { transform: translateY(-7px) rotate(2.5deg); } }
+.cat3d { animation: cat-float 4.4s ease-in-out infinite; filter: drop-shadow(0 14px 16px rgb(0 0 0 / 0.45)); }
+
+/* the MOMOBLOBS wordmark (Logo): a little heavier than the font's boldest weight, with an outline in each word's colour */
+.app .logo-word { -webkit-text-stroke: 0.05em currentColor; paint-order: stroke fill; }
+.app .logo-word .logo-momo { -webkit-text-stroke-color: #ffa31f; }
+
+/* side panel items */
+.sb-item[aria-current="page"] { background: var(--panel-3, #222e46); color: #fff; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05); }
+.sb-item[aria-current="page"] .sb-ico { color: var(--y2, #ffc21a) !important; }
+.rail-game { transition: transform 0.18s ease, box-shadow 0.18s ease; }
+.rail-game:hover, .rail-game:focus-visible { transform: scale(1.06); box-shadow: 0 0 0 2px var(--y2, #ffc21a); outline: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  .btn-play::after, .live-dot, .gcard[data-pv-on] .gcard-bar { animation: none; }
+  .btn-play::after, .live-dot, .gcard[data-pv-on] .gcard-bar, .hero-in, .cat3d { animation: none; }
 }
+

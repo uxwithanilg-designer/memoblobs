@@ -47,6 +47,15 @@ export const ALL_PLAYABLE: GameCard[] = [...LIVE_GAMES].sort((a, b) => rank(a) -
 export const TOP_PICKS = ALL_PLAYABLE.slice(0, 12);
 export const NEW_GAMES: GameCard[] = newestFirst.map(toCard);
 export const GAMES_3D = ALL_PLAYABLE.filter(is3D);
+/**
+ * The home hero slider: a fixed set of 3D games the owner picked, in this order. A new game doesn't push into it (it
+ * shows in the New games row); change this list by hand to change the hero.
+ */
+export const HERO_SLUGS = [
+  "voxel-vanguard", "cube-clash", "wake-racers", "sky-roll", "highway-heat",
+  "blockstorm", "crumble-crew", "obby-bike-blaster", "nitro-rush",
+];
+export const HERO_GAMES: GameCard[] = HERO_SLUGS.map((s) => GAMES_3D.find((g) => g.slug === s)).filter((g): g is GameCard => !!g);
 /** a category's games: the latest release first (a new game is seen at once, not at the end of its row), then the usual order */
 export const newFirst = <T extends { isNew?: boolean }>(l: T[]) => [...l.filter((g) => g.isNew), ...l.filter((g) => !g.isNew)];
 export const inCategory = (c: Category) => newFirst(ALL_PLAYABLE.filter((g) => g.category === c));
