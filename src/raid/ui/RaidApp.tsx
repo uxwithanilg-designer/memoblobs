@@ -240,11 +240,11 @@ export default function RaidApp({ slug }: { slug: string; title: string }) {
               <p className="rd-tag">Shoot · Raid · Seal the rift</p>
             </div>
             <div className="flex w-full flex-col items-center gap-3">
-              <div className="rd-card rd-panel">
+              <div className="rd-raidcard rd-panel">
                 <div className="flex items-center justify-between gap-2">
                   <div className="min-w-0 flex-1">
                     <p className="text-xs font-extrabold tracking-[.16em] uppercase opacity-70">{plan.remix ? "Endless remix" : `World ${wi + 1} of ${WORLDS.length} · ${WORLDS[wi].name}`}</p>
-                    <p className="rd-px truncate text-2xl font-bold">{plan.title}</p>
+                    <p className="rd-px truncate text-xl font-bold sm:text-2xl">{plan.title}</p>
                     <p className="truncate text-sm font-bold opacity-90">{plan.target}</p>
                   </div>
                   <span className="rd-pill rd-panel shrink-0"><CoinIcon />{save.coins.toLocaleString()}</span>

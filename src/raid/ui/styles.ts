@@ -31,7 +31,7 @@ export const RAID_CSS = `
 .rd-home{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;
   padding:calc(var(--safe-top) + 4.4rem) calc(var(--safe-right) + 1rem) calc(var(--safe-bottom) + 1.2rem) calc(var(--safe-left) + 1rem);
   background:linear-gradient(180deg,rgba(6,8,22,.15) 0%,rgba(6,8,22,0) 30%,rgba(6,8,22,.62) 100%)}
-.rd-card{width:min(430px,100%);padding:14px}
+.rd-raidcard{width:min(430px,100%);padding:14px}
 .rd-bar{height:10px;border-radius:4px;background:rgba(255,255,255,.14);overflow:hidden;box-shadow:inset 0 2px 0 rgba(0,0,0,.25)}
 .rd-bar i{display:block;height:100%;border-radius:4px;background:repeating-linear-gradient(90deg,var(--acc) 0 8px,color-mix(in srgb,var(--acc) 75%,#fff) 8px 10px);box-shadow:0 0 12px var(--acc);transition:width .25s}
 /* HUD */
@@ -204,7 +204,7 @@ export const RAID_CSS = `
 @media (orientation:landscape) and (max-height:800px){
   .rd-home{padding-top:calc(var(--safe-top) + 3.6rem);padding-bottom:calc(var(--safe-bottom) + .8rem)}
   .rd-tag{display:none}
-  .rd-card{padding:10px 12px}
+  .rd-raidcard{padding:10px 12px}
   .rd-hero{width:74px;padding:6px 3px 5px}
   .rd-hero canvas{width:40px;height:50px}
 }
