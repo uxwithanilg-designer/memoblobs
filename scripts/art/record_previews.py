@@ -464,6 +464,68 @@ AUTO_JS = r"""(stage) => {
       } catch (e) {} }, 50);
       return 'act:trove';
     }
+    // Blockfire Raiders: a real fight on a bright Greenwood raid — Brick (the minigun raider, upgraded the way a player
+    // who's been at it a while has him) starts in an open yard in the first zone (the walk to it is skipped and the ruins
+    // there are cleared, so walls don't block the camera); when the waves climb out of the ground he locks on to the
+    // monster most in front, turns to it smoothly and mows it down, strafes, and lobs grenades and the frag volley into
+    // packs further off; perk cards are picked as they come
+    if (window.__raid) {
+      const CLIP_STAGE = 43;
+      const st = { loaded: false, introT: 0, side: 1, sideT: 0, nadeT: 3, yard: null, tgt: null };
+      // the recording hides the desktop key line under the slot bar
+      { const css = document.createElement('style'); css.textContent = '.rd-keys{display:none!important}'; document.head.appendChild(css); }
+      const yard = (g) => {
+        const Z = g.map.zones[0], V = g.map.vox, cx = Math.floor(Z.cx), cz = Math.floor(Z.cz);
+        const rx = Math.min(12, Math.floor((Z.x1 - Z.x0) / 2) - 2), rz = Math.min(12, Math.floor((Z.z1 - Z.z0) / 2) - 2);
+        const h = V.top(cx, cz);
+        for (let z = cz - rz; z <= cz + rz; z++) for (let x = cx - rx; x <= cx + rx; x++) {
+          if (V.get(x, 1, z) === 41) continue;
+          let keep = false; for (let y = h - 1; y < h + 14; y++) { const id = V.get(x, y, z); if (id >= 37) keep = true; }
+          if (keep) continue;
+          for (let y = h; y < V.Y; y++) V.set(x, y, z, 0);
+          for (let y = 1; y < h; y++) if (!V.get(x, y, z)) V.set(x, y, z, 3);
+          V.set(x, h - 1, z, (x * 7 + z * 3) % 11 === 0 ? 8 : 2);
+        }
+        return { x: cx + 0.5, z: cz + 0.5, y: h, r: Math.min(rx, rz) - 3 };
+      };
+      window.__autoT = setInterval(() => { try {
+        const g = window.__raid; if (!g) return;
+        if (!st.loaded) { if (g.mode === 'attract') return; st.loaded = true; if (g.stage !== CLIP_STAGE) { g.load(CLIP_STAGE, 'intro'); return; } }
+        if (g.mode === 'intro') { if ((st.introT += 0.05) > 1.2) g.skipIntro(); return; }
+        if (g.cards && g.cards.length) { g.pickCard(0); return; }
+        if (g.mode !== 'play') { g.setFire(false); g.setMove(0, 0); return; }
+        if (!Object.getOwnPropertyDescriptor(g, 'pointerLocked')) Object.defineProperty(g, 'pointerLocked', { get: () => true, configurable: true });
+        const p = g.p;
+        p.hp = p.maxHp; // a clip of a good run: the raider doesn't go down
+        if (g.grenades < 2) g.grenades = 3;
+        if (!st.yard) { g.setHero('brick'); g.setLevels({ hp: 10, dmg: 10, crit: 8, cd: 8, grenades: 5, magnet: 5 }); st.yard = yard(g); p.x = st.yard.x; p.z = st.yard.z - 2; p.y = st.yard.y + 0.01; p.vx = p.vy = p.vz = 0; g.camYaw = 0.25; g.camPitch = -0.08; return; }
+        const Y = st.yard, off = Math.hypot(p.x - Y.x, p.z - Y.z);
+        // one target at a time, the one most in front (a steady aim, not a camera whipping between monsters)
+        if (st.tgt && (!st.tgt.alive || Math.hypot(st.tgt.x - p.x, st.tgt.z - p.z) > 30)) st.tgt = null;
+        if (!st.tgt) { let bs = 1e9; for (const e of g.foes) { if (!e.alive || e.rise < 1) continue; const d = Math.hypot(e.x - p.x, e.z - p.z); if (d > 30) continue; const s = d + Math.abs(ang(Math.atan2(e.x - p.x, e.z - p.z) - g.camYaw)) * 9; if (s < bs) { bs = s; st.tgt = e; } } }
+        let near = 99; for (const e of g.foes) if (e.alive && e.rise >= 1) near = Math.min(near, Math.hypot(e.x - p.x, e.z - p.z));
+        const best = st.tgt, bd = best ? Math.hypot(best.x - p.x, best.z - p.z) : 99;
+        if (best) {
+          let yaw = g.camYaw, px = p.x, pz = p.z;
+          for (let i = 0; i < 3; i++) { px = p.x - Math.cos(yaw) * 0.85; pz = p.z + Math.sin(yaw) * 0.85; yaw = Math.atan2(best.x - px, best.z - pz); }
+          const pitch = Math.atan2(best.y + best.h * 0.55 - (p.y + 1.8), Math.hypot(best.x - px, best.z - pz));
+          const dy = ang(yaw - g.camYaw);
+          g.camYaw += Math.sign(dy) * Math.min(Math.abs(dy) * 0.2, 0.09); g.camPitch += (Math.max(-0.45, Math.min(0.25, pitch)) - g.camPitch) * 0.2;
+          g.setFire(Math.abs(ang(yaw - g.camYaw)) < 0.12);
+          if ((st.sideT -= 0.05) <= 0) { st.sideT = 1.4 + Math.random(); st.side = -st.side; }
+          // stay in the open yard (back toward its middle when drifting out); keep the pack at arm's length
+          if (off > 5) { const a = Math.atan2(Y.x - p.x, Y.z - p.z) - g.camYaw; g.setMove(Math.sin(a) * 0.7, Math.cos(a) * 0.7); }
+          else g.setMove(st.side * 0.3, 0);
+          // grenades and the ability into a pack well off (the blast and its crater away from the raider)
+          if ((st.nadeT -= 0.05) <= 0 && bd > 9 && bd < 16 && near > 7) { st.nadeT = 4 + Math.random() * 2; if (g.abilityCd <= 0) g.ability(); else g.throwGrenade(); }
+        } else {
+          // nothing up yet: look over the yard toward the zone's middle
+          g.camYaw += ang(Math.atan2(Y.x - p.x, Y.z - p.z) - g.camYaw) * 0.1; g.camPitch += (-0.08 - g.camPitch) * 0.1;
+          g.setFire(false); g.setMove(0, off > 3 ? 0.5 : 0);
+        }
+      } catch (e) {} }, 50);
+      return 'act:raid';
+    }
     // Chop Hop: open a stage, press start, and let the game's own planner flip the knife (it slices on the way, stays
     // clear of the spikes and goes for the big multiplier pads); clears and retries roll on to the next run
     if (window.__chop) {

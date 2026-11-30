@@ -62,6 +62,7 @@ const BeadApp = dynamic(() => import("@/bead/ui/BeadApp"), { ssr: false });
 const WiggleApp = dynamic(() => import("@/wiggle/ui/WiggleApp"), { ssr: false });
 const PedalApp = dynamic(() => import("@/pedal/ui/PedalApp"), { ssr: false });
 const TroveApp = dynamic(() => import("@/trove/ui/TroveApp"), { ssr: false });
+const RaidApp = dynamic(() => import("@/raid/ui/RaidApp"), { ssr: false });
 const SkyriftApp = dynamic(() => import("@/skyrift/ui/SkyriftApp"), { ssr: false });
 const FlutterApp = dynamic(() => import("@/flutter/ui/FlutterApp"), { ssr: false });
 const HarvestApp = dynamic(() => import("@/harvest/ui/HarvestApp"), { ssr: false });
@@ -122,6 +123,7 @@ const ENGINE_CODE: Record<string, () => Promise<unknown>> = {
   wiggle: () => import("@/wiggle/ui/WiggleApp"),
   pedal: () => import("@/pedal/ui/PedalApp"),
   trove: () => import("@/trove/ui/TroveApp"),
+  raid: () => import("@/raid/ui/RaidApp"),
   skyrift: () => import("@/skyrift/ui/SkyriftApp"),
   flutter: () => import("@/flutter/ui/FlutterApp"),
   harvest: () => import("@/harvest/ui/HarvestApp"),
@@ -212,6 +214,7 @@ export function GameView({ game: g, mode }: { game: Game; mode?: Difficulty }) {
     case "wiggle": return <WiggleApp slug={slug} title={g.title} />;
     case "pedal": return <PedalApp slug={slug} title={g.title} />;
     case "trove": return <TroveApp slug={slug} title={g.title} />;
+    case "raid": return <RaidApp slug={slug} title={g.title} />;
     case "skyrift": return <SkyriftApp slug={slug} title={g.title} />;
     case "flutter": return <FlutterApp slug={slug} title={g.title} />;
     case "harvest": return <HarvestApp slug={slug} title={g.title} />;

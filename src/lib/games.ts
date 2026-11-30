@@ -31,7 +31,7 @@ export interface Game {
   released?: string;
   /** "cover" = screenshot cover art, "character" = clay character on a colour card */
   art?: "cover" | "character";
-  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express";
+  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid";
   host?: string;
 }
 
@@ -2424,6 +2424,54 @@ export const GAMES: Game[] = [
     released: "2026-11-30",
     art: "cover",
     engine: "trove",
+  },
+  {
+    slug: "blockfire-raiders",
+    title: "Blockfire Raiders",
+    short: "A 3D pixel shooter: lead six raiders through walled monster zones, smash the nests and seal the rift — 1,200 big raids",
+    tagline: "Pick your raider, clear the zones, seal the rift.",
+    description:
+      "Blockfire Raiders is a free 3D pixel shooter you play in your browser. Monsters are pouring out of a rift, and every stage is a raid on a huge walled compound they've overrun: you fight your way from the camp to the rift zone by zone, and every zone is an arena sealed by an energy gate with a target of its own. Purge wave after wave, destroy the monster nests before they hatch more, defend the beacon while it charges, break captives out of their iron cages, hunt down the power cells hidden around the zone (some inside buildings — blast your way in), take on a giant champion and its escort, or hold the capture ring while the horde tries to push you out. The gate to the next zone opens only when the target is done, and between zones you pick one of three perk cards — hollow points, ricochet, vampire rounds, explosive or shock rounds, a second wind and more — that stack for the rest of the raid. The last zone is the rift itself: break the anchors holding it open while it spills monsters, or, on boss raids, beat the world's boss, and the rift seals. Choose from six raiders, each with a signature gun, an ability and a passive: Rook the rifleman (frag volley), Pip the scout with twin SMGs (blink dash), Brick the heavy with a minigun (shield dome), Nova the engineer with a plasma caster (sentry turret), Fang the hunter with a long rifle that pierces (exploding shots), and Blaze the pyro with a flamethrower (fire nova). Weapon crates hold power weapons — the Scattergun, the Boomtube rocket launcher, the Arc Gun and the Railgun — and every block can be shot apart, blasted and toppled. The monsters: ghouls, bonebow archers, slimes that split, leaping spiders, boomcaps that run at you and explode, hexers that hurl homing orbs and blink away, charging brutes, bats, wisps, boulder-throwing golems and armoured crabs. Raids are long — half an hour and more each, growing bigger and harder — and there are 1,200 of them across twenty worlds, from the Greenwood Outpost and the Scorched Dunes to Skull Harbor, Glacier Keep, the Magma Works, Nightfall Manor, the low-gravity Lunar Colony, the Neon District and the Shadow Throne, each with its own buildings, backdrop, weather, monsters, boss and music. Every raid opens with a cinematic fly-over, and when the rift seals the next raid starts by itself; after stage 1,200 the remixes never end. Your raid is saved on your device, so you come back to the zone you were in.",
+    status: "live",
+    category: "shoot",
+    ages: "",
+    accent: "#FF8A3D",
+    accent2: "#7CF5FF",
+    cover: "/games/blockfire-raiders/card.webp",
+    hero: "/games/blockfire-raiders/cover.webp",
+    character: "/games/blockfire-raiders/cover.webp",
+    shots: [],
+    modes: [
+      { id: "raids", label: "Raids", color: "#FF8A3D", desc: "1,200 raids across 20 worlds, then endless remixes", coins: 0 },
+    ],
+    howTo: [
+      { title: "Pick your raider", text: "Six raiders, each with a signature gun, an ability and a passive. Rook is ready at the start; the others join as you go, or unlock them early with coins." },
+      { title: "Clear the zone's target", text: "Every zone is a walled arena with a target: purge the waves, destroy the nests, defend the beacon, free the captives, find the power cells, beat the champion or hold the ring. Then its gate opens." },
+      { title: "Build your raid", text: "After each zone pick one of three perk cards — they stack for the whole raid. Grab power weapons from weapon crates, throw grenades and use your ability on its cooldown." },
+      { title: "Seal the rift", text: "The last zone holds the rift: break its anchors (or beat the world's boss on boss raids) and it seals. The next raid starts by itself." },
+    ],
+    controls: [
+      { keys: "Left thumb / WASD", action: "Move (Shift to sprint)" },
+      { keys: "Right thumb / mouse", action: "Aim (click to lock the mouse)" },
+      { keys: "FIRE / left click", action: "Fire (on phones it also fires by itself on target)" },
+      { keys: "ABILITY / E", action: "Use your raider's ability" },
+      { keys: "NADE / G or right click", action: "Throw a grenade" },
+      { keys: "SWAP / Q, 1, 2", action: "Switch to the power weapon and back" },
+      { keys: "RELOAD / R", action: "Reload" },
+      { keys: "JUMP / Space", action: "Jump" },
+    ],
+    faq: [
+      { q: "Is Blockfire Raiders free?", a: "Yes. Blockfire Raiders is free to play in your browser with no sign-up and nothing to download." },
+      { q: "How do I finish a stage?", a: "Clear every zone's target in turn — each zone's energy gate opens when its target is done — and then seal the rift in the last zone by breaking its anchors, or by beating the world's boss on boss raids." },
+      { q: "How long is a raid?", a: "Each raid is big: half an hour and more at the start, growing past an hour later on, with more zones, tougher monsters, longer holds and more nests and captives. Your raid is saved, so you can stop and come back to the same zone." },
+      { q: "Which raider is best?", a: "Each plays differently: Rook is steady at any range, Pip is fast with twin SMGs, Brick soaks up damage with a minigun and a shield dome, Nova lets a sentry turret help out, Fang picks off champions with a piercing long rifle, and Blaze burns down crowds with a flamethrower." },
+      { q: "How many stages are there?", a: "1,200 raids across twenty worlds, and after that the remix stages never end — each mixes two worlds with twists like night raids, fog, swarms and champions in the waves." },
+      { q: "Does it work on phones?", a: "Yes. Blockfire Raiders is made for touch screens first — a thumb stick to move, drag to aim, auto-fire on target, and big FIRE, JUMP, NADE and ability buttons — and plays with keyboard and mouse on computers." },
+    ],
+    skills: ["Aim", "Reflexes", "Strategy", "Teamwork"],
+    released: "2026-12-01",
+    art: "cover",
+    engine: "raid",
   },
   {
     slug: "skyrift-gems",
