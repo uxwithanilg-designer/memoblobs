@@ -143,7 +143,7 @@ export function GameStage({ game: g }: { game: GameCard }) {
             allow="fullscreen; autoplay; gamepad; screen-wake-lock"
             allowFullScreen
             onLoad={() => frame.current?.contentWindow?.focus()}
-            className="absolute inset-0 h-full w-full border-0 bg-[#2a2030]"
+            className="absolute inset-0 h-full w-full border-0 bg-[#070b16]"
           />
         ) : (
           <button onClick={() => start()} className="group absolute inset-0 block w-full cursor-pointer text-left" aria-label={`Play ${g.title}`}>

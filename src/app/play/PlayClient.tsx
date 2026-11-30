@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { GamePlayer } from "@/components/player/GamePlayer";
 import { GameView } from "@/components/player/GameView";
+import { LoadingSplash } from "@/components/player/LoadingSplash";
 import { SLUG_ALIASES, type PlayerGame } from "@/lib/game-index";
 import { loadGame } from "@/lib/catalog-data";
 import type { Difficulty } from "@/lib/store";
@@ -58,7 +59,7 @@ export function PlayClient() {
     return () => clearTimeout(t);
   }, [live, g, slug, embed]);
 
-  if (alias || !current) return <div className="fixed inset-0 bg-[#0e1526]" />;
+  if (alias || !current) return <LoadingSplash />;
   if (current.failed) {
     return (
       <div className="fixed inset-0 grid place-items-center bg-[#0e1526] p-6 text-center">

@@ -10,7 +10,7 @@ import { ArrowLeft, CircleHelp, Expand, House, Pause, Play, Settings as Cog, Shr
 import { PlayerContext, type MenuAction, type PlayerApi } from "@/components/player/PlayerContext";
 import { SettingsForm } from "@/components/settings/SettingsForm";
 import { CoinPill } from "@/components/brand/CoinPill";
-import { Logo } from "@/components/brand/Logo";
+import { LoadingSplash } from "@/components/player/LoadingSplash";
 import { useHydrated, useSettings } from "@/lib/store";
 import { audio } from "@/lib/audio";
 import { installFrameCap, setLiteUi } from "@/lib/perf";
@@ -335,18 +335,8 @@ export function GamePlayer({ game, children, embedded = false, onExit }: { game:
         {/* loading splash */}
         <AnimatePresence>
           {loading && (
-            <motion.div exit={{ opacity: 0, scale: 1.04 }} transition={{ duration: 0.45 }} className="absolute inset-0 z-40 grid place-items-center bg-[#0e1526]" style={{ background: "radial-gradient(70% 60% at 50% 35%, rgb(124 58 237 / 0.28), transparent 70%), #0e1526" }}>
-              <div className="sunburst absolute inset-0 animate-[spin-slow_60s_linear_infinite] opacity-40" style={{ transformOrigin: "50% 50%", scale: 2 }} />
-              <div className="relative flex w-[min(86vw,420px)] flex-col items-center text-center">
-                <Logo size={64} href={null} />
-                <Image src="/brand/momo-wave.webp" alt="" width={260} height={193} priority className={`mt-6 animate-[bob_1.2s_ease-in-out_infinite] drop-shadow-2xl ${embedded ? "w-28" : "w-40"}`} />
-                <p className="mt-6 font-display text-2xl">{game.title}</p>
-                <div className="mt-4 h-3 w-full overflow-hidden rounded-full bg-white/10 ring-1 ring-white/15">
-                  <motion.div className="shine h-full rounded-full bg-gradient-to-r from-[#ff7a1a] to-[#ffd43b]" animate={{ width: `${Math.max(6, loading.p * 100)}%` }} transition={{ type: "spring", stiffness: 120, damping: 20 }} />
-                </div>
-                <p className="mt-3 h-5 text-sm font-semibold text-muted">{loading.label}</p>
-                <p className="mt-6 min-h-12 text-sm text-faint">{TIPS[tip]}</p>
-              </div>
+            <motion.div exit={{ opacity: 0, scale: 1.06 }} transition={{ duration: 0.5, ease: [0.4, 0, 0.2, 1] }} className="absolute inset-0 z-40">
+              <LoadingSplash className="absolute inset-0" p={loading.p} label={loading.label} title={game.title} tip={TIPS[tip]} />
             </motion.div>
           )}
         </AnimatePresence>
