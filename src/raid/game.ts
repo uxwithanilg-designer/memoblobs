@@ -415,7 +415,7 @@ export class Game {
     this.zoneStarted = false; this.zoneDone = false;
     // where you start: camp, or the gate of the zone you were in
     const p = this.p;
-    if (this.zone === 0) { const sp = this.map.spawn; Object.assign(p, { x: sp.x, y: sp.y + 0.01, z: sp.z }); this.camYaw = 0; }
+    if (this.zone === 0) { const sp = this.map.spawn, E0 = this.map.zones[0].entry; Object.assign(p, { x: sp.x, y: sp.y + 0.01, z: sp.z }); this.camYaw = Math.atan2(E0.x - sp.x, E0.z - sp.z); }
     else { const E = this.map.zones[this.zone].entry; Object.assign(p, { x: E.x, y: this.map.vox.top(Math.floor(E.x), Math.floor(E.z)) + 0.01, z: E.z }); this.camYaw = Math.atan2(this.map.zones[this.zone].cx - E.x, this.map.zones[this.zone].cz - E.z); }
     Object.assign(p, { vx: 0, vy: 0, vz: 0, hp: this.stats.hp, maxHp: this.stats.hp, inv: 0, dead: false, yaw: 0, stepY: 0, throwT: 0, shield: 0, dash: 0 });
     this.camPitch = -0.12;
