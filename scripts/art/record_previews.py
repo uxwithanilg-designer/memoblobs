@@ -5,31 +5,35 @@ Game cards play this clip when you hover them on a computer, or when a phone sto
 player in Chrome (Playwright with the installed Chrome: nothing to download), presses the start button, skips
 tutorial cards and plays for half a minute or more in the way that kind of game is played (racing: gas and steering;
 runners: dodge and jump; shooters: move and fire; boards: taps), pressing "Try again" / "Next" when a round ends.
-It records at 1280x720, notes every moment a dialog or card covers the game, and keeps the best-looking stretch of
-real play — after the intro, no dialogs, the most colour, detail and movement — as a 640x360 silent H.264 MP4
-(every browser and Android/iOS app plays it).
+The page is 1280x720; its own frames are captured (the CDP screencast, 960x540, on a thread of its own with each
+frame's real time, so motion stays smooth — Playwright's built-in recorder drops about half the frames of a moving 3D
+game). It notes every moment a dialog, a card or a miss ("Oops", "Crash", "Too much lost"...) covers the game, and
+keeps the best-looking stretch of real play — after the intro, none of those, the most colour, detail and movement — as
+a 640x360 silent H.264 MP4 at the game's own frame rate (every browser and Android/iOS app plays it).
 
     python scripts/art/record_previews.py                 # every live game that has no preview.mp4 yet
     python scripts/art/record_previews.py cube-clash ...  # just these games (made again even if they exist)
     python scripts/art/record_previews.py --all           # every live game, again
     --sheets <dir>   also write a contact sheet per clip there, to look over
-    --keep <dir>     keep each raw recording there as <slug>.webm
-    python scripts/art/record_previews.py --cut <dir>/<slug>.webm <seconds> <slug>
+    --keep <dir>     keep each raw recording there as <slug>.mp4
+    python scripts/art/record_previews.py --cut <dir>/<slug>.mp4 <seconds> <slug>
                      make the clip again from a kept recording, starting at a moment you pick (when the chosen stretch
                      still shows a miss or a card: some games end a round every few seconds)
 
 Needs: pip install playwright imageio-ffmpeg numpy; Chrome installed. Look at every clip before committing it; commit
 the good ones (they go to R2 on push). Google Analytics requests are blocked, so recording doesn't count as plays.
 """
-import json, os, random, shutil, subprocess, sys, tempfile, time
+import asyncio, base64, json, os, random, re, shutil, socket, subprocess, sys, tempfile, threading, time
 import numpy as np
 import imageio_ffmpeg
+from playwright.async_api import async_playwright
 from playwright.sync_api import sync_playwright
 
 BASE = os.environ.get("PREVIEW_BASE", "https://momoblobs.com")
 ROOT = os.path.join(os.path.dirname(__file__), "..", "..")
 FF = imageio_ffmpeg.get_ffmpeg_exe()
-W, H = 1280, 720          # recording size
+W, H = 1280, 720          # page size
+CAP_W, CAP_H = 960, 540   # captured frame size
 OUT_W, OUT_H = 640, 360   # clip size
 CLIP_S = 5.0              # clip length
 ACTION = ("racing", "side", "runner", "adventure", "shoot", "platform", "bike")  # games that keep moving on their own
@@ -38,11 +42,12 @@ INTRO_S = {"action": 7.0, "board": 5.0}                  # after the start press
 # how a game is played when its category doesn't say it well enough
 STYLE = {"peak-rover": "side", "tumble-truck": "side", "rumble-rally": "side", "bead-rush": "runner",
          "puddo-clayland": "platform", "obby-bike-blaster": "bike"}
+RACERS = {"nitro-rush", "drift-kings", "moto-rush", "highway-heat"}  # the racing engine: its AI drives (dev)
 STAGE = 24                                               # hook-driven games jump to this stage: a bigger, richer board
 
 START = (r"^\W*(play now|play|start(?: [a-z']+){0,2}|deploy squad|deploy|quick race|race|run|let'?s go|let'?s play|"
          r"go|drive|ride|fly|climb|jump in|begin|tap to play|new game|continue)\W*$")
-SKIP = r"^\W*(skip|skip intro|skip story|got it|let'?s [a-z]+!?|ok(ay)?|close|start playing|play|tap to continue)\W*$"
+SKIP = r"^\W*(skip|skip intro|skip story|got it(\W+play)?|let'?s [a-z]+!?|ok(ay)?|close|start playing|play|tap to continue)\W*$"
 # after a round: carry on playing
 AGAIN = r"^\W*(try again|retry|(play|climb|ride|race|drive|run|go) again|restart|revive.*|keep going|next|next level|next stage|next round|continue|resume|go on|(level|stage) \d+( in \d+)?)\W*$"
 HIDE_SHELL = """
@@ -53,6 +58,7 @@ nextjs-portal, [data-nextjs-toast] { display: none !important; }
 WATCH = r"""
 (() => {
   window.__ovl = [];
+  const miss = /^\W*(oops|whoops|ouch|crash(ed)?|wrecked|busted|too much lost|lost one|out of lives|game over|you lost|missed|wrong|time.s up|failed|knocked out)\b/i;
   const re = /^\W*(try again|retry|revive|next|next level|next stage|continue|resume|play again|restart|got it|ok|okay|skip|let'?s [a-z]+!?|claim|collect|close|home|no thanks|keep going|menu|settings|exit|quit|stage \d+.*|level \d+.*|play|play now|start|start the heist|deploy squad|run!?|race!?|quick race|career)\W*$/i;
   // something other than the game picture in the middle of a canvas game: loading screen, tip card, stage card, menu
   // (panels that let clicks through count too, so this looks at boxes, not at what a click would hit)
@@ -89,6 +95,14 @@ WATCH = r"""
       if (re.test(t)) return true;
     }
     for (const d of document.querySelectorAll('[role=dialog],[aria-modal=true]')) if (d.getBoundingClientRect().width > 120) return true;
+    // a miss shown in big letters: "Oops", "Crash!", "Too much lost", "Ouch", "Whoops", "Out of lives"...
+    for (const el of document.querySelectorAll('div,span,p,h1,h2,h3,strong,b')) {
+      if (el.children.length > 2) continue;
+      const t = (el.textContent || '').trim();
+      if (t.length > 40 || !miss.test(t)) continue;
+      const r = el.getBoundingClientRect(), st = getComputedStyle(el);
+      if (r.width > 0 && r.height > 0 && st.visibility !== 'hidden' && +st.opacity > 0.3 && parseFloat(st.fontSize) >= 18) return true;
+    }
     return middle();
   };
   setInterval(() => { try { window.__ovl.push([Date.now(), covered() ? 1 : 0]); } catch (e) {} }, 400);
@@ -183,8 +197,150 @@ AUTO_JS = r"""(stage) => {
     on(); window.__autoT = setInterval(() => { try { on(); } catch (e) {} }, 500);
     return 'vine-bot';
   }
+  // action games keep their game object on window: a bot plays them for real (aim at the nearest enemy, turn to it,
+  // fire when lined up, close in and strafe; a rider that follows the track and jumps the gaps), so the clip shows action
+  const ACT = (() => {
+    const ang = (a) => Math.atan2(Math.sin(a), Math.cos(a));
+    const shooter = (name, A) => {
+      let tgt = null, pickT = 0, t = 0, jumpT = 2, wander = 1;
+      window.__autoT = setInterval(() => { try {
+        const g = A.game(); if (!g) return;
+        t += 0.05;
+        if (!A.playing(g)) { A.fire(g, false); A.move(g, 0, 0); return; }
+        if (A.setup) A.setup(g);
+        const me = A.me(g);
+        if (me.maxHp) me.hp = me.maxHp; // a clip of a good run: the hero doesn't go down
+        if (!tgt || !A.alive(tgt) || (pickT -= 0.05) <= 0) {
+          let best = null, bd = 45;
+          for (const e of A.targets(g)) { if (!A.alive(e)) continue; const d = Math.hypot(e.x - me.x, e.z - me.z); if (d < bd) { bd = d; best = e; } }
+          tgt = best; pickT = 1.5;
+        }
+        let fwd = 0, side = Math.sin(t * 0.8) * 0.55, fire = false;
+        if (tgt) {
+          const dx = tgt.x - me.x, dz = tgt.z - me.z, d = Math.hypot(dx, dz);
+          const dy = ang(Math.atan2(dx, dz) - g.camYaw);
+          g.camYaw += dy * 0.22;
+          const pitch = Math.atan2(tgt.y + (A.th ?? 0.8) - (me.y + (A.eye ?? 1.2)), Math.max(1, d));
+          g.camPitch += (Math.max(-0.7, Math.min(0.6, pitch)) - g.camPitch) * 0.25;
+          fire = Math.abs(dy) < 0.3 && d < 32;
+          fwd = d > 11 ? 0.8 : d < 5 ? -0.5 : 0.2;
+        } else {
+          // nothing in sight: walk on, look around and shoot what's ahead now and then (blocks crumble)
+          g.camYaw += 0.012 * wander; if (Math.random() < 0.004) wander = -wander;
+          g.camPitch += (-0.12 - g.camPitch) * 0.1;
+          fwd = 0.75; fire = (t % 3) < 0.9;
+        }
+        if (A.safe && !A.safe(g, me, fwd, side)) { fwd = Math.min(fwd, 0); side = 0; g.camYaw += 0.06; }
+        A.move(g, side, fwd); A.fire(g, fire);
+        if ((jumpT -= 0.05) <= 0) { jumpT = 2.5 + Math.random() * 2; if (A.jump) A.jump(g); }
+      } catch (e) {} }, 50);
+      return 'act:' + name;
+    };
+    if (window.__blockstorm) return shooter('blockstorm', {
+      game: () => window.__blockstorm, playing: (g) => g.mode === 'play', me: (g) => g.p, targets: (g) => g.enemies, alive: (e) => e.alive,
+      fire: (g, on) => g.setFire(on), move: (g, x, y) => g.setMove(x, y), jump: (g) => { g.wantJump = true; }, th: 0.7, eye: 1.0,
+    });
+    if (window.__cubeclash) return shooter('cubeclash', {
+      game: () => window.__cubeclash, playing: (g) => g.phase === 'play', me: (g) => g.p,
+      targets: (g) => [...g.rivals.filter((r) => r.team !== 0 && !r.out), ...g.mobs], alive: (e) => e.alive,
+      fire: (g, on) => g.setFire(on), move: (g, x, y) => g.setMove(x, y),
+      jump: (g) => { g.setJump(true); setTimeout(() => { try { g.setJump(false); } catch (e) {} }, 120); },
+      // never step toward the void: ground must be there, at about this height
+      safe: (g, me, fwd, side) => {
+        if (!fwd && !side) return true;
+        const y = g.camYaw, ax = me.x + (Math.sin(y) * fwd - Math.cos(y) * side) * 1.8, az = me.z + (Math.cos(y) * fwd + Math.sin(y) * side) * 1.8;
+        const top = g.map.vox.top(ax, az);
+        return top > 0 && top >= me.y - 2.5;
+      },
+    });
+    // Crumble Crew: the heist itself — walk at the loot with the mallet swinging, smashing through the walls on the way;
+    // a robot that comes close gets the mallet too
+    if (window.__crumble) {
+      let lx = 0, lz = 0, stuck = 0, side = 1, goal = 0;
+      window.__autoT = setInterval(() => { try {
+        const g = window.__crumble;
+        if (!g || g.mode !== 'play') { if (g) { g.setUse(false); g.setMove(0, 0); } return; }
+        if (g.tool !== 'hammer' && g.bar().includes('hammer')) g.setTool('hammer', true);
+        if (g.firstPerson) g.toggleView(); // see the crook swing
+        const me = g.player, L = g.layout;
+        me.hp = me.maxHp; // a clip of a good run: the crook doesn't go down
+        let tx, tz;
+        const bot = g.bots.find((b) => b.alive && !(b.spawnT > 0) && Math.hypot(b.x - me.x, b.z - me.z) < 4.5);
+        if (bot) { tx = bot.x; tz = bot.z; }
+        else {
+          const spots = [...(L.loot || []), ...(L.vaults || [])];
+          if (!spots.length) return;
+          let s = spots[goal % spots.length];
+          if (Math.hypot(s.x - me.x, s.z - me.z) < 1.6) { goal++; s = spots[goal % spots.length]; }
+          tx = s.x; tz = s.z;
+        }
+        g.camYaw += ang(Math.atan2(tx - me.x, tz - me.z) - g.camYaw) * 0.18;
+        g.camPitch += (-0.08 - g.camPitch) * 0.2;
+        const moved = Math.hypot(me.x - lx, me.z - lz); lx = me.x; lz = me.z;
+        stuck = moved < 0.02 ? stuck + 0.05 : 0;
+        if (stuck > 3) { stuck = 0; side = -side; }
+        g.setMove(stuck > 2 ? side * 0.8 : 0, 1);
+        g.setUse(true);
+      } catch (e) {} }, 50);
+      return 'act:crumble';
+    }
+    if (window.__obbybike) {
+      const out = { y: 0, p: null };
+      window.__autoT = setInterval(() => { try {
+        const g = window.__obbybike;
+        if (!g || g.mode !== 'play') { if (g) { g.setFire(false); g.setStick(0, 0); } return; }
+        const b = g.bike, cw = g.cw;
+        const has = (a, d) => { const yw = b.yaw + a; cw.ground(b.x + Math.sin(yw) * d, b.z + Math.cos(yw) * d, b.y + 1.6, out); return out.y > b.y - 3.5; };
+        // the heading with the most track ahead (near track counts double), a little bias to going straight
+        let best = 0, bestS = -1e9;
+        for (let a = -1.0; a <= 1.0001; a += 0.125) {
+          let sc = 0;
+          for (let d = 1.5; d <= 10.5; d += 1.5) if (has(a, d)) sc += d <= 4.5 ? 2 : 1;
+          sc -= Math.abs(a) * 1.2;
+          if (sc > bestS) { bestS = sc; best = a; }
+        }
+        g.setStick(Math.max(-1, Math.min(1, -best * 2.4)), 1);
+        // a gap right ahead with track after it: jump
+        if (b.onGround && !(has(best, 1.2) && has(best, 2.4)) && (has(best, 4) || has(best, 5.5) || has(best, 7))) g.jump();
+        g.setFire(true);
+      } catch (e) {} }, 40);
+      return 'act:obby';
+    }
+    return null;
+  })();
+  if (ACT) return ACT;
+  // Slurp Lab: its own solution, one more move each step (restart, then play the first k moves)
+  if (window.__slurpGame && typeof window.__slurpGame.playSolution === 'function') {
+    let k = 0, last = null;
+    window.__autoT = setInterval(() => { try {
+      const g = window.__slurpGame;
+      if (!g || g.done) return;
+      if (g.st !== last) { last = g.st; k = 0; }
+      if (k >= g.st.solution.length) return;
+      k++; g.restart(); g.playSolution(k);
+    } catch (e) {} }, 900);
+    return 'slurp-solution';
+  }
+  // racers (dev): the game's own AI drives the player's car, cleanly
+  if (window.__race && typeof window.__race.debugAutopilot === 'function') {
+    const on = () => { const r = window.__race; if (r && !r.__clipAuto) { r.debugAutopilot('pro', 'racer'); r.__clipAuto = true; } };
+    on(); window.__autoT = setInterval(() => { try { on(); } catch (e) {} }, 500);
+    return 'race-ai';
+  }
+  // Sky Roll (dev): the autopilot that rolls the title screen follows the clean line
+  if (window.__roll && window.__roll.sim) {
+    const on = () => { const r = window.__roll; if (r && r.sim && !r.sim.o.bot) r.sim.o.bot = true; };
+    on(); window.__autoT = setInterval(() => { try { on(); } catch (e) {} }, 300);
+    return 'roll-bot';
+  }
+  if (window.__kiko && 'autopilot' in window.__kiko) {
+    const on = () => { const k = window.__kiko; if (k && !k.autopilot) k.autopilot = true; };
+    on(); window.__autoT = setInterval(() => { try { on(); } catch (e) {} }, 400);
+    return 'kiko-bot';
+  }
   if (window.__escape && window.__escape.last) {
-    const on = () => { const s = window.__escape.last; if (s && s.sim && !s.sim.o.bot) s.sim.o.bot = true; };
+    // its bot replays a route timed from the room's start: switched on later, the room's clock starts again now
+    const on = () => { const s = window.__escape.last; if (s && s.sim && !s.sim.o.bot) { s.sim.o.bot = true; const st = s.sim.st[s.sim.cur]; if (st) st.t0 = s.sim.tick; } };
     on(); window.__autoT = setInterval(() => { try { on(); } catch (e) {} }, 300);
     return 'escape-bot';
   }
@@ -208,7 +364,7 @@ AUTO_JS = r"""(stage) => {
   else if (typeof h.start === 'function' && id !== 'tide') { try { h.start(({ vial: 12 })[id] || stage); } catch (e) {} }
   const busy = () => { try { return (h.busy && h.busy()) || (h.idle && !h.idle()); } catch (e) { return false; } };
   const q = [];
-  let left = null, gap = 650, last = 0;
+  let left = null, gap = 650, last = 0, busySince = 0;
   const openOf = () => {
     try {
       if (id === 'sudoku') return h.game().p.givens.filter((v) => v === 0).length;
@@ -221,12 +377,14 @@ AUTO_JS = r"""(stage) => {
   // a tip card or round-end card blocks moves: close it / carry on first
   const card = /^\W*(got it|ok|okay|let'?s go|let'?s play|continue|next|next stage|next level|play on|keep going|try again|retry|(level|stage) \d+( in \d+)?)\W*$/i;
   const cardButton = () => [...document.querySelectorAll('button')].find((b) => {
-    const r = b.getBoundingClientRect(); return r.width > 90 && r.height > 26 && card.test((b.innerText || '').trim().split('\n')[0]);
+    // (a card still sliding in has no size yet, so any shown button counts)
+    const st = getComputedStyle(b); return st.display !== 'none' && st.visibility !== 'hidden' && card.test((b.innerText || '').trim().split('\n')[0]);
   });
   const step = () => {
     h = window[name] || h; // a React game rebuilds its hook when its state changes: always use the newest
     const cb = cardButton(); if (cb) { cb.click(); return; }
-    if (busy()) return;
+    // busy: wait, but not forever (some boards keep the flag up in headless Chrome and take moves all the same)
+    if (busy()) { if (!busySince) busySince = Date.now(); if (Date.now() - busySince < 1500) return; } else busySince = 0;
     if (q.length) { q.shift()(); return; }
     let m;
     switch (id) {
@@ -314,6 +472,19 @@ AUTO_JS = r"""(stage) => {
       'blink-change': (g) => { if (g.phase !== 'find' || g.phaseT < 1) return; const df = g.diffs.find((d) => !d.found); if (!df) return; const o = g.objs.find((v) => v.id === df.obj); const c = o && g.cells[o.cell]; return c && (() => g.onDown(c.x, c.y)); },
       'shadow-match': (g) => { if (!g.P || g.phase !== 'pick') return; const c = g.cards.find((c) => c.url === g.P.url && c.state === 'idle' && c.pop >= 0.6); return c && (() => g.choose(c)); },
       'bolt-beeps': (g) => g.phase === 'input' && g.idx < g.want.length ? () => g.press(g.want[g.idx]) : null,
+      'pattern-parade': (g) => {
+        if (g.phase !== 'play') return;
+        const same = (x, y) => x.kind === y.kind && x.sh === y.sh && x.c === y.c && x.v === y.v;
+        const o = g.opts.find((o) => o.state === 'idle' && same(o.t, g.ans)); return o ? () => g.pick(o) : null;
+      },
+      'odd-blob-out': (g) => { if (g.phase !== 'play') return; const b = g.blobs.find((x) => x.odd); return b ? () => g.tap(b) : null; },
+      'spot-the-sneak': (g) => { if (g.found) return; const c = g.crowd.find((x) => x.sneak); return c ? () => g.onDown(c.x, c.y - c.s * 0.7) : null; },
+      'memory-bridge': (g) => { if (g.phase !== 'hop') return; const st = g.stones[g.order[g.idx]]; return st ? () => g.onDown(st.x, st.y) : null; },
+      'count-fast': (g) => {
+        if (g.phase !== 'answer') return;
+        if (g.keypad) { const d = g.keys.find((k) => k.label === String(g.n)), ok = g.keys.find((k) => k.label === '✓'); return d && ok ? () => { g.press(d); setTimeout(() => g.press(ok), 250); } : null; }
+        const k = g.keys.find((x) => x.v === g.n); return k ? () => g.press(k) : null;
+      },
       'grid-glow': (g) => { if (g.phase !== 'input') return; const i = g.inOrder ? g.targets[g.idx] : g.targets.find((i) => !g.found.has(i)); return i != null ? () => g.tap(i) : null; },
       'number-ninja': (g) => { if (g.phase !== 'play') return; const t = g.tiles.find((q) => !q.done && q.ord === g.idx); return t && (() => g.onDown(t.x, t.y)); },
       'who-said-it': (g) => g.phase === 'input' && g.idx < g.seq.length ? () => g.tap(g.seq[g.idx]) : null,
@@ -421,6 +592,81 @@ def play(page, seconds, category):
         page.keyboard.up("w")
 
 
+class Capture:
+    """The page's own frames (the CDP screencast), collected on a thread of its own with their real times, so the
+    player's waits and key presses never hold them up. stop() writes them as a video and returns its path and the time
+    (since the epoch) of its first frame."""
+
+    def __init__(self, port, url_part, folder):
+        self.port, self.url_part, self.folder = port, url_part, folder
+        self.times, self.stop_flag, self.ready, self.error = [], threading.Event(), threading.Event(), None
+        self.thread = threading.Thread(target=lambda: asyncio.run(self._run()), daemon=True)
+        self.thread.start()
+        if not self.ready.wait(90) or self.error:
+            raise RuntimeError(f"capture didn't start: {self.error}")
+
+    async def _run(self):
+        try:
+            async with async_playwright() as p:
+                b = await p.chromium.connect_over_cdp(f"http://127.0.0.1:{self.port}")
+                page = None
+                for _ in range(300):
+                    page = next((pg for c in b.contexts for pg in c.pages if self.url_part in pg.url), None)
+                    if page:
+                        break
+                    await asyncio.sleep(0.1)
+                cdp = await page.context.new_cdp_session(page)
+
+                async def on_frame(e):
+                    with open(os.path.join(self.folder, f"{len(self.times):06d}.jpg"), "wb") as f:
+                        f.write(base64.b64decode(e["data"]))
+                    self.times.append(e["metadata"]["timestamp"])
+                    try:
+                        await cdp.send("Page.screencastFrameAck", {"sessionId": e["sessionId"]})
+                    except Exception:
+                        pass
+                cdp.on("Page.screencastFrame", lambda e: asyncio.ensure_future(on_frame(e)))
+                await cdp.send("Page.startScreencast", {"format": "jpeg", "quality": 90, "maxWidth": CAP_W, "maxHeight": CAP_H, "everyNthFrame": 1})
+                self.ready.set()
+                while not self.stop_flag.is_set():
+                    await asyncio.sleep(0.05)
+                try:
+                    await cdp.send("Page.stopScreencast")
+                except Exception:
+                    pass
+                await asyncio.sleep(0.3)
+        except Exception as e:
+            self.error = e
+            self.ready.set()
+
+    def stop(self, dest):
+        end = time.time()
+        self.stop_flag.set()
+        self.thread.join(30)
+        n = len(self.times)
+        if n < 30:
+            raise RuntimeError(f"only {n} frames captured")
+        # each frame lasts until the next one came: a variable-rate video with the game's real timing
+        lst = os.path.join(self.folder, "frames.txt")
+        with open(lst, "w") as f:
+            for i in range(n):
+                dur = (self.times[i + 1] - self.times[i]) if i + 1 < n else max(1 / 30, end - self.times[i])
+                f.write(f"file '{i:06d}.jpg'\nduration {max(0.001, dur):.6f}\n")
+            f.write(f"file '{n - 1:06d}.jpg'\n")
+        subprocess.run([FF, "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-fps_mode", "vfr",
+                        "-vf", f"scale={CAP_W}:{CAP_H}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "15", "-pix_fmt", "yuv420p", dest], check=True)
+        shutil.rmtree(self.folder, ignore_errors=True)
+        return dest, self.times
+
+
+def free_port():
+    s = socket.socket()
+    s.bind(("127.0.0.1", 0))
+    port = s.getsockname()[1]
+    s.close()
+    return port
+
+
 def frames(video, fps=10):
     """the recording as small colour frames"""
     cmd = [FF, "-v", "error", "-i", video, "-vf", f"fps={fps},scale=160:90", "-pix_fmt", "rgb24", "-f", "rawvideo", "-"]
@@ -454,14 +700,27 @@ def best_window(video, skip_s, covered):
     return at / fps, best / win
 
 
+def frame_rate(video, start):
+    """the game's own frame rate in the clip's stretch of the recording: the clip keeps it (25 fps played as 30 would
+    repeat every sixth frame, a visible judder); faster pages are written at 30"""
+    out = subprocess.run([FF, "-v", "info", "-ss", f"{start:.2f}", "-t", str(CLIP_S), "-i", video, "-vf", "showinfo", "-f", "null", "-"],
+                         capture_output=True, text=True).stderr
+    pts = [float(x) for x in re.findall(r"pts_time:([0-9.]+)", out)]
+    if len(pts) < 10:
+        return 30
+    med = float(np.median(np.diff(pts)))
+    return 30 if med <= 0.036 else 25 if med <= 0.045 else max(15, round(1 / med))
+
+
 def encode(video, start, dest, zoom=1.0):
-    """the clip, 640x360; zoom > 1 crops into the middle (boards sit small in a wide frame)"""
+    """the clip, 640x360, at the game's own frame rate; zoom > 1 crops into the middle (boards sit small in a wide
+    frame)"""
     os.makedirs(os.path.dirname(dest), exist_ok=True)
     tmp = dest + ".tmp.mp4"
-    cw, ch = int(W / zoom) // 2 * 2, int(H / zoom) // 2 * 2
-    crop = f"crop={cw}:{ch}:{(W - cw) // 2}:{int((H - ch) * 0.55)}," if zoom > 1 else ""
+    cw, ch = int(CAP_W / zoom) // 2 * 2, int(CAP_H / zoom) // 2 * 2
+    crop = f"crop={cw}:{ch}:{(CAP_W - cw) // 2}:{int((CAP_H - ch) * 0.55)}," if zoom > 1 else ""
     cmd = [FF, "-v", "error", "-y", "-ss", f"{start:.2f}", "-i", video, "-t", str(CLIP_S), "-an",
-           "-vf", f"fps=30,{crop}scale={OUT_W}:{OUT_H}:flags=lanczos,format=yuv420p",
+           "-vf", f"fps={frame_rate(video, start)},{crop}scale={OUT_W}:{OUT_H}:flags=lanczos,format=yuv420p",
            "-c:v", "libx264", "-profile:v", "main", "-level", "3.1", "-preset", "slow", "-crf", "26",
            "-movflags", "+faststart", tmp]
     subprocess.run(cmd, check=True)
@@ -472,16 +731,16 @@ def sheet(clip, dest):
     subprocess.run([FF, "-v", "error", "-y", "-i", clip, "-vf", f"fps={5 / CLIP_S},scale=256:144,tile=5x1", "-frames:v", "1", dest], check=True)
 
 
-def record(browser, slug, category, workdir):
+def record(browser, port, slug, category, workdir):
     kind = "action" if category in ACTION else "board"
-    ctx = browser.new_context(viewport={"width": W, "height": H}, device_scale_factor=1,
-                              record_video_dir=workdir, record_video_size={"width": W, "height": H})
+    ctx = browser.new_context(viewport={"width": W, "height": H}, device_scale_factor=1)
     ctx.route("**/*", lambda r: r.abort() if any(h in r.request.url for h in ("googletagmanager", "google-analytics", "doubleclick")) else r.continue_())
     ctx.add_init_script(WATCH)
     page = ctx.new_page()
     t0 = time.time()
     page.goto(f"{BASE}/play?g={slug}", wait_until="domcontentloaded", timeout=240000)
     page.add_style_tag(content=HIDE_SHELL)
+    cap = Capture(port, f"play?g={slug}", tempfile.mkdtemp(prefix=f"cap-{slug}-", dir=workdir))
     started = None
     for _ in range(70):  # a dev server compiles a game on its first visit
         time.sleep(0.7)
@@ -504,8 +763,11 @@ def record(browser, slug, category, workdir):
         time.sleep(0.6)
     # the game's own hint / solver plays, from a later stage, when it has a test hook
     auto = None
-    try: auto = page.evaluate(AUTO_JS, STAGE)
-    except Exception: pass
+    for _ in range(12 if slug in RACERS else 4):  # some games set their hook a moment after the start (a race after it loads)
+        try: auto = page.evaluate(AUTO_JS, STAGE)
+        except Exception: pass
+        if auto: break
+        time.sleep(1.5)
     t_play = time.time() - t0
     if auto:
         started = f"{started} / auto:{auto}"
@@ -513,7 +775,7 @@ def record(browser, slug, category, workdir):
         for _ in range(3):  # a new stage can bring a tip card
             if not click_text(page, SKIP, prefer_big=False): break
             time.sleep(0.6)
-        end = time.time() + PLAY_S["board"]
+        end = time.time() + PLAY_S["action" if auto.startswith("act:") else "board"]
         while time.time() < end:
             time.sleep(0.8)
             if covered_now(page):
@@ -521,10 +783,18 @@ def record(browser, slug, category, workdir):
     else:
         play(page, PLAY_S[kind], category)
     ovl = page.evaluate("window.__ovl || []")
-    covered = [ms / 1000 - t0 for ms, on in ovl if on]
-    video = page.video.path()
+    video, times = cap.stop(os.path.join(workdir, f"{slug}.mp4"))
     ctx.close()
-    return video, max(t_start + INTRO_S[kind], t_play + 2.0 if auto else 0), started, covered, ("board" if auto else kind)
+    off = times[0] - t0  # the video starts at its first frame: times since the page opened, moved onto the video's clock
+    covered = [ms / 1000 - t0 - off for ms, on in ovl if on]
+    # a moment the page stalled (a frame came late while it was animating) would show as a jerk: kept out of the clip like
+    # a dialog. A page that only changes now and then (a puzzle board) sends no frames while it's still: not a stall.
+    gaps = np.diff(times)
+    for k, g in enumerate(gaps):
+        near = gaps[max(0, k - 12):k + 12]
+        if g > 0.12 and np.median(near) < 0.06:
+            covered.append(times[k] - times[0])
+    return video, max(0.0, max(t_start + INTRO_S[kind], t_play + 2.0 if auto else 0) - off), started, covered, ("board" if auto else kind)
 
 
 def main():
@@ -555,19 +825,21 @@ def main():
     print(f"recording {len(slugs)} games from {BASE}", flush=True)
     work = tempfile.mkdtemp(prefix="previews-")
     done = failed = 0
+    port = free_port()
     with sync_playwright() as p:
         browser = p.chromium.launch(channel="chrome", headless=True,
                                     args=["--mute-audio", "--autoplay-policy=no-user-gesture-required", "--ignore-gpu-blocklist",
-                                          "--enable-gpu-rasterization", "--use-angle=d3d11", "--enable-unsafe-swiftshader"])
+                                          "--enable-gpu-rasterization", "--use-angle=d3d11", "--enable-unsafe-swiftshader",
+                                          f"--remote-debugging-port={port}"])
         for slug in slugs:
             try:
                 cat = STYLE.get(slug, live.get(slug, ""))
-                video, skip_s, started, covered, kind = record(browser, slug, cat, work)
+                video, skip_s, started, covered, kind = record(browser, port, slug, cat, work)
                 at, q = best_window(video, skip_s, covered)
                 dest = os.path.join(ROOT, "public", "games", slug, "preview.mp4")
                 encode(video, at, dest)
                 if sheets: sheet(dest, os.path.join(sheets, f"{slug}.png"))
-                if keep: shutil.move(video, os.path.join(keep, f"{slug}.webm"))
+                if keep: shutil.move(video, os.path.join(keep, f"{slug}.mp4"))
                 else: os.remove(video)
                 done += 1
                 print(f"  {slug}: start '{started}', clip from {at:.1f}s, score {q:.2f}, {len(covered)} covered, {os.path.getsize(dest) // 1024} KB", flush=True)
