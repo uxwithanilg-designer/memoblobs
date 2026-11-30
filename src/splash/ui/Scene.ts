@@ -207,10 +207,14 @@ export class SplashScene {
   send(d: Dir) { if (this.fly) { if (this.queue.length < 1) this.queue.push(d); return; } this.hooks.move(d); }
 
   // ------------------------------------------------------------ loop
-  private kick = () => { if (!this.raf && !this.disposed && this.visible && !document.hidden) { this.last = performance.now(); this.raf = requestAnimationFrame(this.frame); } };
+  // one loop only: a kick from inside a frame (a callback, a sound, a new animation) asks for one more frame instead of
+  // starting a second loop
+  private inFrame = false; private again = false;
+  private kick = () => { if (this.inFrame) { this.again = true; return; } if (!this.raf && !this.disposed && this.visible && !document.hidden) { this.last = performance.now(); this.raf = requestAnimationFrame(this.frame); } };
   private frame = (now: number) => {
     this.raf = 0;
     if (this.disposed) return;
+    this.inFrame = true; this.again = false;
     const dt = Math.max(0, Math.min(0.05, (now - this.last) / 1000)); this.last = now;
     let moving = false;
     const f = this.fly;
@@ -258,7 +262,8 @@ export class SplashScene {
     if (this.parts.length) moving = true;
     if (this.shake > 0.01) { this.shake *= Math.pow(0.01, dt); this.root.position.set((Math.random() - 0.5) * this.shake, 0, (Math.random() - 0.5) * this.shake); moving = true; } else this.root.position.set(0, 0, 0);
     this.renderer.render(this.scene, this.camera);
-    if (moving) this.raf = requestAnimationFrame(this.frame);
+    this.inFrame = false;
+    if ((moving || this.again) && !this.raf) this.raf = requestAnimationFrame(this.frame);
     else if (this.mines.length) setTimeout(this.kick, 80);
   };
   dispose() {

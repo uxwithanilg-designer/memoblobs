@@ -214,10 +214,14 @@ export class WiggleScene {
   headScreen() { const s = this.segs[0]; if (!s) return null; const q = s.position.clone().project(this.camera); return { x: (q.x * 0.5 + 0.5) * this.w, y: (-q.y * 0.5 + 0.5) * this.h }; }
 
   // ------------------------------------------------------------ loop
-  private kick = () => { if (!this.raf && !this.disposed && this.visible && !document.hidden) { this.last = performance.now(); this.raf = requestAnimationFrame(this.frame); } };
+  // one loop only: a kick from inside a frame (a callback, a sound, a new animation) asks for one more frame instead of
+  // starting a second loop
+  private inFrame = false; private again = false;
+  private kick = () => { if (this.inFrame) { this.again = true; return; } if (!this.raf && !this.disposed && this.visible && !document.hidden) { this.last = performance.now(); this.raf = requestAnimationFrame(this.frame); } };
   private frame = (now: number) => {
     this.raf = 0;
     if (this.disposed) return;
+    this.inFrame = true; this.again = false;
     const dt = Math.max(0, Math.min(0.05, (now - this.last) / 1000)); this.last = now;
     // something moving draws every frame; when idle the portal and the breathing worm tick at ~20 fps
     const moving = !!this.anim || this.parts.length > 0 || !!this.winAt || this.dead || now < this.squashAt + 200;
@@ -257,7 +261,8 @@ export class WiggleScene {
     for (const p of this.parts) { p.v.y -= 9 * dt; p.m.position.addScaledVector(p.v, dt); p.life -= dt; p.m.scale.setScalar(Math.max(0.01, p.life * 1.4)); }
     { let k = 0; for (let i = 0; i < this.parts.length; i++) { const p = this.parts[i]; if (p.life > 0) this.parts[k++] = p; else this.root.remove(p.m); } this.parts.length = k; }
     this.renderer.render(this.scene, this.camera);
-    if (moving) this.raf = requestAnimationFrame(this.frame);
+    this.inFrame = false;
+    if ((moving || this.again) && !this.raf) this.raf = requestAnimationFrame(this.frame);
     else if (!this.idle) this.idle = window.setTimeout(() => { this.idle = 0; this.kick(); }, 50);
   };
   private idle = 0;

@@ -313,10 +313,14 @@ export class PlankScene {
   get liftedScrew() { return this.lifted; }
 
   // ------------------------------------------------------------ loop
-  private kick = () => { this.idle = 0; if (!this.raf && !this.disposed && this.visible && !document.hidden) { this.last = performance.now(); this.raf = requestAnimationFrame(this.frame); } };
+  // one loop only: a kick from inside a frame (a callback, a sound, a new animation) asks for one more frame instead of
+  // starting a second loop
+  private inFrame = false; private again = false;
+  private kick = () => { if (this.inFrame) { this.again = true; return; } this.idle = 0; if (!this.raf && !this.disposed && this.visible && !document.hidden) { this.last = performance.now(); this.raf = requestAnimationFrame(this.frame); } };
   private frame = (now: number) => {
     this.raf = 0;
     if (this.disposed) return;
+    this.inFrame = true; this.again = false;
     const dt = Math.max(0, Math.min(0.05, (now - this.last) / 1000)); this.last = now;
     let moving = false;
     // planks: damped pendulum toward the target angle, or falling
@@ -358,7 +362,8 @@ export class PlankScene {
     { let k = 0; for (let i = 0; i < this.parts.length; i++) { const p = this.parts[i]; if (p.life > 0) this.parts[k++] = p; else this.root.remove(p.m); } this.parts.length = k; }
     if (this.parts.length) moving = true;
     this.renderer.render(this.scene, this.camera);
-    if (moving) this.raf = requestAnimationFrame(this.frame);
+    this.inFrame = false;
+    if ((moving || this.again) && !this.raf) this.raf = requestAnimationFrame(this.frame);
   };
 
   dispose() {

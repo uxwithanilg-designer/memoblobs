@@ -286,10 +286,14 @@ export class FlutterScene {
   setData(stacks: Stack[]) { this.data = stacks.map((s) => s.slice()); }
 
   // ------------------------------------------------------------ loop
-  private kick = () => { if (!this.raf && !this.disposed && this.visible && !document.hidden) { this.last = performance.now(); this.raf = requestAnimationFrame(this.frame); } };
+  // one loop only: a kick from inside a frame (a callback, a sound, a new animation) asks for one more frame instead of
+  // starting a second loop
+  private inFrame = false; private again = false;
+  private kick = () => { if (this.inFrame) { this.again = true; return; } if (!this.raf && !this.disposed && this.visible && !document.hidden) { this.last = performance.now(); this.raf = requestAnimationFrame(this.frame); } };
   private frame = (now: number) => {
     this.raf = 0;
     if (this.disposed) return;
+    this.inFrame = true; this.again = false;
     const dt = Math.max(0, Math.min(0.05, (now - this.last) / 1000)); this.last = now;
     let moving = this.hops.length > 0 || this.flies.length > 0 || this.falls.length > 0;
     for (let k = this.hops.length - 1; k >= 0; k--) {
@@ -331,7 +335,8 @@ export class FlutterScene {
     for (let k = 0; k < this.leaves.length; k++) this.leaves[k].rotation.x = Math.sin(now / 700 + k) * 0.3;
     if (this.hint >= 0) { const u = (now - this.hintAt) / 2500; if (u > 1) this.hint = -1; else { const col = this.stacks[this.hint]; const top = col[col.length - 1]; if (top) top.position.y += Math.abs(Math.sin(now / 150)) * 0.15; moving = true; } }
     this.renderer.render(this.scene, this.camera);
-    if (moving) this.raf = requestAnimationFrame(this.frame);
+    this.inFrame = false;
+    if ((moving || this.again) && !this.raf) this.raf = requestAnimationFrame(this.frame);
     else if (!this.idle) this.idle = window.setTimeout(() => { this.idle = 0; this.kick(); }, 90);
   };
 

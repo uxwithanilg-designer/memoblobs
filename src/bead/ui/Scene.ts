@@ -248,10 +248,14 @@ export class BeadScene {
   }
 
   // ------------------------------------------------------------ loop
-  private kick = () => { if (!this.raf && !this.disposed && this.visible && !document.hidden) { this.last = performance.now(); this.raf = requestAnimationFrame(this.frame); } };
+  // one loop only: a kick from inside a frame (a callback, a sound, a new animation) asks for one more frame instead of
+  // starting a second loop
+  private inFrame = false; private again = false;
+  private kick = () => { if (this.inFrame) { this.again = true; return; } if (!this.raf && !this.disposed && this.visible && !document.hidden) { this.last = performance.now(); this.raf = requestAnimationFrame(this.frame); } };
   private frame = (now: number) => {
     this.raf = 0;
     if (this.disposed) return;
+    this.inFrame = true; this.again = false;
     const dt = Math.max(0, Math.min(0.04, (now - this.last) / 1000)); this.last = now;
     const t = this.track, r = this.run;
     let moving = this.parts.length > 0 || this.squash.size > 0 || this.shake > 0.01;
@@ -281,7 +285,8 @@ export class BeadScene {
     // the head bobs a little while running
     if (r && r.state === "run" && this.started) this.head.position.y = HEAD_R + Math.abs(Math.sin(now / 90)) * 0.05;
     this.renderer.render(this.scene, this.camera);
-    if (moving) this.raf = requestAnimationFrame(this.frame);
+    this.inFrame = false;
+    if ((moving || this.again) && !this.raf) this.raf = requestAnimationFrame(this.frame);
   };
   private onEvent(e: RunEvent, r: Run) {
     const t = this.track!;
