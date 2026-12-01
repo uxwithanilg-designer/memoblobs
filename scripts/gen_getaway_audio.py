@@ -452,6 +452,54 @@ S["insects"] = filt(noise(d), "bp", (5000, 9000)) * (0.5 + 0.5 * np.sin(2 * np.p
 d = 2.0; t = tt(d)
 S["hum"] = (np.sin(2 * np.pi * 110 * t) * 0.3 + np.sin(2 * np.pi * 220 * t) * 0.15 + np.sin(2 * np.pi * 330 * t) * 0.08) * np.sin(np.pi * t / d) * (0.8 + 0.2 * np.sin(2 * np.pi * 3 * t))
 
+
+# ---------------------------------------------------------------- the Armory and the power weapons (added later: kept
+# after everything else so the sounds above come out the same)
+y = blank(0.75); place(y, crunch(0.14, 250, 8000, 0.04, 1.0, 8), 0); place(y, thud(140, 38, 0.24), 0, 1.0)
+for at, f in ((0.36, 1100), (0.48, 1700)): place(y, filt(noise(0.03), "bp", (f * 0.6, f * 2)) * env(0.03, 0.001, 0.01), at, 0.5); place(y, thud(f * 0.3, f * 0.2, 0.03), at, 0.25)
+S["scatter"] = verb(y, 0.6, 0.22)
+y = blank(0.9); place(y, crunch(0.13, 350, 10000, 0.035, 1.0, 4), 0); place(y, thud(150, 34, 0.34), 0, 1.1); place(y, zap(2600, 500, 0.08), 0, 0.2)
+S["cannon"] = verb(y, 0.8, 0.28)
+y = blank(0.22); place(y, crunch(0.07, 800, 10500, 0.018, 1.0), 0); place(y, thud(260, 90, 0.07), 0, 0.7); place(y, zap(2600, 900, 0.04), 0, 0.18)
+S["carbine"] = verb(y, 0.3, 0.12)
+y = blank(0.4); place(y, crunch(0.1, 280, 8000, 0.03, 1.0, 5), 0); place(y, thud(130, 45, 0.15), 0, 1.0)
+S["autoshot"] = verb(y, 0.45, 0.18)
+d = 0.3; t = tt(d)
+y = filt(sweep(1900, 260, d, "square"), "lp", 4200) * env(d, 0.001, 0.08) * 0.45
+place(y, sweep(950, 180, 0.2) * env(0.2, 0.001, 0.07) * 0.5, 0); place(y, filt(noise(0.05), "bp", (1500, 7000)) * env(0.05, 0.001, 0.015) * 0.4, 0)
+S["repeater"] = verb(y, 0.35, 0.18)
+y = blank(1.0); place(y, filt(sweep(2600, 700, 0.35, "saw"), "lp", 7000) * env(0.35, 0.002, 0.12) * 0.35, 0); place(y, bell(1800, 0.5, 1.4) * 0.3, 0)
+place(y, crunch(0.08, 2500, 12000, 0.02, 0.7), 0); place(y, thud(180, 50, 0.25), 0, 0.7)
+S["lance"] = verb(y, 0.8, 0.3)
+y = blank(0.1); place(y, crunch(0.045, 380, 6200, 0.012, 1.0), 0); place(y, thud(150, 58, 0.06), 0, 0.9)
+S["rotary"] = y
+d = 0.32; t = tt(d)
+y = filt(noise(d), "bp", (180, 2600)) * np.sin(np.pi * t / d) * (0.7 + 0.3 * np.sin(2 * np.pi * 23 * t)) * 0.8
+place(y, filt(noise(d), "lp", 260) * np.sin(np.pi * t / d) * 0.6, 0)
+S["inferno"] = y
+y = blank(1.2); place(y, crunch(0.16, 1000, 12000, 0.04, 1.0, 10), 0); place(y, thud(100, 30, 0.4), 0, 1.0); place(y, zap(6200, 700, 0.22, "saw", 9000) * 0.45, 0)
+for i in range(8): place(y, filt(noise(0.012), "bp", (2000, 9000)) * env(0.012, 0.0005, 0.004) * 0.5, 0.05 + RNG.random() * 0.4)
+S["thunder"] = verb(y, 1.0, 0.3)
+y = blank(0.1); place(y, sweep(2300, 850, 0.07) * env(0.07, 0.001, 0.03) * 0.6, 0); place(y, filt(sweep(4600, 1700, 0.05, "square"), "lp", 7000) * env(0.05, 0.001, 0.02) * 0.15, 0)
+S["laser"] = y
+y = blank(1.1); place(y, thud(120, 55, 0.3), 0, 1.2); place(y, filt(noise(0.12), "lp", 700) * env(0.12, 0.002, 0.05), 0, 0.9)
+place(y, sweep(1900, 1300, 0.45) * adsr(0.45, 0.08, 0.2, 0.6, 0.1) * 0.12, 0.25)
+S["mortar"] = verb(y, 0.8, 0.28)
+y = blank(0.08); place(y, crunch(0.035, 650, 8000, 0.01, 1.0), 0); place(y, thud(210, 90, 0.04), 0, 0.8)
+S["gatling"] = y
+d = 2.2; t = tt(d)
+y = filt(noise(d), "bp", (90, 2200)) * np.minimum(1, t / 0.05) * np.exp(-t / 0.7) * 1.1
+place(y, thud(60, 18, 1.0), 0, 1.5); place(y, filt(sweep(180, 900, 0.9, "saw"), "lp", 1800) * env(0.9, 0.05, 0.4) * 0.2, 0.05)
+place(y, crunch(0.3, 200, 6000, 0.1, 0.8, 12), 0)
+S["doom"] = verb(y, 1.6, 0.35)
+y = blank(0.45)
+for at, f in ((0, 1400), (0.12, 2200)): place(y, filt(noise(0.025), "bp", (f * 0.6, f * 2)) * env(0.025, 0.0005, 0.008), at, 0.8); place(y, thud(f * 0.35, f * 0.2, 0.03), at, 0.35)
+place(y, bell(1900, 0.25, 1.6) * 0.25, 0.14)
+S["equip"] = verb(y, 0.4, 0.2)
+
 if __name__ == "__main__":
-    for k, y in S.items(): write(k, y, peak=0.85 if k not in ("wind", "lava", "waves", "boomBig", "boomHuge", "bossHorn", "hum", "siren") else 0.74)
+    only = set(filter(None, os.environ.get("GG_ONLY", "").split(",")))
+    for k, y in S.items():
+        if only and k not in only: continue
+        write(k, y, peak=0.85 if k not in ("wind", "lava", "waves", "boomBig", "boomHuge", "bossHorn", "hum", "siren", "doom") else 0.74)
     print("done:", len(S), "sounds into", os.path.abspath(OUT))

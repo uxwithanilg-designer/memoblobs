@@ -543,16 +543,19 @@ AUTO_JS = r"""(stage) => {
       return 'act:raid';
     }
     // Getaway Gunner: a real chase down a golden Sunset Mesa canyon — the gunner locks on to the chaser nearest the crosshair,
-    // swings the aim to it smoothly and fires, and lobs grenades or uses the ability into packs; the truck is kept healthy
+    // swings the aim to it smoothly and fires, with a power weapon in hand (a new one every few seconds: minigun, rockets,
+    // thunder cannon, Inferno, gatling, cluster mortar), and lobs sticky, cluster and TNT bombs into packs; the truck is kept healthy
     if (window.__gg) {
       const CLIP_STAGE = 2;
-      const st = { loaded: false, introT: 0, tgt: null, nadeT: 3 };
+      const st = { loaded: false, introT: 0, tgt: null, nadeT: 3, pwT: 0, pw: 0, bomb: 0 };
+      const PW = ['minigun', 'rocket', 'thunder', 'inferno', 'gatling', 'mortar'], BOMBS = ['cluster', 'sticky', 'tnt', 'frag'];
       window.__autoT = setInterval(() => { try {
         const g = window.__gg; if (!g) return;
         if (!st.loaded) { if (g.mode === 'attract') return; st.loaded = true; if (g.stage !== CLIP_STAGE) { g.load(CLIP_STAGE, 'intro'); return; } }
         if (g.mode === 'intro') { if ((st.introT += 0.05) > 1.2) g.skipIntro(); return; }
         if (g.mode !== 'play') { g.setFire(false); return; }
         g.truck.hp = g.truck.maxHp;
+        if ((st.pwT -= 0.05) <= 0) { st.pwT = 7; g.power = { id: PW[st.pw++ % PW.length], ammo: 999 }; g.selectSlot(3); }
         if (st.tgt && (st.tgt.state !== 'chase' || st.tgt.z < -90)) st.tgt = null;
         if (!st.tgt) { let bs = 1e9; for (const e of g.enemies) { if (e.state !== 'chase' || e.convoy || e.z < -80) continue; const p = g.ndcOf(e.x, e.y + 1, e.z); if (!p) continue; const s = Math.hypot(p[0] - g.aim.nx, p[1] - g.aim.ny) * 40 + Math.abs(e.z) * 0.3; if (s < bs) { bs = s; st.tgt = e; } } }
         const e = st.tgt;
@@ -560,7 +563,7 @@ AUTO_JS = r"""(stage) => {
         const p = g.ndcOf(e.x, e.y + e.def.hull.c[1] + 0.3, e.z + e.def.hull.c[2] * 0.5); if (!p) return;
         g.setAimNdc(g.aim.nx + (p[0] - g.aim.nx) * 0.22, g.aim.ny + (p[1] - g.aim.ny) * 0.22);
         g.setFire(Math.hypot(p[0] - g.aim.nx, p[1] - g.aim.ny) < 0.07);
-        if ((st.nadeT -= 0.05) <= 0 && Math.abs(e.z) < 30) { st.nadeT = 5 + Math.random() * 2; if (g.abilityCd <= 0) g.ability(); else g.throwGrenade(); }
+        if ((st.nadeT -= 0.05) <= 0 && Math.abs(e.z) < 30) { st.nadeT = 4 + Math.random() * 2; if (g.abilityCd <= 0 && Math.random() < 0.4) g.ability(); else { const b = BOMBS[st.bomb++ % BOMBS.length]; g.belt[b] = Math.max(1, g.belt[b]); g.bombSel = b; g.throwGrenade(); } }
       } catch (e) {} }, 50);
       return 'act:gg';
     }

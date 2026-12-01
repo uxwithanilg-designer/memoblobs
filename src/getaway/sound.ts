@@ -1,6 +1,8 @@
 // Getaway Gunner's sound (sfx_getaway_*.mp3 from scripts/gen_getaway_audio.py): every gun with its own voice (the
 // rifle's crack, the twin SMGs' buzz, the heavy gun's thump and spin-up, the launcher's pop, the long rifle's boom,
-// the tesla's zap, rockets, the minigun's roar, the railgun's charge, the flak cannon), reloads, the gang's pistols and
+// the tesla's zap, rockets, the minigun's roar, the railgun's charge, the flak cannon, the Armory's scattergun, hand
+// cannon, carbine, auto shotgun, plasma repeater, ion lance and twin rotary, the Inferno's roar, the thunder cannon,
+// the sun laser, the cluster mortar, the twin gatling and the Doom Launcher), reloads, the gang's pistols and
 // machine guns; bullets on metal, glass and tyres, plates ringing, panels tearing off; three sizes of explosion and
 // the clatter of debris; engines revving and bikes whooshing past, tyres screeching, crashes; helicopter rotors and
 // drone whine; the crew's abilities; checkpoints, stage starts and clears. Every sound is placed around the camera:
@@ -10,12 +12,13 @@ import type { Ambient } from "./worlds";
 
 export const GG_SFX = [
   "rifle", "smg", "hmg", "launcher", "marksman", "tesla", "rocket", "minigun", "rail", "flak", "spin", "dry", "reload", "reloadDone", "swap",
+  "scatter", "cannon", "carbine", "autoshot", "repeater", "lance", "rotary", "inferno", "thunder", "laser", "mortar", "gatling", "doom",
   "pistol", "enemyMg", "throw",
   "hitMetal", "hitGlass", "hitBody", "crit", "ping", "tirePop", "panelOff", "plateOff",
   "boom", "boomBig", "boomHuge", "debris", "whoosh", "crackle",
   "bike", "car", "rev", "horn", "skid", "crash", "rotor", "drone", "flame",
   "yell", "laugh", "scream", "bossHorn", "warn", "incoming", "bombFall",
-  "hurt", "hurtBig", "shieldHit", "repair", "coin", "crate", "power", "nitro", "oil", "airstrike", "focus", "emp", "droneUp", "freed", "lockBreak",
+  "hurt", "hurtBig", "shieldHit", "repair", "coin", "crate", "power", "equip", "nitro", "oil", "airstrike", "focus", "emp", "droneUp", "freed", "lockBreak",
   "go", "stageStart", "checkpoint", "sectionStart", "clear", "worldClear", "wrecked", "tap", "open", "buy", "upgrade", "combo",
 ] as const;
 export type GgSfx = (typeof GG_SFX)[number];

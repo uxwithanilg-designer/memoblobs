@@ -25,6 +25,8 @@ export interface Enemy {
   state: EState; t: number; stateT: number;
   slotX: number; slotZ: number; slotT: number; shootCd: number; ramT: number; ramCd: number;
   flash: number; burn: number; smokeT: number; stall: number; bounces: number;
+  /** set on fire while still driving (napalm, the Inferno): seconds left, damage per second */
+  fire: number; fireDps: number; fireT: number;
   air: boolean; alt: number; boss: boolean; elite: string | null; convoy: boolean; lieutenant: boolean;
   plates: number; weakLeft: number; weakMax: number; crates: number; lootDmg: number; tankDmg: number;
   counted: boolean; world: World; side: number; speed: number; agile: number;
@@ -47,8 +49,8 @@ export function makeEnemy(kind: ModelKind, w: World, d: number, o: { variant?: R
   const key = `${kind}|${variant ?? ""}|${paint.body}|${paint.a}|${paint.b}`;
   batches(def, key);
   const beh = (BEHAVIOUR as Record<string, (typeof BEHAVIOUR)[VehicleKind]>)[kind] ?? { speed: 1, agile: 0.6, ram: false, shoot: true, range: 50, score: 3000, coins: 200 };
-  const tough = 1 + d * 1.7;
-  const hpBase = def.hp * (o.boss ? 1 + d * 1.2 : tough) * (o.elite ? 3.2 : 1) * (o.armored ? 1.25 : 1);
+  const tough = 1.25 + d * 2.3;
+  const hpBase = def.hp * (o.boss ? 1.4 + d * 1.7 : tough) * (o.elite ? 3.2 : 1) * (o.armored ? 1.25 : 1);
   const partHp = new Float32Array(def.parts.length);
   let plates = 0, weak = 0;
   def.parts.forEach((p, i) => {
@@ -71,7 +73,7 @@ export function makeEnemy(kind: ModelKind, w: World, d: number, o: { variant?: R
     x: 0, y: air ? 12 : 0, z: -140, vx: 0, vy: 0, vz: 0, yaw: 0, pitch: 0, roll: 0, wy: 0, wp: 0, wr: 0,
     hp: hpBase, maxHp: hpBase, partHp, wheels: def.wheels.map(() => ({ hp: 34 * (1 + d), flat: 0, gone: false, spin: Math.random() * 6 })), riders,
     state: "chase", t: 0, stateT: 0, slotX: 0, slotZ: -30, slotT: 0, shootCd: 2 + Math.random() * 2, ramT: 0, ramCd: 4 + Math.random() * 5,
-    flash: 0, burn: 0, smokeT: 0, stall: 0, bounces: 0,
+    flash: 0, burn: 0, smokeT: 0, stall: 0, bounces: 0, fire: 0, fireDps: 0, fireT: 0,
     air, alt: air ? 9 + Math.random() * 5 : 0, boss: !!o.boss, elite: o.elite ?? null, convoy: !!o.convoy, lieutenant: !!o.elite,
     plates, weakLeft: weak, weakMax: weak, crates: variant === "loot" ? 4 : 0, lootDmg: 0, tankDmg: 0,
     counted: false, world: w, side: Math.random() < 0.5 ? -1 : 1, speed: beh.speed, agile: beh.agile,

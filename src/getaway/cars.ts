@@ -459,46 +459,180 @@ const MODELS: Record<ModelKind, (B: Build, opt: { variant?: RigVariant; ride?: R
   player: (B, o) => playerRide(B, o.ride ?? "pickup"),
 };
 
-/** the crew's rides: the gunner stands in the back, looking back at the chase */
+/** the crew's rides, sculpted: a chassis with wheel arches and flared fenders, a muscular hood with a power bulge, a
+ * raked cab with a roof light bar, a deep lined bed (the gunner stands in it, looking back at the chase) behind a roll
+ * cage, and each ride's own touches: the Raptor's bull bar and winch, the Raider's rally lights and
+ * scoops, the Van's armour plates and ram, Big Foot's lift kit, the Fortress's plates, jerry cans and tracks, and the
+ * Hauler's hover pods and glow lines */
 function playerRide(B: Build, ride: RideId) {
-  const P = B.P, h = partStart();
+  const P = B.P, h = partStart(), v = h.v, g = h.g;
   const tall = ride === "monster" ? 1.3 : ride === "hover" ? 0.3 : 0;
-  const y0 = 0.45 + tall;
-  const bodyC = P.body;
-  if (ride === "monster") { h.v.box(-0.3, 0.9, -1.8, 0.3, 1.2, 1.8, "#2A2A30"); for (const z of [-1.3, 1.3]) for (const s of [-1, 1]) h.v.box(s * 0.6, 1.0, z - 0.08, s * 0.7, 1.9, z + 0.08, "#E8C83A"); }
-  // chassis and cab
-  h.v.box(-1.0, y0, -2.4, 1.0, y0 + 0.5, 2.3, bodyC, { top: shade(bodyC, 0.12) });
-  h.v.box(-1.01, y0 + 0.2, -2.4, 1.01, y0 + 0.3, 2.3, P.a);
-  if (ride === "van") {
-    h.v.box(-1.0, y0 + 0.5, -0.2, 1.0, y0 + 1.6, 2.0, bodyC); h.v.box(-0.95, y0 + 0.9, 1.98, 0.95, y0 + 1.45, 2.02, P.glass, { ao: 0 });
-    h.v.box(-1.0, y0 + 1.6, -0.2, 1.0, y0 + 1.7, 2.0, shade(bodyC, 0.1));
-  } else {
-    cabin(h.v, -0.95, 0.95, y0 + 0.5, y0 + 1.2, -0.1, 1.0, bodyC, P.glass, 0.22);
-    h.v.box(-0.95, y0 + 0.5, 1.0, 0.95, y0 + 0.6, 2.25, bodyC, { top: shade(bodyC, 0.1) });
+  const y0 = 0.45 + tall, Y = (n: number) => y0 + n;
+  const body = P.body, top = shade(body, 0.14), dark = "#25252B", steel = "#3C3F48", bedC = "#2F2C35", acc = P.a;
+  const armour = ride === "van" || ride === "halftrack";
+  const flareC = armour ? steel : dark;
+  const arch = ride === "rally" ? 0.56 : 0.5;
+  const cuts: [number, number][] = ride === "monster" || ride === "hover" ? [] : ride === "halftrack" ? [[0.9, 2.0]] : [[-2.0, -0.9], [0.9, 2.0]];
+  // the sides, in stretches: [from z, to z, bottom]; cut out over the wheels (and the Fortress's tracks)
+  const spans: [number, number, number][] = [];
+  { let z = -2.42; const ends = ride === "halftrack" ? [[-2.42, -0.45, 0.34]] as [number, number, number][] : [];
+    for (const e of ends) { spans.push(e); z = e[1]; }
+    for (const [a, b] of cuts) { if (a > z) spans.push([z, a, 0.1]); spans.push([a, b, arch]); z = b; }
+    spans.push([z, 2.28, 0.1]); }
+  // ---- chassis: frame rails, axles, the fuel tank, the exhaust
+  for (const s of [-1, 1]) v.box(s * 0.45, Y(-0.14), -2.3, s * 0.6, Y(0.1), 2.2, dark);
+  if (ride !== "hover") for (const z of ride === "halftrack" ? [1.45] : [-1.45, 1.45]) v.box(-0.8, Y(-0.06) - (ride === "monster" ? 0.8 : 0), z - 0.08, 0.8, Y(0.04) - (ride === "monster" ? 0.8 : 0), z + 0.08, "#1E1E22");
+  v.box(-0.42, Y(-0.08), -1.2, -0.05, Y(0.1), -0.5, "#2A2A30");
+  v.box(0.48, Y(-0.04), -2.62, 0.6, Y(0.06), -2.3, P.chrome);
+  // ---- the body: a core, then the side panels round the wheel arches
+  v.box(-0.7, Y(0.1), -0.22, 0.7, Y(0.8), 2.28, body, { top });
+  v.box(-0.7, Y(0.1), -2.42, 0.7, Y(0.44), -0.22, body);
+  for (const s of [-1, 1]) {
+    const x0 = s * 0.7, x1 = s * 1.0;
+    for (const [a, b, bot] of spans) {
+      const bed = b <= -0.22 + 1e-6, mixed = a < -0.22 && b > -0.22;
+      if (mixed) { v.box(x0, Y(bot), a, x1, Y(0.98), -0.22, body, { top }); v.box(x0, Y(bot), -0.22, x1, Y(0.8), b, body, { top }); }
+      else v.box(x0, Y(bot), a, x1, Y(bed ? 0.98 : 0.8), b, body, { top });
+      if (bot === arch) {
+        // round the arch's corners, line the wheel well, and the flare over it
+        v.box(x0, Y(0.3), a, x1, Y(arch), a + 0.14, body); v.box(x0, Y(0.3), b - 0.14, x1, Y(arch), b, body);
+        v.box(s * 0.7, Y(0.0), a + 0.14, s * 0.72, Y(arch), b - 0.14, "#18181C");
+        if (ride !== "hover") {
+          v.box(s * 0.98, Y(arch - 0.03), a - 0.1, s * 1.13, Y(arch + 0.09), b + 0.1, flareC, { top: shade(flareC, 0.1) });
+          v.box(s * 0.98, Y(0.18), a - 0.1, s * 1.13, Y(arch - 0.03), a + 0.06, flareC); v.box(s * 0.98, Y(0.18), b - 0.06, s * 1.13, Y(arch - 0.03), b + 0.1, flareC);
+          v.box(s * 0.98, Y(arch - 0.13), a + 0.06, s * 1.1, Y(arch - 0.03), a + 0.18, flareC); v.box(s * 0.98, Y(arch - 0.13), b - 0.18, s * 1.1, Y(arch - 0.03), b - 0.06, flareC);
+        }
+      }
+    }
+    // the belt stripe (a glow line on the Hauler), door seams, handles, the side step
+    if (ride === "hover") g.box(s * 1.0, Y(0.62), -2.42, s * 1.012, Y(0.68), 2.28, acc);
+    else v.box(s * 1.0, Y(0.62), -2.42, s * 1.012, Y(0.7), 2.28, acc);
+    for (const z of [-0.16, 1.04]) v.box(s * 1.0, Y(0.16), z - 0.012, s * 1.008, Y(0.79), z + 0.012, shade(body, -0.35));
+    v.box(s * 1.0, Y(0.52), -0.02, s * 1.022, Y(0.57), 0.18, P.chrome);
+    if (ride !== "hover" && ride !== "monster") { v.box(s * 0.98, Y(0.06), -0.8, s * 1.17, Y(0.13), 0.8, steel, { top: shade(steel, 0.15) }); for (const z of [-0.6, 0.6]) v.box(s * 0.9, Y(0.0), z - 0.04, s * 1.0, Y(0.08), z + 0.04, dark); }
+    // the rocker trim between the wheels
+    v.box(s * 1.0, Y(0.14), -0.9, s * 1.01, Y(0.22), 0.9, dark);
+    // a decal on the door
+    const dx = s * 1.012, dx1 = s * 1.016;
+    if (ride === "halftrack") { v.box(dx, Y(0.3), 0.36, dx1, Y(0.36), 0.62, "#F0F0E8"); v.box(dx, Y(0.2), 0.46, dx1, Y(0.46), 0.52, "#F0F0E8"); v.box(dx, Y(0.24), 0.4, dx1, Y(0.3), 0.44, "#F0F0E8"); v.box(dx, Y(0.24), 0.54, dx1, Y(0.3), 0.58, "#F0F0E8"); }
+    else if (ride === "rally") { v.box(dx, Y(0.2), 0.28, dx1, Y(0.52), 0.66, "#F4F0E8"); v.box(s * 1.016, Y(0.44), 0.38, s * 1.02, Y(0.48), 0.56, dark); v.box(s * 1.016, Y(0.24), 0.44, s * 1.02, Y(0.44), 0.5, dark); }
+    else if (ride !== "van") { v.box(dx, Y(0.22), 0.3, dx1, Y(0.5), 0.62, "#F4F0E8"); v.box(s * 1.016, Y(0.27), 0.36, s * 1.02, Y(0.45), 0.56, acc); v.box(s * 1.02, Y(0.3), 0.44, s * 1.024, Y(0.42), 0.48, dark); }
+    // mirrors
+    mirror(v, s * 0.96, Y(0.98), 0.92, dark);
   }
-  // the bed: walls, a crate of ammo, a spare tyre, the roll bar with a light bar
-  h.v.box(-1.0, y0 + 0.5, -2.4, -0.9, y0 + 0.85, -0.15, bodyC); h.v.box(0.9, y0 + 0.5, -2.4, 1.0, y0 + 0.85, -0.15, bodyC);
-  h.v.box(-0.9, y0 + 0.5, -2.35, 0.9, y0 + 0.52, -0.15, "#3A3236");
-  for (let i = 0; i < 6; i++) h.v.box(-0.88 + i * 0.3, y0 + 0.52, -2.3, -0.84 + i * 0.3, y0 + 0.54, -0.2, "#4A4246");
-  h.v.box(0.35, y0 + 0.52, -0.6, 0.85, y0 + 0.85, -0.2, "#5A6A3A", { top: "#7A8A54" }); h.v.box(0.35, y0 + 0.68, -0.6, 0.85, y0 + 0.7, -0.2, "#FFD23F");
-  h.v.box(-0.85, y0 + 0.52, -0.7, -0.35, y0 + 0.66, -0.2, "#26262A");
-  for (const s of [-1, 1]) h.v.box(s * 0.9 - 0.06, y0 + 0.85, -0.3, s * 0.9 + 0.06, y0 + 1.55, -0.18, "#2A2A30");
-  h.v.box(-0.96, y0 + 1.5, -0.3, 0.96, y0 + 1.6, -0.18, "#2A2A30");
-  for (let i = 0; i < 4; i++) h.g.cube(-0.45 + i * 0.3, y0 + 1.66, -0.24, 0.16, 0.1, 0.06, "#FFF4C0");
-  taillights(h.g, 0.78, y0 + 0.62, -2.42, 0.18);
-  if (ride === "halftrack") for (const s of [-1, 1]) { h.v.box(s * 0.75, 0.0, -2.3, s * 1.15, 0.75, -0.5, "#2A2A2E"); for (let i = 0; i < 8; i++) h.v.box(s * 0.75, 0.0, -2.25 + i * 0.22, s * 1.16, 0.06, -2.15 + i * 0.22, "#4A4A50"); }
-  if (ride === "hover") { h.g.box(-1.0, 0.25, -2.2, 1.0, 0.3, -1.4, "#5AF0FF"); h.g.box(-1.0, 0.25, 1.2, 1.0, 0.3, 2.0, "#5AF0FF"); }
-  // the tailgate (open: the gunner stands right at the edge)
-  h.v.box(-0.9, y0 + 0.1, -2.6, 0.9, y0 + 0.2, -2.4, bodyC);
-  partEnd(B, "hull", h.v, [0, y0 + 0.6, 0]);
-  partEnd(B, "lights", h.g, [0, y0 + 0.8, 0], { glow: true });
+  // ---- the hood: a power bulge, vents and twin stripes
+  if (ride !== "van") v.box(-0.42, Y(0.8), 1.22, 0.42, Y(0.88), 2.18, body, { top: shade(body, 0.22) });
+  if (ride !== "van") for (const s of [-1, 1]) { v.box(s * 0.5, Y(0.8), 1.5, s * 0.76, Y(0.815), 1.58, dark); v.box(s * 0.5, Y(0.8), 1.66, s * 0.76, Y(0.815), 1.74, dark); }
+  if (ride !== "hover" && ride !== "van") for (const s of [-1, 1]) v.box(s * 0.1, Y(0.88), 1.22, s * 0.2, Y(0.895), 2.18, acc);
+  // ---- the nose: grille, headlights, bumper
+  if (ride === "hover") {
+    v.box(-0.9, Y(0.1), 2.28, 0.9, Y(0.6), 2.48, body, { top }); v.box(-0.8, Y(0.1), 2.48, 0.8, Y(0.36), 2.66, body, { top });
+    g.box(-0.86, Y(0.5), 2.48, 0.86, Y(0.55), 2.5, "#C8FAFF"); g.box(-0.6, Y(0.2), 2.66, 0.6, Y(0.24), 2.68, acc);
+  } else {
+    v.box(-0.6, Y(0.3), 2.28, 0.6, Y(0.72), 2.31, "#1A1A1E");
+    for (let i = 0; i < 3; i++) v.box(-0.56, Y(0.37 + i * 0.12), 2.31, 0.56, Y(0.41 + i * 0.12), 2.33, ride === "van" ? steel : P.chrome);
+    v.box(-0.64, Y(0.72), 2.28, 0.64, Y(0.76), 2.33, acc); v.box(-0.64, Y(0.26), 2.28, 0.64, Y(0.3), 2.33, acc);
+    for (const s of [-1, 1]) { g.box(s * 0.64, Y(0.55), 2.28, s * 0.92, Y(0.7), 2.32, "#FFF4C0"); g.box(s * 0.64, Y(0.48), 2.28, s * 0.92, Y(0.51), 2.32, "#FFB627"); }
+    v.box(-1.04, Y(0.08), 2.26, 1.04, Y(0.34), 2.52, steel, { top: shade(steel, 0.12) });
+    v.box(-0.6, Y(-0.06), 2.1, 0.6, Y(0.08), 2.46, P.metal);
+    for (const s of [-1, 1]) v.box(s * 0.56, Y(0.1), 2.52, s * 0.66, Y(0.18), 2.6, "#E8402E");
+    if (ride === "rally") {
+      v.box(-1.04, Y(0.02), 2.3, 1.04, Y(0.08), 2.62, dark);
+      for (const x of [-0.66, -0.22, 0.22, 0.66]) { v.cube(x, Y(0.5), 2.58, 0.22, 0.22, 0.08, dark); g.cube(x, Y(0.5), 2.625, 0.16, 0.16, 0.02, "#FFF8D0"); }
+    } else if (ride === "van") {
+      // a ram plow
+      v.box(-1.08, Y(0.04), 2.5, 1.08, Y(0.62), 2.6, steel, { top: shade(steel, 0.15) });
+      for (let i = 0; i < 5; i++) v.box(-0.9 + i * 0.45 - 0.04, Y(0.06), 2.6, -0.9 + i * 0.45 + 0.04, Y(0.6), 2.66, dark);
+      v.box(-1.0, Y(0.04), 2.66, 1.0, Y(0.12), 2.78, steel);
+    } else {
+      // a bull bar with a winch and fog lights
+      for (const s of [-1, 1]) {
+        v.box(s * 0.4, Y(0.34), 2.46, s * 0.48, Y(0.86), 2.54, dark);
+        v.box(s * 0.48, Y(0.62), 2.46, s * 0.64, Y(0.7), 2.54, dark); v.box(s * 0.64, Y(0.48), 2.46, s * 0.78, Y(0.62), 2.54, dark); v.box(s * 0.78, Y(0.34), 2.46, s * 0.9, Y(0.48), 2.54, dark);
+        v.cube(s * 0.76, Y(0.22), 2.53, 0.2, 0.13, 0.05, dark); g.cube(s * 0.76, Y(0.22), 2.56, 0.15, 0.09, 0.02, "#FFE8A0");
+      }
+      v.box(-0.48, Y(0.78), 2.46, 0.48, Y(0.86), 2.54, dark); v.box(-0.4, Y(0.56), 2.46, 0.4, Y(0.62), 2.54, dark);
+      v.box(-0.2, Y(0.14), 2.5, 0.2, Y(0.3), 2.64, "#1A1A1E"); v.box(-0.06, Y(0.18), 2.64, 0.06, Y(0.24), 2.7, P.chrome);
+    }
+  }
+  // ---- the cab
+  if (ride === "van") {
+    v.box(-0.96, Y(0.8), -0.2, 0.96, Y(1.62), 1.3, body, { top });
+    v.box(-0.96, Y(0.8), 1.3, 0.96, Y(1.2), 1.62, body, { top }); v.box(-0.96, Y(0.8), 1.62, 0.96, Y(0.98), 1.9, body, { top });
+    v.box(-0.8, Y(1.3), 1.3, 0.8, Y(1.48), 1.32, "#203040", { ao: 0 }); for (let i = 0; i < 5; i++) v.box(-0.7 + i * 0.35 - 0.03, Y(1.28), 1.32, -0.7 + i * 0.35 + 0.03, Y(1.5), 1.35, steel);
+    for (const s of [-1, 1]) {
+      v.box(s * 0.96, Y(1.26), 0.2, s * 0.98, Y(1.42), 1.1, "#203040", { ao: 0 }); for (let i = 0; i < 4; i++) v.box(s * 0.98, Y(1.24), 0.3 + i * 0.24, s * 1.0, Y(1.44), 0.34 + i * 0.24, steel);
+      v.box(s * 1.0, Y(0.2), -0.1, s * 1.06, Y(0.6), 1.0, steel, { top: shade(steel, 0.12) }); for (const z of [-0.04, 0.94]) for (const yy of [0.26, 0.54]) v.cube(s * 1.07, Y(yy), z, 0.04, 0.05, 0.05, P.metal);
+    }
+    v.box(-0.3, Y(1.62), 0.2, 0.3, Y(1.68), 0.8, dark); v.cube(0.55, Y(1.66), 0.7, 0.16, 0.08, 0.16, dark); g.cube(0.55, Y(1.76), 0.7, 0.14, 0.12, 0.14, "#FFB627");
+  } else {
+    cabin(v, -0.9, 0.9, Y(0.8), Y(1.4), -0.14, 1.06, body, ride === "hover" ? "#2A4A6A" : P.glass, 0.32);
+    v.box(-0.92, Y(1.4), -0.16, 0.92, Y(1.44), 0.76, shade(body, -0.2));
+    if (ride !== "hover") for (const s of [-1, 1]) v.box(s * 0.1, Y(1.46), -0.14, s * 0.2, Y(1.475), 0.72, acc);
+    // the roof light bar
+    v.box(-0.7, Y(1.46), 0.5, 0.7, Y(1.56), 0.66, dark);
+    for (let i = 0; i < 6; i++) g.cube(-0.58 + i * 0.232, Y(1.51), 0.67, 0.18, 0.07, 0.02, ride === "hover" ? "#C8FAFF" : "#FFF4C0");
+    if (ride === "rally") { v.box(-0.18, Y(1.46), 0.05, 0.18, Y(1.56), 0.48, body, { top }); v.box(-0.14, Y(1.47), 0.48, 0.14, Y(1.54), 0.5, dark); v.box(-0.26, Y(0.88), 1.36, 0.26, Y(1.0), 1.8, body, { top }); v.box(-0.2, Y(0.9), 1.8, 0.2, Y(0.98), 1.82, dark); }
+    if (ride === "halftrack") {
+      // armour: a plate on the hood, a visor over the windshield, plates on the doors
+      v.box(-0.86, Y(0.88), 1.16, 0.86, Y(0.93), 2.22, steel, { top: shade(steel, 0.15) }); for (const x of [-0.78, 0.78]) for (const z of [1.24, 2.14]) v.cube(x, Y(0.95), z, 0.05, 0.04, 0.05, P.metal);
+      v.box(-0.86, Y(0.8), 1.06, 0.86, Y(1.0), 1.1, steel); v.box(-0.86, Y(1.22), 0.85, 0.86, Y(1.28), 0.9, steel);
+      for (const s of [-1, 1]) v.box(s * 1.0, Y(0.2), -0.1, s * 1.05, Y(0.6), 1.0, steel, { top: shade(steel, 0.12) });
+    }
+  }
+  // ---- the bed: floor, liner, ribs, the front wall, rail caps, an open tailgate with chains
+  v.box(-0.7, Y(0.44), -2.42, 0.7, Y(0.5), -0.24, bedC);
+  for (let i = 0; i < 5; i++) v.box(-0.58 + i * 0.29 - 0.025, Y(0.5), -2.38, -0.58 + i * 0.29 + 0.025, Y(0.52), -0.28, "#3E3A44");
+  for (const s of [-1, 1]) { v.box(s * 0.68, Y(0.5), -2.42, s * 0.7, Y(0.98), -0.24, bedC); v.box(s * 0.66, Y(0.98), -2.44, s * 1.02, Y(1.03), -0.18, dark); for (const z of [-2.1, -1.2, -0.5]) v.box(s * 0.78, Y(1.03), z - 0.05, s * 0.9, Y(1.035), z + 0.05, "#111114"); }
+  v.box(-0.7, Y(0.5), -0.24, 0.7, Y(0.98), -0.12, bedC); v.box(-0.72, Y(0.98), -0.26, 0.72, Y(1.03), -0.12, dark);
+  v.box(-0.68, Y(0.44), -2.8, 0.68, Y(0.5), -2.42, body, { top: bedC }); v.box(-0.68, Y(0.42), -2.82, 0.68, Y(0.5), -2.78, acc);
+  for (const s of [-1, 1]) for (let k = 0; k < 4; k++) v.cube(s * 0.69, Y(0.94 - k * 0.12), -2.48 - k * 0.08, 0.025, 0.06, 0.06, "#8A8E98");
+  // the gear in the bed: a spare tyre, the ammo crate, a crate of bombs (sandbags on the Fortress)
+  v.box(-0.66, Y(0.5), -0.72, -0.2, Y(0.64), -0.26, P.rubber); v.box(-0.53, Y(0.64), -0.6, -0.33, Y(0.66), -0.38, P.metal);
+  if (ride === "halftrack") { for (let i = 0; i < 3; i++) v.box(0.22, Y(0.5 + i * 0.1), -0.74 + (i % 2) * 0.06, 0.66, Y(0.6 + i * 0.1), -0.3 + (i % 2) * 0.06, "#B8A878", { top: "#C8B888" }); }
+  else { v.box(0.24, Y(0.5), -0.66, 0.66, Y(0.84), -0.28, "#5A6A3A", { top: "#7A8A54" }); v.box(0.24, Y(0.66), -0.67, 0.66, Y(0.7), -0.27, "#FFD23F"); }
+  v.box(0.3, Y(0.5), -1.08, 0.64, Y(0.72), -0.76, "#B8342A", { top: "#D8483A" }); v.box(0.3, Y(0.58), -1.09, 0.64, Y(0.62), -0.75, "#1A1A1E");
+  // ---- the roll cage (kept low and thin: the gunner's view runs over it)
+  for (const s of [-1, 1]) {
+    v.box(s * 0.82, Y(1.03), -0.34, s * 0.92, Y(1.6), -0.24, dark);
+    v.box(s * 0.82, Y(1.38), -0.5, s * 0.92, Y(1.5), -0.34, dark); v.box(s * 0.82, Y(1.22), -0.66, s * 0.92, Y(1.38), -0.5, dark); v.box(s * 0.82, Y(1.03), -0.84, s * 0.92, Y(1.22), -0.66, dark);
+  }
+  v.box(-0.92, Y(1.52), -0.34, 0.92, Y(1.6), -0.24, dark);
+  // ---- the back: tail lights, reverse lights, bumper, plate, mud flaps
+  for (const s of [-1, 1]) { g.box(s * 0.74, Y(0.6), -2.45, s * 0.98, Y(0.92), -2.42, "#FF3A2A"); g.box(s * 0.74, Y(0.52), -2.45, s * 0.98, Y(0.58), -2.42, "#FFF4E0"); }
+  if (ride !== "hover") { v.box(-1.02, Y(0.06), -2.62, 1.02, Y(0.3), -2.38, steel, { top: shade(steel, 0.12) }); v.box(-0.2, Y(0.1), -2.63, 0.2, Y(0.26), -2.62, "#F0F0E8"); v.box(-0.08, Y(-0.04), -2.72, 0.08, Y(0.08), -2.6, dark); }
+  if (ride === "pickup" || ride === "rally") for (const s of [-1, 1]) v.box(s * 0.74, Y(-0.32), -2.08, s * 1.04, Y(0.12), -2.04, "#1A1A1E");
+  // ---- each ride's own running gear
+  if (ride === "monster") {
+    // the lift kit: frame, springs, shocks, the driveshaft, mud guards over the giant wheels
+    for (const s of [-1, 1]) v.box(s * 0.35, Y(-0.82), -2.0, s * 0.5, Y(-0.5), 2.0, dark);
+    v.box(-0.06, Y(-0.82), -1.4, 0.06, Y(-0.7), 1.4, P.metal);
+    for (const z of [-1.45, 1.45]) for (const s of [-1, 1]) {
+      for (let k = 0; k < 6; k++) v.box(s * 0.62 - (k % 2 ? 0.1 : 0.13), Y(-0.72 + k * 0.14), z - (k % 2 ? 0.1 : 0.13), s * 0.62 + (k % 2 ? 0.1 : 0.13), Y(-0.64 + k * 0.14), z + (k % 2 ? 0.1 : 0.13), acc);
+      v.box(s * 0.3 - 0.04, Y(-0.8), z - 0.04, s * 0.3 + 0.04, Y(0.1), z + 0.04, P.chrome);
+      v.box(s * 0.96, Y(0.22), z - 0.62, s * 1.62, Y(0.3), z + 0.62, dark, { top: "#34343C" }); v.box(s * 1.56, Y(0.0), z - 0.62, s * 1.62, Y(0.22), z + 0.62, dark);
+    }
+  }
+  if (ride === "halftrack") for (const s of [-1, 1]) {
+    v.box(s * 0.75, 0.0, -2.3, s * 1.15, 0.75, -0.5, "#2A2A2E"); for (let i = 0; i < 8; i++) v.box(s * 0.75, 0.0, -2.25 + i * 0.22, s * 1.16, 0.06, -2.15 + i * 0.22, "#4A4A50");
+    for (const z of [-2.0, -1.4, -0.8]) v.cube(s * 1.16, 0.32, z, 0.03, 0.4, 0.4, P.metal);
+    v.box(s * 0.72, 0.75, -2.36, s * 1.2, 0.8, -0.44, steel, { top: shade(steel, 0.15) });
+    if (s < 0) for (const z of [-0.84, -0.56]) { v.box(-1.14, Y(0.5), z - 0.12, -1.0, Y(0.92), z + 0.12, "#4A5A2A", { top: "#5A6A34" }); v.box(-1.15, Y(0.86), z - 0.04, -1.13, Y(0.96), z + 0.04, dark); }
+  }
+  if (ride === "hover") for (const z of [-1.65, 1.45]) for (const s of [-1, 1]) {
+    v.box(s * 0.62, Y(-0.36), z - 0.4, s * 1.12, Y(0.1), z + 0.4, dark, { top: "#34343C" });
+    g.box(s * 0.66, Y(-0.4), z - 0.34, s * 1.08, Y(-0.36), z + 0.34, "#5AF0FF");
+    v.box(s * 1.0, Y(0.4), z - 0.3, s * 1.26, Y(0.46), z + 0.3, body, { top });
+  }
+  partEnd(B, "hull", v, [0, Y(0.6), 0]);
+  partEnd(B, "lights", g, [0, Y(0.8), 0], { glow: true });
   const wheels: WheelDef[] = [];
   const wr = ride === "monster" ? 0.95 : ride === "rally" ? 0.48 : 0.45;
   if (ride !== "hover") for (const s of [-1, 1]) {
     wheels.push({ x: s * (ride === "monster" ? 1.2 : 0.92), y: wr, z: 1.45, r: wr, w: ride === "monster" ? 0.7 : 0.34, steer: true });
     if (ride !== "halftrack") wheels.push({ x: s * (ride === "monster" ? 1.2 : 0.92), y: wr, z: -1.45, r: wr, w: ride === "monster" ? 0.7 : 0.36, steer: false });
   }
-  return { wheels, seats: [{ x: -0.35, y: y0 + 0.4, z: 0.45, role: "driver" as const, pose: "car" as const, yaw: 0 }], hull: { c: [0, y0 + 0.6, 0], h: [1.0, 0.9, 2.4] } as VDef["hull"], tank: null, hp: 1000, len: 4.8, wid: 2.0 };
+  return { wheels, seats: [{ x: -0.35, y: Y(0.55), z: 0.42, role: "driver" as const, pose: "car" as const, yaw: 0 }], hull: { c: [0, Y(0.6), 0], h: [1.05, 0.9, 2.5] } as VDef["hull"], tank: null, hp: 1000, len: 5.2, wid: 2.1 };
 }
 
 /** build (and keep) the model of a kind in a paint */

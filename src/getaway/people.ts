@@ -17,9 +17,12 @@ import type { Gang } from "./worlds";
 export type CrewId = "ace" | "juno" | "moose" | "vee" | "hawk" | "sparks";
 export type PersonKind = CrewId | "driver" | "thug" | "gunman" | "hostage";
 type Role = "body" | "head" | "armL" | "armR" | "legL" | "legR" | "hat" | "brim" | "visor" | "pack" | "beard" | "buns" | "cape" | "mask" | "horns" | "mohawk"
-  | "rifle" | "smg" | "smg2" | "hmg" | "launcher" | "marksman" | "tesla" | "rocket" | "minigun" | "rail" | "flak" | "pistol" | "mg";
-export type GunPart = "rifle" | "smg" | "hmg" | "launcher" | "marksman" | "tesla" | "rocket" | "minigun" | "rail" | "flak" | "pistol" | "mg";
-const GUN_ROLES: Role[] = ["rifle", "smg", "smg2", "hmg", "launcher", "marksman", "tesla", "rocket", "minigun", "rail", "flak", "pistol", "mg"];
+  | "rifle" | "smg" | "smg2" | "hmg" | "launcher" | "marksman" | "tesla" | "rocket" | "minigun" | "rail" | "flak" | "pistol" | "mg"
+  | "scatter" | "cannon" | "carbine" | "autoshot" | "repeater" | "lance" | "rotary" | "inferno" | "thunder" | "laser" | "mortar" | "gatling" | "doom";
+export type GunPart = "rifle" | "smg" | "hmg" | "launcher" | "marksman" | "tesla" | "rocket" | "minigun" | "rail" | "flak" | "pistol" | "mg"
+  | "scatter" | "cannon" | "carbine" | "autoshot" | "repeater" | "lance" | "rotary" | "inferno" | "thunder" | "laser" | "mortar" | "gatling" | "doom";
+const GUN_ROLES: Role[] = ["rifle", "smg", "smg2", "hmg", "launcher", "marksman", "tesla", "rocket", "minigun", "rail", "flak", "pistol", "mg",
+  "scatter", "cannon", "carbine", "autoshot", "repeater", "lance", "rotary", "inferno", "thunder", "laser", "mortar", "gatling", "doom"];
 interface PartDef { role: Role; size: [number, number, number]; uv: [number, number]; pivot: [number, number, number]; off: [number, number, number]; parent?: number }
 interface PersonDef { px: number; parts: PartDef[]; th: number }
 
@@ -48,13 +51,16 @@ function packed(parts: PartDef[]): { parts: PartDef[]; th: number } {
     return o;
   });
   const need = y + row;
-  return { parts: out, th: need <= 64 ? 64 : need <= 96 ? 96 : 128 };
+  return { parts: out, th: need <= 64 ? 64 : need <= 96 ? 96 : need <= 128 ? 128 : need <= 192 ? 192 : 256 };
 }
 const def = (px: number, parts: PartDef[]): PersonDef => { const p = packed(parts); return { px, parts: p.parts, th: p.th }; };
 const gun = (role: Role, size: [number, number, number], parent = ARM_R): PartDef => ({ role, size, uv: [0, 0], pivot: [0, -5.5, 0.5], off: [-size[0] / 2, -size[1] + 1, -size[2] / 2], parent });
 const CREW_GUNS: PartDef[] = [
   gun("rifle", [2, 11, 3]), gun("smg", [2, 7, 3]), gun("smg2", [2, 7, 3], ARM_L), gun("hmg", [3.6, 12, 4]), gun("launcher", [4, 10, 4]),
   gun("marksman", [1.6, 15, 2.6]), gun("tesla", [3.4, 10, 3.4]), gun("rocket", [3.2, 13, 3.2]), gun("minigun", [4.2, 12, 4.2]), gun("rail", [2.4, 14, 3]), gun("flak", [3, 11, 3]),
+  gun("scatter", [2.6, 12, 3]), gun("cannon", [2.4, 7, 3.6]), gun("carbine", [2, 12, 3]), gun("autoshot", [3.2, 11, 3.6]), gun("repeater", [3, 11, 3.6]),
+  gun("lance", [2.2, 16, 2.8]), gun("rotary", [4.6, 12, 4.6]), gun("inferno", [3.6, 11, 3.6]), gun("thunder", [3.8, 12, 3.8]), gun("laser", [2.6, 14, 3]),
+  gun("mortar", [4.6, 9, 4.6]), gun("gatling", [5.2, 12, 5.2]), gun("doom", [4.8, 14, 4.8]),
 ];
 const top = (role: Role, size: [number, number, number], y: number, z = 0, parent = HEAD): PartDef => ({ role, size, uv: [0, 0], pivot: [0, y, z], off: [-size[0] / 2, 0, -size[2] / 2], parent });
 
@@ -171,6 +177,19 @@ function paintGuns(s: Skin, P: PartDef[], acc: string) {
   g("minigun", "#5A5E6A", "#E8402E", "#FF8A3D", [4, 1, "#2A2A33", false]);
   g("rail", "#E8ECF5", "#3DF5FF", "#3DF5FF", [4, 2, "#3DF5FF", true]);
   g("flak", "#7A4E2E", "#3A3A44", "#FF8A3D");
+  g("scatter", "#6A4A2E", "#2A2A30", "#FF8A3D", [6, 3, "#3A2A1E", false]);
+  g("cannon", "#C8CCD4", "#3A3A44", "#FFE45C", [2, 2, "#6A4A2E", false]);
+  g("carbine", "#2E3A44", "#5AF0FF", "#5AF0FF", [3, 1, "#5AF0FF", true]);
+  g("autoshot", "#3A3A44", "#FF6A3A", "#FF8A3D", [5, 3, "#26262A", false]);
+  g("repeater", "#E8E0F8", "#C88AFF", "#C88AFF", [3, 4, "#C88AFF", true]);
+  g("lance", "#F0F4FF", "#3DF5FF", "#3DF5FF", [5, 6, "#3DF5FF", true]);
+  g("rotary", "#4A4E58", "#FFB627", "#FFB627", [4, 1, "#26262A", false]);
+  g("inferno", "#C83A2A", "#FFB627", "#FF6A2A", [2, 4, "#FFB627", false]);
+  g("thunder", "#2E3A2E", "#B6FF5C", "#B6FF5C", [3, 5, "#B6FF5C", true]);
+  g("laser", "#2A2A36", "#FF4AD8", "#FF4AD8", [4, 5, "#FF4AD8", true]);
+  g("mortar", "#5A6A3A", "#FFD23F", "#FFD23F", [3, 2, "#3A3A30", false]);
+  g("gatling", "#3A3E48", "#FFD23F", "#FFE45C", [5, 2, "#E8402E", false]);
+  g("doom", "#1A1A22", "#FF3A5A", "#FF3A5A", [4, 4, "#FF3A5A", true]);
   g("pistol", "#3A3A44", "#5A5A66", "#FFB627");
   g("mg", "#3A3E34", "#2A2A30", "#FF8A3D", [3, 1, "#B8A878", false]);
 }
@@ -270,12 +289,12 @@ export interface PersonPose {
 export function newPersonPose(kind: PersonKind): PersonPose { const n = PEOPLE[kind].parts.length; return { x: 0, y: 0, z: 0, yaw: 0, pitch: 0, roll: 0, scale: 1, rot: new Float32Array(n * 3), vis: new Uint8Array(n).fill(1), bob: 0, r: 1, g: 1, b: 1 }; }
 
 const _m = new THREE.Matrix4(), _root = new THREE.Matrix4(), _p = new THREE.Vector3(), _q = new THREE.Quaternion(), _s = new THREE.Vector3(), _e = new THREE.Euler();
-const _locals: THREE.Matrix4[] = Array.from({ length: 32 }, () => new THREE.Matrix4());
+const _locals: THREE.Matrix4[] = Array.from({ length: 48 }, () => new THREE.Matrix4());
 const _zero = new THREE.Matrix4().makeScale(0, 0, 0), _c = new THREE.Color();
 
 export class PeopleBatch {
   readonly meshes: THREE.InstancedMesh[] = [];
-  private n = 0;
+  private n = 0; private shown: Uint8Array;
   private mat: THREE.MeshLambertMaterial; private tex: { map: THREE.Texture; glow: THREE.Texture };
   constructor(readonly kind: PersonKind, gang: Gang | null, readonly cap: number, seed = 1) {
     const D = PEOPLE[kind];
@@ -287,9 +306,10 @@ export class PeopleBatch {
       m.setColorAt(0, _c.setRGB(1, 1, 1));
       this.meshes.push(m);
     }
+    this.shown = new Uint8Array(D.parts.length);
   }
   addTo(o: THREE.Object3D) { for (const m of this.meshes) o.add(m); }
-  begin() { this.n = 0; }
+  begin() { this.n = 0; this.shown.fill(0); }
   push(p: PersonPose) {
     if (this.n >= this.cap) return;
     const D = PEOPLE[this.kind];
@@ -303,13 +323,14 @@ export class PeopleBatch {
       if (part.parent !== undefined) _locals[i].premultiply(_locals[part.parent]);
     }
     for (let i = 0; i < D.parts.length; i++) {
+      this.shown[i] |= p.vis[i];
       if (!p.vis[i]) this.meshes[i].setMatrixAt(this.n, _zero);
       else { _m.multiplyMatrices(_root, _locals[i]); this.meshes[i].setMatrixAt(this.n, _m); }
       this.meshes[i].setColorAt(this.n, _c.setRGB(p.r, p.g, p.b));
     }
     this.n++;
   }
-  end() { for (const m of this.meshes) { m.count = this.n; m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; } }
+  end() { this.meshes.forEach((m, i) => { m.count = this.n; m.visible = this.n > 0 && !!this.shown[i]; m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; }); }
   dispose() { for (const m of this.meshes) { m.geometry.dispose(); m.removeFromParent(); m.dispose(); } this.mat.dispose(); this.tex.map.dispose(); this.tex.glow.dispose(); }
 }
 

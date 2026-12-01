@@ -72,10 +72,19 @@ export const GG_CSS = `
 .gg-slot.on{outline:2.5px solid var(--acc);outline-offset:-1px;background:rgba(44,30,76,.92)}
 .gg-slot i{position:absolute;top:3px;left:6px;font-style:normal;font-size:10px;opacity:.6}
 .gg-slot u{text-decoration:none;font-size:13px;color:#FFE45C;font-family:var(--font-pixel),monospace}
+.gg-slot.pw{background:linear-gradient(180deg,rgba(90,40,150,.92),rgba(40,20,80,.92))}
+.gg-slot.pw.on{outline-color:#B98AFF}
+.gg-stats{display:grid;grid-template-columns:1fr 1fr;gap:2px 6px;margin-top:6px;font-size:10px;font-weight:800;opacity:.85;text-align:left}
+.gg-stats b{color:#FFE45C;font-family:var(--font-pixel),monospace;font-weight:700}
+.gg-gun{cursor:default}
+.gg-gun canvas{width:96px;height:48px}
+.gg-plist{display:flex;flex-wrap:wrap;gap:6px}
+.gg-plist span{padding:4px 9px;border-radius:8px;background:rgba(255,255,255,.06);border:1px solid;font-size:12px}
+.gg-bombrow{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.06);font-size:13px;line-height:1.2}
 .gg-keys{position:absolute;bottom:calc(var(--safe-bottom) + 12px);right:calc(var(--safe-right) + 12px);font-size:12px;font-weight:800;opacity:.85;white-space:nowrap;padding:6px 12px;border-radius:12px;pointer-events:none}
 /* touch: aim anywhere, the pad on the right */
 .gg-aim{position:absolute;inset:0;pointer-events:auto}
-.gg-pad{position:absolute;right:calc(var(--safe-right) + 12px);bottom:calc(var(--safe-bottom) + 14px);width:220px;height:220px;pointer-events:none}
+.gg-pad{position:absolute;right:calc(var(--safe-right) + 12px);bottom:calc(var(--safe-bottom) + 14px);width:232px;height:220px;pointer-events:none}
 .gg-b{position:absolute;pointer-events:auto;display:grid;place-items:center;border-radius:22px;border:2px solid rgba(255,255,255,.32);color:#fff;
   box-shadow:inset 0 3px 0 rgba(255,255,255,.32),inset 0 -6px 0 rgba(0,0,0,.25),0 7px 0 rgba(0,0,0,.38),0 16px 30px -12px rgba(0,0,0,.6);transition:transform .07s,box-shadow .07s}
 .gg-b.on{transform:translateY(5px) scale(.96);box-shadow:inset 0 3px 0 rgba(255,255,255,.32),0 2px 0 rgba(0,0,0,.38)}
@@ -89,8 +98,12 @@ export const GG_CSS = `
 .gg-abil.act{background:linear-gradient(180deg,rgba(255,214,63,.85),rgba(255,120,40,.7))}
 @keyframes gg-glow{50%{box-shadow:inset 0 3px 0 rgba(255,255,255,.32),0 0 0 6px rgba(74,240,255,.38),0 7px 0 rgba(0,0,0,.38)}}
 .gg-abring{position:absolute;inset:-4px;width:calc(100% + 8px);height:calc(100% + 8px);transform:rotate(-90deg)}
-.gg-reload{right:112px;bottom:84px;width:56px;height:48px;border-radius:15px;background:rgba(20,14,40,.84)}
-.gg-swap{right:104px;bottom:146px;width:62px;height:50px;border-radius:16px;background:rgba(80,40,140,.84)}
+.gg-fire.pw{background:linear-gradient(180deg,rgba(185,138,255,.85),rgba(110,40,200,.72))}
+.gg-gren{background:linear-gradient(180deg,rgba(255,120,70,.78),rgba(150,40,30,.66))}
+.gg-next{right:194px;bottom:20px;width:36px;height:36px;border-radius:12px;background:rgba(20,14,40,.84)}
+.gg-reload{right:124px;bottom:82px;width:58px;height:44px;border-radius:15px;background:rgba(20,14,40,.84)}
+.gg-swap{right:104px;bottom:138px;width:76px;height:50px;border-radius:16px;background:rgba(60,40,110,.86)}
+.gg-swap.pw{background:rgba(110,50,190,.9)}
 .gg-swap small,.gg-reload small{bottom:3px;font-size:8.5px}
 /* centre messages: static full-width rows (the motion is on the child) */
 .gg-wrap{position:absolute;left:0;right:0;display:flex;justify-content:center;pointer-events:none;padding:0 12px}
