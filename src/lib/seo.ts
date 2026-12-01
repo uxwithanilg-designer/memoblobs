@@ -250,6 +250,11 @@ export const GAME_SEO: Record<string, GameSeo> = {
     description: "Drive a monster truck with a loose load and deliver as much as you can over bumps, mud and bridges. A free 2D cargo truck game — play in your browser.",
     keywords: ["monster truck delivery game", "cargo truck game", "truck delivery game", "monster truck game", "2d truck physics game", "cargo transport game", "delivery driving game"],
   },
+  "twinkle-tap": {
+    title: "Twinkle Tap — Free 3D Space Clicker Game Online, 1000+ Sectors",
+    description: "Tap smiling stars for stardust, recruit an alien crew, collect bouncing planets and break giant boss stars. A free 3D idle clicker in space with 1000+ sectors.",
+    keywords: ["clicker game", "space clicker", "idle clicker", "tap game", "star clicker", "idle games online", "3d clicker game", "incremental game"],
+  },
   "chop-hop": {
     title: "Chop Hop — Free 3D Knife Flip Slicing Game Online, 1000+ Stages",
     description: "Tap to flip a chef's knife along a 3D track: slice fruit, food and cash, hop the pink spikes and stick the landing on the ×50 pad. A free knife flip game with 1000+ stages.",

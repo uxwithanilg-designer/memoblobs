@@ -266,7 +266,11 @@ export type ArcadeSfx =
   | "gin_turn" | "gin_dead" | "gin_layoff"
   // Silkweb Spider Solitaire pack (scripts/gen_spider_audio.py)
   | "spider_pick" | "spider_place" | "spider_flip" | "spider_deal" | "spider_run" | "spider_win" | "spider_undo" | "spider_hint" | "spider_deny"
-  | "spider_click" | "spider_coin" | "spider_shuffle" | "spider_select" | "spider_stock";
+  | "spider_click" | "spider_coin" | "spider_shuffle" | "spider_select" | "spider_stock"
+  // Twinkle Tap pack (scripts/gen_twinkle_audio.py)
+  | "twinkle_tap" | "twinkle_gold" | "twinkle_planet" | "twinkle_meteor" | "twinkle_laser" | "twinkle_boss" | "twinkle_bossbreak"
+  | "twinkle_zip" | "twinkle_warp" | "twinkle_rain" | "twinkle_chain" | "twinkle_over" | "twinkle_storm" | "twinkle_buy" | "twinkle_clear"
+  | "twinkle_fail" | "twinkle_galaxy" | "twinkle_combo" | "twinkle_open";
 
 /** "a:<arcade sfx>" or "v:<character>_<mood>" (file: /audio/arcade/voice_<x>.mp3) */
 export type Sound = SfxName | `a:${ArcadeSfx}` | `v:${string}`;
@@ -558,6 +562,28 @@ const MUSIC_META: Record<string, { loop: number; gain?: number }> = {
   "a:harvest_volcano_action": { loop: 30.967742 },
   "a:harvest_isle_action": { loop: 27.042254 },
   "a:harvest_grand_action": { loop: 26.30137 },
+  // Twinkle Tap (scripts/gen_twinkle_audio.py)
+  "a:twinkle_title_calm": { loop: 20.869565 },
+  "a:twinkle_candy_action": { loop: 32.542373 },
+  "a:twinkle_aqua_action": { loop: 34.909091 },
+  "a:twinkle_ember_action": { loop: 30.47619 },
+  "a:twinkle_mint_action": { loop: 33.684211 },
+  "a:twinkle_violet_action": { loop: 35.555556 },
+  "a:twinkle_sunset_action": { loop: 32.0 },
+  "a:twinkle_frost_action": { loop: 36.923077 },
+  "a:twinkle_jungle_action": { loop: 31.47541 },
+  "a:twinkle_rose_action": { loop: 34.285714 },
+  "a:twinkle_gold_action": { loop: 30.0 },
+  "a:twinkle_deep_action": { loop: 38.4 },
+  "a:twinkle_lemon_action": { loop: 30.967742 },
+  "a:twinkle_coral_action": { loop: 33.103448 },
+  "a:twinkle_storm_action": { loop: 29.538462 },
+  "a:twinkle_berry_action": { loop: 32.542373 },
+  "a:twinkle_lava_action": { loop: 28.656716 },
+  "a:twinkle_pearl_action": { loop: 36.226415 },
+  "a:twinkle_neon_action": { loop: 27.826087 },
+  "a:twinkle_dream_action": { loop: 37.647059 },
+  "a:twinkle_crown_action": { loop: 30.47619 },
   // Chop Hop (scripts/gen_chop_audio.py)
   "a:chop_title_calm": { loop: 19.591837 },
   "a:chop_meadow_action": { loop: 30.967742 },

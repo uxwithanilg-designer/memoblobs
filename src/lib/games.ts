@@ -31,7 +31,7 @@ export interface Game {
   released?: string;
   /** "cover" = screenshot cover art, "character" = clay character on a colour card */
   art?: "cover" | "character";
-  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider";
+  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle";
   host?: string;
 }
 
@@ -2773,6 +2773,47 @@ export const GAMES: Game[] = [
     released: "2026-12-01",
     art: "cover",
     engine: "spider",
+  },
+  {
+    slug: "twinkle-tap",
+    title: "Twinkle Tap: Space Clicker 3D",
+    short: "Tap smiling 3D stars for stardust, recruit an alien crew, collect planets and break giant boss stars across endless galaxies",
+    tagline: "Tap the stars, build your space crew, break the boss stars.",
+    description:
+      "Twinkle Tap is a free online 3D space clicker game. Puffy, smiling stars float across a glowing nebula — tap one and it squishes, squints happily, throws a burst of stardust up to your counter and zips off to a new spot. Spend your stardust on four upgrades: tap power, more stars on screen, an alien crew whose little saucers zap stars with lasers for you, and bouncing planets that pay stardust every second and burst with a big bonus when you tap them. Golden stars dash in and out worth fifteen taps, meteors streak across to be smashed, and tapping fast builds combos for bonus stardust. Every sector has its own challenge — collect stardust, tap stars, catch golden stars, reach a combo or smash meteors — and every tenth sector is a giant boss star with a timer that your whole crew helps you break. Powers turn the tide: Star Rain, Star Chain (a star held still for triple stardust), Overdrive (×5 taps) and Meteor Storm. Sectors never end and arrive one after another with a hyperspace warp: 1000 designed sectors across twenty galaxies — Candy Nebula, Aqua Drift, Ember Reach, Mint Cloud, Violet Veil, Frost Halo, Golden Core, Neon Nexus and more, up to the Crown Galaxy — each with its own colours and music, then endless remixes. Each new galaxy is a fresh climb with a cosmic crystal that adds +15% to all stardust forever, and your crew keeps collecting while you're away.",
+    status: "live",
+    category: "reflex",
+    ages: "",
+    accent: "#7A4AFF",
+    accent2: "#FFD23A",
+    cover: "/games/twinkle-tap/card.webp",
+    hero: "/games/twinkle-tap/cover.webp",
+    character: "/games/twinkle-tap/cover.webp",
+    shots: [],
+    modes: [
+      { id: "sectors", label: "Endless sectors", color: "#7A4AFF", desc: "1000 designed sectors across twenty galaxies, then endless remixes", coins: 0 },
+    ],
+    howTo: [
+      { title: "Tap the stars", text: "Tap the smiling stars for stardust. A tapped star zips away — tap the next one, and keep the combo going." },
+      { title: "Upgrade", text: "Buy tap power, more stars, an alien crew that zaps stars for you, and planets that pay every second." },
+      { title: "Clear the sector", text: "Every sector has a challenge: collect stardust, tap stars, catch golden stars, reach a combo or smash meteors." },
+      { title: "Break the boss", text: "Every tenth sector is a giant boss star. Break it before the timer runs out, then warp on." },
+    ],
+    controls: [
+      { keys: "Tap / Click", action: "Tap a star, planet or meteor" },
+    ],
+    faq: [
+      { q: "Is Twinkle Tap free?", a: "Yes. Twinkle Tap is free to play in your browser with no sign-up and nothing to download." },
+      { q: "Does it keep playing while I'm away?", a: "Your alien crew and planets keep collecting stardust while you're away (at half speed, for up to two hours), waiting for you when you come back." },
+      { q: "How do the boss stars work?", a: "Every tenth sector is a giant star with a health ring and a timer. Every bit of stardust you earn — taps, crew lasers and planets — damages it. If it holds on, upgrade and try again." },
+      { q: "What happens after a galaxy?", a: "Breaking the Star King at sector 50 earns a cosmic crystal (+15% to all stardust forever) and warps you to a new galaxy for a fresh climb." },
+      { q: "How many sectors are there?", a: "1000 designed sectors across twenty galaxies, and after that they keep coming forever as remixes." },
+      { q: "Does it work on phones?", a: "Yes. Twinkle Tap is a light 3D game made for touch screens as well as mouse, and it saves your progress on the device." },
+    ],
+    skills: ["Reflexes", "Speed", "Planning", "Focus"],
+    released: "2026-11-30",
+    art: "cover",
+    engine: "twinkle",
   },
 ];
 

@@ -545,6 +545,14 @@ AUTO_JS = r"""(stage) => {
       } catch (e) {} }, 400);
       return 'act:chop';
     }
+    // Twinkle Tap: jump to a sector with a par player's upgrades (a full sky: stars, planets, the saucer crew) and let
+    // the game's own bot tap away, buy upgrades, fire powers and warp on
+    if (window.__twinkle) {
+      try { window.__twinkle.start(stage); } catch (e) {}
+      setTimeout(() => { try { window.__twinkle.bot(true); } catch (e) {} }, 600);
+      window.__autoT = setInterval(() => { try { window.__twinkle.bot(true); } catch (e) {} }, 2000);
+      return 'act:twinkle';
+    }
     return null;
   })();
   if (ACT) return ACT;
