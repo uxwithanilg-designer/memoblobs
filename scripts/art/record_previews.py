@@ -542,6 +542,28 @@ AUTO_JS = r"""(stage) => {
       } catch (e) {} }, 50);
       return 'act:raid';
     }
+    // Getaway Gunner: a real chase down a golden Sunset Mesa canyon — the gunner locks on to the chaser nearest the crosshair,
+    // swings the aim to it smoothly and fires, and lobs grenades or uses the ability into packs; the truck is kept healthy
+    if (window.__gg) {
+      const CLIP_STAGE = 2;
+      const st = { loaded: false, introT: 0, tgt: null, nadeT: 3 };
+      window.__autoT = setInterval(() => { try {
+        const g = window.__gg; if (!g) return;
+        if (!st.loaded) { if (g.mode === 'attract') return; st.loaded = true; if (g.stage !== CLIP_STAGE) { g.load(CLIP_STAGE, 'intro'); return; } }
+        if (g.mode === 'intro') { if ((st.introT += 0.05) > 1.2) g.skipIntro(); return; }
+        if (g.mode !== 'play') { g.setFire(false); return; }
+        g.truck.hp = g.truck.maxHp;
+        if (st.tgt && (st.tgt.state !== 'chase' || st.tgt.z < -90)) st.tgt = null;
+        if (!st.tgt) { let bs = 1e9; for (const e of g.enemies) { if (e.state !== 'chase' || e.convoy || e.z < -80) continue; const p = g.ndcOf(e.x, e.y + 1, e.z); if (!p) continue; const s = Math.hypot(p[0] - g.aim.nx, p[1] - g.aim.ny) * 40 + Math.abs(e.z) * 0.3; if (s < bs) { bs = s; st.tgt = e; } } }
+        const e = st.tgt;
+        if (!e) { g.setFire(false); g.setAimNdc(g.aim.nx * 0.96, g.aim.ny * 0.96 - 0.004); return; }
+        const p = g.ndcOf(e.x, e.y + e.def.hull.c[1] + 0.3, e.z + e.def.hull.c[2] * 0.5); if (!p) return;
+        g.setAimNdc(g.aim.nx + (p[0] - g.aim.nx) * 0.22, g.aim.ny + (p[1] - g.aim.ny) * 0.22);
+        g.setFire(Math.hypot(p[0] - g.aim.nx, p[1] - g.aim.ny) < 0.07);
+        if ((st.nadeT -= 0.05) <= 0 && Math.abs(e.z) < 30) { st.nadeT = 5 + Math.random() * 2; if (g.abilityCd <= 0) g.ability(); else g.throwGrenade(); }
+      } catch (e) {} }, 50);
+      return 'act:gg';
+    }
     // Chop Hop: open a stage, press start, and let the game's own planner flip the knife (it slices on the way, stays
     // clear of the spikes and goes for the big multiplier pads); clears and retries roll on to the next run
     if (window.__chop) {

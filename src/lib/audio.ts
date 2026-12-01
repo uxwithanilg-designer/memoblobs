@@ -127,6 +127,18 @@ export type ArcadeSfx =
   | "raid_worldClear" | "raid_whoosh" | "raid_tap" | "raid_open" | "raid_buy" | "raid_upgrade" | "raid_supply" | "raid_warn" | "raid_birdA"
   | "raid_birdB" | "raid_wind" | "raid_gull" | "raid_owl" | "raid_crickets" | "raid_lava" | "raid_bubbles" | "raid_drip" | "raid_chimes"
   | "raid_frog" | "raid_gears" | "raid_beeps" | "raid_crow" | "raid_drums" | "raid_waves"
+  // Getaway Gunner (scripts/gen_getaway_audio.py)
+  | "getaway_rifle" | "getaway_smg" | "getaway_hmg" | "getaway_launcher" | "getaway_marksman" | "getaway_tesla" | "getaway_rocket" | "getaway_minigun" | "getaway_rail"
+  | "getaway_flak" | "getaway_spin" | "getaway_dry" | "getaway_reload" | "getaway_reloadDone" | "getaway_swap" | "getaway_pistol" | "getaway_enemyMg" | "getaway_throw"
+  | "getaway_hitMetal" | "getaway_hitGlass" | "getaway_hitBody" | "getaway_crit" | "getaway_ping" | "getaway_tirePop" | "getaway_panelOff" | "getaway_plateOff" | "getaway_boom"
+  | "getaway_boomBig" | "getaway_boomHuge" | "getaway_debris" | "getaway_whoosh" | "getaway_crackle" | "getaway_bike" | "getaway_car" | "getaway_rev" | "getaway_horn"
+  | "getaway_skid" | "getaway_crash" | "getaway_rotor" | "getaway_drone" | "getaway_flame" | "getaway_yell" | "getaway_laugh" | "getaway_scream" | "getaway_bossHorn"
+  | "getaway_warn" | "getaway_incoming" | "getaway_bombFall" | "getaway_hurt" | "getaway_hurtBig" | "getaway_shieldHit" | "getaway_repair" | "getaway_coin" | "getaway_crate"
+  | "getaway_power" | "getaway_nitro" | "getaway_oil" | "getaway_airstrike" | "getaway_focus" | "getaway_emp" | "getaway_droneUp" | "getaway_freed" | "getaway_lockBreak"
+  | "getaway_go" | "getaway_stageStart" | "getaway_checkpoint" | "getaway_sectionStart" | "getaway_clear" | "getaway_worldClear" | "getaway_wrecked" | "getaway_tap" | "getaway_open"
+  | "getaway_buy" | "getaway_upgrade" | "getaway_combo" | "getaway_wind" | "getaway_birdA" | "getaway_birdB" | "getaway_crow" | "getaway_gull" | "getaway_waves"
+  | "getaway_frog" | "getaway_crickets" | "getaway_owl" | "getaway_siren" | "getaway_lava" | "getaway_clank" | "getaway_chimes" | "getaway_drums" | "getaway_howl"
+  | "getaway_insects" | "getaway_hum"
   // Treasure Smash (scripts/gen_trove_audio.py)
   | "trove_swing" | "trove_smashSoft" | "trove_smashWood" | "trove_smashStone" | "trove_clang" | "trove_chip" | "trove_pistol" | "trove_smg" | "trove_shotgun"
   | "trove_rocket" | "trove_laser" | "trove_dry" | "trove_reload" | "trove_breakSoft" | "trove_breakWood" | "trove_breakStone" | "trove_breakMetal" | "trove_breakGlass"

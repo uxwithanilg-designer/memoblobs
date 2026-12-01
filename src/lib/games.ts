@@ -31,7 +31,7 @@ export interface Game {
   released?: string;
   /** "cover" = screenshot cover art, "character" = clay character on a colour card */
   art?: "cover" | "character";
-  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege";
+  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway";
   host?: string;
 }
 
@@ -2472,6 +2472,52 @@ export const GAMES: Game[] = [
     released: "2026-12-01",
     art: "cover",
     engine: "raid",
+  },
+  {
+    slug: "getaway-gunner",
+    title: "Getaway Gunner",
+    short: "A 3D pixel car-chase shooter: ride in the back of the getaway truck and blast the gang's bikes, buggies, monster trucks and war rigs — 1,200 long runs",
+    tagline: "Ride shotgun, blast the gang, hold the road.",
+    description:
+      "Getaway Gunner is a free 3D pixel car-chase shooter you play in your browser. You are the gunner in the back of the Getaway Crew's truck while Rosa drives flat out down a long road, and a whole gang is coming after you: dirt bikes and choppers with a gunner on the back, quads, dune buggies with a machine gun on the roll cage, muscle cars that ram you, pickups with a bed gun, armoured jeeps covered in steel plates, monster trucks that leap over the wrecks, bomb karts loaded with TNT, eighteen-wheel rigs full of gunners, gun drones and gyrocopters that drop bombs. Every shot counts: hit the driver and the vehicle swerves off the road, blow a tyre and it flips, shoot the panels and plates off, hit the glowing fuel tank and it goes up in a fireball — and a wreck tumbling down the road takes out whatever is behind it. Every run is one long road through its world, split into sections, and every section has a job: wreck the gang, keep the gold convoy alive, take down the gang's named lieutenants, shoot the sky clear, shoot the loot crates off their trucks, free the hostages by shooting the locks on the cage trucks, or hold the road against everything they've got. A checkpoint saves your place after each section, and every fifth run ends with a boss — the War Rig, the Tank, the Gunship, the Mega Truck or the Dozer — with weak points to destroy and rockets and shells to shoot down before they hit you. Pick your gunner: Ace with the assault rifle (nitro), Juno with twin SMGs (a wingman drone), Moose with the heavy machine gun (oil slicks), Vee with the grenade launcher (airstrikes), Hawk with the long rifle (dead-eye slow motion) or Sparks with the tesla gun (an EMP that stalls every engine). Crates drop power weapons — rockets, a minigun, a railgun and a flak cannon — plus repair kits and grenades, and coins buy upgrades and new rides in the Garage, from the Getaway Pickup to the Armoured Van, Big Foot, the Road Fortress and the Hover Hauler. Runs are long — half an hour and more each, growing bigger and harder — and there are 1,200 of them across twenty worlds: Sunset Mesa, Pine Ridge Highway, Frostbite Pass, Neon Boulevard, the Coastline Highway, Bayou Run, Harvest Valley, the Temple Jungle Road, the Endless Dunes, Volcano Highway, the Rust Belt Docks, the Blossom Expressway, the Mirage Salt Flats, the Toxic Wasteland, Ghost Town Midnight, the Autumn Highlands, the Aurora Glacier, the Starport Freeway, Savanna Safari and the Scrap King's Fortress, each with its own country streaming past, its own gang, boss, sky and music, and bridges, tunnels, canyons and towns along the way. Every run opens with a cinematic fly-over, big blasts get a slow-motion kill cam, and the next section and the next run start by themselves; after stage 1,200 the remix runs never end. Your progress is saved on your device, so you come back to the section you were on.",
+    status: "live",
+    category: "shoot",
+    ages: "",
+    accent: "#FFB627",
+    accent2: "#4AF0FF",
+    cover: "/games/getaway-gunner/card.webp",
+    hero: "/games/getaway-gunner/cover.webp",
+    character: "/games/getaway-gunner/cover.webp",
+    shots: [],
+    modes: [
+      { id: "runs", label: "Runs", color: "#FFB627", desc: "1,200 runs across 20 worlds, then endless remixes", coins: 0 },
+    ],
+    howTo: [
+      { title: "Aim and fire", text: "Move the mouse to aim and click to fire — on a phone, drag anywhere to aim and your gun fires by itself when the crosshair is on a target." },
+      { title: "Take them out your way", text: "Shoot the driver and it swerves off the road, blow a tyre and it flips, hit the fuel tank and it explodes. Shoot steel plates off the armoured ones first." },
+      { title: "Do each section's job", text: "Wreck the gang, keep the convoy alive, hunt the lieutenants, clear the sky, grab the loot, free the hostages or hold the road. A checkpoint saves your place." },
+      { title: "Beat the boss", text: "Every fifth run ends with a boss: destroy its weak points, shoot down its rockets and shells, then finish it. The next run starts by itself." },
+    ],
+    controls: [
+      { keys: "Mouse / drag", action: "Aim (the view turns with you)" },
+      { keys: "Left click / FIRE", action: "Fire (on phones it also fires by itself on target)" },
+      { keys: "Right click or G / NADE", action: "Throw a grenade" },
+      { keys: "E or Space / ability", action: "Use your gunner's ability" },
+      { keys: "R / RELOAD", action: "Reload" },
+      { keys: "Q, 1, 2 / SWAP", action: "Switch to the power weapon and back" },
+    ],
+    faq: [
+      { q: "Is Getaway Gunner free?", a: "Yes. Getaway Gunner is free to play in your browser with no sign-up and nothing to download." },
+      { q: "How do I finish a run?", a: "Get every section's job done in turn — each ends at a checkpoint — and the last section finishes the run. Every fifth run ends with a boss to beat." },
+      { q: "How long is a run?", a: "Each run is a long road: half an hour and more at the start, growing longer and harder later on. Your progress is saved after every section, so you can stop and come back to the same checkpoint." },
+      { q: "How do I destroy the vehicles faster?", a: "Aim for the weak spots: drivers, tyres and the glowing fuel tank. A blown tyre flips most vehicles, and a wreck crashes into whatever is behind it." },
+      { q: "How many stages are there?", a: "1,200 runs across twenty worlds, and after that the remix runs never end — each mixes two worlds with twists like night runs, fog, swarms and armoured gangs." },
+      { q: "Does it work on phones?", a: "Yes. Getaway Gunner is made for touch screens first — drag to aim, auto-fire on target and big FIRE, NADE and ability buttons — and plays with mouse and keyboard on computers." },
+    ],
+    skills: ["Aim", "Reflexes", "Focus", "Strategy"],
+    released: "2026-12-01",
+    art: "cover",
+    engine: "getaway",
   },
   {
     slug: "skyrift-gems",

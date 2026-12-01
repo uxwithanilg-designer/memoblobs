@@ -235,6 +235,11 @@ export const GAME_SEO: Record<string, GameSeo> = {
     description: "Smash, shoot and blast blocks to find gold and diamonds hidden in walls, crates and deep underground. A free 3D pixel treasure hunt game in your browser.",
     keywords: ["treasure hunt game", "hidden treasure game", "gold mining game", "diamond hunter game", "smash and dig game", "3d pixel treasure game", "voxel digging game", "treasure hunt games online"],
   },
+  "getaway-gunner": {
+    title: "Getaway Gunner — 3D Pixel Car Chase Shooter: Blast the Gang's Bikes, Cars & War Rigs",
+    description: "Ride in the back of the getaway truck and blast the chasing gang: shoot drivers, blow tyres, hit fuel tanks. A free 3D pixel car-chase shooter with 1,200 long runs and bosses.",
+    keywords: ["car chase shooting game", "truck shooter game", "highway shooter game", "3d pixel shooter", "car shooting games online", "road rage shooting game", "voxel car game", "free shooting games online"],
+  },
   "blockfire-raiders": {
     title: "Blockfire Raiders — 3D Pixel Shooter: Raid Monster Zones & Seal the Rift",
     description: "Pick one of six raiders and fight through walled monster zones: purge waves, burn nests, defend the beacon, free captives and seal the rift. A free 3D pixel shooter with 1,200 raids — play in your browser.",
