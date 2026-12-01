@@ -31,7 +31,7 @@ export interface Game {
   released?: string;
   /** "cover" = screenshot cover art, "character" = clay character on a colour card */
   art?: "cover" | "character";
-  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid";
+  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider";
   host?: string;
 }
 
@@ -2646,7 +2646,7 @@ export const GAMES: Game[] = [
     description:
       "Gin Rummy Lounge is a free online Gin Rummy card game against the computer, played on a felt table with every standard tournament rule. You and your opponent get ten cards each. On your turn draw from the deck or take the top discard, then throw a card away, building sets (three or four of a kind) and runs (three or more in a row of one suit — aces are low, so A-2-3 counts but Q-K-A doesn't). The game always finds the arrangement of your melds with the least deadwood and shows it live as you play. Knock when your unmatched cards add up to 10 or less, or hold on for Gin: 25 bonus points plus your opponent's deadwood, and they can't lay off. Big Gin — all eleven cards melded after a draw — is worth 31. When you knock, your opponent lays off cards on your sets and runs, chains included; if their deadwood ends up equal or lower, it's an undercut and they score the difference plus 25. The first card can be taken by the non-dealer, then the dealer; if both pass, the deck is drawn. Two cards left in the deck with no knock makes a draw. Matches go to 100, 150 or 250 with the 100-point game bonus, 25 points for every hand won and a doubled shutout, and a score sheet after every hand. Play Classic, Oklahoma (the first up-card sets the knock limit and a spade doubles the hand), Straight Gin (no knocking) or Hollywood (three games scored at once), and set your own Gin, undercut and Big Gin bonuses. Choose Easy, Medium or Hard opponents: Hard players track every card you pick up and throw away, avoid feeding you and time their knocks to dodge your undercuts. The Lounge Circuit is twelve lounges with 1200 named tables, each a full match with a bonus mission and coins, then endless remix tables. Hints, sorting by suit or rank, automatic meld grouping, drag and drop or tap, stats, challenges and card backs are all included, and your match is saved mid-hand on your device.",
     status: "live",
-    category: "brain",
+    category: "cards",
     ages: "",
     accent: "#1E7A52",
     accent2: "#E9C46A",
@@ -2727,6 +2727,52 @@ export const GAMES: Game[] = [
     released: "2026-11-30",
     art: "cover",
     engine: "express",
+  },
+  {
+    slug: "silkweb-spider-solitaire",
+    title: "Silkweb Spider Solitaire",
+    short: "Classic Spider Solitaire with 1, 2 or 4 suits: build King-to-Ace runs and clear the table. Every deal is winnable — 1200 levels, daily deals, undo and hints",
+    tagline: "Build the runs, clear the web. Classic Spider Solitaire, every deal winnable.",
+    description:
+      "Silkweb Spider Solitaire is a free online Spider Solitaire card game with the classic rules and big, easy-to-read cards. Two decks are dealt into ten columns: build runs from King down to Ace and every complete run of one suit lifts off the table — clear all eight to win. Any face-up card can go on a card one rank higher of any suit, but only a run of one suit in order can move together, and any card or run can go into an empty column. When you run out of moves, tap the stock to deal a new card onto every column (as long as no column is empty). Play with one suit (spades), two suits (spades and hearts) or all four, or try Spiderette: one deck, seven columns dealt like Klondike and four runs to finish. Rule options let you complete runs of mixed suits or deal onto empty columns. Every level, every daily deal and every winnable quick game is a deal our solver has won, so a win is always possible. The score starts at 500, every move costs a point and every finished run earns 100. Undo as often as you like, ask for a smart hint, drag cards or just tap them to send them to the best place, and watch movable cards light up. The Silkweb journey is 1200 named levels across twelve rooms — from one suit in the Morning Study to four suits in the Silver Crown — each with a bonus mission and coins, then endless remix levels. Stats keep your wins, best scores, fewest moves and best times for every mode, and your game is saved on your device.",
+    status: "live",
+    category: "cards",
+    ages: "",
+    accent: "#1F4F7A",
+    accent2: "#9FD3FF",
+    cover: "/games/silkweb-spider-solitaire/card.webp",
+    hero: "/games/silkweb-spider-solitaire/cover.webp",
+    character: "/games/silkweb-spider-solitaire/cover.webp",
+    shots: [],
+    modes: [
+      { id: "easy", label: "1 suit", color: "#2E9D63", desc: "Easy: every card is a spade", coins: 0 },
+      { id: "medium", label: "2 suits", color: "#D49A2A", desc: "Medium: spades and hearts", coins: 0 },
+      { id: "hard", label: "4 suits", color: "#C2453F", desc: "Hard: all four suits", coins: 0 },
+    ],
+    howTo: [
+      { title: "Build down", text: "Put a face-up card on a card one rank higher of any suit. Only a run of one suit in order moves together." },
+      { title: "Drag or tap", text: "Drag a card (and the run under it) to another column, or tap it and it moves to the best place." },
+      { title: "Deal a row", text: "Out of moves? Tap the stock to deal one card onto every column — fill empty columns first." },
+      { title: "Finish the runs", text: "A King-to-Ace run of one suit lifts off the table. Finish all eight to win; Undo and hints help." },
+    ],
+    controls: [
+      { keys: "Drag / Tap", action: "Move a card or a run" },
+      { keys: "Space / D", action: "Deal from the stock" },
+      { keys: "U / Ctrl+Z", action: "Undo" },
+      { keys: "H", action: "Hint" },
+      { keys: "Esc", action: "Pause" },
+    ],
+    faq: [
+      { q: "Is Silkweb Spider Solitaire free?", a: "Yes. It is free to play in your browser with no sign-up and nothing to download." },
+      { q: "Can every game be won?", a: "Every level, daily deal and winnable quick game is a deal our solver has won, so a win is always possible. You can also play fully random deals." },
+      { q: "What's the difference between 1, 2 and 4 suits?", a: "With one suit every card is a spade, so any run can move. Two suits (spades and hearts) and four suits make same-suit runs harder to build." },
+      { q: "What are the rule options?", a: "Spider or Spiderette, mixed-suit runs that still complete, and a relaxed rule that lets you deal while a column is empty. The classic rules are the default." },
+      { q: "Does it work on phones?", a: "Yes. The cards are big and easy to read, the table fits phones in portrait and landscape, and your game is saved on your device." },
+    ],
+    skills: ["Planning", "Patience", "Logic", "Focus"],
+    released: "2026-12-01",
+    art: "cover",
+    engine: "spider",
   },
 ];
 

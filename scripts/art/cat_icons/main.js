@@ -241,6 +241,38 @@ const MODELS = {
     g.rotation.set(0.1, -0.3, -0.12);
     return g;
   },
+  // Card games: a fan of playing cards — a card back, a red King and the Ace of spades in front
+  cards() {
+    const g = new THREE.Group();
+    const ink = plastic("#1b2033"), red = plastic("#e0263f"), ivory = plastic("#fbf6ea", { roughness: 0.28 });
+    const spade = (k) => {
+      const s = new THREE.Group();
+      const h = ext(heart(k), 0.09, 0.05, ink); h.rotation.z = Math.PI; h.position.y = 0.28 * k; s.add(h); // ext() centres each shape
+      const st = new THREE.Shape(); st.moveTo(-0.1 * k, -0.4 * k); st.lineTo(0.1 * k, -0.4 * k); st.quadraticCurveTo(0.12 * k, -1.2 * k, 0.42 * k, -1.45 * k); st.lineTo(-0.42 * k, -1.45 * k); st.quadraticCurveTo(-0.12 * k, -1.2 * k, -0.1 * k, -0.4 * k); st.closePath();
+      const stem = ext(st, 0.09, 0.04, ink); stem.position.set(0, -0.92 * k, 0.012); s.add(stem);
+      return s;
+    };
+    const face = (sym, letter, col, x, y, z, r) => {
+      const c = new THREE.Group();
+      c.add(rbox(1.36, 1.9, 0.1, 0.09, ivory));
+      const t = text(letter, 0.34, col, 0.06); t.position.set(-0.43, 0.62, 0.08); c.add(t);
+      const t2 = text(letter, 0.34, col, 0.06); t2.position.set(0.43, -0.62, 0.08); t2.rotation.z = Math.PI; c.add(t2);
+      sym.position.z = 0.08; c.add(sym);
+      c.position.set(x, y, z); c.rotation.z = r; g.add(c);
+    };
+    // the back: deep green with a gold frame
+    const back = new THREE.Group();
+    back.add(rbox(1.36, 1.9, 0.1, 0.09, plastic("#13704a")));
+    const frame = rbox(1.1, 1.62, 0.04, 0.07, metal("#e9c46a")); frame.position.z = 0.04; back.add(frame);
+    const inner = rbox(1.0, 1.52, 0.05, 0.06, plastic("#0e5a3b")); inner.position.z = 0.06; back.add(inner);
+    const gem = ext(star(0.3, 0.14, 4), 0.06, 0.03, metal("#f3d98b")); gem.position.z = 0.09; back.add(gem);
+    back.position.set(-0.9, 0.18, -0.36); back.rotation.z = 0.36; g.add(back);
+    const hk = ext(heart(0.34), 0.09, 0.05, red);
+    face(hk, "K", red, 0.02, 0.1, -0.16, 0.08);
+    face(spade(0.33), "A", ink, 0.92, -0.08, 0.06, -0.26);
+    g.rotation.set(-0.28, -0.32, 0.02);
+    return g;
+  },
   // Memory: a matching pair of cards and one face down
   memory() {
     const g = new THREE.Group();

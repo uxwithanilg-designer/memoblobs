@@ -191,6 +191,12 @@ GAME_BUTTONS = r"""() => {
 # Many games expose a test hook (window.__<engine>) with their own hint / solver: drive those games with real, good moves
 # (and jump to a later, richer stage first). One step every ~0.65 s; two-tap moves are queued.
 AUTO_JS = r"""(stage) => {
+  // Silkweb Spider Solitaire: a two-suit level, played by its own proven solution (so every move is a good one)
+  if (window.__spider && typeof window.__spider.start === 'function') {
+    window.__spider.start(201);
+    setTimeout(() => { try { window.__spiderBoard && window.__spiderBoard.auto(520); } catch (e) {} }, 2500);
+    return 'spider-solution';
+  }
   // Gin Rummy Lounge: the Hard player takes your seat at a table (again after every new match)
   if (window.__gin && typeof window.__gin.start === 'function') {
     window.__gin.speed('normal');

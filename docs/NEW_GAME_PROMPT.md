@@ -18,7 +18,7 @@ on every push to `main`. Follow these steps in order. Don't skip a check, and do
    - **slug**: lowercase with dashes, e.g. `marble-merge-2048`. It is the page address `/games/<slug>`.
    - **engine**: a short id, e.g. `marble` (its code folder is `src/<engine>/`).
    - **sound family**: usually the engine id (`marble` → `sfx_marble_*.mp3`).
-   - **category**: one of `runner adventure racing puzzle brain memory focus reflex numbers`
+   - **category**: one of `runner adventure racing puzzle brain cards memory focus reflex numbers`
      (`src/lib/categories.ts`). No new racing games.
    - Its own look, characters, colours, sounds and music: never reuse another game's skin.
 

@@ -263,7 +263,10 @@ export type ArcadeSfx =
   // Gin Rummy Lounge pack (scripts/gen_gin_audio.py)
   | "gin_shuffle" | "gin_deal" | "gin_flip" | "gin_pick" | "gin_slide" | "gin_drop" | "gin_snap" | "gin_knock" | "gin_gin" | "gin_biggin"
   | "gin_undercut" | "gin_win" | "gin_lose" | "gin_match" | "gin_matchlose" | "gin_click" | "gin_coin" | "gin_deny" | "gin_hint" | "gin_select"
-  | "gin_turn" | "gin_dead" | "gin_layoff";
+  | "gin_turn" | "gin_dead" | "gin_layoff"
+  // Silkweb Spider Solitaire pack (scripts/gen_spider_audio.py)
+  | "spider_pick" | "spider_place" | "spider_flip" | "spider_deal" | "spider_run" | "spider_win" | "spider_undo" | "spider_hint" | "spider_deny"
+  | "spider_click" | "spider_coin" | "spider_shuffle" | "spider_select" | "spider_stock";
 
 /** "a:<arcade sfx>" or "v:<character>_<mood>" (file: /audio/arcade/voice_<x>.mp3) */
 export type Sound = SfxName | `a:${ArcadeSfx}` | `v:${string}`;
@@ -743,6 +746,15 @@ const MUSIC_META: Record<string, { loop: number; gain?: number }> = {
   "a:melon_night_action": { loop: 43.636364 },
   "a:melon_green_action": { loop: 39.183673 },
   "a:melon_vine_action": { loop: 34.285714 },
+  // Silkweb Spider Solitaire (scripts/gen_spider_audio.py)
+  "a:spider_lobby_calm": { loop: 96.0 },
+  "a:spider_nocturne_action": { loop: 127.058824 },
+  "a:spider_harp_action": { loop: 65.454545 },
+  "a:spider_strings_action": { loop: 110.769231 },
+  "a:spider_guitar_action": { loop: 120.0 },
+  "a:spider_celesta_action": { loop: 96.0 },
+  "a:spider_cello_action": { loop: 120.0 },
+  "a:spider_drift_action": { loop: 109.714286 },
   // Gin Rummy Lounge (scripts/gen_gin_audio.py)
   "a:gin_lobby_calm": { loop: 87.272727 },
   "a:gin_smoky_action": { loop: 87.272727 },

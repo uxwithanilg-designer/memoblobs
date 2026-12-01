@@ -260,6 +260,11 @@ export const GAME_SEO: Record<string, GameSeo> = {
     description: "Swipe to slice flying fruits and vegetables in juicy 3D: chain combos, dodge the thorn bombs and hit every stage's goal. A free slicing game with 1000+ stages.",
     keywords: ["fruit slicing game", "fruit cutting game", "slice fruit online", "3d fruit game", "vegetable cutting game", "swipe game", "slicing game"],
   },
+  "silkweb-spider-solitaire": {
+    title: "Silkweb Spider Solitaire — Free Spider Solitaire, 1, 2 or 4 Suits",
+    description: "Play classic Spider Solitaire with 1, 2 or 4 suits. Every deal winnable, unlimited undo, smart hints and 1200 levels — free in your browser.",
+    keywords: ["spider solitaire", "spider solitaire free", "spider solitaire 2 suits", "spider solitaire 4 suits", "spiderette", "solitaire online", "card games online", "patience card game"],
+  },
   "gin-rummy-lounge": {
     title: "Gin Rummy Lounge — Free Gin Rummy Card Game vs Computer",
     description: "Play classic Gin Rummy against Easy, Medium or Hard computer players: knock, go Gin and undercut. Oklahoma, Hollywood and more — free in your browser.",
@@ -500,7 +505,7 @@ export const GAME_SEO: Record<string, GameSeo> = {
 };
 
 const CATEGORY_WORDS: Record<Game["category"], string> = {
-  runner: "running game", adventure: "adventure game", racing: "racing game", shoot: "shooting game", puzzle: "puzzle game", brain: "brain game",
+  runner: "running game", adventure: "adventure game", racing: "racing game", shoot: "shooting game", puzzle: "puzzle game", brain: "brain game", cards: "card game",
   memory: "memory game", focus: "focus game", reflex: "reaction game", numbers: "number game",
 };
 
