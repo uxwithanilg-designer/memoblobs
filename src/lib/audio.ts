@@ -290,7 +290,10 @@ export type ArcadeSfx =
   | "spades_swap"
   // Bubble Siege pack (scripts/gen_siege_audio.py)
   | "siege_shoot" | "siege_place" | "siege_pop" | "siege_drop" | "siege_star" | "siege_bomb" | "siege_wave" | "siege_swap"
-  | "siege_rainbow" | "siege_blast" | "siege_warn" | "siege_win" | "siege_lose" | "siege_open" | "siege_combo";
+  | "siege_rainbow" | "siege_blast" | "siege_warn" | "siege_win" | "siege_lose" | "siege_open" | "siege_combo"
+  // Wobble Wheels pack (scripts/gen_wobble_audio.py)
+  | "wobble_land" | "wobble_bounce" | "wobble_boost" | "wobble_crash" | "wobble_coin" | "wobble_checkpoint" | "wobble_finish"
+  | "wobble_respawn" | "wobble_win" | "wobble_star" | "wobble_world" | "wobble_open" | "wobble_buy" | "wobble_go";
 
 /** "a:<arcade sfx>" or "v:<character>_<mood>" (file: /audio/arcade/voice_<x>.mp3) */
 export type Sound = SfxName | `a:${ArcadeSfx}` | `v:${string}`;
@@ -582,6 +585,28 @@ const MUSIC_META: Record<string, { loop: number; gain?: number }> = {
   "a:harvest_volcano_action": { loop: 30.967742 },
   "a:harvest_isle_action": { loop: 27.042254 },
   "a:harvest_grand_action": { loop: 26.30137 },
+  // Wobble Wheels (scripts/gen_wobble_audio.py)
+  "a:wobble_title_calm": { loop: 18.461538 },
+  "a:wobble_meadow_action": { loop: 29.090909 },
+  "a:wobble_desert_action": { loop: 30.47619 },
+  "a:wobble_snow_action": { loop: 30.967742 },
+  "a:wobble_candy_action": { loop: 27.428571 },
+  "a:wobble_forest_action": { loop: 30.0 },
+  "a:wobble_city_action": { loop: 25.6 },
+  "a:wobble_beach_action": { loop: 32.0 },
+  "a:wobble_moon_action": { loop: 32.542373 },
+  "a:wobble_lava_action": { loop: 24.615385 },
+  "a:wobble_sky_action": { loop: 29.538462 },
+  "a:wobble_autumn_action": { loop: 30.0 },
+  "a:wobble_ice_action": { loop: 31.47541 },
+  "a:wobble_jungle_action": { loop: 28.656716 },
+  "a:wobble_toy_action": { loop: 26.666667 },
+  "a:wobble_night_action": { loop: 32.0 },
+  "a:wobble_canyon_action": { loop: 27.826087 },
+  "a:wobble_crystal_action": { loop: 30.47619 },
+  "a:wobble_farm_action": { loop: 28.235294 },
+  "a:wobble_volcano_action": { loop: 24.0 },
+  "a:wobble_rainbow_action": { loop: 27.042254 },
   // Bubble Siege (scripts/gen_siege_audio.py)
   "a:siege_title_calm": { loop: 19.2 },
   "a:siege_sunny_action": { loop: 30.967742 },

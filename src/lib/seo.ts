@@ -255,6 +255,11 @@ export const GAME_SEO: Record<string, GameSeo> = {
     description: "Drive a monster truck with a loose load and deliver as much as you can over bumps, mud and bridges. A free 2D cargo truck game — play in your browser.",
     keywords: ["monster truck delivery game", "cargo truck game", "truck delivery game", "monster truck game", "2d truck physics game", "cargo transport game", "delivery driving game"],
   },
+  "wobble-wheels": {
+    title: "Wobble Wheels — Free Jelly Car Driving Game Online, 1000+ Tracks",
+    description: "Drive a squishy jelly car over hills, gaps, ice and bounce pads: tip it in the air, land on your wheels and never touch the red. A free 2D physics driving game with 1000+ tracks.",
+    keywords: ["jelly car game", "bouncy car game", "physics driving game", "car games online", "2d driving game", "hill climb game", "drive mad style game", "free car games"],
+  },
   "bubble-siege": {
     title: "Bubble Siege — Free Bubble Shooter Online, 1000+ Stages",
     description: "A bubble shooter with the cannon in the middle: the bubble storm closes in from every side. Pop three, cut bubbles loose from the walls and hold the line. 1000+ free stages.",

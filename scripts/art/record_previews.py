@@ -597,6 +597,19 @@ AUTO_JS = r"""(stage) => {
       } catch (e) {} }, 400);
       return 'act:siege';
     }
+    // Wobble Wheels: open a track, start it, and let the game's driving bot take the wheel (full gas, tipping the car
+    // in the air to land on the slope); crashes respawn on their own, clears roll on to the next track
+    if (window.__wobble) {
+      try { window.__wobble.start(stage + 6); } catch (e) {}  // stage 30: hills, jumps, spikes, bounce pads
+      window.__autoT = setInterval(() => { try {
+        const g = window.__wobble;
+        const cb = [...document.querySelectorAll('button')].find((b) => /^\W*(got it|let.?s roll!?|level \d+( in \d+)?)\W*$/i.test((b.innerText || '').trim().split('\n')[0]));
+        g.bot(true);
+        if (cb) { cb.click(); return; }
+        if (g.phase && g.phase() === 'ready' && g.def()) g.go();
+      } catch (e) {} }, 400);
+      return 'act:wobble';
+    }
     return null;
   })();
   if (ACT) return ACT;
