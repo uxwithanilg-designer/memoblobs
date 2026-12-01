@@ -71,6 +71,7 @@ const ChopApp = dynamic(() => import("@/chop/ui/ChopApp"), { ssr: false });
 const GinApp = dynamic(() => import("@/gin/ui/GinApp"), { ssr: false });
 const SpiderApp = dynamic(() => import("@/spider/ui/SpiderApp"), { ssr: false });
 const SpadesApp = dynamic(() => import("@/spades/ui/SpadesApp"), { ssr: false });
+const HoldemApp = dynamic(() => import("@/holdem/ui/HoldemApp"), { ssr: false });
 const ExpressApp = dynamic(() => import("@/express/ui/ExpressApp"), { ssr: false });
 const TwinkleApp = dynamic(() => import("@/twinkle/ui/TwinkleApp"), { ssr: false });
 const SiegeApp = dynamic(() => import("@/siege/ui/SiegeApp"), { ssr: false });
@@ -138,6 +139,7 @@ const ENGINE_CODE: Record<string, () => Promise<unknown>> = {
   gin: () => import("@/gin/ui/GinApp"),
   spider: () => import("@/spider/ui/SpiderApp"),
   spades: () => import("@/spades/ui/SpadesApp"),
+  holdem: () => import("@/holdem/ui/HoldemApp"),
   express: () => import("@/express/ui/ExpressApp"),
   twinkle: () => import("@/twinkle/ui/TwinkleApp"),
   siege: () => import("@/siege/ui/SiegeApp"),
@@ -235,6 +237,7 @@ export function GameView({ game: g, mode }: { game: Game; mode?: Difficulty }) {
     case "gin": return <GinApp slug={slug} title={g.title} />;
     case "spider": return <SpiderApp slug={slug} title={g.title} />;
     case "spades": return <SpadesApp slug={slug} title={g.title} />;
+    case "holdem": return <HoldemApp slug={slug} title={g.title} />;
     case "express": return <ExpressApp slug={slug} title={g.title} />;
     case "twinkle": return <TwinkleApp slug={slug} title={g.title} />;
     case "siege": return <SiegeApp slug={slug} title={g.title} />;

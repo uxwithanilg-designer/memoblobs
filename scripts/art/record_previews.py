@@ -197,6 +197,17 @@ AUTO_JS = r"""(stage) => {
     setTimeout(() => { try { window.__spiderBoard && window.__spiderBoard.auto(520); } catch (e) {} }, 2500);
     return 'spider-solution';
   }
+  // Neon Ace Hold'em: a six-handed Sit & Go; the Hard player takes your seat (a new one after every tournament)
+  if (window.__holdem && typeof window.__holdem.sng === 'function') {
+    window.__holdem.pace('normal');
+    window.__holdem.setup({ seats: 4, level: 'easy', speed: 'turbo', limit: 'nl', room: 3 });
+    if (window.__holdem.screen() !== 'table') window.__holdem.sng();
+    window.__autoT = setInterval(() => { try {
+      if (window.__holdem.screen() === 'result') window.__holdem.sng();
+      if (window.__holdemTable) window.__holdemTable.auto(true);
+    } catch (e) {} }, 700);
+    return 'holdem-bot';
+  }
   // Spades Night: a club table already dealt and bid; the Hard player takes your seat (again after every new match)
   if (window.__spades && typeof window.__spades.start === 'function') {
     window.__spades.speed('fast');

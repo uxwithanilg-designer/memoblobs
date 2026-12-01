@@ -294,7 +294,11 @@ export type ArcadeSfx =
   | "siege_rainbow" | "siege_blast" | "siege_warn" | "siege_win" | "siege_lose" | "siege_open" | "siege_combo"
   // Wobble Wheels pack (scripts/gen_wobble_audio.py)
   | "wobble_land" | "wobble_bounce" | "wobble_boost" | "wobble_crash" | "wobble_coin" | "wobble_checkpoint" | "wobble_finish"
-  | "wobble_respawn" | "wobble_win" | "wobble_star" | "wobble_world" | "wobble_open" | "wobble_buy" | "wobble_go";
+  | "wobble_respawn" | "wobble_win" | "wobble_star" | "wobble_world" | "wobble_open" | "wobble_buy" | "wobble_go"
+  // Neon Ace Hold'em pack (scripts/gen_holdem_audio.py)
+  | "holdem_shuffle" | "holdem_deal" | "holdem_flip" | "holdem_fold" | "holdem_check" | "holdem_chip" | "holdem_bet" | "holdem_allin"
+  | "holdem_collect" | "holdem_win" | "holdem_bigwin" | "holdem_lose" | "holdem_turn" | "holdem_blinds" | "holdem_bust" | "holdem_champion"
+  | "holdem_out" | "holdem_click" | "holdem_coin" | "holdem_deny" | "holdem_hint" | "holdem_select" | "holdem_slide";
 
 /** "a:<arcade sfx>" or "v:<character>_<mood>" (file: /audio/arcade/voice_<x>.mp3) */
 export type Sound = SfxName | `a:${ArcadeSfx}` | `v:${string}`;
@@ -840,6 +844,16 @@ const MUSIC_META: Record<string, { loop: number; gain?: number }> = {
   "a:melon_night_action": { loop: 43.636364 },
   "a:melon_green_action": { loop: 39.183673 },
   "a:melon_vine_action": { loop: 34.285714 },
+  // Neon Ace Hold'em (scripts/gen_holdem_audio.py)
+  "a:holdem_lobby_calm": { loop: 91.428571 },
+  "a:holdem_exotica_action": { loop: 110.769231 },
+  "a:holdem_chacha_action": { loop: 99.310345 },
+  "a:holdem_mambo_action": { loop: 65.454545 },
+  "a:holdem_synth_action": { loop: 110.769231 },
+  "a:holdem_bigband_action": { loop: 75.789474 },
+  "a:holdem_spy_action": { loop: 92.903226 },
+  "a:holdem_disco_action": { loop: 97.627119 },
+  "a:holdem_tension_action": { loop: 93.913043 },
   // Spades Night (scripts/gen_spades_audio.py)
   "a:spades_lobby_calm": { loop: 103.783784 },
   "a:spades_soul_action": { loop: 120.0 },

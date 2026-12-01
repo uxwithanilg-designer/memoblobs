@@ -280,6 +280,11 @@ export const GAME_SEO: Record<string, GameSeo> = {
     description: "Swipe to slice flying fruits and vegetables in juicy 3D: chain combos, dodge the thorn bombs and hit every stage's goal. A free slicing game with 1000+ stages.",
     keywords: ["fruit slicing game", "fruit cutting game", "slice fruit online", "3d fruit game", "vegetable cutting game", "swipe game", "slicing game"],
   },
+  "neon-ace-holdem": {
+    title: "Neon Ace Hold'em — Free Texas Hold'em Poker vs Computer",
+    description: "Play Texas Hold'em poker against Easy, Medium or Hard computer players: Sit & Go tournaments, cash games, No-Limit, Pot-Limit and Fixed-Limit. Free, play money.",
+    keywords: ["texas holdem", "poker online free", "texas hold em poker", "poker vs computer", "sit and go poker", "no limit holdem", "play money poker", "card games online"],
+  },
   "spades-night": {
     title: "Spades Night — Free Spades Card Game Online vs Computer",
     description: "Play classic partnership Spades against Easy, Medium or Hard computer players: bid, go Nil or Blind Nil and dodge the bags. Solo, Whiz and more — free.",

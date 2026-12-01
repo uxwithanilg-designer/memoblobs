@@ -31,7 +31,7 @@ export interface Game {
   released?: string;
   /** "cover" = screenshot cover art, "character" = clay character on a colour card */
   art?: "cover" | "character";
-  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble";
+  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem";
   host?: string;
 }
 
@@ -2997,6 +2997,53 @@ export const GAMES: Game[] = [
     released: "2026-12-01",
     art: "cover",
     engine: "wobble",
+  },
+  {
+    slug: "neon-ace-holdem",
+    title: "Neon Ace Hold'em",
+    short: "Texas Hold'em poker against Easy, Medium or Hard computer players in a neon Las Vegas card room: Sit & Go tournaments, cash games and a 1200-event Casino Tour",
+    tagline: "Read the table, bluff, go all-in. Texas Hold'em under the neon lights.",
+    description:
+      "Neon Ace Hold'em is a free online Texas Hold'em poker game against computer players, with the full rules and play-money chips only. You get two hole cards, five cards come on the board — the flop, the turn and the river — and you make the best five-card hand from all seven. Fold, check, call, bet or raise with the slider and the pot-size buttons, or move all-in. Every rule is there: the dealer button and the small and big blinds (the button posts the small blind heads-up), antes at higher tournament levels, the minimum raise, all-ins for less that don't re-open the betting, side pots for every all-in, uncalled bets returned, split pots with the odd chip going left of the button, and the hands turned up and run out when everyone is all-in. Play No-Limit, Pot-Limit or Fixed-Limit Hold'em. The Casino Tour is 1200 named Sit & Go tournaments across twelve neon casinos, from three-handed hyper turbos against Easy players to six-handed Main Events against Hard ones, each with a bonus mission, then endless remix events. Set up your own Sit & Go from heads-up to six players at Hyper, Turbo, Standard or Deep-stack speed, sit at a cash game with rebuys and leave whenever you like, or try the daily tournament. The computer players come in three levels: Easy plays too many hands and calls too much, Medium plays solid, honest poker, and Hard plays its position, reads how you bet, bluffs in balance and moves all-in or folds correctly when short-stacked. A hint button tells you the best play and your chance to win, your hand's name is always shown, and the hand history and hand rankings are a tap away. Unlock emblems and card backs, switch to a four-colour deck, and your game is saved on your device.",
+    status: "live",
+    category: "cards",
+    ages: "",
+    accent: "#2A1F4E",
+    accent2: "#FF4FD8",
+    cover: "/games/neon-ace-holdem/card.webp",
+    hero: "/games/neon-ace-holdem/cover.webp",
+    character: "/games/neon-ace-holdem/cover.webp",
+    shots: [],
+    modes: [
+      { id: "easy", label: "Easy", color: "#2E9D63", desc: "Loose players who call too much", coins: 0 },
+      { id: "medium", label: "Medium", color: "#D49A2A", desc: "Solid, honest players", coins: 0 },
+      { id: "hard", label: "Hard", color: "#C2453F", desc: "Sharp players who read and bluff", coins: 0 },
+    ],
+    howTo: [
+      { title: "Two cards, five on the board", text: "Make the best five-card hand from your two hole cards and the flop, turn and river." },
+      { title: "Bet, call or fold", text: "Check or bet when nobody has, call or raise a bet, or fold. Use the slider and the pot buttons to size your raise." },
+      { title: "Go all-in", text: "Push all your chips in when it's right. Side pots keep every all-in fair; the best hand wins each pot." },
+      { title: "Win the tournament", text: "Knock everyone out to win the Sit & Go — and climb the Casino Tour, one neon casino at a time." },
+    ],
+    controls: [
+      { keys: "Tap / Click", action: "Fold, check, call, bet or raise" },
+      { keys: "F / C", action: "Fold / check or call" },
+      { keys: "R, ↑ ↓", action: "Raise and set the size" },
+      { keys: "A", action: "All-in" },
+      { keys: "H", action: "Hint" },
+      { keys: "Esc", action: "Pause" },
+    ],
+    faq: [
+      { q: "Is Neon Ace Hold'em free?", a: "Yes. It's free to play in your browser with no sign-up and nothing to download. The chips are play money only." },
+      { q: "Which poker rules does it use?", a: "Standard Texas Hold'em: blinds and antes, the minimum raise, all-ins and side pots, split pots and showdowns, in No-Limit, Pot-Limit or Fixed-Limit." },
+      { q: "How good are the computer players?", a: "Easy players play too many hands and call too much, Medium players play solid poker, and Hard players use position, read your bets, bluff and play short stacks correctly." },
+      { q: "What's the difference between a Sit & Go and a cash game?", a: "In a Sit & Go everyone starts with the same chips, the blinds go up and the last player with chips wins. In a cash game the blinds never change and you can rebuy or leave any time." },
+      { q: "Does it work on phones?", a: "Yes. The table fits phones in portrait and landscape, the cards have big corner indices, and your game is saved on your device." },
+    ],
+    skills: ["Strategy", "Probability", "Reading", "Nerve"],
+    released: "2026-12-01",
+    art: "cover",
+    engine: "holdem",
   },
 ];
 
