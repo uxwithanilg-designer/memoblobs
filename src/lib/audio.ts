@@ -215,6 +215,13 @@ export type ArcadeSfx =
   | "brawl_down" | "brawl_crash" | "brawl_coin" | "brawl_ring" | "brawl_life" | "brawl_repair" | "brawl_power" | "brawl_ammo" | "brawl_shield" | "brawl_turbo"
   | "brawl_flip" | "brawl_roll" | "brawl_warn" | "brawl_pullup" | "brawl_respawn" | "brawl_round" | "brawl_round_clear" | "brawl_stage_clear" | "brawl_fail" | "brawl_start"
   | "brawl_boss" | "brawl_ace" | "brawl_kill" | "brawl_streak" | "brawl_tap" | "brawl_open" | "brawl_buy" | "brawl_upgrade" | "brawl_equip" | "brawl_whoosh"
+  // Horde Breakers (scripts/gen_horde_audio.py)
+  | "horde_gun_rifle" | "horde_gun_smg" | "horde_gun_shotgun" | "horde_gun_minigun" | "horde_gun_rocket" | "horde_gun_flamer" | "horde_gun_laser" | "horde_gun_tesla" | "horde_grenade" | "horde_airstrike"
+  | "horde_napalm" | "horde_freeze" | "horde_mortar" | "horde_nuke" | "horde_boom" | "horde_boom_big" | "horde_splat" | "horde_groan" | "horde_growl" | "horde_screech"
+  | "horde_crow" | "horde_spit" | "horde_acid" | "horde_hit" | "horde_hurt" | "horde_bite" | "horde_pop" | "horde_coin" | "horde_life" | "horde_medkit"
+  | "horde_power" | "horde_recruit" | "horde_gate" | "horde_gate_bad" | "horde_crate" | "horde_cage" | "horde_shield" | "horde_warn" | "horde_stomp" | "horde_throw"
+  | "horde_roar" | "horde_respawn" | "horde_sector" | "horde_sector_clear" | "horde_stage_clear" | "horde_fail" | "horde_start" | "horde_boss" | "horde_tap" | "horde_open"
+  | "horde_buy" | "horde_upgrade" | "horde_equip" | "horde_combo" | "horde_whoosh"
   // Rumble Rally (scripts/gen_rumble_audio.py)
   | "rumble_coin" | "rumble_coinBig" | "rumble_gem" | "rumble_fuel" | "rumble_heart" | "rumble_power" | "rumble_nitro" | "rumble_shield" | "rumble_magnet"
   | "rumble_rocketPick" | "rumble_launch" | "rumble_blast" | "rumble_hit" | "rumble_ram" | "rumble_shieldHit" | "rumble_land" | "rumble_landHard"

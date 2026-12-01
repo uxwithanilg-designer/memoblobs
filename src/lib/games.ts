@@ -31,7 +31,7 @@ export interface Game {
   released?: string;
   /** "cover" = screenshot cover art, "character" = clay character on a colour card */
   art?: "cover" | "character";
-  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl";
+  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde";
   host?: string;
 }
 
@@ -3140,6 +3140,51 @@ export const GAMES: Game[] = [
     released: "2026-12-01",
     art: "cover",
     engine: "brawl",
+  },
+  {
+    slug: "horde-breakers",
+    title: "Horde Breakers",
+    short: "A 3D zombie road war: lead a growing squad up the road, mow down hordes, free survivors and blow up giant bosses",
+    tagline: "Hold the road. Grow the squad. Break the horde.",
+    description:
+      "Horde Breakers is a free 3D zombie shooting game: you lead a squad of soldiers up a long road while the horde pours down it. Slide left and right with one finger, the mouse or the keys, and every soldier fires up the road by themselves. Steer through gates to add recruits, fire faster, hit harder or grab a new gun; shoot cages to free survivors who join your squad; blow up barrels and crack open supply crates for coins, medkits, bombs, lives and power-ups like rapid fire, double damage, a shield and a coin magnet. When the crowd gets thick, tap SPECIAL for a grenade, an airstrike down the road, a wall of napalm, a cryo bomb, a mortar barrage or the mini nuke. Every stage is a long push of sectors that roll straight into each other — hordes, runner rushes, hulking brutes, a siege at a barricade, survivor rescues, exploding bloaters, riot zombies with shields, acid spitters, crow swarms and crawlers — and ends with a giant boss: the Mountain, the Bloat Queen, the Bone Colossus, the Grave Worm or the Dozer, whose glowing weak spots you shoot out while you dodge its slams and throws. Spend coins in the Armory on ten squad leaders, eight guns from the battle rifle to the minigun, flamer, laser and storm coil, six special weapons and seven upgrades. There are 1200 stages across twelve regions — Maple Street, Neon Downtown, Harvest Farmland, Route 66 Desert, Frostbite Pass, Rusty Harbor, Bayou Swamp, Dead Carnival, Autumn Campwoods, Helix Research, Ash Wasteland and the Moonlit Necropolis — each with its own roadside, weather, time of day and band, and after that remix stages never end. The next stage starts by itself, and your progress is saved at the start of every sector.",
+    status: "live",
+    category: "shoot",
+    ages: "",
+    accent: "#8AF04A",
+    accent2: "#F2C230",
+    cover: "/games/horde-breakers/card.webp",
+    hero: "/games/horde-breakers/cover.webp",
+    character: "/games/horde-breakers/cover.webp",
+    shots: [],
+    modes: [
+      { id: "stages", label: "Stages", color: "#8AF04A", desc: "1200 stages across 12 regions, then endless remix stages", coins: 0 },
+    ],
+    howTo: [
+      { title: "Move", text: "Put a finger anywhere and slide left or right (or move the mouse, or A / D). Your squad fires up the road by itself." },
+      { title: "Grow the squad", text: "Steer through the gate you want — more soldiers, faster fire, harder hits, a new gun — and shoot cages to free survivors who join you." },
+      { title: "Special bombs", text: "Tap SPECIAL (Space or Q) for a grenade, airstrike, napalm, cryo bomb, mortar barrage or mini nuke on the thickest crowd." },
+      { title: "Beat the boss", text: "Clear every sector, then shoot the boss's glowing weak spots and step out of the red marks before it slams. The next stage starts by itself." },
+    ],
+    controls: [
+      { keys: "Drag / Mouse / A D / Arrows", action: "Move the squad" },
+      { keys: "Automatic", action: "Shoot" },
+      { keys: "SPECIAL / Space / Q", action: "Special bomb" },
+      { keys: "Swap button", action: "Change special" },
+      { keys: "Esc", action: "Pause" },
+    ],
+    faq: [
+      { q: "Is Horde Breakers free?", a: "Yes. Horde Breakers is free to play in your browser with no sign-up and nothing to download." },
+      { q: "What kind of game is it?", a: "A 3D zombie shooter and defense game: lead a squad up a road, shoot the zombie horde, grow your army through gates and rescues, use special bombs and beat giant bosses." },
+      { q: "How long is a stage?", a: "Long: each stage is 7 to 13 sectors and a boss — around twenty minutes at the start and over half an hour later on. There is no timer; the next stage starts by itself, and you're saved at the start of every sector." },
+      { q: "How many levels are there?", a: "1200 stages across twelve regions, each with its own roadside, weather, time of day and music. After that, remix stages never end." },
+      { q: "What weapons are there?", a: "Eight guns (battle rifle, SMG, shotgun, minigun, rocket tube, flamer, laser and storm coil), six special weapons from grenades to a mini nuke, ten squad leaders and seven upgrades, plus power-ups on the road." },
+      { q: "Does it work on phones?", a: "Yes. It's made for phones first — slide one finger to move, the guns fire by themselves and one big button fires your special — and plays with the mouse and keys on a computer." },
+    ],
+    skills: ["Aim", "Reflexes", "Strategy", "Focus"],
+    released: "2026-12-02",
+    art: "cover",
+    engine: "horde",
   },
 ];
 

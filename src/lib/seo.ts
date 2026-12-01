@@ -213,6 +213,12 @@ export const GAME_SEO: Record<string, GameSeo> = {
     keywords: ["jet fighter game", "air combat game", "dogfight game online", "3d airplane shooting game", "fighter plane game browser", "air war game", "plane battle game", "sky fighter game"],
     updated: "2026-12-01",
   },
+  "horde-breakers": {
+    title: "Horde Breakers — Free 3D Zombie Shooting Game, Squad Defense",
+    description: "Lead a growing squad up the road, mow down zombie hordes, free survivors and blow up giant bosses in a free 3D zombie shooter. Play in your browser.",
+    keywords: ["zombie shooting game", "zombie defense game", "3d zombie shooter", "army zombie game", "zombie horde game online", "squad shooter game", "zombie road game", "free zombie game"],
+    updated: "2026-12-02",
+  },
   "skybrawl-aces": {
     title: "Skybrawl Aces — Free 3D Plane War Game, Dogfight Shooter",
     description: "Dogfight a sky full of rival pilots, down aces and bombers and topple giant bosses in a free 3D plane war shooting game. Play online in your browser.",
