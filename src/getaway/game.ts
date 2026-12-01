@@ -775,7 +775,8 @@ export class Game {
     else if (isBig(e.kind) && r < 0.7) this.dropPick(e, Math.random() < 0.35 ? "power" : Math.random() < 0.5 ? "bomb" : "heart");
     else if (r < 0.12) { const q = Math.random(); this.dropPick(e, q < 0.4 ? "bomb" : q < 0.65 ? "power" : "coins"); }
     // hearts: plenty of them, more when the truck is hurt
-    if (Math.random() < (this.truck.hp < this.truck.maxHp * 0.5 ? 0.24 : 0.13)) this.dropPick(e, "heart");
+    if (Math.random() < (this.truck.hp < this.truck.maxHp * 0.5 ? 0.45 : 0.28)) this.dropPick(e, "heart");
+    if (this.truck.hp < this.truck.maxHp * 0.3 && Math.random() < 0.35) this.dropPick(e, "heart");
   }
   private dropPick(e: Enemy, kind: PickKind) {
     toWorld(e, 0, 1.5, 0, _v1);
@@ -1255,8 +1256,8 @@ export class Game {
   private supply(dt: number) {
     this.dropT -= dt;
     if (this.dropT > 0 || this.secDone || this.drops.length >= 2) return;
-    this.dropT = 17 + Math.random() * 10;
-    const q = Math.random(), kind: Drop["kind"] = this.truck.hp < this.truck.maxHp * 0.5 && q < 0.5 ? "med" : q < 0.3 ? "gun" : q < 0.6 ? "bomb" : q < 0.9 ? "med" : "coins";
+    this.dropT = 12 + Math.random() * 8;
+    const q = Math.random(), kind: Drop["kind"] = this.truck.hp < this.truck.maxHp * 0.6 && q < 0.7 ? "med" : q < 0.3 ? "gun" : q < 0.6 ? "bomb" : q < 0.9 ? "med" : "coins";
     this.drops.push({ kind, x: (Math.random() - 0.5) * 12, y: 24, z: -24 - Math.random() * 12, t: 0, hp: 50 + this.plan.difficulty * 90, alive: true, sway: Math.random() * 6 });
     sfx("rotor", { gain: 0.6 }); sfx("whoosh", { delay: 0.4 });
     this.onEvent({ k: "drop" });
@@ -1333,7 +1334,7 @@ export class Game {
       case "power": { const id = p.power!; this.power = { id, ammo: 1 }; this.slot = 3; this.spin = 0; this.reloadT = 0; sfx("power"); this.onEvent({ k: "power", name: GUNS[id].name }); break; }
       case "grenade": this.bombCds.frag = 0; sfx("crate"); break;
       case "heart": {
-        const heal = Math.round(this.truck.maxHp * 0.22 * this.stats.mag);
+        const heal = Math.round(this.truck.maxHp * 0.25 * this.stats.mag);
         const got = Math.min(heal, this.truck.maxHp - this.truck.hp);
         this.truck.hp = Math.min(this.truck.maxHp, this.truck.hp + heal);
         sfx("heart"); this.num(_v1.set(this.truck.x, this.rideY() + 2.4, -1), `+${Math.max(0, Math.round(got))} ❤`, "#FF5A7A", true);
