@@ -163,7 +163,7 @@ export function statsFor(crew: CrewId, L: Levels, ride: RideId): Stats {
     dmg: (1 + L.dmg * 0.07) * (c.id === "ace" ? 1.1 : 1),
     rate: (1 + L.rate * 0.04) * (c.id === "juno" ? 1.15 : 1),
     mag: 1 + L.mag * 0.12,
-    hp: Math.round(1600 * (1 + L.armor * 0.1) * rideOf(ride).hp),
+    hp: Math.round(1000 * (1 + L.armor * 0.1) * rideOf(ride).hp),
     repair: 0.3 * (1 + L.repair * 0.15),
     bombCd: (1 - L.grenades * 0.06) * (c.id === "vee" ? 0.75 : 1),
     cd: (1 - L.ability * 0.06) * (c.id === "sparks" ? 0.75 : 1),

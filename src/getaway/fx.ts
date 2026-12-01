@@ -155,7 +155,7 @@ export class Fx {
     const glow = bent(new THREE.MeshBasicMaterial({ color: "#ffffff", toneMapped: false }));
     this.debris = new Cubes(Math.round(420 * k), lit, box(), 22, true);
     this.fire = new Cubes(Math.round(300 * k), glow, box(), 0, false);
-    this.smoke = new Cubes(Math.round(320 * k), lit, box(), 0, false);
+    this.smoke = new Cubes(Math.round(130 * k), lit, box(), 0, false);
     this.sparks = new Cubes(Math.round(300 * k), glow, box(), 16, true);
     this.tracers = new Tracers(90, glow);
     this.rings = new Rings(14);
@@ -186,13 +186,14 @@ export class Fx {
       const a = Math.random() * Math.PI * 2, u = Math.random(), sp = (2 + Math.random() * 4) * Math.sqrt(big);
       this.fire.spawn(x + Math.cos(a) * u * big * 0.8, y + Math.random() * big * 0.8, z + Math.sin(a) * u * big * 0.8, Math.cos(a) * sp, 1.5 + Math.random() * 5 * Math.sqrt(big), vz + Math.sin(a) * sp, (0.5 + Math.random() * 0.8) * Math.sqrt(big), 0.6 + Math.random() * 0.5, 1.1, 1, 1, 1, 2.2);
     }
-    for (let i = 0; i < n; i++) this.smoke.spawn(x + (Math.random() - 0.5) * big * 1.6, y + Math.random() * big, z + (Math.random() - 0.5) * big * 1.6, (Math.random() - 0.5) * 3, 2 + Math.random() * 4, vz * 0.5, (0.8 + Math.random() * 1.0) * Math.sqrt(big), 1.6 + Math.random() * 1.6, 0.2, 0.19, 0.2, 2, 1.4);
+    const ns = Math.round(n * 0.3);
+    for (let i = 0; i < ns; i++) this.smoke.spawn(x + (Math.random() - 0.5) * big * 1.6, y + Math.random() * big, z + (Math.random() - 0.5) * big * 1.6, (Math.random() - 0.5) * 3, 2 + Math.random() * 4, vz * 0.5, (0.7 + Math.random() * 0.8) * Math.sqrt(big), 0.9 + Math.random() * 0.8, 0.2, 0.19, 0.2, 2, 1.4);
     this.spark(x, y + 0.5, z, Math.round(14 * big), "#FFC860", 9 * Math.sqrt(big), vz);
     this.rings.add(x, Math.max(0.15, y - 0.5), z, 5 * big, "#FFB060", 0.45 + big * 0.1);
   }
   /** a puff of smoke rising (a burning wreck, an exhaust, a damaged engine) */
   puff(x: number, y: number, z: number, size: number, dark = 0.22, vz = 0) {
-    this.smoke.spawn(x + (Math.random() - 0.5) * 0.4, y, z + (Math.random() - 0.5) * 0.4, (Math.random() - 0.5) * 0.6, 2.4 + Math.random() * 1.5, vz, size * (0.8 + Math.random() * 0.5), 2 + Math.random() * 1.4, dark, dark * 0.95, dark, 2, 0.8);
+    this.smoke.spawn(x + (Math.random() - 0.5) * 0.4, y, z + (Math.random() - 0.5) * 0.4, (Math.random() - 0.5) * 0.6, 2.4 + Math.random() * 1.5, vz, size * (0.8 + Math.random() * 0.5), 1 + Math.random() * 0.8, dark, dark * 0.95, dark, 2, 0.8);
   }
   flame(x: number, y: number, z: number, size: number, vz = 0) {
     this.fire.spawn(x + (Math.random() - 0.5) * size, y, z + (Math.random() - 0.5) * size, (Math.random() - 0.5), 1.5 + Math.random() * 2, vz, size * (0.5 + Math.random() * 0.5), 0.35 + Math.random() * 0.3, 1, 1, 1, 1, 1.5);

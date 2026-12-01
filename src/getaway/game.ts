@@ -748,7 +748,7 @@ export class Game {
   private downAir(e: Enemy) {
     if (e.state !== "chase") return;
     this.setState(e, "flip");
-    e.vy = 1; e.wr = (Math.random() - 0.5) * 4; e.wp = 1.5 + Math.random(); e.wy = (Math.random() - 0.5) * 4; e.burn = 6;
+    e.vy = 1; e.wr = (Math.random() - 0.5) * 4; e.wp = 1.5 + Math.random(); e.wy = (Math.random() - 0.5) * 4; e.burn = 3.5;
     this.takeDown(e, "Shot down");
   }
   private setState(e: Enemy, s: Enemy["state"]) { e.state = s; e.stateT = 0; }
@@ -774,9 +774,8 @@ export class Game {
     if (e.lieutenant || e.boss) { this.dropPick(e, "power"); this.dropPick(e, "bomb"); this.dropPick(e, "heart"); this.dropPick(e, "heart"); }
     else if (isBig(e.kind) && r < 0.7) this.dropPick(e, Math.random() < 0.35 ? "power" : Math.random() < 0.5 ? "bomb" : "heart");
     else if (r < 0.12) { const q = Math.random(); this.dropPick(e, q < 0.4 ? "bomb" : q < 0.65 ? "power" : "coins"); }
-    // hearts: plenty of them, more when the truck is hurt
-    if (Math.random() < (this.truck.hp < this.truck.maxHp * 0.5 ? 0.45 : 0.28)) this.dropPick(e, "heart");
-    if (this.truck.hp < this.truck.maxHp * 0.3 && Math.random() < 0.35) this.dropPick(e, "heart");
+    // hearts: now and then, a little more often when the truck is hurt
+    if (Math.random() < (this.truck.hp < this.truck.maxHp * 0.4 ? 0.16 : 0.1)) this.dropPick(e, "heart");
   }
   private dropPick(e: Enemy, kind: PickKind) {
     toWorld(e, 0, 1.5, 0, _v1);
@@ -822,7 +821,7 @@ export class Game {
     if (Math.abs(cz) < R + 3 && Math.abs(cx - this.truck.x) < R + 2) this.hurtTruck(40 * big * (e.kind === "bomber" ? 1.5 : 1), "blast");
     this.setState(e, "blown");
     e.vy = (e.air ? 0 : 6 + Math.random() * 5) * (isBig(e.kind) ? 0.5 : 1); e.wr = (Math.random() - 0.5) * 7; e.wp = (Math.random() - 0.5) * 5; e.wy = (Math.random() - 0.5) * 3; e.vz -= 5;
-    e.burn = 14; e.hp = 0;
+    e.burn = 6; e.hp = 0;
     if (!e.counted) this.takeDown(e, why === "tank" ? "Fuel tank!" : e.air ? "Shot down" : "Blown up");
     // a kill cam for the big ones
     if ((big >= 2 || e.lieutenant) && this.killCam && this.t - this.lastCine > 6) this.slowmo(e, big >= 3 ? 1.6 : 1.1);
@@ -929,7 +928,7 @@ export class Game {
           e.vy -= (e.air ? 14 : 22) * dt;
           e.vz = damp(e.vz, -V, e.state === "blown" ? 0.9 : 1.6, dt);
           e.roll += e.wr * dt; e.pitch += e.wp * dt;
-          if (e.air) { e.smokeT -= dt; if (e.smokeT <= 0) { e.smokeT = 0.06; this.fx.puff(e.x, e.y, e.z, 0.6, 0.15, e.vz); this.fx.flame(e.x, e.y, e.z, 0.4, e.vz); } }
+          if (e.air) { e.smokeT -= dt; if (e.smokeT <= 0) { e.smokeT = 0.16; this.fx.puff(e.x, e.y, e.z, 0.5, 0.15, e.vz); this.fx.flame(e.x, e.y, e.z, 0.4, e.vz); } }
           if (e.y <= 0 && e.vy < 0) {
             e.y = 0;
             if (e.state === "flip" && (e.bounces >= 1 || e.air || Math.random() < 0.5)) { this.explode(e, "crash"); break; }
@@ -961,8 +960,8 @@ export class Game {
       // fire and smoke on burning wrecks
       if (e.burn > 0) {
         e.burn -= dt; e.smokeT -= dt;
-        if (e.smokeT <= 0 && e.z > -160) { e.smokeT = e.z > -60 ? 0.12 : 0.3; const big = isBig(e.kind) ? 1.6 : 1; this.fx.puff(e.x + (Math.random() - 0.5), e.y + 1, e.z, 0.9 * big, 0.12, e.state === "wreck" ? -V : e.vz); if (Math.random() < 0.6) this.fx.flame(e.x, e.y + 0.6, e.z, 0.6 * big, e.state === "wreck" ? -V : e.vz); }
-      } else if (e.state === "chase" && e.hp < e.maxHp * 0.45 && !e.convoy) { e.smokeT -= dt; if (e.smokeT <= 0) { e.smokeT = 0.18; toWorld(e, 0, e.def.hull.c[1] + e.def.hull.h[1], e.def.hull.h[2] * 0.6, _v1); this.fx.puff(_v1.x, _v1.y, _v1.z, 0.4, e.hp < e.maxHp * 0.2 ? 0.1 : 0.4, e.vz); } }
+        if (e.smokeT <= 0 && e.z > -120) { e.smokeT = e.z > -60 ? 0.4 : 0.9; const big = isBig(e.kind) ? 1.4 : 1; this.fx.puff(e.x + (Math.random() - 0.5), e.y + 1, e.z, 0.7 * big, 0.12, e.state === "wreck" ? -V : e.vz); if (Math.random() < 0.6) this.fx.flame(e.x, e.y + 0.6, e.z, 0.6 * big, e.state === "wreck" ? -V : e.vz); }
+      } else if (e.state === "chase" && e.hp < e.maxHp * 0.3 && !e.convoy) { e.smokeT -= dt; if (e.smokeT <= 0) { e.smokeT = 0.45; toWorld(e, 0, e.def.hull.c[1] + e.def.hull.h[1], e.def.hull.h[2] * 0.6, _v1); this.fx.puff(_v1.x, _v1.y, _v1.z, 0.4, e.hp < e.maxHp * 0.2 ? 0.1 : 0.4, e.vz); } }
       // riders thrown off
       for (const r of e.riders) if (r.fly) this.flyRider(r, dt);
       // gone when far behind (or a wreck way back)
@@ -1162,7 +1161,7 @@ export class Game {
       if (p.kind === "bomb") p.vz = damp(p.vz, -this.V * 0.2, 1, dt);
       p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt;
       p.trail -= dt;
-      if (p.trail <= 0) { p.trail = 0.03; if (p.kind === "rocket" || p.kind === "eRocket" || p.kind === "strike") { this.fx.puff(p.x, p.y, p.z, p.splash > 12 ? 0.8 : 0.35, 0.55, -this.V * 0.3); this.fx.flame(p.x, p.y, p.z, p.splash > 12 ? 0.6 : 0.25, 0); } else if (p.kind !== "bomb") this.fx.spark(p.x, p.y, p.z, 1, p.bomb ? BOMBS[p.bomb].color : p.player ? "#FFB060" : "#FF5A3A", 0.5); }
+      if (p.trail <= 0) { p.trail = 0.03; if (p.kind === "rocket" || p.kind === "eRocket" || p.kind === "strike") { if (Math.random() < 0.3) this.fx.puff(p.x, p.y, p.z, p.splash > 12 ? 0.6 : 0.3, 0.55, -this.V * 0.3); this.fx.flame(p.x, p.y, p.z, p.splash > 12 ? 0.6 : 0.25, 0); } else if (p.kind !== "bomb") this.fx.spark(p.x, p.y, p.z, 1, p.bomb ? BOMBS[p.bomb].color : p.player ? "#FFB060" : "#FF5A3A", 0.5); }
       let boom = p.y <= 0.15 || p.t >= p.life;
       let struck: Enemy | null = null;
       if (p.player && !boom) for (const e of this.enemies) { if (e.convoy || e.state === "wreck") continue; if (Math.abs(e.z - p.z) < e.def.hull.h[2] + 0.3 && Math.abs(e.x - p.x) < e.def.hull.h[0] + 0.3 && p.y > e.y && p.y < e.y + e.def.hull.c[1] + e.def.hull.h[1] + 0.3) { boom = true; struck = e; break; } }
@@ -1256,8 +1255,8 @@ export class Game {
   private supply(dt: number) {
     this.dropT -= dt;
     if (this.dropT > 0 || this.secDone || this.drops.length >= 2) return;
-    this.dropT = 12 + Math.random() * 8;
-    const q = Math.random(), kind: Drop["kind"] = this.truck.hp < this.truck.maxHp * 0.6 && q < 0.7 ? "med" : q < 0.3 ? "gun" : q < 0.6 ? "bomb" : q < 0.9 ? "med" : "coins";
+    this.dropT = 20 + Math.random() * 10;
+    const q = Math.random(), kind: Drop["kind"] = this.truck.hp < this.truck.maxHp * 0.4 && q < 0.35 ? "med" : q < 0.35 ? "gun" : q < 0.7 ? "bomb" : q < 0.85 ? "med" : "coins";
     this.drops.push({ kind, x: (Math.random() - 0.5) * 12, y: 24, z: -24 - Math.random() * 12, t: 0, hp: 50 + this.plan.difficulty * 90, alive: true, sway: Math.random() * 6 });
     sfx("rotor", { gain: 0.6 }); sfx("whoosh", { delay: 0.4 });
     this.onEvent({ k: "drop" });
@@ -1334,7 +1333,7 @@ export class Game {
       case "power": { const id = p.power!; this.power = { id, ammo: 1 }; this.slot = 3; this.spin = 0; this.reloadT = 0; sfx("power"); this.onEvent({ k: "power", name: GUNS[id].name }); break; }
       case "grenade": this.bombCds.frag = 0; sfx("crate"); break;
       case "heart": {
-        const heal = Math.round(this.truck.maxHp * 0.25 * this.stats.mag);
+        const heal = Math.round(this.truck.maxHp * 0.18 * this.stats.mag);
         const got = Math.min(heal, this.truck.maxHp - this.truck.hp);
         this.truck.hp = Math.min(this.truck.maxHp, this.truck.hp + heal);
         sfx("heart"); this.num(_v1.set(this.truck.x, this.rideY() + 2.4, -1), `+${Math.max(0, Math.round(got))} ❤`, "#FF5A7A", true);
@@ -1599,7 +1598,7 @@ export class Game {
     });
     if (this.ride === "hover") for (let k = 0; k < 2; k++) this.fx.spark(T.x + (Math.random() - 0.5) * 2, 0.2, (Math.random() - 0.5) * 4, 1, "#5AF0FF", 1, -this.V * 0.5);
     if (T.nitro > 0) for (const s of [-0.5, 0.5]) this.fx.flame(T.x + s, y0 + 0.3, -2.6, 0.45, -this.V);
-    if (T.hp < T.maxHp * 0.35 && Math.random() < dt * 8) this.fx.puff(T.x, y0 + 1.2, 1.8, 0.5, T.hp < T.maxHp * 0.15 ? 0.1 : 0.4, -6);
+    if (T.hp < T.maxHp * 0.3 && Math.random() < dt * 3) this.fx.puff(T.x, y0 + 1.2, 1.8, 0.5, T.hp < T.maxHp * 0.15 ? 0.1 : 0.4, -6);
     // Rosa at the wheel
     const db = this.person("driver", null, 3);
     const DP = this.driverPose, seat = this.rideDef.seats[0];
