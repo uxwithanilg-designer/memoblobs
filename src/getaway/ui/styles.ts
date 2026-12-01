@@ -101,10 +101,9 @@ export const GG_CSS = `
 .gg-fire.pw{background:linear-gradient(180deg,rgba(185,138,255,.85),rgba(110,40,200,.72))}
 .gg-gren{background:linear-gradient(180deg,rgba(255,120,70,.78),rgba(150,40,30,.66))}
 .gg-next{right:194px;bottom:20px;width:36px;height:36px;border-radius:12px;background:rgba(20,14,40,.84)}
-.gg-reload{right:124px;bottom:82px;width:58px;height:44px;border-radius:15px;background:rgba(20,14,40,.84)}
-.gg-swap{right:104px;bottom:138px;width:76px;height:50px;border-radius:16px;background:rgba(60,40,110,.86)}
+.gg-swap{right:118px;bottom:90px;width:76px;height:50px;border-radius:16px;background:rgba(60,40,110,.86)}
 .gg-swap.pw{background:rgba(110,50,190,.9)}
-.gg-swap small,.gg-reload small{bottom:3px;font-size:8.5px}
+.gg-swap small{bottom:3px;font-size:8.5px}
 /* centre messages: static full-width rows (the motion is on the child) */
 .gg-wrap{position:absolute;left:0;right:0;display:flex;justify-content:center;pointer-events:none;padding:0 12px}
 .gg-popwrap{top:30%;transform:translateY(-50%);z-index:9}.gg-toastwrap{top:calc(var(--safe-top) + 160px);z-index:12}.gg-clearwrap{top:14%;z-index:10}

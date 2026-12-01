@@ -9,7 +9,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Silkscreen } from "next/font/google";
-import { Map as MapIcon, Play, HelpCircle, X, Lock, Check, Crosshair, Wrench, Skull, RotateCcw, Repeat, Target, Truck, Users, Shield, ChevronsRight } from "lucide-react";
+import { Map as MapIcon, Play, HelpCircle, X, Lock, Check, Crosshair, Wrench, Skull, Repeat, Target, Truck, Users, Shield, ChevronsRight } from "lucide-react";
 import { usePlayer } from "@/components/player/PlayerContext";
 import { audio } from "@/lib/audio";
 import { track } from "@/lib/analytics";
@@ -214,7 +214,7 @@ export default function GetawayApp({ slug }: { slug: string; title: string }) {
       if (e.repeat) return;
       const g = gameRef.current; if (!g) return;
       const k = e.key.toLowerCase();
-      if (k === "r") g.reload(); else if (k === "q") g.swap(); else if (k >= "1" && k <= "4") g.selectSlot(Number(k) - 1);
+      if (k === "q") g.swap(); else if (k >= "1" && k <= "4") g.selectSlot(Number(k) - 1);
       else if (k === "g") g.throwGrenade(); else if (k === "b" || k === "tab") { e.preventDefault(); g.nextBomb(); } else if (k === "e" || k === " ") { e.preventDefault(); g.ability(); }
     };
     let wheelT = 0;
@@ -343,7 +343,7 @@ export default function GetawayApp({ slug }: { slug: string; title: string }) {
           {hud.combo >= 2 && hud.mode === "play" && <div className="gg-combo">×{hud.combo}<small>COMBO</small></div>}
           {hud.mode === "play" && touch && <TouchPad game={gameRef} hud={hud} />}
           {hud.mode === "play" && !touch && <Loadout hud={hud} />}
-          {hud.mode === "play" && !touch && keysOn && <div className="gg-keys gg-panel">Mouse aim · click fire · 1–4, Q or wheel: guns · G or right-click: bomb · B: next bomb · E ability · R reload</div>}
+          {hud.mode === "play" && !touch && keysOn && <div className="gg-keys gg-panel">Mouse aim · click fire · 1–4, Q or wheel: guns · G or right-click: bomb · B: next bomb · E ability</div>}
           {hud.mode === "intro" && <div className="absolute inset-0 pointer-events-auto" onPointerDown={() => gameRef.current?.skipIntro()} />}
         </div>
       )}
@@ -414,7 +414,7 @@ function TouchAim({ game }: { game: React.RefObject<Game | null> }) {
   return <div ref={ref} className="gg-aim" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} />;
 }
 function TouchPad({ game, hud }: { game: React.RefObject<Game | null>; hud: Hud }) {
-  const [on, setOn] = useState<"" | "fire" | "gren" | "next" | "abil" | "reload" | "swap">("");
+  const [on, setOn] = useState<"" | "fire" | "gren" | "next" | "abil" | "swap">("");
   const fire = useRef<{ id: number; x: number; y: number } | null>(null);
   useEffect(() => () => { game.current?.setFire(false); }, [game]);
   const tap = (k: typeof on, f: () => void) => ({
@@ -432,7 +432,7 @@ function TouchPad({ game, hud }: { game: React.RefObject<Game | null>; hud: Hud 
         onPointerUp={() => { fire.current = null; setOn(""); game.current?.setFire(false); }} onPointerCancel={() => { fire.current = null; setOn(""); game.current?.setFire(false); }}>
         <Crosshair className="size-9" strokeWidth={2.6} />
         <small>{(cur?.name ?? "FIRE").toUpperCase()}</small>
-        <em style={{ color: hud.reload > 0 ? "#FFD23F" : hud.mag <= Math.ceil(hud.magMax * 0.2) ? "#FF6B5A" : "#fff" }}>{hud.reload > 0 ? "…" : hud.mag}</em>
+        <em style={{ color: hud.mag < 0 ? "#9FE08A" : hud.mag <= Math.ceil(hud.magMax * 0.2) ? "#FF6B5A" : "#fff" }}>{hud.mag < 0 ? "∞" : hud.mag}</em>
       </div>
       <div className={`gg-b gg-gren ${on === "gren" ? "on" : ""}`} {...tap("gren", () => game.current?.throwGrenade())}>
         <span className="text-2xl leading-none">{hud.bomb.icon}</span><small>BOMB</small><em style={{ color: hud.bomb.count ? "#9FE08A" : "#FF6B5A" }}>{hud.bomb.count}</em>
@@ -442,7 +442,6 @@ function TouchPad({ game, hud }: { game: React.RefObject<Game | null>; hud: Hud 
         <svg className="gg-abring" viewBox="0 0 80 80"><circle cx="40" cy="40" r="36" fill="none" stroke="rgba(255,255,255,.15)" strokeWidth="5" /><circle cx="40" cy="40" r="36" fill="none" stroke="#E8FCFF" strokeWidth="5" pathLength={100} strokeDasharray={`${Math.min(1, hud.ability.ready) * 100} 100`} /></svg>
         <span className="text-2xl leading-none">{hud.ability.icon}</span><small>{hud.ability.name.split(" ")[0].toUpperCase()}</small>
       </div>
-      {hud.slot < 3 && <div className={`gg-b gg-reload ${on === "reload" ? "on" : ""}`} {...tap("reload", () => game.current?.reload())}><RotateCcw className="size-5" strokeWidth={2.8} /><small>RELOAD</small></div>}
       <div className={`gg-b gg-swap ${on === "swap" ? "on" : ""} ${next?.power ? "pw" : ""}`} {...tap("swap", () => game.current?.swap())}>
         <span className="flex items-center gap-0.5 text-[10px] font-black leading-none"><ChevronsRight className="size-3" />{(next?.name ?? "").toUpperCase()}</span><small>GUN {hud.slot + 1}/{hud.slots.length}</small>
       </div>
@@ -454,7 +453,7 @@ function Loadout({ hud }: { hud: Hud }) {
   return (
     <div className="gg-loadout">
       {hud.slots.map((sl, i) => (
-        <div key={i} className={`gg-slot gg-panel ${hud.slot === i ? "on" : ""} ${sl.power ? "pw" : ""}`}><i>{i + 1}</i>{sl.power ? <span className="text-base leading-none">⚡</span> : <Crosshair className="size-4" />}<span>{sl.name}<br /><u>{hud.slot === i && hud.reload > 0 ? "reload…" : sl.power ? sl.mag : `${sl.mag}/${sl.magMax}`}</u></span></div>
+        <div key={i} className={`gg-slot gg-panel ${hud.slot === i ? "on" : ""} ${sl.power ? "pw" : ""}`}><i>{i + 1}</i>{sl.power ? <span className="text-base leading-none">⚡</span> : <Crosshair className="size-4" />}<span>{sl.name}<br /><u>{sl.power ? sl.mag : "∞"}</u></span></div>
       ))}
       <div className="gg-slot gg-panel"><i>G</i><span className="text-lg leading-none">{hud.bomb.icon}</span><span>{hud.bomb.name}<br /><u>{hud.bomb.count}</u> <b className="text-[9px] opacity-70">B: next</b></span></div>
       <div className="gg-slot gg-panel" style={{ color: hud.ability.ready >= 1 ? "#7CF5FF" : "#fff" }}><i>E</i><span className="text-lg leading-none">{hud.ability.icon}</span><span>{hud.ability.name}<br /><u>{hud.ability.active ? "ON!" : hud.ability.ready >= 1 ? "ready" : `${Math.round(hud.ability.ready * 100)}%`}</u></span></div>
@@ -586,17 +585,17 @@ function Garage({ game, onCrew, onRide, onToast }: { game: React.RefObject<Game 
       })}
       {tab === "guns" && (
         <div>
-          <p className="mb-2 text-xs font-bold opacity-75">You carry three guns: {crewOf(s.crew).name}&apos;s own {GUNS[crewOf(s.crew).gun].name} (1) and two from the Armory (2 and 3). Power weapons from crates and supply drops go on 4.</p>
+          <p className="mb-2 text-xs font-bold opacity-75">You carry three guns: {crewOf(s.crew).name}&apos;s own {GUNS[crewOf(s.crew).gun].name} (1) and two from the Armory (2 and 3). They never run out of rounds. Power weapons from crates and supply drops go on 4.</p>
           <div className="gg-cards">
             {ARMORY.map((a) => {
               const g = GUNS[a.id], owned = s.guns.includes(a.id), slot = s.slots.indexOf(a.id);
-              const dps = Math.round(g.dmg * g.pellets * (g.rpm / 60));
+              const dps = g.dmg * g.pellets * (g.rpm / 60);
               return (
                 <div key={a.id} className={`gg-card gg-gun ${slot >= 0 ? "sel" : ""}`}>
                   <GunIcon id={a.id} color={g.color} />
                   <p className="gg-px mt-1 text-sm font-bold leading-tight">{g.name}</p>
                   <p className="text-[11px] opacity-80">{a.line}</p>
-                  <div className="gg-stats"><span>DMG <b>{g.dmg}{g.pellets > 1 ? `×${g.pellets}` : ""}</b></span><span>RATE <b>{g.rpm}</b></span><span>MAG <b>{g.mag}</b></span><span>DPS <b>{dps}</b></span></div>
+                  <div className="gg-stats"><span>DMG <b>{g.dmg}{g.pellets > 1 ? `×${g.pellets}` : ""}</b></span><span>RATE <b>{g.rpm}</b></span><span>AMMO <b>∞</b></span><span>DPS <b>{Math.round(dps * 1.7)}</b></span></div>
                   {owned ? (
                     <div className="mt-2 flex gap-1.5">
                       {([0, 1] as const).map((k) => <button type="button" key={k} className={`gg-btn ${slot === k ? "gg-cta" : "gg-ghost"} flex-1 !gap-0.5 whitespace-nowrap px-1 py-1.5 text-[11px]`} onClick={() => equip(a, k)}>{slot === k ? <Check className="size-3" /> : null}Slot {k + 2}</button>)}
@@ -703,11 +702,11 @@ function Help({ onPlay, game, touch }: { onPlay: () => void; game: React.RefObje
   return (
     <div className="grid gap-2 text-[15px]">
       {[
-        [<Crosshair key="i" className="size-5" stroke="#FF6B5A" />, touch ? "Drag anywhere on the screen to aim — your gun fires by itself when the crosshair is on a target (or hold FIRE)." : "Move the mouse to aim (the view turns with it) and click to fire. 1–4, Q or the wheel pick a gun, G or right-click throws the bomb on your belt (B picks the next kind), E (or Space) uses your ability, R reloads."],
+        [<Crosshair key="i" className="size-5" stroke="#FF6B5A" />, touch ? "Drag anywhere on the screen to aim — your gun fires by itself when the crosshair is on a target (or hold FIRE)." : "Move the mouse to aim (the view turns with it) and click to fire. 1–4, Q or the wheel pick a gun (they never run out of rounds), G or right-click throws the bomb on your belt (B picks the next kind), E (or Space) uses your ability."],
         [<span key="i" className="text-lg leading-none">💥</span>, "Shoot the driver and the vehicle swerves off the road. Blow a tyre and it flips. Hit the glowing fuel tank and it goes up. Armoured rides carry steel plates: shoot them off first. Wrecks crash into whatever is behind them."],
         [<Target key="i" className="size-5" stroke="#FFD23F" />, "Every run is one long road in sections. Each section has a job — wreck the gang, keep the convoy alive, take down the lieutenants, clear the sky, grab the loot off their trucks, free the hostages (shoot the locks), or hold the road — and a checkpoint saves your place."],
         [<Skull key="i" className="size-5" stroke="#FF9AF5" />, "Every fifth run ends with a boss: the War Rig, the Tank, the Gunship, the Mega Truck or the Dozer. Shoot its glowing weak points first — and shoot down the rockets and shells it fires at you."],
-        [<Wrench key="i" className="size-5" stroke="#3EE08F" />, "You carry three guns — your crew member's own and two Armory guns (buy more in the Garage). Supply drops float down on parachutes: shoot them open. They, the big rigs and the lieutenants drop power weapons (rockets, a minigun, a railgun, an Inferno flamethrower, the Doom Launcher…), bombs (sticky, cluster, napalm, EMP, mines, mega TNT), repairs and coins. If your truck is wrecked you go back to the section's checkpoint."],
+        [<Wrench key="i" className="size-5" stroke="#3EE08F" />, "You carry three guns with unlimited rounds — your crew member's own and two Armory guns (buy more in the Garage). Supply drops float down on parachutes: shoot them open. They, the big rigs and the lieutenants drop power weapons (rockets, a minigun, a railgun, an Inferno flamethrower, the Doom Launcher…), bombs (sticky, cluster, napalm, EMP, mines, mega TNT), repairs and coins. If your truck is wrecked you go back to the section's checkpoint."],
       ].map(([i, t], k) => (
         <div key={k} className="flex items-start gap-3 rounded-2xl bg-white/[.06] p-3"><span className="mt-0.5 shrink-0">{i}</span><span>{t}</span></div>
       ))}

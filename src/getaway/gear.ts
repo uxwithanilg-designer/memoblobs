@@ -59,7 +59,7 @@ export const GUNS: Record<GunId | PowerId, Gun> = {
   doom: G({ id: "doom", name: "Doom Launcher", short: "DOOM", part: "doom", dmg: 2600, rpm: 40, mag: 0, reload: 0, splash: 17, speed: 40, crit: 1, sfx: "doom", color: "#FF3A5A" }),
 };
 /** shots a power weapon gives */
-export const POWER_AMMO: Record<PowerId, number> = { rocket: 18, minigun: 520, rail: 14, flak: 36, inferno: 320, thunder: 50, laser: 620, mortar: 12, gatling: 760, doom: 3 };
+export const POWER_AMMO: Record<PowerId, number> = { rocket: 40, minigun: 1100, rail: 30, flak: 80, inferno: 700, thunder: 110, laser: 1300, mortar: 26, gatling: 1600, doom: 6 };
 export const POWER_IDS: PowerId[] = ["rocket", "minigun", "rail", "flak", "inferno", "thunder", "laser", "mortar", "gatling", "doom"];
 /** which power weapons a crate can hold, by how tough the run is (later runs give the big ones) */
 export function powerPool(d: number): PowerId[] {
@@ -115,7 +115,7 @@ export const ABILITIES: Record<AbilityId, Ability> = {
 export interface Crew { id: CrewId; name: string; title: string; gun: SigId; ability: AbilityId; knack: string; unlockAt: number; price: number; color: string }
 export const CREW: Crew[] = [
   { id: "ace", name: "Ace", title: "The Leader", gun: "rifle", ability: "nitro", knack: "+10% damage", unlockAt: 1, price: 0, color: "#D8342E" },
-  { id: "juno", name: "Juno", title: "The Speed Demon", gun: "smg", ability: "drone", knack: "Reloads 30% faster", unlockAt: 6, price: 3000, color: "#FF6FB8" },
+  { id: "juno", name: "Juno", title: "The Speed Demon", gun: "smg", ability: "drone", knack: "+15% fire rate", unlockAt: 6, price: 3000, color: "#FF6FB8" },
   { id: "moose", name: "Moose", title: "The Wall", gun: "hmg", ability: "oil", knack: "The truck takes 20% less damage", unlockAt: 18, price: 6000, color: "#4E8E48" },
   { id: "vee", name: "Vee", title: "The Demolisher", gun: "launcher", ability: "airstrike", knack: "Bigger explosions, +2 bombs", unlockAt: 35, price: 9000, color: "#F0A83A" },
   { id: "hawk", name: "Hawk", title: "The Sharpshooter", gun: "marksman", ability: "focus", knack: "Weak-spot hits do 50% more", unlockAt: 60, price: 14000, color: "#A8542E" },
@@ -138,7 +138,7 @@ export interface Upgrade { id: UpgradeId; name: string; line: string; max: numbe
 export const UPGRADES: Upgrade[] = [
   { id: "dmg", name: "Firepower", line: "+7% damage per level, every gun", max: 12, base: 220 },
   { id: "rate", name: "Hair Trigger", line: "+4% fire rate per level", max: 10, base: 260 },
-  { id: "mag", name: "Ammo Belt", line: "+12% magazine per level", max: 8, base: 200 },
+  { id: "mag", name: "Ammo Belt", line: "+15% power weapon shots per level", max: 8, base: 200 },
   { id: "armor", name: "Armour Plating", line: "+10% truck health per level", max: 12, base: 240 },
   { id: "repair", name: "Toolbox", line: "Repair kits fix 15% more per level", max: 6, base: 220 },
   { id: "grenades", name: "Bomb Belt", line: "+1 frag grenade and bigger blasts per level", max: 6, base: 260 },
@@ -154,8 +154,8 @@ export function statsFor(crew: CrewId, L: Levels, ride: RideId): Stats {
   const c = crewOf(crew);
   return {
     dmg: (1 + L.dmg * 0.07) * (c.id === "ace" ? 1.1 : 1),
-    rate: 1 + L.rate * 0.04,
-    mag: 1 + L.mag * 0.12,
+    rate: (1 + L.rate * 0.04) * (c.id === "juno" ? 1.15 : 1),
+    mag: 1 + L.mag * 0.15,
     hp: Math.round(240 * (1 + L.armor * 0.1) * rideOf(ride).hp),
     repair: 0.3 * (1 + L.repair * 0.15),
     grenades: 3 + L.grenades + (c.id === "vee" ? 2 : 0),

@@ -218,8 +218,10 @@ export class Game {
   /** the guns in hand: the crew member's own and the two Armory guns */
   private arm() { this.loadout = [crewOf(this.crew).gun, this.armory[0], this.armory[1]]; this.mags = this.loadout.map((_, i) => this.magMax(i)); }
   setSlots(a: [ArmoryId, ArmoryId]) { this.armory = [...a]; this.arm(); if (this.slot !== 3) this.slot = 0; this.emitHud(true); }
-  /** power weapons hit harder on later runs */
-  private powerK() { return 1 + this.plan.difficulty * 0.9; }
+  /** power weapons hit harder on later runs; the gunner's own and the Armory guns never run dry and hit hard too */
+  private powerK() { return 1.3 + this.plan.difficulty * 1.1; }
+  private gunK() { return 1.7 + this.plan.difficulty * 1.2; }
+  private powerAmmo(id: PowerId) { return Math.round(POWER_AMMO[id] * this.stats.mag); }
   private rideY() { return this.ride === "monster" ? 1.75 : this.ride === "hover" ? 0.75 : 0.45; }
 
   /** load a stage: `mode` "attract" (behind the home screen) or "intro" (play) */
@@ -284,12 +286,12 @@ export class Game {
   setAutoFire(on: boolean) { this.autoFire = on; }
   setKillCam(on: boolean) { this.killCam = on; }
   setSens(v: number) { this.sens = v; }
-  reload() { const g = this.gun(); if (this.slot < 3 && this.reloadT <= 0 && this.mags[this.slot] < this.magMax()) { this.reloadT = g.reload * this.stats.reload; sfx("reload"); } }
+  /** nothing to reload: the guns in hand have unlimited rounds (kept for the old R key) */
+  reload() { /* unlimited ammo */ }
   /** take a gun in hand: 0 the crew member's own, 1 and 2 the Armory guns, 3 the power weapon */
   selectSlot(i: number) {
     if (i === this.slot || (i === 3 && !this.power) || i < 0 || i > 3) return;
     this.slot = i; this.reloadT = 0; this.spin = 0; this.fireCd = 0.12; sfx("swap");
-    if (i < 3 && this.mags[i] <= 0) this.reload();
     this.emitHud(true);
   }
   /** the next gun round */
@@ -445,19 +447,17 @@ export class Game {
     if (g.spinUp > 0) { this.spin = clamp(this.spin + (wantFire ? dt / g.spinUp : -dt / (g.spinUp * 1.5)), 0, 1); if (wantFire && this.spin < 1 && Math.random() < dt * 4) sfx("spin", { rate: 0.8 + this.spin * 0.5 }); }
     if (!wantFire || this.reloadT > 0 || this.throwT > 0.3) return;
     if (g.spinUp > 0 && this.spin < 1) return;
-    if (this.slot < 3 && this.mags[this.slot] <= 0) { this.reload(); return; }
     if (this.fireCd > 0) return;
     const rate = (g.rpm / 60) * this.stats.rate;
     this.fireCd = 1 / rate;
     this.shoot(g);
-    if (this.slot < 3) { this.mags[this.slot]--; if (this.mags[this.slot] <= 0) this.reload(); }
-    else if (this.power) { this.power.ammo--; if (this.power.ammo <= 0) { this.power = null; this.slot = 0; this.spin = 0; this.onEvent({ k: "hint", text: "Power weapon empty — back to your guns" }); } }
+    if (this.slot === 3 && this.power) { this.power.ammo--; if (this.power.ammo <= 0) { this.power = null; this.slot = 0; this.spin = 0; this.onEvent({ k: "hint", text: "Power weapon empty — back to your guns" }); } }
   }
   private sndT = 0;
   private shoot(g: Gun) {
     const focus = this.abilityOn && crewOf(this.crew).ability === "focus";
     const muzzle = this.muzzle(_v1).clone();
-    const pk = this.slot === 3 ? this.powerK() : 1;
+    const pk = this.slot === 3 ? this.powerK() : this.gunK();
     this.kick = Math.min(1, this.kick + (g.splash > 0 || g.pellets > 1 || g.beam || g.id === "marksman" || g.id === "cannon" ? 0.8 : g.flame ? 0.06 : 0.3));
     // the very fast guns don't play a sound for every round
     if (g.rpm < 1000 || this.t - this.sndT > 0.075) { this.sndT = this.t; sfx(g.sfx as GgSfx, { rate: 0.94 + Math.random() * 0.12 }); }
@@ -491,7 +491,7 @@ export class Game {
         if (!hit.e) break;
       }
       const end = last ?? _ray.at(120, _v3);
-      if (p === 0 || p % 3 === 0) this.fx.tracers.add(muzzle, end, g.color, g.beam ? (g.id === "laser" ? 0.12 : 0.26) : g.id === "marksman" || g.id === "cannon" ? 0.09 : 0.045, g.beam ? (g.id === "laser" ? 0.05 : 0.28) : 0.06);
+      if (p === 0 || p % 3 === 0) this.fx.tracers.add(muzzle, end, g.color, g.beam ? (g.id === "laser" ? 0.12 : 0.26) : g.id === "marksman" || g.id === "cannon" ? 0.1 : 0.065, g.beam ? (g.id === "laser" ? 0.05 : 0.28) : 0.06);
       if (g.beam && last && (g.id !== "laser" || Math.random() < 0.3)) { this.fx.spark(last.x, last.y, last.z, 4, g.color, 4); if (g.id !== "laser") this.fx.rings.add(last.x, last.y, last.z, 2.2, g.color, 0.2); }
       if (!last && end.y < 0.2) this.fx.spark(end.x, 0.1, end.z, 2, "#C8C0B0", 2, -this.V);
     }
@@ -1290,7 +1290,7 @@ export class Game {
     switch (p.kind) {
       case "coins": this.addCoins(p.amount); sfx("coin", { rate: 1.1 }); this.num(_v1.set(this.truck.x, this.rideY() + 2, -1), `+${p.amount}`, "#FFD23F", true); break;
       case "repair": { const heal = this.truck.maxHp * this.stats.repair; this.truck.hp = Math.min(this.truck.maxHp, this.truck.hp + heal); if (this.convoy) this.convoy.hp = Math.min(this.convoy.maxHp, this.convoy.hp + this.convoy.maxHp * 0.25); sfx("repair"); this.onEvent({ k: "repair" }); break; }
-      case "power": { const id = p.power!; this.power = { id, ammo: POWER_AMMO[id] }; this.slot = 3; this.spin = 0; this.reloadT = 0; sfx("power"); this.onEvent({ k: "power", name: GUNS[id].name }); break; }
+      case "power": { const id = p.power!; this.power = { id, ammo: this.powerAmmo(id) }; this.slot = 3; this.spin = 0; this.reloadT = 0; sfx("power"); this.onEvent({ k: "power", name: GUNS[id].name }); break; }
       case "grenade": this.belt.frag = Math.min(BOMBS.frag.max, this.belt.frag + 2); sfx("crate"); break;
       case "bomb": {
         const id = p.bomb ?? "frag", B = BOMBS[id], had = this.belt[id];
@@ -1701,12 +1701,12 @@ export class Game {
       mode: this.mode, stage: this.stage, title: this.plan.title, sec: this.sec, secs: this.plan.sections.length, secName: s?.name ?? "", goal: s ? sectionGoal(s) : "", kind: s?.kind ?? "wreck",
       prog: s ? clamp(this.secProg / s.count, 0, 1) : 0, count,
       hp: Math.max(0, this.truck.hp), maxHp: this.truck.maxHp, convoy: this.convoy ? clamp(this.convoy.hp / this.convoy.maxHp, 0, 1) : null, boss, elite: el ? { name: el.elite!, hp: clamp(el.hp / el.maxHp, 0, 1) } : null,
-      coins: this.coins, gun: g.name, mag: this.mag, magMax: this.slot === 3 && this.power ? POWER_AMMO[this.power.id] : this.magMax(), reload: this.reloadT > 0 ? 1 - this.reloadT / (g.reload * this.stats.reload) : 0,
+      coins: this.coins, gun: g.name, mag: this.slot === 3 && this.power ? this.power.ammo : -1, magMax: this.slot === 3 && this.power ? this.powerAmmo(this.power.id) : -1, reload: this.reloadT > 0 ? 1 - this.reloadT / (g.reload * this.stats.reload) : 0,
       power: this.power ? { name: GUNS[this.power.id].name, ammo: this.power.ammo } : null, spin: this.spin,
       grenades: this.grenades, ability: { name: a.name, icon: a.icon, ready: this.abilityCd > 0 ? 1 - this.abilityCd / (a.cd * this.stats.cd) : 1, active: this.abilityT > 0 }, combo: this.combo,
       world: w.name, accent: w.gang.a, nitro: this.truck.nitro > 0,
       slot: this.slot,
-      slots: [...this.loadout.map((id, i) => ({ name: GUNS[id].short, mag: this.mags[i], magMax: this.magMax(i), power: false })), ...(this.power ? [{ name: GUNS[this.power.id].short, mag: this.power.ammo, magMax: POWER_AMMO[this.power.id], power: true }] : [])],
+      slots: [...this.loadout.map((id) => ({ name: GUNS[id].short, mag: -1, magMax: -1, power: false })), ...(this.power ? [{ name: GUNS[this.power.id].short, mag: this.power.ammo, magMax: this.powerAmmo(this.power.id), power: true }] : [])],
       bomb: { id: this.bombSel, name: BOMBS[this.bombSel].name, icon: BOMBS[this.bombSel].icon, count: this.belt[this.bombSel] },
     });
   }
