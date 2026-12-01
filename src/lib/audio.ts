@@ -203,6 +203,12 @@ export type ArcadeSfx =
   | "express_bell" | "express_clatter" | "express_brake" | "express_steam" | "express_zip" | "express_cow" | "express_smash" | "express_barrel" | "express_fuse" | "express_boom"
   | "express_rock" | "express_thunder" | "express_lasso" | "express_lasso_hit" | "express_laugh" | "express_outlaw_down" | "express_banner" | "express_leg_clear" | "express_stage_clear" | "express_start"
   | "express_warn" | "express_crane" | "express_cheer" | "express_tap" | "express_open" | "express_buy" | "express_upgrade" | "express_equip" | "express_fail"
+  // Jetstorm Squadron (scripts/gen_jet_audio.py)
+  | "jet_gun_twin" | "jet_gun_gatling" | "jet_gun_heavy" | "jet_gun_plasma" | "jet_gun_rail" | "jet_missile" | "jet_swarm" | "jet_hammer" | "jet_lock" | "jet_locked"
+  | "jet_bomb" | "jet_boom" | "jet_boom_big" | "jet_flak" | "jet_hit" | "jet_hurt" | "jet_warn" | "jet_pullup" | "jet_flare" | "jet_boost"
+  | "jet_coin" | "jet_repair" | "jet_life" | "jet_power" | "jet_ammo" | "jet_radio" | "jet_down" | "jet_sink" | "jet_crash" | "jet_respawn"
+  | "jet_phase" | "jet_phase_clear" | "jet_stage_clear" | "jet_fail" | "jet_start" | "jet_boss" | "jet_tap" | "jet_open" | "jet_buy" | "jet_upgrade"
+  | "jet_equip"
   // Rumble Rally (scripts/gen_rumble_audio.py)
   | "rumble_coin" | "rumble_coinBig" | "rumble_gem" | "rumble_fuel" | "rumble_heart" | "rumble_power" | "rumble_nitro" | "rumble_shield" | "rumble_magnet"
   | "rumble_rocketPick" | "rumble_launch" | "rumble_blast" | "rumble_hit" | "rumble_ram" | "rumble_shieldHit" | "rumble_land" | "rumble_landHard"

@@ -207,6 +207,12 @@ export const GAME_SEO: Record<string, GameSeo> = {
     description: "Race three rival monster trucks, ram them, fire homing rockets and burn nitro to the finish line. A free 2D monster truck racing game — play in your browser.",
     keywords: ["monster truck racing game", "monster truck race", "truck racing game", "2d monster truck game", "racing game with rockets", "nitro truck race", "monster truck challenge game"],
   },
+  "jetstorm-squadron": {
+    title: "Jetstorm Squadron — Free 3D Jet Fighter Game, Air Combat & Dogfights",
+    description: "Fly a fighter jet in a huge air war: dogfight squadrons, bomb targets, sink fleets and down sky fortresses in a free 3D air combat game. Play in your browser.",
+    keywords: ["jet fighter game", "air combat game", "dogfight game online", "3d airplane shooting game", "fighter plane game browser", "air war game", "plane battle game", "sky fighter game"],
+    updated: "2026-12-01",
+  },
   "runaway-toy-express": {
     title: "Runaway Toy Express — Free 3D Train Runner Game, 1200 Stages",
     description: "Run the roofs of a runaway toy train: switch lanes, jump, slide, grab coins and power-ups and catch the outlaw in a free 3D runner. Play in your browser.",

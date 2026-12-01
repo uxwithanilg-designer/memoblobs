@@ -46,7 +46,7 @@ RACERS = {"nitro-rush", "drift-kings", "moto-rush", "highway-heat"}  # the racin
 STAGE = 24                                               # hook-driven games jump to this stage: a bigger, richer board
 
 START = (r"^\W*(play now|play|start(?: [a-z']+){0,2}|deploy squad|deploy|quick race|race|run|let'?s go|let'?s play|"
-         r"go|drive|ride|fly|climb|jump in|begin|tap to play|new game|continue)\W*$")
+         r"go|drive|ride|fly|take off|climb|jump in|begin|tap to play|new game|continue)\W*$")
 SKIP = r"^\W*(skip|skip intro|skip story|got it(\W+play)?|let'?s [a-z]+!?|ok(ay)?|close|start playing|play|tap to continue)\W*$"
 # after a round: carry on playing
 AGAIN = r"^\W*(try again|retry|(play|climb|ride|race|drive|run|go) again|restart|revive.*|keep going|next|next level|next stage|next round|continue|resume|go on|(level|stage) \d+( in \d+)?)\W*$"
@@ -233,6 +233,16 @@ AUTO_JS = r"""(stage) => {
     const on = () => { const v = window.__vine; if (v && !v.auto) v.setAutopilot(true); };
     on(); window.__autoT = setInterval(() => { try { on(); } catch (e) {} }, 500);
     return 'vine-bot';
+  }
+  // Jetstorm Squadron: its own autopilot flies the dogfight (a sweep with the sky full of the Armada); a card clip
+  // shows a clean fight, so the jet doesn't get shot down
+  if (window.__jet) {
+    const g = window.__jet;
+    // over the blue-green archipelago, loaded quietly (no banners, no streak toasts over the clip)
+    try { const ev = g.opts.onEvent; g.opts.onEvent = (e) => { if (e.k !== 'kill' && e.k !== 'stage' && e.k !== 'phase') ev(e); }; g.load(205, 0, 'attract'); g.cine = null; g.mode = 'play'; } catch (e) {}
+    const on = () => { const x = window.__jet; if (!x) return; x.autopilot = true; x.p.hp = x.p.max; x.lives = 3; };
+    on(); window.__autoT = setInterval(() => { try { on(); } catch (e) {} }, 300);
+    return 'act:jet';
   }
   // Runaway Toy Express: its own autopilot runs the roofs (from a canyon leg: rock walls, arches, falling rocks); a
   // card clip shows a clean run, so bumps don't count

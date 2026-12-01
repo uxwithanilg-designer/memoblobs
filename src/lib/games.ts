@@ -31,7 +31,7 @@ export interface Game {
   released?: string;
   /** "cover" = screenshot cover art, "character" = clay character on a colour card */
   art?: "cover" | "character";
-  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem";
+  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet";
   host?: string;
 }
 
@@ -3044,6 +3044,53 @@ export const GAMES: Game[] = [
     released: "2026-12-01",
     art: "cover",
     engine: "holdem",
+  },
+  {
+    slug: "jetstorm-squadron",
+    title: "Jetstorm Squadron",
+    short: "A 3D jet fighter war: dogfight squadrons, bomb ground targets, sink fleets and bring down airships and sky fortresses",
+    tagline: "Dogfight, strike and win the air war.",
+    description:
+      "Jetstorm Squadron is a free 3D jet fighter game: you fly a fighter jet into a full-scale air war against the Black Talon Armada, with your wingmen beside you. Steer with a thumb stick, the arrow keys or the mouse and boost through the clouds; your cannons fire by themselves when an enemy is in the sights, missiles lock on and chase, bombs fall on the gold target circle, and flares send enemy missiles astray. Every stage is a named operation — \"Operation Iron Kestrel\", \"Operation Midnight Trident\" — of 8 to 15 phases: clear the skies of fighters, intercept the bombers before they reach the airbase, escort the transport, strike gun emplacements, missile launchers, radars and depots, sink gunboats and destroyers, bring down armoured airships, defend the base, and finish with a boss — an aircraft carrier launching fighters, a battleship, a flying fortress or a titan airship whose guns and engines you knock out one by one. The war grows: more enemies at once and in all, tougher machines, and your gun power grows with it. Shoot things down for coins and fly through crates for repairs, extra lives, missiles, bombs and power-ups: rapid fire, double damage, a shield, overdrive, a coin magnet and extra wingmen. Spend coins in the Hangar on eight jets, five guns, three missiles, five bombs and upgrades. There are 1200 operations across twelve theaters — Frostfang Fjords, Sandstorm Canyons, Coral Archipelago, Emberpeak Isles, Verdant Highlands, the Iron Ocean, the Neon Metropolis, Monsoon Delta, Thunderhead Front, Aurora Tundra, Crimson Mesa and the Skyhold Citadel — each with its own terrain, sky, weather and war music, and after that remix operations never end. Phases flow one into the next with no pages in between, the next operation starts by itself, and your progress is saved at the start of every phase.",
+    status: "live",
+    category: "shoot",
+    ages: "",
+    accent: "#4AC8E8",
+    accent2: "#FFB020",
+    cover: "/games/jetstorm-squadron/card.webp",
+    hero: "/games/jetstorm-squadron/cover.webp",
+    character: "/games/jetstorm-squadron/cover.webp",
+    shots: [],
+    modes: [
+      { id: "operations", label: "Operations", color: "#4AC8E8", desc: "1200 operations across 12 theaters, then endless remix operations", coins: 0 },
+    ],
+    howTo: [
+      { title: "Fly", text: "Steer with the stick under your left thumb (or WASD, the arrows, or a mouse drag) and hold BOOST (Space) for speed. Stay inside the battle area and off the ground." },
+      { title: "Shoot", text: "Your cannons fire by themselves at enemies in the sights. Keep an enemy near the nose until the ring says LOCKED, then fire a missile (K or right-click)." },
+      { title: "Bomb and dodge", text: "Drop bombs (B) on the gold circle to hit guns, launchers, depots and ships. When the screen flashes MISSILE!, drop flares (F) and turn hard." },
+      { title: "Win the operation", text: "Clear every phase — sweeps, interceptions, escorts, strikes, fleets, airships, defences — then knock out the boss's weak points. The next operation starts by itself." },
+    ],
+    controls: [
+      { keys: "Left stick / WASD / Arrows / Mouse drag", action: "Fly the jet" },
+      { keys: "BOOST / Space", action: "Boost" },
+      { keys: "Auto / FIRE / J", action: "Cannons" },
+      { keys: "MISSILE / K / Right click", action: "Fire a missile (lock first)" },
+      { keys: "BOMB / B", action: "Drop a bomb" },
+      { keys: "FLARE / F", action: "Flares against missiles" },
+      { keys: "Esc", action: "Pause" },
+    ],
+    faq: [
+      { q: "Is Jetstorm Squadron free?", a: "Yes. Jetstorm Squadron is free to play in your browser with no sign-up and nothing to download." },
+      { q: "What kind of game is it?", a: "A 3D jet fighter and air combat game: dogfight enemy squadrons, intercept bombers, escort transports, bomb ground targets, sink fleets and bring down airships and flying fortresses, with your wingmen beside you." },
+      { q: "How long is an operation?", a: "Long: each operation is 8 to 15 phases and a boss — around twenty-five minutes at the start and over forty-five later on. The next operation starts by itself, and you're saved at the start of every phase." },
+      { q: "How many levels are there?", a: "1200 operations across twelve theaters, each with its own terrain, sky, weather and music. After that, remix operations never end." },
+      { q: "What jets and weapons are there?", a: "Eight jets (from the Kestrel to the Valkyrie), five guns (twin cannons, a gatling, a heavy autocannon, a plasma repeater, a rail lance), three missiles, five bombs and flares, plus hangar upgrades and in-battle power-ups." },
+      { q: "Does it work on phones?", a: "Yes. It's made for touch screens first — a thumb stick, auto-firing guns and big buttons for missiles, bombs, boost and flares — and plays with the keyboard and mouse on a computer." },
+    ],
+    skills: ["Aim", "Reflexes", "Strategy", "Focus"],
+    released: "2026-12-01",
+    art: "cover",
+    engine: "jet",
   },
 ];
 
