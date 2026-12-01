@@ -96,13 +96,13 @@ export default function WobbleApp({ slug }: { slug: string; title: string }) {
     if (e.e === "coin") { setRun({ ...r0, coins: r0.coins + 1 }); return; }
     if (e.e === "checkpoint") { setRun({ ...r0, cps: e.n }); pop("Checkpoint!"); buzz(20); return; }
     if (e.e === "crash") {
-      setRun({ ...r0, crashes: r0.crashes + 1 }); pop(e.why === "red" ? "Ouch!" : "Whoops!"); buzz(90);
+      setRun({ ...r0, crashes: r0.crashes + 1 }); pop(e.why === "red" ? "Ouch!" : e.why === "flip" ? "Flipped!" : "Whoops!"); buzz(90);
       setTimeout(() => { if (!runRef.current?.over) sceneRef.current?.respawn(); }, 900);
       return;
     }
     if (e.e === "finish") {
       const r = { ...r0, time: e.time, prog: 1, over: true }; setRun(r); setPhase("done"); buzz(40);
-      const stars = e.time <= d.par * 1.25 ? 3 : e.time <= d.par * 1.7 ? 2 : 1;
+      const stars = e.time <= d.par * 1.12 ? 3 : e.time <= d.par * 1.4 ? 2 : 1;
       const profile = 5 + stars * 3 + (d.boss ? 20 : 0);
       const coins = r.coins * 5 + stars * 20;
       useProfile.getState().earnCoins(profile);
@@ -208,7 +208,7 @@ export default function WobbleApp({ slug }: { slug: string; title: string }) {
               <motion.div className="wbl-card w-full max-w-sm px-6 py-5 text-center" initial={{ scale: 0.85, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: "spring", damping: 14, delay: 0.6 }}>
                 <p className="text-xs font-extrabold tracking-widest uppercase opacity-60">Level {stage}{def.boss ? " · World finale" : ""} · {Math.round(def.track.finish)} m</p>
                 <p className="wbl-display mt-1 text-[30px] leading-tight">Drive to the flag!</p>
-                <p className="mt-1 text-sm font-bold opacity-70">{def.track.checkpoints.length} checkpoints · beat {fmtT(def.par * 1.25)} for 3 stars</p>
+                <p className="mt-1 text-sm font-bold opacity-70">{def.track.checkpoints.length} checkpoints · beat {fmtT(def.par * 1.12)} for 3 stars</p>
                 <span className="wbl-btn wbl-cta mt-4 inline-flex items-center gap-2 px-8 py-3 text-xl"><Play className="size-5 fill-current" /> Tap to start</span>
               </motion.div>
             </div>
@@ -224,7 +224,7 @@ export default function WobbleApp({ slug }: { slug: string; title: string }) {
             <ul className="grid gap-2 text-[15px]">
               <li>▶ <b>Gas</b> and ◀ <b>brake / reverse</b> (↑ ↓ or W S).</li>
               <li>⟲ ⟳ <b>Tip the car</b> in the air to land on your wheels (← → or A D).</li>
-              <li>🟥 Red spikes and red bars, or falling off the track, send you back to the last checkpoint.</li>
+              <li>🟥 Red spikes, red bars and red lava, falling off the track or landing on your roof send you back to the last checkpoint.</li>
               <li>🟨 Bounce pads throw you high, 🟦 boost pads fire you forward, ❄️ ice is slippery.</li>
               <li>🏁 Reach the flag fast for 3 stars. Coins buy new cars.</li>
             </ul>
@@ -347,7 +347,7 @@ function Home({ ready, onPlay, onGarage }: { ready: boolean; onPlay: (stage: num
         </div>
         <h1 className="sr-only">Wobble Wheels — jelly car driving game</h1>
         <Title />
-        <p className="mx-auto max-w-lg text-center text-[14px] leading-snug font-bold text-[#24203a]/80">Drive a squishy jelly car over hills, gaps, ice and bounce pads — tip it in the air to land on your wheels, and never touch the red.</p>
+        <p className="mx-auto max-w-lg text-center text-[14px] leading-snug font-bold text-[#24203a]/80">A hard one: drive a squishy jelly car over lava gaps, narrow slabs, spikes and ice — tip it in the air to land on your wheels, never touch the red, and never land on your roof.</p>
         <div className="wbl-card relative mt-3 overflow-hidden p-5">
           <p className="text-xs font-extrabold tracking-widest uppercase opacity-60">🏁 {w.name}{remix ? " · Remix" : ""}</p>
           <p className="wbl-display mt-1 text-5xl leading-none">Level {stage}</p>

@@ -257,8 +257,8 @@ export const GAME_SEO: Record<string, GameSeo> = {
   },
   "wobble-wheels": {
     title: "Wobble Wheels — Free Jelly Car Driving Game Online, 1000+ Tracks",
-    description: "Drive a squishy jelly car over hills, gaps, ice and bounce pads: tip it in the air, land on your wheels and never touch the red. A free 2D physics driving game with 1000+ tracks.",
-    keywords: ["jelly car game", "bouncy car game", "physics driving game", "car games online", "2d driving game", "hill climb game", "drive mad style game", "free car games"],
+    description: "A hard jelly-car physics driving game: lava gaps, spikes, ice and low red ceilings. Tip it in the air, land on your wheels and never touch the red. 1000+ free tracks.",
+    keywords: ["jelly car game", "bouncy car game", "hard car game", "bouncy motors style game", "physics driving game", "car games online", "2d driving game", "hill climb game", "drive mad style game", "free car games"],
   },
   "bubble-siege": {
     title: "Bubble Siege — Free Bubble Shooter Online, 1000+ Stages",

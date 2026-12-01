@@ -8,7 +8,7 @@
 //     they touch the track turns spin into speed (ice has almost none).
 //   • In the air the car can be tipped forward or back (a torque on the body).
 //   • THE TRACK is a set of segments with a surface type: ground, ice, bounce pads, boost pads and RED zones (touching red
-//     ends the run). Falling below the world ends it too.
+//     ends the run). Falling below the world ends it too, and so does landing on the roof.
 export const DT = 1 / 120;
 export const G = 22;
 export type Surface = "ground" | "ice" | "bounce" | "boost" | "red";
@@ -19,7 +19,7 @@ export const BODY_N = 14, BODY_W = 2.3, BODY_H = 0.95, WHEEL_R = 0.46;
 const PM = 0.12, WM = 0.45, WI = 0.5 * WM * WHEEL_R * WHEEL_R;
 const K_SHAPE = 380, D_SHAPE = 9;               // shape matching (jelly stiffness and damping)
 const K_SUSP = 520, D_SUSP = 18;                // wheel suspension
-const MOTOR = 34, MAX_SPIN = 34, BRAKE = 60;    // wheel torque / top spin (rad/s) / brake
+const MOTOR = 44, MAX_SPIN = 44, BRAKE = 66;    // wheel torque / top spin (rad/s) / brake — a fast car
 const TILT = 52;                                 // air tilt torque (per body point)
 const PR = 0.1;                                  // body point collision radius
 export const WHEEL_OFF: [number, number][] = [[-0.74, -0.5], [0.74, -0.5]];
@@ -29,7 +29,7 @@ export interface Car {
   rx: Float64Array; ry: Float64Array;                                         // rest shape (centred)
   w: { x: number; y: number; vx: number; vy: number; a: number; om: number; ground: number; s: Surface }[];
   cx: number; cy: number; ang: number; t: number;
-  dead: "" | "red" | "fall"; done: boolean; boosted: number; bounced: number; bnx: number; bny: number; airT: number; landed: number;
+  dead: "" | "red" | "fall" | "flip"; done: boolean; boosted: number; bounced: number; bnx: number; bny: number; airT: number; landed: number;
 }
 export interface Input { gas: number; tilt: number }   // gas −1…1 (reverse/brake … forward), tilt −1…1 (back … forward)
 
@@ -87,7 +87,7 @@ function closest(s: Seg, x: number, y: number, out: { x: number; y: number; d: n
 }
 const tmp = { x: 0, y: 0, d: 0 };
 
-export type CarEvent = "land" | "bounce" | "boost" | "red" | "fall";
+export type CarEvent = "land" | "bounce" | "boost" | "red" | "fall" | "flip";
 /** one physics step */
 export function step(c: Car, ix: TrackIndex, inp: Input, ev?: (e: CarEvent, x: number, y: number, n: number) => void) {
   c.t += DT;
@@ -175,6 +175,8 @@ export function step(c: Car, ix: TrackIndex, inp: Input, ev?: (e: CarEvent, x: n
       let nx = (c.px[i] - tmp.x) / tmp.d, ny = (c.py[i] - tmp.y) / tmp.d;
       if (nx * s.nx + ny * s.ny < -0.2) { nx = s.nx; ny = s.ny; }
       if (s.s === "red") { c.dead = "red"; ev?.("red", tmp.x, tmp.y, 0); return; }
+      // the roof on the ground (landed upside down) ends the run
+      if ((i === 4 || i === 5) && ny > 0.4 && c.ang * c.ang > 1.3) { c.dead = "flip"; ev?.("flip", tmp.x, tmp.y, 0); return; }
       c.px[i] += nx * (PR - tmp.d); c.py[i] += ny * (PR - tmp.d);
       const vn = c.vx[i] * nx + c.vy[i] * ny;
       if (vn < 0) {

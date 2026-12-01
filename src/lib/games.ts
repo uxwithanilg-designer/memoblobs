@@ -2958,10 +2958,10 @@ export const GAMES: Game[] = [
   {
     slug: "wobble-wheels",
     title: "Wobble Wheels: Jelly Car Drive",
-    short: "Drive a squishy jelly car over hills, gaps, ice and bounce pads — tip it in the air, land on your wheels and never touch the red",
-    tagline: "Gas, tip, land. A bouncy jelly car on big, wild tracks.",
+    short: "A hard jelly-car driving game: slabs over red lava, long gaps, spikes and low ceilings — tip it in the air, land on your wheels and never touch the red",
+    tagline: "Gas, tip, land. A bouncy jelly car on big, brutal tracks.",
     description:
-      "Wobble Wheels is a free online 2D physics driving game starring a squishy jelly car. Hit the gas and the brake, and tip the car forward or back in the air so it lands on its wheels — its wobbly jelly body squashes on every landing and bounces back into shape. Every track is long and packed: rolling hills, steep slopes, kicker ramps over deep gaps, step-downs and little stairs, slippery ice, bounce pads that throw you up onto high ledges, boost pads that fire you across long jumps, platform hops over a pit, red spike strips you have to jump and red bars hanging low that you must stay under. Touch the red or fall off the track and you're back on the last checkpoint in a moment; reach the chequered flag fast for three stars. Collect the coins along the way and in arcs over the jumps to unlock ten cars in the garage, from the Cherry Jelly to the Golden Wobble. The camera flies over each track before you start, follows with a look ahead that pulls back at speed, shakes on hard landings and slows right down at the finish. Tracks never end and arrive one after another: 1000 designed stages across twenty worlds — Meadow Rally, Dune Dash, Frosty Peaks, Candy Canyon, Pine Ridge, Neon City, Moon Base, Lava Loops, Cloud Circuit, Glacier Glide, Red Canyon, Crystal Caves and more, up to the Rainbow Rush — each with its own scenery and music, getting longer and tougher as you go, then endless remixes. Every track is driven by a bot before you play it, so every track can be finished.",
+      "Wobble Wheels is a free online 2D physics driving game starring a squishy jelly car. Hit the gas and the brake, and tip the car forward or back in the air so it lands on its wheels — its wobbly jelly body squashes on every landing and bounces back into shape. It is built to be hard, and it gets harder with every stage. Tracks are long and packed back to back: narrow slabs floating over red lava at different heights, kicker ramps over lava pits with spikes waiting on the far side, slippery ice that runs straight off a lip, bounce pads up onto short ledges that drop into the next pit, boost pads that fire you across long gaps, step-downs and stairs, red spike strips you have to jump and low red ceilings over bumpy road. Touch the red, fall into the lava or land on your roof and you're back on the last checkpoint — and the checkpoints get fewer the further you go; reach the chequered flag fast for three stars. Collect the coins along the way and in arcs over the jumps to unlock ten cars in the garage, from the Cherry Jelly to the Golden Wobble. The camera flies over each track before you start, follows with a look ahead that pulls back at speed, shakes on hard landings and slows right down at the finish. Tracks never end and arrive one after another: 1000 designed stages across twenty worlds — Meadow Rally, Dune Dash, Frosty Peaks, Candy Canyon, Pine Ridge, Neon City, Moon Base, Lava Loops, Cloud Circuit, Glacier Glide, Red Canyon, Crystal Caves and more, up to the Rainbow Rush — each with its own scenery and music, getting longer and tougher as you go, then endless remixes. Every track is driven by a bot before you play it, so every track can be finished.",
     status: "live",
     category: "racing",
     ages: "",
@@ -2977,7 +2977,7 @@ export const GAMES: Game[] = [
     howTo: [
       { title: "Gas and brake", text: "Drive forward with gas, slow down or reverse with the brake." },
       { title: "Tip in the air", text: "Tip the car forward or back while it flies so it lands on its wheels." },
-      { title: "Avoid the red", text: "Red spikes and red bars, or falling off the track, send you back to the last checkpoint." },
+      { title: "Avoid the red", text: "Red spikes, red bars and red lava, falling off the track or landing on your roof send you back to the last checkpoint." },
       { title: "Race to the flag", text: "Bounce pads, boost pads and ice change how you drive. Finish fast for three stars and collect coins for new cars." },
     ],
     controls: [
@@ -2989,7 +2989,8 @@ export const GAMES: Game[] = [
     faq: [
       { q: "Is Wobble Wheels free?", a: "Yes. Wobble Wheels is free to play in your browser with no sign-up and nothing to download." },
       { q: "How do I land jumps?", a: "Tip the car in the air with the left and right controls so its wheels meet the ground first — the jelly body soaks up the rest." },
-      { q: "What happens when I crash?", a: "Touching anything red or falling off the track puts you back on the last checkpoint you passed, so long tracks never start over from the beginning." },
+      { q: "What happens when I crash?", a: "Touching anything red, falling into the lava or landing upside down puts you back on the last checkpoint you passed. Later tracks have fewer checkpoints, so every landing counts." },
+      { q: "Is Wobble Wheels hard?", a: "Yes, on purpose. Lava gaps start on the very first track, every obstacle is in play by stage 25, and the gaps, spikes, slab widths and ceilings keep tightening for hundreds of stages after that." },
       { q: "How many tracks are there?", a: "1000 designed tracks across twenty worlds, getting longer and tougher, and after that they keep coming forever as remixes. Every track is driven by a bot first, so each one can be finished." },
       { q: "Does it work on phones?", a: "Yes. Big touch buttons for gas, brake and tipping, a landscape or portrait view, and your progress is saved on the device." },
     ],

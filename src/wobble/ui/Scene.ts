@@ -186,7 +186,7 @@ export class WobbleScene {
       let yBot = yTop - 0.35; for (const o of tr.segs) if (o.s === "red" && o.ny < -0.5 && Math.abs(Math.min(o.ax, o.bx) - x0) < 0.01) yBot = o.ay;
       g.fillStyle = "#e8283a"; g.fillRect(X(x0), Y(yTop), (x1 - x0) * s, (yTop - yBot) * s);
       g.fillStyle = "rgba(255,255,255,.55)"; for (let xx = x0; xx < x1; xx += 0.7) { g.beginPath(); g.moveTo(X(xx), Y(yBot)); g.lineTo(X(Math.min(x1, xx + 0.3)), Y(yBot)); g.lineTo(X(Math.min(x1, xx + 0.55)), Y(yTop)); g.lineTo(X(Math.min(x1, xx + 0.25)), Y(yTop)); g.closePath(); g.fill(); }
-      const ceiling = yBot > groundAt(this.ix!, (x0 + x1) / 2).y + 1;
+      const under = groundAt(this.ix!, (x0 + x1) / 2).y, ceiling = under > -Infinity && yBot > under + 1;
       g.fillStyle = "#ff3a4a";
       if (ceiling) { for (let xx = x0; xx < x1 - 0.05; xx += 0.45) { g.beginPath(); g.moveTo(X(xx), Y(yBot)); g.lineTo(X(xx + 0.22), Y(yBot - 0.35)); g.lineTo(X(Math.min(x1, xx + 0.45)), Y(yBot)); g.closePath(); g.fill(); } }
       else { for (let xx = x0; xx < x1 - 0.05; xx += 0.45) { g.beginPath(); g.moveTo(X(xx), Y(yTop)); g.lineTo(X(xx + 0.22), Y(yTop + 0.35)); g.lineTo(X(Math.min(x1, xx + 0.45)), Y(yTop)); g.closePath(); g.fill(); } }
