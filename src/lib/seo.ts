@@ -213,6 +213,12 @@ export const GAME_SEO: Record<string, GameSeo> = {
     keywords: ["jet fighter game", "air combat game", "dogfight game online", "3d airplane shooting game", "fighter plane game browser", "air war game", "plane battle game", "sky fighter game"],
     updated: "2026-12-01",
   },
+  "skybrawl-aces": {
+    title: "Skybrawl Aces — Free 3D Plane War Game, Dogfight Shooter",
+    description: "Dogfight a sky full of rival pilots, down aces and bombers and topple giant bosses in a free 3D plane war shooting game. Play online in your browser.",
+    keywords: ["plane war game", "airplane shooting game", "dogfight game online", "3d plane game", "biplane game", "plane battle game browser", "air combat game free", "sky war game"],
+    updated: "2026-12-01",
+  },
   "runaway-toy-express": {
     title: "Runaway Toy Express — Free 3D Train Runner Game, 1200 Stages",
     description: "Run the roofs of a runaway toy train: switch lanes, jump, slide, grab coins and power-ups and catch the outlaw in a free 3D runner. Play in your browser.",

@@ -209,6 +209,12 @@ export type ArcadeSfx =
   | "jet_coin" | "jet_repair" | "jet_life" | "jet_power" | "jet_ammo" | "jet_radio" | "jet_down" | "jet_sink" | "jet_crash" | "jet_respawn"
   | "jet_phase" | "jet_phase_clear" | "jet_stage_clear" | "jet_fail" | "jet_start" | "jet_boss" | "jet_tap" | "jet_open" | "jet_buy" | "jet_upgrade"
   | "jet_equip"
+  // Skybrawl Aces (scripts/gen_brawl_audio.py)
+  | "brawl_gun_mg" | "brawl_gun_mg2" | "brawl_gun_cannon" | "brawl_gun_buzz" | "brawl_gun_scatter" | "brawl_gun_lance" | "brawl_gun_tesla" | "brawl_gun_beam" | "brawl_rocket" | "brawl_swarm"
+  | "brawl_bolt" | "brawl_bomb" | "brawl_boom" | "brawl_boom_big" | "brawl_splash" | "brawl_flak" | "brawl_hit" | "brawl_hurt" | "brawl_ping" | "brawl_pop"
+  | "brawl_down" | "brawl_crash" | "brawl_coin" | "brawl_ring" | "brawl_life" | "brawl_repair" | "brawl_power" | "brawl_ammo" | "brawl_shield" | "brawl_turbo"
+  | "brawl_flip" | "brawl_roll" | "brawl_warn" | "brawl_pullup" | "brawl_respawn" | "brawl_round" | "brawl_round_clear" | "brawl_stage_clear" | "brawl_fail" | "brawl_start"
+  | "brawl_boss" | "brawl_ace" | "brawl_kill" | "brawl_streak" | "brawl_tap" | "brawl_open" | "brawl_buy" | "brawl_upgrade" | "brawl_equip" | "brawl_whoosh"
   // Rumble Rally (scripts/gen_rumble_audio.py)
   | "rumble_coin" | "rumble_coinBig" | "rumble_gem" | "rumble_fuel" | "rumble_heart" | "rumble_power" | "rumble_nitro" | "rumble_shield" | "rumble_magnet"
   | "rumble_rocketPick" | "rumble_launch" | "rumble_blast" | "rumble_hit" | "rumble_ram" | "rumble_shieldHit" | "rumble_land" | "rumble_landHard"

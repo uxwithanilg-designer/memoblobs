@@ -31,7 +31,7 @@ export interface Game {
   released?: string;
   /** "cover" = screenshot cover art, "character" = clay character on a colour card */
   art?: "cover" | "character";
-  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet";
+  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl";
   host?: string;
 }
 
@@ -3092,6 +3092,54 @@ export const GAMES: Game[] = [
     released: "2026-12-01",
     art: "cover",
     engine: "jet",
+  },
+  {
+    slug: "skybrawl-aces",
+    title: "Skybrawl Aces",
+    short: "A 3D plane war brawl: dogfight a sky full of rival pilots, down aces and bombers, raid islands and topple giant bosses",
+    tagline: "Every pilot for themselves — rule the skies.",
+    description:
+      "Skybrawl Aces is a free 3D airplane shooting game: you fly a propeller plane into a sky full of rival pilots who fight each other as much as they fight you, with live standings and a kill feed showing who shot down whom. Steer with a thumb stick, the mouse or the keys; your guns fire by themselves when a rival is in the sights, rockets lock on and chase, bombs fall on the gold circle, FLIP loops you round to face the other way and ROLL dodges bullets. Every stage is a long air show of rounds that flow straight into each other — free-for-all brawls, ace hunts against famous named aces, bomber waves with tail gunners, balloon fields and blimps, ground raids on flak guns, hangars and fuel tanks, squad clashes with your wingmen, ring rallies and convoys at sea — and ends with a boss: a sky whale airship, a six-engine flying boat, a flying-wing fortress, an airship carrier launching fighters or a sea dreadnought, whose engines and guns come off one by one. Shoot planes down for coins and fly through crates for repairs, extra lives, rockets, bombs and power-ups: rapid fire, fire rounds, a bubble shield, endless turbo, a coin magnet and wingmen. Spend coins in the Hangar on 36 planes — wood-and-wire biplanes, triplanes, racers, seaplanes, twin-boom hunters, heavy twins, swept-wing jets and rocket planes in common, rare, epic and legendary paint — eight guns from twin machine guns to lightning and a sunbeam, four rockets, four bombs and seven upgrades. There are 1200 stages across twelve low-poly skies — Meadow Isles, Coral Lagoon, Red Canyon, Pine Fjords, Maple Highlands, Blossom Valley, Dune Sea, Volcano Reef, Frost Glacier, Thunder Front, Lantern Night and the Cloud Kingdom — each with its own islands, weather, time of day and band, and after that remix stages never end. The next stage starts by itself, and your progress is saved at the start of every round.",
+    status: "live",
+    category: "shoot",
+    ages: "",
+    accent: "#3E8EE0",
+    accent2: "#FFC43A",
+    cover: "/games/skybrawl-aces/card.webp",
+    hero: "/games/skybrawl-aces/cover.webp",
+    character: "/games/skybrawl-aces/cover.webp",
+    shots: [],
+    modes: [
+      { id: "stages", label: "Stages", color: "#3E8EE0", desc: "1200 stages across 12 skies, then endless remix stages", coins: 0 },
+    ],
+    howTo: [
+      { title: "Fly", text: "Steer with the stick under your left thumb, or move the mouse (or WASD) on a computer, and hold TURBO (Shift) for speed. Stay inside the arena and off the ground." },
+      { title: "Shoot", text: "Your guns fire by themselves at rivals in the sights; hold FIRE, click or Space to shoot anyway. Keep a rival near the nose until the ring says LOCKED, then fire a rocket." },
+      { title: "Flip, roll and bomb", text: "FLIP (R) loops you round to face the other way, ROLL (C) dodges bullets, and BOMB (Q) drops a bomb on the gold circle in raids and convoys." },
+      { title: "Top the standings", text: "Win every round — brawls, ace hunts, bombers, balloons, raids, squads, rings, convoys — then knock out the boss's engines and guns. The next stage starts by itself." },
+    ],
+    controls: [
+      { keys: "Left stick / Mouse / WASD / Arrows", action: "Fly the plane" },
+      { keys: "TURBO / Shift", action: "Turbo" },
+      { keys: "Auto / FIRE / Click / Space", action: "Guns" },
+      { keys: "ROCKET / E / Right click", action: "Fire a rocket (lock first)" },
+      { keys: "BOMB / Q", action: "Drop a bomb" },
+      { keys: "FLIP / R", action: "Loop round to face the other way" },
+      { keys: "ROLL / C", action: "Barrel roll out of the line of fire" },
+      { keys: "Esc", action: "Pause" },
+    ],
+    faq: [
+      { q: "Is Skybrawl Aces free?", a: "Yes. Skybrawl Aces is free to play in your browser with no sign-up and nothing to download." },
+      { q: "What kind of game is it?", a: "A 3D plane war and dogfight shooting game: a free-for-all against a sky full of rival pilots with live standings, plus ace hunts, bomber waves, balloon fields, ground raids, squad battles, ring rallies, convoys and giant bosses." },
+      { q: "How long is a stage?", a: "Long: each stage is 7 to 13 rounds and a boss — around twenty minutes at the start and over half an hour later on. There is no timer; the next stage starts by itself, and you're saved at the start of every round." },
+      { q: "How many levels are there?", a: "1200 stages across twelve skies, each with its own islands, weather, time of day and music. After that, remix stages never end." },
+      { q: "What planes and weapons are there?", a: "36 planes from biplanes and triplanes to racers, seaplanes, heavy twins, swept-wing jets and rocket planes, eight guns, four rockets, four bombs and seven upgrades, plus power-ups in the sky." },
+      { q: "Does it work on phones?", a: "Yes. It's made for touch screens first — a thumb stick, auto-firing guns and big buttons for rockets, bombs, turbo, flip and roll — and plays with the mouse and keyboard on a computer." },
+    ],
+    skills: ["Aim", "Reflexes", "Strategy", "Focus"],
+    released: "2026-12-01",
+    art: "cover",
+    engine: "brawl",
   },
 ];
 
