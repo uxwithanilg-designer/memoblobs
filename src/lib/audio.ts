@@ -275,7 +275,10 @@ export type ArcadeSfx =
   | "spades_shuffle" | "spades_deal" | "spades_pick" | "spades_play" | "spades_trump" | "spades_broken" | "spades_collect" | "spades_bid"
   | "spades_nil" | "spades_nilmade" | "spades_nilfail" | "spades_made" | "spades_set" | "spades_bagpen" | "spades_win" | "spades_lose"
   | "spades_match" | "spades_matchlose" | "spades_click" | "spades_coin" | "spades_deny" | "spades_hint" | "spades_select" | "spades_turn"
-  | "spades_swap";
+  | "spades_swap"
+  // Bubble Siege pack (scripts/gen_siege_audio.py)
+  | "siege_shoot" | "siege_place" | "siege_pop" | "siege_drop" | "siege_star" | "siege_bomb" | "siege_wave" | "siege_swap"
+  | "siege_rainbow" | "siege_blast" | "siege_warn" | "siege_win" | "siege_lose" | "siege_open" | "siege_combo";
 
 /** "a:<arcade sfx>" or "v:<character>_<mood>" (file: /audio/arcade/voice_<x>.mp3) */
 export type Sound = SfxName | `a:${ArcadeSfx}` | `v:${string}`;
@@ -567,6 +570,28 @@ const MUSIC_META: Record<string, { loop: number; gain?: number }> = {
   "a:harvest_volcano_action": { loop: 30.967742 },
   "a:harvest_isle_action": { loop: 27.042254 },
   "a:harvest_grand_action": { loop: 26.30137 },
+  // Bubble Siege (scripts/gen_siege_audio.py)
+  "a:siege_title_calm": { loop: 19.2 },
+  "a:siege_sunny_action": { loop: 30.967742 },
+  "a:siege_ocean_action": { loop: 32.542373 },
+  "a:siege_candy_action": { loop: 29.090909 },
+  "a:siege_jungle_action": { loop: 30.47619 },
+  "a:siege_night_action": { loop: 34.285714 },
+  "a:siege_desert_action": { loop: 31.47541 },
+  "a:siege_frost_action": { loop: 33.103448 },
+  "a:siege_lava_action": { loop: 27.428571 },
+  "a:siege_garden_action": { loop: 32.0 },
+  "a:siege_galaxy_action": { loop: 32.542373 },
+  "a:siege_berry_action": { loop: 29.538462 },
+  "a:siege_reef_action": { loop: 33.684211 },
+  "a:siege_toy_action": { loop: 28.235294 },
+  "a:siege_cloud_action": { loop: 32.542373 },
+  "a:siege_neon_action": { loop: 26.30137 },
+  "a:siege_autumn_action": { loop: 32.0 },
+  "a:siege_sakura_action": { loop: 33.103448 },
+  "a:siege_storm_action": { loop: 28.656716 },
+  "a:siege_rainbow_action": { loop: 27.826087 },
+  "a:siege_crown_action": { loop: 30.0 },
   // Twinkle Tap (scripts/gen_twinkle_audio.py)
   "a:twinkle_title_calm": { loop: 20.869565 },
   "a:twinkle_candy_action": { loop: 32.542373 },

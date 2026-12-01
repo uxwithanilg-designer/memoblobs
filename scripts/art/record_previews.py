@@ -563,6 +563,18 @@ AUTO_JS = r"""(stage) => {
       window.__autoT = setInterval(() => { try { window.__twinkle.bot(true); } catch (e) {} }, 2000);
       return 'act:twinkle';
     }
+    // Bubble Siege: open a stage, start it, and let the solver bot aim and fire; clears roll on to the next stage
+    if (window.__siege) {
+      try { window.__siege.start(stage + 13); } catch (e) {}  // stage 37: a long pop goal, a dense storm
+      window.__autoT = setInterval(() => { try {
+        const g = window.__siege;
+        const cb = [...document.querySelectorAll('button')].find((b) => /^\W*(got it|let.?s pop!?|level \d+( in \d+)?|try again)\W*$/i.test((b.innerText || '').trim().split('\n')[0]));
+        g.bot(true);
+        if (cb) { cb.click(); return; }
+        if (g.phase && g.phase() === 'ready' && g.def()) g.go();
+      } catch (e) {} }, 400);
+      return 'act:siege';
+    }
     return null;
   })();
   if (ACT) return ACT;

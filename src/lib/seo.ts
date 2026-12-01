@@ -250,6 +250,11 @@ export const GAME_SEO: Record<string, GameSeo> = {
     description: "Drive a monster truck with a loose load and deliver as much as you can over bumps, mud and bridges. A free 2D cargo truck game — play in your browser.",
     keywords: ["monster truck delivery game", "cargo truck game", "truck delivery game", "monster truck game", "2d truck physics game", "cargo transport game", "delivery driving game"],
   },
+  "bubble-siege": {
+    title: "Bubble Siege — Free Bubble Shooter Online, 1000+ Stages",
+    description: "A bubble shooter with the cannon in the middle: the bubble storm closes in from every side. Pop three, cut bubbles loose from the walls and hold the line. 1000+ free stages.",
+    keywords: ["bubble shooter", "bubble shooter games", "center bubble shooter", "bubble pop game", "free bubble shooter", "bubble game online", "match 3 bubbles"],
+  },
   "twinkle-tap": {
     title: "Twinkle Tap — Free 3D Space Clicker Game Online, 1000+ Sectors",
     description: "Tap smiling stars for stardust, recruit an alien crew, collect bouncing planets and break giant boss stars. A free 3D idle clicker in space with 1000+ sectors.",

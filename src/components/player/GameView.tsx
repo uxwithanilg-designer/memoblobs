@@ -72,6 +72,7 @@ const SpiderApp = dynamic(() => import("@/spider/ui/SpiderApp"), { ssr: false })
 const SpadesApp = dynamic(() => import("@/spades/ui/SpadesApp"), { ssr: false });
 const ExpressApp = dynamic(() => import("@/express/ui/ExpressApp"), { ssr: false });
 const TwinkleApp = dynamic(() => import("@/twinkle/ui/TwinkleApp"), { ssr: false });
+const SiegeApp = dynamic(() => import("@/siege/ui/SiegeApp"), { ssr: false });
 const ArcadeHost = dynamic(() => import("@/arcade/ArcadeHost").then((m) => m.ArcadeHost), { ssr: false });
 
 /** each engine's code (the same chunks the players below load) */
@@ -136,6 +137,7 @@ const ENGINE_CODE: Record<string, () => Promise<unknown>> = {
   spades: () => import("@/spades/ui/SpadesApp"),
   express: () => import("@/express/ui/ExpressApp"),
   twinkle: () => import("@/twinkle/ui/TwinkleApp"),
+  siege: () => import("@/siege/ui/SiegeApp"),
   arcade: () => import("@/arcade/ArcadeHost"),
 };
 
@@ -230,6 +232,7 @@ export function GameView({ game: g, mode }: { game: Game; mode?: Difficulty }) {
     case "spades": return <SpadesApp slug={slug} title={g.title} />;
     case "express": return <ExpressApp slug={slug} title={g.title} />;
     case "twinkle": return <TwinkleApp slug={slug} title={g.title} />;
+    case "siege": return <SiegeApp slug={slug} title={g.title} />;
     default: return <Arcade g={g} />;
   }
 }

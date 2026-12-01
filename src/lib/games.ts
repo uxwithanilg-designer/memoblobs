@@ -31,7 +31,7 @@ export interface Game {
   released?: string;
   /** "cover" = screenshot cover art, "character" = clay character on a colour card */
   art?: "cover" | "character";
-  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades";
+  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege";
   host?: string;
 }
 
@@ -2862,6 +2862,49 @@ export const GAMES: Game[] = [
     released: "2026-12-01",
     art: "cover",
     engine: "spades",
+  },
+  {
+    slug: "bubble-siege",
+    title: "Bubble Siege: Center Shooter",
+    short: "A bubble shooter with the cannon in the middle: the bubble storm closes in from every side — pop, drop and hold the line",
+    tagline: "Aim anywhere, pop three, hold back the storm.",
+    description:
+      "Bubble Siege is a free online bubble shooter with a twist: your cannon sits in the middle of the board and the bubble storm surrounds it on every side, held up by the four walls. Aim in any direction and shoot — three or more glossy bubbles of a colour pop, and every bubble you cut loose from the walls tumbles off the board. Every few shots a storm wave pushes new bubbles in from all sides, creeping toward the cannon; if a bubble ever lands inside the glowing danger ring around it, the storm breaks through. Each stage has its own goal: pop a number of bubbles, free the golden stars trapped in glass bubbles, or survive the storm's waves and then sweep the board clean in the storm finales. Bombs blow up their neighbours, stones can only be cut loose, the rainbow meter fills with every pop for a bubble that matches any colour, and the Blast booster clears a whole patch at once. A dotted aim line and a ghost bubble show exactly where each shot will settle, and the board pops, shakes and flashes with every big clear. Stages never end and arrive one after another: 1000 designed stages across twenty worlds — Sunny Siege, Ocean Rush, Candy Twister, Jungle Gale, Night Squall, Frost Flurry, Lava Burst, Galaxy Spin, Neon Vortex and more, up to the Crown Tempest — each with its own colours and music and opening patterns from spirals and petals to rings, pinwheels and hearts, then endless remixes. Every stage is played through by a solver first, so every stage can be won.",
+    status: "live",
+    category: "puzzle",
+    ages: "",
+    accent: "#3A8AFF",
+    accent2: "#FF4A8A",
+    cover: "/games/bubble-siege/card.webp",
+    hero: "/games/bubble-siege/cover.webp",
+    character: "/games/bubble-siege/cover.webp",
+    shots: [],
+    modes: [
+      { id: "stages", label: "Endless stages", color: "#3A8AFF", desc: "1000 designed bubble storms across twenty worlds, then endless remixes", coins: 0 },
+    ],
+    howTo: [
+      { title: "Aim and shoot", text: "The cannon is in the middle: aim in any direction (a dotted line shows the path) and release or click to fire. Tap the cannon to swap bubbles." },
+      { title: "Pop and drop", text: "Three or more of a colour pop. Bubbles that are no longer connected to a wall drop off the board." },
+      { title: "Hold the storm", text: "Every few shots a storm wave pushes in from every side. Never let a bubble land inside the danger ring." },
+      { title: "Meet the goal", text: "Pop a number of bubbles, free the stars, or survive the waves and clear the storm. Rainbow and Blast bubbles help." },
+    ],
+    controls: [
+      { keys: "Move / Drag", action: "Aim" },
+      { keys: "Click / Release", action: "Shoot" },
+      { keys: "← →  Space", action: "Aim and shoot" },
+      { keys: "S / tap the cannon", action: "Swap bubbles" },
+    ],
+    faq: [
+      { q: "Is Bubble Siege free?", a: "Yes. Bubble Siege is free to play in your browser with no sign-up and nothing to download." },
+      { q: "How is it different from other bubble shooters?", a: "The cannon is in the centre and the bubbles come from every side, held up by the four walls. Every few shots a storm wave pushes them closer, so you have to keep the space around the cannon clear." },
+      { q: "When do I lose?", a: "When a bubble lands inside the glowing danger ring around the cannon. Pop the bubbles nearest the cannon and cut big chunks loose from the walls to stay safe." },
+      { q: "How many stages are there?", a: "1000 designed stages across twenty worlds, and after that they keep coming forever as remixes. Every stage is checked by a solver so it can always be won." },
+      { q: "Does it work on phones?", a: "Yes. Drag to aim and lift your finger to shoot; the board fits phones in portrait and landscape, and your progress is saved on the device." },
+    ],
+    skills: ["Aiming", "Planning", "Colour matching", "Focus"],
+    released: "2026-12-01",
+    art: "cover",
+    engine: "siege",
   },
 ];
 
