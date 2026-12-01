@@ -222,6 +222,17 @@ export type ArcadeSfx =
   | "horde_power" | "horde_recruit" | "horde_gate" | "horde_gate_bad" | "horde_crate" | "horde_cage" | "horde_shield" | "horde_warn" | "horde_stomp" | "horde_throw"
   | "horde_roar" | "horde_respawn" | "horde_sector" | "horde_sector_clear" | "horde_stage_clear" | "horde_fail" | "horde_start" | "horde_boss" | "horde_tap" | "horde_open"
   | "horde_buy" | "horde_upgrade" | "horde_equip" | "horde_combo" | "horde_whoosh"
+  // Last Block Standing (scripts/gen_stand_audio.py)
+  | "stand_pistol" | "stand_smg" | "stand_shotgun" | "stand_rifle" | "stand_twins" | "stand_lmg" | "stand_launcher" | "stand_arc" | "stand_frost" | "stand_flame" | "stand_rail" | "stand_plasma"
+  | "stand_minigun" | "stand_rocket" | "stand_laser" | "stand_doom" | "stand_swap" | "stand_throw" | "stand_bounce" | "stand_boom" | "stand_boomBig" | "stand_boomHuge" | "stand_fire" | "stand_freeze"
+  | "stand_shock" | "stand_vortex" | "stand_turret" | "stand_hit" | "stand_head" | "stand_armor" | "stand_cover" | "stand_splat" | "stand_gib" | "stand_nestHit" | "stand_groanA" | "stand_groanB"
+  | "stand_groanC" | "stand_growl" | "stand_scream" | "stand_spit" | "stand_acid" | "stand_leap" | "stand_brute" | "stand_tank" | "stand_pop" | "stand_claw" | "stand_crawl" | "stand_bossRoar"
+  | "stand_bossSlam" | "stand_bossStep" | "stand_bossCharge" | "stand_hurt" | "stand_hurtBig" | "stand_heal" | "stand_jump" | "stand_land" | "stand_dash" | "stand_slam" | "stand_ready" | "stand_down"
+  | "stand_respawn" | "stand_step" | "stand_coin" | "stand_heart" | "stand_power" | "stand_crate" | "stand_nuke" | "stand_x2" | "stand_shield" | "stand_genStart" | "stand_genOn" | "stand_nestPop"
+  | "stand_beacon" | "stand_free" | "stand_safe" | "stand_grab" | "stand_alarm" | "stand_objDown" | "stand_capture" | "stand_waveHorn" | "stand_waveClear" | "stand_phaseClear" | "stand_stageStart" | "stand_stageClear"
+  | "stand_elite" | "stand_bossIntro" | "stand_tick" | "stand_go" | "stand_tap" | "stand_open" | "stand_buy" | "stand_upgrade" | "stand_equip" | "stand_wind" | "stand_rain" | "stand_gulls"
+  | "stand_crickets" | "stand_city" | "stand_organ" | "stand_owl" | "stand_desert" | "stand_ice" | "stand_machines" | "stand_chimes" | "stand_frogs" | "stand_siren" | "stand_crows" | "stand_lava"
+  | "stand_drip" | "stand_hum" | "stand_radio"
   // Rumble Rally (scripts/gen_rumble_audio.py)
   | "rumble_coin" | "rumble_coinBig" | "rumble_gem" | "rumble_fuel" | "rumble_heart" | "rumble_power" | "rumble_nitro" | "rumble_shield" | "rumble_magnet"
   | "rumble_rocketPick" | "rumble_launch" | "rumble_blast" | "rumble_hit" | "rumble_ram" | "rumble_shieldHit" | "rumble_land" | "rumble_landHard"

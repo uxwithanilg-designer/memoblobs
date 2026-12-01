@@ -219,6 +219,12 @@ export const GAME_SEO: Record<string, GameSeo> = {
     keywords: ["zombie shooting game", "zombie defense game", "3d zombie shooter", "army zombie game", "zombie horde game online", "squad shooter game", "zombie road game", "free zombie game"],
     updated: "2026-12-02",
   },
+  "last-block-standing": {
+    title: "Last Block Standing — 3D Pixel Zombie Survival Shooter: Survive the Horde",
+    description: "Hold the arena against waves of blocky zombies: burn nests, rescue survivors, power generators and beat bosses in a free 3D pixel zombie survival shooter with 1,000 stages.",
+    keywords: ["zombie survival game", "zombie shooter game", "survive waves of zombies", "pixel zombie game", "blocky zombie shooter", "3d zombie game online", "wave survival shooter", "free zombie games online"],
+    updated: "2026-12-02",
+  },
   "skybrawl-aces": {
     title: "Skybrawl Aces — Free 3D Plane War Game, Dogfight Shooter",
     description: "Dogfight a sky full of rival pilots, down aces and bombers and topple giant bosses in a free 3D plane war shooting game. Play online in your browser.",

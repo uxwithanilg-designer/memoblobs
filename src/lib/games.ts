@@ -31,7 +31,7 @@ export interface Game {
   released?: string;
   /** "cover" = screenshot cover art, "character" = clay character on a colour card */
   art?: "cover" | "character";
-  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde";
+  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand";
   host?: string;
 }
 
@@ -3185,6 +3185,57 @@ export const GAMES: Game[] = [
     released: "2026-12-02",
     art: "cover",
     engine: "horde",
+  },
+  {
+    slug: "last-block-standing",
+    title: "Last Block Standing",
+    short: "A 3D pixel zombie survival shooter: hold the arena against waves of blocky zombies, burn nests, rescue survivors and beat bosses — 1,000 big stages",
+    tagline: "Hold the line. Survive the horde.",
+    description:
+      "Last Block Standing is a free 3D pixel zombie survival shooter you play in your browser. The dead have risen in a world made of blocks, and you are what's left of the squad: pick a hero, grab two guns and hold one big walled arena while the horde pours in through the gates and claws its way up out of the ground. Every stage is a named operation with its own target, about half an hour long, built from six or seven phases: survive the waves, take down a body count, burn the zombie nests before they spit out more, power the generators by standing guard beside them, free survivors from their cages and walk them to the evac flare, grab supply crates, keep the radio van, the evac bus or the barricade alive, light the signal beacons, hunt the named elite zombies — and every tenth stage, beat a boss. The horde has eleven kinds of zombie that join as you go: shamblers, sprinting runners, crawlers, hulking brutes, spitters that lob acid, boomers that burst, riot zombies in armour that shrug off body shots, screamers that whip the crowd into a frenzy, leapers that pounce, giant tanks and swarms of little swarmers. Ten heroes, each with a perk and an ability: Jax throws a frag barrage, Mira heals, Bruno slams the ground, Zed calls a tesla field, Kai blade-dashes through the crowd, Pip drops a boom dummy, Luna calls an orbital strike, Rosa throws a ring of fire, Ozzy builds a turret and Nova slows time. Twelve Armory guns with unlimited ammo — the Blaster, the Rattler SMG, the Boomstick shotgun, the Ranger rifle, Twin Stingers, the Hammer LMG, the Thumper grenade launcher, the Arc Caster whose lightning jumps between zombies, the Frost Ray, the Hellfire flamethrower, the Railgun and the Plasma Cannon — plus power weapons from supply crates and elites: the Minigun, a Rocket Launcher, the Sun Laser and the Doom Cannon. Grenades are unlimited and recharge: frag, molotov, cryo, shock, cluster and vortex. There are 1,000 designed stages across twenty worlds — Maple Lane, Neon Downtown, Rustwater Docks, the Carnival of Rot, Pine Ridge Camp, the Route 99 Motel, Glacier Outpost 9, Mega Mall Plaza, the Toxic Refinery, Skyline Rooftops, the Lantern Temple, Gatormouth Bayou, Fort Ironclad, Hollow Hill cemetery, Magma Labs, the Sunken Metro, the Sandsea Dig, the Old Kingdom, Lunar Base Echo and the Hive Core — each with its own arena, cover, sky, weather, landmark, zombie outfits, boss and music, and every stage harder than the last. After stage 1,000 the remix stages never end. The camera sweeps in for every stage, frames each boss's entrance and slows down for kill cams; phases and stages start by themselves, and your progress is saved on your device, so you come back to the same phase and wave.",
+    status: "live",
+    category: "shoot",
+    ages: "",
+    accent: "#9DFF3A",
+    accent2: "#7A3CFF",
+    cover: "/games/last-block-standing/card.webp",
+    hero: "/games/last-block-standing/cover.webp",
+    character: "/games/last-block-standing/cover.webp",
+    shots: [],
+    modes: [
+      { id: "stages", label: "Stages", color: "#9DFF3A", desc: "1,000 operations across 20 worlds, then endless remixes", coins: 0 },
+    ],
+    howTo: [
+      { title: "Move, aim and fire", text: "On a phone, the left thumb moves and dragging on the right looks around; hold FIRE (drag on it to aim) — it also fires by itself when the sights are on a zombie. On a computer: WASD to move, the mouse to look, click to fire." },
+      { title: "Get each phase's job done", text: "Survive the waves, hit the body count, burn the nests, power the generators, rescue survivors, grab supplies, defend the van, light the beacons or hunt the elites. The next phase starts by itself." },
+      { title: "Use your hero's ability", text: "Every hero has a perk and an ability on a recharge: a frag barrage, a heal, a ground slam, a tesla field, a blade dash, a boom dummy, an orbital strike, a ring of fire, a turret or slowed time." },
+      { title: "Grab power weapons", text: "Supply crates and elites drop the Minigun, the Rocket Launcher, the Sun Laser and the Doom Cannon for 25 seconds. Grenades are unlimited — each kind recharges." },
+      { title: "Upgrade and keep going", text: "Coins buy heroes, guns and Workshop upgrades. Every tenth stage ends with a boss, and every stage is harder than the last." },
+    ],
+    controls: [
+      { keys: "WASD / left stick", action: "Move (Shift or push the stick all the way to run)" },
+      { keys: "Mouse / drag right side", action: "Look and aim (click to lock the mouse)" },
+      { keys: "Left click / FIRE", action: "Fire (also fires by itself on target)" },
+      { keys: "Right click / AIM", action: "Aim down the sights" },
+      { keys: "Space / JUMP", action: "Jump" },
+      { keys: "G / grenade button", action: "Throw a grenade (X picks the next kind)" },
+      { keys: "E / POWER", action: "Use your hero's ability" },
+      { keys: "1, 2, 3, Q or wheel / SWAP", action: "Switch guns (3 is the power weapon)" },
+      { keys: "Esc", action: "Pause" },
+    ],
+    faq: [
+      { q: "Is Last Block Standing free?", a: "Yes. Last Block Standing is free to play in your browser with no sign-up and nothing to download." },
+      { q: "How do I finish a stage?", a: "Every stage is an operation with six or seven phases, each with its own job — survive waves, take down a body count, burn nests, power generators, rescue survivors, grab supplies, defend an objective, light beacons or hunt elites. Finish the last phase and the next stage starts by itself." },
+      { q: "How long is a stage?", a: "About half an hour and more each, and they get bigger and tougher as you go. Your progress is saved after every wave and every objective, so you can stop and come back to the same phase." },
+      { q: "What happens if I go down?", a: "You're back on your feet at the start of the wave you fell in, with everything you finished in that phase kept." },
+      { q: "What heroes and guns are there?", a: "Ten heroes, each with a perk and an ability, twelve Armory guns with unlimited ammo, four power weapons from supply crates and elites, and six kinds of unlimited grenade." },
+      { q: "How many stages are there?", a: "1,000 designed stages across twenty worlds, with a boss every tenth stage, and after that the remix stages never end." },
+      { q: "Does it work on phones?", a: "Yes. It's made for touch screens first — a thumb stick, drag-to-look, auto-fire on target and big buttons — and plays with the mouse and keyboard on computers." },
+    ],
+    skills: ["Aim", "Reflexes", "Strategy", "Focus"],
+    released: "2026-12-02",
+    art: "cover",
+    engine: "stand",
   },
 ];
 
