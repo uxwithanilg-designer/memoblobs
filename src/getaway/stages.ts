@@ -64,10 +64,10 @@ function countFor(kind: SectionKind, d: number, mods: Mod[]) {
   const swarm = mods.includes("swarm") ? 1.3 : 1;
   // sized so a section takes about three to six minutes of play (a run of ten to thirteen: half an hour and more)
   switch (kind) {
-    case "wreck": return Math.round((34 + d * 30) * swarm);
+    case "wreck": return Math.round((68 + d * 60) * swarm);
     case "escort": return Math.round(6000 + d * 4000);
-    case "hunt": return 3 + Math.round(d * 4);
-    case "air": return Math.round((20 + d * 20) * swarm);
+    case "hunt": return 4 + Math.round(d * 5);
+    case "air": return Math.round((40 + d * 40) * swarm);
     case "loot": return 16 + Math.round(d * 12);
     case "rescue": return 10 + Math.round(d * 12);
     case "hold": return Math.round(6600 + d * 4200);

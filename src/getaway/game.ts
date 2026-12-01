@@ -18,7 +18,7 @@ import { Fx } from "./fx";
 import { World3D, SHOULDER, LANES } from "./world";
 import { makeEnemy, poseOf, toWorld, isBig, RIDER_HALF, type Enemy, type Rider } from "./actors";
 import { stagePlan, sectionGoal, SECTION_LABEL, type StagePlan, type SectionKind } from "./stages";
-import { GUNS, POWER_AMMO, ABILITIES, BOMBS, BOMB_IDS, bombPool, crewOf, powerPool, startBelt, statsFor, type ArmoryId, type Belt, type BombId, type Gun, type GunId, type Levels, type PowerId, type Stats } from "./gear";
+import { GUNS, ABILITIES, BOMBS, BOMB_IDS, bombPool, crewOf, powerPool, startBelt, statsFor, type ArmoryId, type Belt, type BombId, type Gun, type GunId, type Levels, type PowerId, type Stats } from "./gear";
 import { worldOf, type World, type WorldId } from "./worlds";
 import { sfx, sfxAt, ear, Ambience, type GgSfx } from "./sound";
 import { clamp, damp, lerp } from "./util";
@@ -30,7 +30,7 @@ export interface Hud {
   hp: number; maxHp: number; convoy: number | null; boss: { name: string; hp: number; weak: number; weakMax: number } | null; elite: { name: string; hp: number } | null;
   coins: number; gun: string; mag: number; magMax: number; reload: number; power: { name: string; ammo: number } | null; spin: number;
   grenades: number; ability: { name: string; icon: string; ready: number; active: boolean }; combo: number; world: string; accent: string; nitro: boolean;
-  slot: number; slots: { name: string; mag: number; magMax: number; power: boolean }[]; bomb: { id: BombId; name: string; icon: string; count: number };
+  slot: number; slots: { name: string; mag: number; magMax: number; power: boolean }[]; bomb: { id: BombId; name: string; icon: string; count: number; ready: number };
 }
 export type GameEvent =
   | { k: "intro"; n: number; title: string; target: string; concept: string; world: string; resume: boolean; next: boolean; secs: number }
@@ -40,14 +40,14 @@ export type GameEvent =
   | { k: "boss"; name: string } | { k: "bossDown"; name: string } | { k: "elite"; name: string } | { k: "eliteDown"; name: string }
   | { k: "freed"; n: number; of: number } | { k: "loot"; n: number; of: number } | { k: "power"; name: string } | { k: "repair" }
   | { k: "ability"; name: string } | { k: "warn"; text: string } | { k: "combo"; n: number } | { k: "convoyLow" } | { k: "hint"; text: string }
-  | { k: "bombs"; text: string } | { k: "drop" };
+  | { k: "bombs"; text: string } | { k: "drop" } | { k: "newBomb"; name: string; icon: string } | { k: "heart"; hp: number };
 export interface GameOpts { onHud: (h: Hud) => void; onEvent: (e: GameEvent) => void; crew: CrewId; ride: RideId; levels: Levels; autoFire: boolean; sens: number; killCam: boolean; coins: number; slots: [ArmoryId, ArmoryId] }
 
 type ProjKind = "grenade" | "shell" | "rocket" | "eRocket" | "eShell" | "bomb" | "strike" | "bomblet";
 interface Proj { kind: ProjKind; x: number; y: number; z: number; vx: number; vy: number; vz: number; t: number; life: number; dmg: number; splash: number; player: boolean; hp: number; alive: boolean; trail: number;
   /** a thrown bomb's type; a sticky bomb's vehicle and where on it; bomblets to scatter on impact */
   bomb?: BombId; stick?: Enemy | null; sx?: number; sy?: number; sz?: number; cluster?: number; fuse?: boolean }
-type PickKind = "coins" | "repair" | "power" | "crate" | "hostage" | "grenade" | "bomb";
+type PickKind = "coins" | "repair" | "power" | "crate" | "hostage" | "grenade" | "bomb" | "heart";
 interface Pick { kind: PickKind; x: number; y: number; z: number; sx: number; sy: number; sz: number; t: number; dur: number; power: PowerId | null; pose: PersonPose | null; key: string; amount: number; alive: boolean; bomb?: BombId }
 /** a supply drop floating down on its parachute: shoot it to grab what's inside */
 interface Drop { kind: "gun" | "bomb" | "med" | "coins"; x: number; y: number; z: number; t: number; hp: number; alive: boolean; sway: number }
@@ -87,6 +87,10 @@ function pickGeo(kind: PickKind) {
   if (kind === "coins") { v.box(-0.3, 0, -0.3, 0.3, 0.45, 0.3, "#C8A048"); v.box(-0.2, 0.45, -0.2, 0.2, 0.55, 0.2, "#A8803A"); v.box(-0.32, 0.18, -0.32, 0.32, 0.26, 0.32, "#FFD23F"); }
   else if (kind === "repair") { v.box(-0.35, 0, -0.25, 0.35, 0.45, 0.25, "#3EC85A"); v.box(-0.08, 0.1, 0.25, 0.08, 0.36, 0.27, "#FFFFFF"); v.box(-0.18, 0.18, 0.25, 0.18, 0.28, 0.27, "#FFFFFF"); v.box(-0.12, 0.45, -0.04, 0.12, 0.55, 0.04, "#2A2A30"); }
   else if (kind === "power") { v.box(-0.4, 0, -0.3, 0.4, 0.5, 0.3, "#9B5DE5"); v.box(-0.41, 0.2, -0.31, 0.41, 0.3, 0.31, "#FFE45C"); v.box(-0.1, 0.5, -0.1, 0.1, 0.58, 0.1, "#FFE45C"); }
+  else if (kind === "heart") {
+    const rows = [".XX.XX.", "XXXXXXX", "XXXXXXX", ".XXXXX.", "..XXX..", "...X..."], s = 0.13;
+    rows.forEach((r, j) => { for (let i = 0; i < 7; i++) if (r[i] === "X") v.box((i - 3.5) * s, (5 - j) * s, -0.12, (i - 2.5) * s, (6 - j) * s, 0.12, i === 1 && j === 1 ? "#FFE0E8" : "#FF3A5A", { ao: 0.05 }); });
+  }
   else if (kind === "grenade") { v.box(-0.25, 0, -0.25, 0.25, 0.4, 0.25, "#4E8E48"); v.box(-0.08, 0.4, -0.08, 0.08, 0.5, 0.08, "#3A3A44"); }
   else if (kind === "bomb") { v.box(-0.42, 0, -0.32, 0.42, 0.5, 0.32, "#C8402E", { top: "#E8604E" }); v.box(-0.43, 0.18, -0.33, 0.43, 0.28, 0.33, "#2A2A30"); for (let i = 0; i < 3; i++) v.box(-0.3 + i * 0.24, 0.5, -0.1, -0.16 + i * 0.24, 0.62, 0.1, "#3A3A40"); v.box(-0.06, 0.62, -0.03, 0.06, 0.72, 0.03, "#FFD23F"); }
   else { v.box(-0.45, 0, -0.35, 0.45, 0.6, 0.35, "#A8803A", { top: "#C8A050" }); v.box(-0.46, 0.25, -0.36, 0.46, 0.35, 0.36, "#5A4A2A"); v.box(-0.12, 0.62, -0.1, 0.12, 0.66, 0.1, "#FFD23F"); }
@@ -122,7 +126,7 @@ export class Game {
   /** the three guns carried (the crew member's own and two from the Armory), their magazines, which is in hand (3 = the power weapon) */
   loadout: GunId[] = ["rifle", "scatter", "cannon"]; mags = [30, 6, 6]; slot = 0;
   power: { id: PowerId; ammo: number } | null = null;
-  belt: Belt = { frag: 3, sticky: 1, cluster: 1, fire: 0, emp: 0, mine: 1, tnt: 0 }; bombSel: BombId = "frag";
+  belt: Belt = { frag: 1, sticky: 1, cluster: 1, fire: 0, emp: 0, mine: 0, frost: 0, shock: 0, barrage: 0, tnt: 0 }; bombSel: BombId = "frag";
   private throwT = 0; abilityCd = 0; private abilityT = 0; private abilityOn = false;
   private drops: Drop[] = []; private dropT = 20; private fires: Fire[] = []; private mines: Mine[] = []; private armory: [ArmoryId, ArmoryId] = ["scatter", "cannon"];
   enemies: Enemy[] = []; private convoy: Enemy | null = null; private boss: Enemy | null = null; private projs: Proj[] = []; private picks: Pick[] = []; private nums: Num[] = [];
@@ -168,7 +172,7 @@ export class Game {
     this.wheels = new WheelBatch(this.phone ? 140 : 220, this.mats.lit); this.scene.add(this.wheels.mesh);
     this.dropMesh = new THREE.InstancedMesh(dropGeo(), this.mats.lit, 4); this.mineMesh = new THREE.InstancedMesh(mineGeo(), this.mats.lit, 24);
     for (const m of [this.dropMesh, this.mineMesh]) { m.frustumCulled = false; m.count = 0; m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); this.scene.add(m); }
-    for (const k of ["coins", "repair", "power", "crate", "grenade", "bomb"] as PickKind[]) { const m = new THREE.InstancedMesh(pickGeo(k), this.mats.lit, 16); m.frustumCulled = false; m.count = 0; m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); this.scene.add(m); this.pickMeshes.set(k, m); }
+    for (const k of ["coins", "repair", "power", "crate", "grenade", "bomb", "heart"] as PickKind[]) { const m = new THREE.InstancedMesh(pickGeo(k), this.mats.lit, 16); m.frustumCulled = false; m.count = 0; m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); this.scene.add(m); this.pickMeshes.set(k, m); }
     this.crewPose = newPersonPose(this.crew); this.driverPose = newPersonPose("driver");
     const dDef = model("drone", paintFor("drone", "#3AE0F0", "#2A2A30", 0));
     this.drone = { on: false, x: 0, y: 4, z: -2, cd: 0, pose: newCarPose(dDef), def: dDef, batch: null };
@@ -180,7 +184,7 @@ export class Game {
   // ------------------------------------------------------------ setup
   private batch(def: VDef, key: string) {
     let b = this.batches.get(key);
-    if (!b) { b = new CarBatch(def, isBig(def.kind) ? 4 : this.phone ? 10 : 14, this.mats.lit, this.mats.glow); b.addTo(this.scene); this.batches.set(key, b); }
+    if (!b) { b = new CarBatch(def, isBig(def.kind) ? 6 : this.phone ? 14 : 22, this.mats.lit, this.mats.glow); b.addTo(this.scene); this.batches.set(key, b); }
     return b;
   }
   private person(kind: string, world: World | null, seed = 1) {
@@ -219,9 +223,8 @@ export class Game {
   private arm() { this.loadout = [crewOf(this.crew).gun, this.armory[0], this.armory[1]]; this.mags = this.loadout.map((_, i) => this.magMax(i)); }
   setSlots(a: [ArmoryId, ArmoryId]) { this.armory = [...a]; this.arm(); if (this.slot !== 3) this.slot = 0; this.emitHud(true); }
   /** power weapons hit harder on later runs; the gunner's own and the Armory guns never run dry and hit hard too */
-  private powerK() { return 1.3 + this.plan.difficulty * 1.1; }
-  private gunK() { return 1.7 + this.plan.difficulty * 1.2; }
-  private powerAmmo(id: PowerId) { return Math.round(POWER_AMMO[id] * this.stats.mag); }
+  private powerK() { return (1.3 + this.plan.difficulty * 1.1) * 6; }
+  private gunK() { return (1.7 + this.plan.difficulty * 1.2) * 6; }
   private rideY() { return this.ride === "monster" ? 1.75 : this.ride === "hover" ? 0.75 : 0.45; }
 
   /** load a stage: `mode` "attract" (behind the home screen) or "intro" (play) */
@@ -240,7 +243,9 @@ export class Game {
     this.world.setWeather(this.plan.weather);
     this.amb.set(w.ambient);
     this.truck.hp = this.truck.maxHp = this.stats.hp; this.truck.x = this.truck.xT = 2; this.truck.nitro = 0;
-    this.belt = o.belt ? { ...o.belt } : startBelt(this.stats); this.bombSel = BOMB_IDS.find((b) => this.belt[b] > 0) ?? "frag";
+    const kit = startBelt();
+    for (const b of BOMB_IDS) { this.belt[b] = Math.max(kit[b], o.belt?.[b] ? 1 : 0); this.bombCds[b] = 0; }
+    this.bombSel = "frag";
     this.power = o.power ?? null; this.arm(); this.slot = this.power ? 3 : 0;
     this.reloadT = 0; this.drops = []; this.fires = []; this.mines = []; this.dropT = 18; this.abilityCd = 0; this.abilityT = 0; this.abilityOn = false; this.drone.on = false;
     this.runKills = 0; this.runCoins = 0; this.freed = 0; this.combo = 0; this.cheer = [];
@@ -300,13 +305,18 @@ export class Game {
   nextBomb() {
     for (let k = 1; k <= BOMB_IDS.length; k++) { const b = BOMB_IDS[(BOMB_IDS.indexOf(this.bombSel) + k) % BOMB_IDS.length]; if (this.belt[b] > 0) { this.bombSel = b; sfx("tap"); this.emitHud(true); return; } }
   }
-  get grenades() { let n = 0; for (const b of BOMB_IDS) n += this.belt[b]; return n; }
+  /** how many kinds of bomb are on the belt */
+  get grenades() { let n = 0; for (const b of BOMB_IDS) if (this.belt[b] > 0) n++; return n; }
+  private bombCds: Record<BombId, number> = { frag: 0, sticky: 0, cluster: 0, fire: 0, emp: 0, mine: 0, frost: 0, shock: 0, barrage: 0, tnt: 0 };
+  private bombReady(id: BombId) { const cd = BOMBS[id].cd * this.stats.bombCd; return cd > 0 ? clamp(1 - this.bombCds[id] / cd, 0, 1) : 1; }
   /** throw (or drop) the bomb picked on the belt */
   throwGrenade() {
     if (this.mode !== "play" || this.throwT > 0) return;
-    if (this.belt[this.bombSel] <= 0) { const b = BOMB_IDS.find((x) => this.belt[x] > 0); if (!b) { this.onEvent({ k: "hint", text: "No bombs left — shoot supply drops and crates" }); sfx("dry"); return; } this.bombSel = b; }
+    if (!(this.belt[this.bombSel] > 0)) this.bombSel = "frag";
     const id = this.bombSel, B = BOMBS[id];
-    this.belt[id]--; this.throwT = 0.6;
+    // unlimited: each kind only needs a moment to recharge
+    if (this.bombCds[id] > 0) { sfx("dry", { gain: 0.5 }); return; }
+    this.bombCds[id] = B.cd * this.stats.bombCd; this.throwT = 0.6;
     const dmg = B.dmg * this.stats.bombDmg * (1 + this.plan.difficulty * 0.6), splash = B.radius * this.stats.splash;
     if (id === "mine") {
       // three mines dropped on the road behind the truck
@@ -318,7 +328,6 @@ export class Game {
       const dx = to.x - from.x, dz = to.z - from.z, dist = Math.hypot(dx, dz), T = clamp(dist / 26, 0.5, 1.6);
       this.projs.push({ kind: "grenade", bomb: id, x: from.x, y: from.y, z: from.z, vx: dx / T, vy: (to.y - from.y) / T + 0.5 * 22 * T, vz: dz / T, t: 0, life: T + (id === "sticky" ? 2.2 : 0.2), dmg, splash, player: true, hp: 0, alive: true, trail: 0, stick: null });
     }
-    if (this.belt[id] <= 0) { const b = BOMB_IDS.find((x) => this.belt[x] > 0); if (b) this.bombSel = b; }
     this.emitHud(true);
   }
   ability() {
@@ -386,7 +395,8 @@ export class Game {
     this.odo += this.V * dt;
     this.truck.hurt = Math.max(0, this.truck.hurt - dt);
     // timers
-    this.fireCd -= dt; this.throwT = Math.max(0, this.throwT - dt); this.kick = damp(this.kick, 0, 0.06, dt);
+    this.fireCd -= dt; this.throwT = Math.max(0, this.throwT - dt);
+    for (const b of BOMB_IDS) if (this.bombCds[b] > 0) this.bombCds[b] -= dt; this.kick = damp(this.kick, 0, 0.06, dt);
     if (this.abilityCd > 0) this.abilityCd -= dt;
     if (this.abilityT > 0) { this.abilityT -= dt; if (this.abilityT <= 0) { this.abilityOn = false; this.drone.on = false; } }
     if (this.reloadT > 0) { this.reloadT -= dt; if (this.reloadT <= 0 && this.slot < 3) { this.mags[this.slot] = this.magMax(); sfx("reloadDone"); } }
@@ -451,7 +461,6 @@ export class Game {
     const rate = (g.rpm / 60) * this.stats.rate;
     this.fireCd = 1 / rate;
     this.shoot(g);
-    if (this.slot === 3 && this.power) { this.power.ammo--; if (this.power.ammo <= 0) { this.power = null; this.slot = 0; this.spin = 0; this.onEvent({ k: "hint", text: "Power weapon empty — back to your guns" }); } }
   }
   private sndT = 0;
   private shoot(g: Gun) {
@@ -762,9 +771,11 @@ export class Game {
     }
     // crates: power weapons, repairs and coin bags now and then
     const r = Math.random();
-    if (e.lieutenant || e.boss) { this.dropPick(e, "power"); this.dropPick(e, "bomb"); if (this.truck.hp < this.truck.maxHp * 0.6) this.dropPick(e, "repair"); }
-    else if (isBig(e.kind) && r < 0.7) this.dropPick(e, Math.random() < 0.45 ? "power" : Math.random() < 0.6 ? "bomb" : "repair");
-    else if (r < 0.15) { const q = Math.random(); this.dropPick(e, this.truck.hp < this.truck.maxHp * 0.45 && q < 0.4 ? "repair" : q < 0.42 ? "bomb" : q < 0.58 ? "power" : q < 0.8 ? "coins" : "repair"); }
+    if (e.lieutenant || e.boss) { this.dropPick(e, "power"); this.dropPick(e, "bomb"); this.dropPick(e, "heart"); this.dropPick(e, "heart"); }
+    else if (isBig(e.kind) && r < 0.7) this.dropPick(e, Math.random() < 0.35 ? "power" : Math.random() < 0.5 ? "bomb" : "heart");
+    else if (r < 0.12) { const q = Math.random(); this.dropPick(e, q < 0.4 ? "bomb" : q < 0.65 ? "power" : "coins"); }
+    // hearts: plenty of them, more when the truck is hurt
+    if (Math.random() < (this.truck.hp < this.truck.maxHp * 0.5 ? 0.24 : 0.13)) this.dropPick(e, "heart");
   }
   private dropPick(e: Enemy, kind: PickKind) {
     toWorld(e, 0, 1.5, 0, _v1);
@@ -775,7 +786,7 @@ export class Game {
     const d = this.plan.difficulty;
     let power: PowerId | null = null, bomb: BombId | undefined;
     if (kind === "power") { const pool = powerPool(d); power = pool[Math.floor(Math.random() * pool.length)]; }
-    if (kind === "bomb") { const pool = bombPool(d); bomb = pool[Math.floor(Math.random() * pool.length)]; }
+    if (kind === "bomb") { const pool = bombPool(d), fresh = pool.filter((b) => !(this.belt[b] > 0)); const from = fresh.length && Math.random() < 0.8 ? fresh : pool; bomb = from[Math.floor(Math.random() * from.length)]; }
     const amount = kind === "coins" ? 30 + Math.round(d * 40) : kind === "bomb" ? (bomb === "tnt" ? 1 : 2 + (Math.random() < 0.4 ? 1 : 0)) : 1;
     this.picks.push({ kind, x: at.x, y: at.y, z: at.z, sx: at.x, sy: at.y, sz: at.z, t: 0, dur: 1.2, power, pose: null, key: "", amount, alive: true, bomb });
   }
@@ -824,7 +835,7 @@ export class Game {
   }
   hurtTruck(dmg: number, why: "shot" | "ram" | "blast" | "fire") {
     if (this.mode !== "play") return;
-    const d = dmg * this.stats.armor * (0.9 + this.plan.difficulty * 0.65);
+    const d = dmg * this.stats.armor * (1.2 + this.plan.difficulty * 0.9);
     this.truck.hp -= d; this.truck.hurt = 0.3; this.hurtFlash = Math.min(1, this.hurtFlash + (why === "shot" ? 0.25 : 0.7));
     this.shake = Math.max(this.shake, why === "shot" ? 0.12 : 0.6);
     sfx(d > 20 ? "hurtBig" : "hurt", { rate: 0.9 + Math.random() * 0.2, gain: why === "shot" ? 0.6 : 1 });
@@ -857,21 +868,21 @@ export class Game {
   private spawner(dt: number) {
     const s = this.plan.sections[this.sec];
     if (this.secDone) return;
-    const d = s.d, pack = s.pack + 1 + (d > 0.5 ? 1 : 0);
+    const d = s.d, pack = Math.min(this.phone ? 14 : 22, (s.pack + 1 + (d > 0.5 ? 1 : 0)) * 2);
     this.spawnT -= dt; this.airT -= dt; this.specialT -= dt;
     // the road gang
     const ground = this.alive(false);
-    const gap = clamp(2.0 - d * 1.3, 0.65, 2.0);
+    const gap = clamp(1.0 - d * 0.65, 0.33, 1.0);
     if (this.spawnT <= 0 && ground < pack && s.kind !== "air") {
       this.spawnT = gap * (0.6 + Math.random() * 0.8);
       const k = this.pickKind(d);
-      const wave = Math.random() < 0.18 + d * 0.2 ? 2 + Math.floor(Math.random() * 2) : 1;
+      const wave = Math.random() < 0.3 + d * 0.25 ? 2 + Math.floor(Math.random() * 3) : 1;
       for (let i = 0; i < wave && this.alive(false) < pack + 1; i++) this.spawn(i === 0 ? k : this.pickKind(d), { z: -150 - i * 12 - Math.random() * 30 });
     }
     // the air
-    const airCap = s.kind === "air" ? Math.round(3 + d * 4) : d > 0.35 ? 1 + Math.round(d * 2) : 0;
+    const airCap = (s.kind === "air" ? Math.round(3 + d * 4) : d > 0.35 ? 1 + Math.round(d * 2) : 0) * 2;
     if (this.airT <= 0 && this.alive(true) < airCap && worldOf(s.world).air.length) {
-      this.airT = (s.kind === "air" ? 3.0 : 9) * (0.6 + Math.random() * 0.8);
+      this.airT = (s.kind === "air" ? 1.5 : 4.5) * (0.6 + Math.random() * 0.8);
       const a = worldOf(s.world).air; this.spawn(a[Math.floor(Math.random() * a.length)], {});
       if (s.kind === "air" && Math.random() < 0.4) this.spawn(a[0], { z: -130 });
     }
@@ -1070,7 +1081,7 @@ export class Game {
       sfxAt(r.kind === "gunman" ? "enemyMg" : "pistol", _v1.x, _v1.y, _v1.z, { rate: 0.9 + Math.random() * 0.2 });
       if (hitIt) {
         if (target) { target.hp -= (r.kind === "gunman" ? 9 : 5) * (1 + d); this.fx.spark(tx, ty, tz, 4, "#FFD27A", 3); }
-        else { this.hurtTruck((r.kind === "gunman" ? 7.5 : 4.5) * (1 + d * 1.3), "shot"); this.fx.spark(_v2.x, _v2.y, _v2.z, 4, "#FFD27A", 3); }
+        else { this.hurtTruck((r.kind === "gunman" ? 9.5 : 6) * (1 + d * 1.3), "shot"); this.fx.spark(_v2.x, _v2.y, _v2.z, 4, "#FFD27A", 3); }
       }
     }
     // drones shoot too
@@ -1178,6 +1189,35 @@ export class Game {
       for (const pr of this.projs) if (!pr.player && pr.alive && Math.hypot(pr.x - p.x, pr.z - p.z) < p.splash) { pr.alive = false; this.fx.spark(pr.x, pr.y, pr.z, 6, "#7CF5FF", 4); }
       return;
     }
+    if (p.bomb === "frost") {
+      sfxAt("emp", p.x, p.y, p.z, { rate: 1.4 }); sfxAt("hitGlass", p.x, p.y, p.z);
+      this.fx.rings.add(p.x, 1, p.z, p.splash * 1.5, "#DFF8FF", 0.8); this.fx.spark(p.x, 1.2, p.z, 34, "#DFF8FF", 9);
+      for (const e of this.enemies) {
+        if (e.convoy || e.state !== "chase" || Math.hypot(e.x - p.x, e.z - p.z) > p.splash) continue;
+        e.stall = Math.max(e.stall, 4.5); e.flash = 0.4;
+        this.fx.chunks(e.x, e.y + 1, e.z, 8, "#CFF6FF", 3, 0.16, e.vz);
+        this.damageHull(e, p.dmg, _v1.set(e.x, e.y + 1, e.z), false);
+      }
+      return;
+    }
+    if (p.bomb === "shock") {
+      sfxAt("thunder", p.x, p.y, p.z); this.fx.blast(p.x, Math.max(0.4, p.y), p.z, 0.8, -this.V * 0.4);
+      this.fx.rings.add(p.x, 1, p.z, p.splash * 1.3, "#B6FF5C", 0.5); _v3.set(p.x, Math.max(0.6, p.y) + 0.5, p.z);
+      for (const e of this.enemies) {
+        if (e.convoy || e.state !== "chase" || Math.hypot(e.x - p.x, e.z - p.z) > p.splash) continue;
+        toWorld(e, 0, e.def.hull.c[1] + 0.4, 0, _v2);
+        this.fx.tracers.add(_v3, _v2, "#B6FF5C", 0.1, 0.25); this.fx.spark(_v2.x, _v2.y, _v2.z, 8, "#B6FF5C", 5);
+        this.damageHull(e, p.dmg, _v2);
+        for (const r of e.riders) if (r.alive && !r.fly && r.kind !== "hostage" && Math.random() < 0.35) this.killRider(e, r, true);
+      }
+      return;
+    }
+    if (p.bomb === "barrage") {
+      // a red flare, then eight rockets come down around it
+      sfx("airstrike"); this.fx.spark(p.x, 0.6, p.z, 20, "#FF3A2A", 6); this.fx.rings.add(p.x, 0.3, p.z, 6, "#FF3A2A", 1.2);
+      for (let i = 0; i < 8; i++) this.projs.push({ kind: "strike", x: p.x + (Math.random() - 0.5) * 12, y: 34 + i * 5, z: p.z + (Math.random() - 0.5) * 16, vx: 0, vy: -60, vz: 0, t: 0, life: 4, dmg: p.dmg, splash: p.splash, player: true, hp: 0, alive: true, trail: 0 });
+      return;
+    }
     if (p.bomb === "fire") {
       sfxAt("flame", p.x, 0.5, p.z); sfxAt("boom", p.x, 0.5, p.z, { gain: 0.6 });
       this.fires.push({ x: p.x, W: this.odo + p.z, w: 7, len: 14, t: 6.5, dps: p.dmg });
@@ -1215,8 +1255,8 @@ export class Game {
   private supply(dt: number) {
     this.dropT -= dt;
     if (this.dropT > 0 || this.secDone || this.drops.length >= 2) return;
-    this.dropT = 24 + Math.random() * 14;
-    const q = Math.random(), kind: Drop["kind"] = q < 0.4 ? "gun" : q < 0.8 ? "bomb" : q < 0.92 ? "med" : "coins";
+    this.dropT = 17 + Math.random() * 10;
+    const q = Math.random(), kind: Drop["kind"] = this.truck.hp < this.truck.maxHp * 0.5 && q < 0.5 ? "med" : q < 0.3 ? "gun" : q < 0.6 ? "bomb" : q < 0.9 ? "med" : "coins";
     this.drops.push({ kind, x: (Math.random() - 0.5) * 12, y: 24, z: -24 - Math.random() * 12, t: 0, hp: 50 + this.plan.difficulty * 90, alive: true, sway: Math.random() * 6 });
     sfx("rotor", { gain: 0.6 }); sfx("whoosh", { delay: 0.4 });
     this.onEvent({ k: "drop" });
@@ -1235,9 +1275,9 @@ export class Game {
     _v1.set(d.x, d.y + 0.5, d.z);
     this.fx.spark(_v1.x, _v1.y, _v1.z, 18, "#FFE08A", 6); this.fx.chunks(_v1.x, _v1.y, _v1.z, 10, "#A8803A", 5, 0.14); this.fx.rings.add(_v1.x, _v1.y, _v1.z, 2.4, "#FFE08A", 0.3);
     sfxAt("crate", _v1.x, _v1.y, _v1.z); this.addCoins(15);
-    const kinds: PickKind[] = d.kind === "gun" ? ["power", "bomb"] : d.kind === "bomb" ? ["bomb", "bomb", "bomb"] : d.kind === "med" ? ["repair", "bomb"] : ["coins", "coins", "bomb"];
+    const kinds: PickKind[] = d.kind === "gun" ? ["power", "bomb", "heart"] : d.kind === "bomb" ? ["bomb", "bomb", "heart"] : d.kind === "med" ? ["heart", "heart", "heart", "repair"] : ["coins", "coins", "heart"];
     for (const k of kinds) this.giveFrom(k, _v1);
-    this.num(_v2.copy(_v1).setY(_v1.y + 1.2), d.kind === "gun" ? "GUN DROP!" : d.kind === "bomb" ? "BOMB DROP!" : d.kind === "med" ? "REPAIR DROP!" : "CASH DROP!", "#FFD23F", true);
+    this.num(_v2.copy(_v1).setY(_v1.y + 1.2), d.kind === "gun" ? "GUN DROP!" : d.kind === "bomb" ? "BOMB DROP!" : d.kind === "med" ? "HEALTH DROP!" : "CASH DROP!", "#FFD23F", true);
   }
   /** napalm burning on the road: whatever drives through catches fire */
   private fireT = 0;
@@ -1290,14 +1330,22 @@ export class Game {
     switch (p.kind) {
       case "coins": this.addCoins(p.amount); sfx("coin", { rate: 1.1 }); this.num(_v1.set(this.truck.x, this.rideY() + 2, -1), `+${p.amount}`, "#FFD23F", true); break;
       case "repair": { const heal = this.truck.maxHp * this.stats.repair; this.truck.hp = Math.min(this.truck.maxHp, this.truck.hp + heal); if (this.convoy) this.convoy.hp = Math.min(this.convoy.maxHp, this.convoy.hp + this.convoy.maxHp * 0.25); sfx("repair"); this.onEvent({ k: "repair" }); break; }
-      case "power": { const id = p.power!; this.power = { id, ammo: this.powerAmmo(id) }; this.slot = 3; this.spin = 0; this.reloadT = 0; sfx("power"); this.onEvent({ k: "power", name: GUNS[id].name }); break; }
-      case "grenade": this.belt.frag = Math.min(BOMBS.frag.max, this.belt.frag + 2); sfx("crate"); break;
+      case "power": { const id = p.power!; this.power = { id, ammo: 1 }; this.slot = 3; this.spin = 0; this.reloadT = 0; sfx("power"); this.onEvent({ k: "power", name: GUNS[id].name }); break; }
+      case "grenade": this.bombCds.frag = 0; sfx("crate"); break;
+      case "heart": {
+        const heal = Math.round(this.truck.maxHp * 0.22 * this.stats.mag);
+        const got = Math.min(heal, this.truck.maxHp - this.truck.hp);
+        this.truck.hp = Math.min(this.truck.maxHp, this.truck.hp + heal);
+        sfx("heart"); this.num(_v1.set(this.truck.x, this.rideY() + 2.4, -1), `+${Math.max(0, Math.round(got))} ❤`, "#FF5A7A", true);
+        this.onEvent({ k: "heart", hp: Math.round(got) });
+        break;
+      }
       case "bomb": {
-        const id = p.bomb ?? "frag", B = BOMBS[id], had = this.belt[id];
-        this.belt[id] = Math.min(B.max, had + p.amount);
-        if (had === 0 && id !== "frag") this.bombSel = id;
-        sfx("crate"); sfx("equip", { delay: 0.1 });
-        this.onEvent({ k: "bombs", text: this.belt[id] > had ? `${B.icon} ${B.name} +${this.belt[id] - had}` : `${B.icon} ${B.name}: belt full` });
+        const id = p.bomb ?? "frag", B = BOMBS[id];
+        if (!(this.belt[id] > 0)) {
+          this.belt[id] = 1; this.bombSel = id; this.bombCds[id] = 0;
+          sfx("power"); this.onEvent({ k: "newBomb", name: B.name, icon: B.icon });
+        } else { this.bombCds[id] = 0; this.addCoins(15); sfx("crate"); sfx("equip", { delay: 0.1 }); this.onEvent({ k: "bombs", text: `${B.icon} ${B.name} recharged · +15 coins` }); }
         break;
       }
       case "crate": { this.addCoins(Math.round(20 * this.stats.loot)); sfx("crate"); if (s?.kind === "loot" && this.mode === "play") { this.secProg++; this.onEvent({ k: "loot", n: this.secProg, of: s.count }); } break; }
@@ -1383,8 +1431,8 @@ export class Game {
     this.truck.hp = this.truck.maxHp;
     this.mode = "play"; this.modeT = 0; this.cine = null; this.timeScale = 1; this.slowT = 0;
     // the belt is topped up to the start kit; the guns are reloaded
-    const kit = startBelt(this.stats);
-    for (const b of BOMB_IDS) this.belt[b] = Math.max(this.belt[b], kit[b]);
+    const kit = startBelt();
+    for (const b of BOMB_IDS) { this.belt[b] = Math.max(this.belt[b] || 0, kit[b]); this.bombCds[b] = 0; }
     this.mags = this.loadout.map((_, i) => this.magMax(i)); this.reloadT = 0; this.dropT = 14;
     this.startSection(this.sec, false);
   }
@@ -1601,7 +1649,9 @@ export class Game {
       }
       const m = this.pickMeshes.get(p.kind)!, n = counts.get(p.kind) ?? 0;
       if (n >= 16) continue;
-      _m.compose(_v1.set(p.x, p.y, p.z), _q.setFromEuler(_e.set(p.t * 4, p.t * 6, 0)), _v2.set(1.2, 1.2, 1.2));
+      // hearts shrink as they fly in (they pass close to the camera on the way to the truck)
+      if (p.kind === "heart") { const sc = 1.3 - Math.min(1, p.t / p.dur) * 0.85; _m.compose(_v1.set(p.x, p.y, p.z), _q.setFromEuler(_e.set(0, p.t * 5, 0)), _v2.set(sc, sc, sc)); }
+      else _m.compose(_v1.set(p.x, p.y, p.z), _q.setFromEuler(_e.set(p.t * 4, p.t * 6, 0)), _v2.set(1.2, 1.2, 1.2));
       m.setMatrixAt(n, _m); counts.set(p.kind, n + 1);
     }
     for (const [k, m] of this.pickMeshes) { m.count = counts.get(k) ?? 0; m.instanceMatrix.needsUpdate = true; }
@@ -1656,7 +1706,7 @@ export class Game {
       if (e.kind === "bomber" && e.state === "chase" && e.z > -50) { if (this.project(e.x, top, e.z, _v1)) { const sx = (_v1.x * 0.5 + 0.5) * W, sy = (-_v1.y * 0.5 + 0.5) * H; g.font = "900 16px system-ui"; g.textAlign = "center"; g.fillStyle = Math.sin(this.t * 12) > 0 ? "#FF3A2A" : "#FFD23F"; g.fillText("⚠", sx, sy); } }
     }
     // supply drops: a marker to shoot at
-    for (const d of this.drops) { if (!d.alive || !this.project(d.x, d.y + 5, d.z, _v1)) continue; const sx = (_v1.x * 0.5 + 0.5) * W, sy = (-_v1.y * 0.5 + 0.5) * H; g.font = "900 13px system-ui"; g.textAlign = "center"; g.fillStyle = Math.sin(this.t * 8) > 0 ? "#FFD23F" : "#FFFFFF"; g.fillText(d.kind === "gun" ? "🔫 SHOOT THE DROP" : d.kind === "bomb" ? "💣 SHOOT THE DROP" : d.kind === "med" ? "🔧 SHOOT THE DROP" : "💰 SHOOT THE DROP", sx, sy); }
+    for (const d of this.drops) { if (!d.alive || !this.project(d.x, d.y + 5, d.z, _v1)) continue; const sx = (_v1.x * 0.5 + 0.5) * W, sy = (-_v1.y * 0.5 + 0.5) * H; g.font = "900 13px system-ui"; g.textAlign = "center"; g.fillStyle = Math.sin(this.t * 8) > 0 ? "#FFD23F" : "#FFFFFF"; g.fillText(d.kind === "gun" ? "🔫 SHOOT THE DROP" : d.kind === "bomb" ? "💣 SHOOT THE DROP" : d.kind === "med" ? "❤ SHOOT THE DROP" : "💰 SHOOT THE DROP", sx, sy); }
     // incoming rockets
     for (const p of this.projs) { if (p.player || !p.alive || p.hp <= 0) continue; if (!this.project(p.x, p.y, p.z, _v1)) continue; const sx = (_v1.x * 0.5 + 0.5) * W, sy = (-_v1.y * 0.5 + 0.5) * H; g.strokeStyle = "#FF3A2A"; g.lineWidth = 2; g.beginPath(); g.arc(sx, sy, 10 + Math.sin(this.t * 14) * 3, 0, Math.PI * 2); g.stroke(); }
     // damage numbers
@@ -1701,13 +1751,13 @@ export class Game {
       mode: this.mode, stage: this.stage, title: this.plan.title, sec: this.sec, secs: this.plan.sections.length, secName: s?.name ?? "", goal: s ? sectionGoal(s) : "", kind: s?.kind ?? "wreck",
       prog: s ? clamp(this.secProg / s.count, 0, 1) : 0, count,
       hp: Math.max(0, this.truck.hp), maxHp: this.truck.maxHp, convoy: this.convoy ? clamp(this.convoy.hp / this.convoy.maxHp, 0, 1) : null, boss, elite: el ? { name: el.elite!, hp: clamp(el.hp / el.maxHp, 0, 1) } : null,
-      coins: this.coins, gun: g.name, mag: this.slot === 3 && this.power ? this.power.ammo : -1, magMax: this.slot === 3 && this.power ? this.powerAmmo(this.power.id) : -1, reload: this.reloadT > 0 ? 1 - this.reloadT / (g.reload * this.stats.reload) : 0,
+      coins: this.coins, gun: g.name, mag: -1, magMax: -1, reload: this.reloadT > 0 ? 1 - this.reloadT / (g.reload * this.stats.reload) : 0,
       power: this.power ? { name: GUNS[this.power.id].name, ammo: this.power.ammo } : null, spin: this.spin,
       grenades: this.grenades, ability: { name: a.name, icon: a.icon, ready: this.abilityCd > 0 ? 1 - this.abilityCd / (a.cd * this.stats.cd) : 1, active: this.abilityT > 0 }, combo: this.combo,
       world: w.name, accent: w.gang.a, nitro: this.truck.nitro > 0,
       slot: this.slot,
-      slots: [...this.loadout.map((id) => ({ name: GUNS[id].short, mag: -1, magMax: -1, power: false })), ...(this.power ? [{ name: GUNS[this.power.id].short, mag: this.power.ammo, magMax: this.powerAmmo(this.power.id), power: true }] : [])],
-      bomb: { id: this.bombSel, name: BOMBS[this.bombSel].name, icon: BOMBS[this.bombSel].icon, count: this.belt[this.bombSel] },
+      slots: [...this.loadout.map((id) => ({ name: GUNS[id].short, mag: -1, magMax: -1, power: false })), ...(this.power ? [{ name: GUNS[this.power.id].short, mag: -1, magMax: -1, power: true }] : [])],
+      bomb: { id: this.bombSel, name: BOMBS[this.bombSel].name, icon: BOMBS[this.bombSel].icon, count: this.grenades, ready: this.bombReady(this.bombSel) },
     });
   }
   get label() { return SECTION_LABEL[this.plan.sections[this.sec]?.kind ?? "wreck"]; }

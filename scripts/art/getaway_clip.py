@@ -1,7 +1,7 @@
 """Getaway Gunner hover clip, recorded frame by frame: the game's own loop is stopped and the script steps it exactly
 1/25 s per captured frame, so the clip is perfectly smooth however busy the computer is. A bot plays: it locks on to
 the chaser nearest the crosshair, swings the aim to it and fires, switches power weapons every few seconds and lobs
-cluster, sticky and TNT bombs into packs. Toasts and banners are hidden (only the HUD shows). It writes
+cluster, shock, frost, sticky, TNT and rocket-barrage bombs into packs. Toasts and banners are hidden (only the HUD shows). It writes
 <work dir>/raw.mp4 and a contact sheet (2 frames a second); look it over, then cut the card clip from the moment you pick:
    python scripts/art/getaway_clip.py <base url> <work dir> [stage] [warmup s] [capture s]
    python scripts/art/getaway_clip.py --cut <work dir> <start s>   -> public/games/getaway-gunner/preview.mp4
@@ -27,7 +27,7 @@ SETUP = r"""() => {
   const g = window.__gg;
   g.stop();
   const st = { tgt: null, nadeT: 2, pwT: 0, pw: 0, bomb: 0 };
-  const PW = ['thunder', 'minigun', 'rocket', 'inferno', 'gatling', 'mortar'], BOMBS = ['cluster', 'sticky', 'tnt', 'frag'];
+  const PW = ['thunder', 'minigun', 'rocket', 'inferno', 'gatling', 'mortar'], BOMBS = ['cluster', 'barrage', 'shock', 'sticky', 'tnt', 'frost'];
   const dt = 1 / 25;
   window.__step = () => {
     if (g.mode === 'intro') g.skipIntro();

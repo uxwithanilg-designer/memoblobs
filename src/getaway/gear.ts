@@ -1,8 +1,10 @@
 // Getaway Gunner's gear: the crew (six gunners, each with a signature gun, an ability and a knack), the Armory guns you
 // carry in your two other slots (the Scattergun and the Hand Cannon to start with; more to unlock), the power weapons
 // that drop from gun crates and supply drops (rockets, a minigun, a railgun, a flak cannon, a flamethrower, a thunder
-// cannon, a laser, a cluster mortar, a twin gatling and the Doom launcher), the bomb belt (frag grenades, sticky bombs,
-// cluster bombs, napalm, EMP grenades, road mines and Mega TNT), the upgrades bought in the Garage and the crew's rides.
+// cannon, a laser, a cluster mortar, a twin gatling and the Doom launcher) — every gun has unlimited rounds — the bomb
+// belt (unlimited: each kind recharges after a throw; frag grenades, sticky and cluster bombs to start, and napalm, EMP
+// grenades, road mines, frost bombs, shock bombs, rocket barrages and Mega TNT to collect), the upgrades bought in the
+// Garage and the crew's rides.
 import type { CrewId, GunPart } from "./people";
 import type { RideId } from "./cars";
 
@@ -11,7 +13,7 @@ export type ArmoryId = "scatter" | "cannon" | "carbine" | "autoshot" | "repeater
 export type GunId = SigId | ArmoryId;
 export type PowerId = "rocket" | "minigun" | "rail" | "flak" | "inferno" | "thunder" | "laser" | "mortar" | "gatling" | "doom";
 export type AbilityId = "nitro" | "drone" | "oil" | "airstrike" | "focus" | "emp";
-export type BombId = "frag" | "sticky" | "cluster" | "fire" | "emp" | "mine" | "tnt";
+export type BombId = "frag" | "sticky" | "cluster" | "fire" | "emp" | "mine" | "frost" | "shock" | "barrage" | "tnt";
 export type UpgradeId = "dmg" | "rate" | "mag" | "armor" | "repair" | "grenades" | "ability" | "loot";
 
 export interface Gun {
@@ -81,24 +83,29 @@ export const ARMORY: ArmoryGun[] = [
   { id: "rotary", unlockAt: 100, price: 21000, line: "Two spinning barrels, 180 rounds a belt" },
 ];
 
-export interface Bomb { id: BombId; name: string; icon: string; color: string; dmg: number; radius: number; max: number; line: string }
+/** a bomb kind: once on your belt it's unlimited, `cd` seconds to recharge after each throw */
+export interface Bomb { id: BombId; name: string; icon: string; color: string; dmg: number; radius: number; cd: number; line: string }
 export const BOMBS: Record<BombId, Bomb> = {
-  frag: { id: "frag", name: "Frag Grenade", icon: "💣", color: "#4E8E48", dmg: 280, radius: 6, max: 12, line: "A classic: lob it into a pack" },
-  sticky: { id: "sticky", name: "Sticky Bomb", icon: "🧲", color: "#FF5A3A", dmg: 620, radius: 5, max: 6, line: "Sticks to a vehicle, then blows it apart" },
-  cluster: { id: "cluster", name: "Cluster Bomb", icon: "🎆", color: "#FFD23F", dmg: 170, radius: 4.5, max: 6, line: "Bursts into six bomblets across the road" },
-  fire: { id: "fire", name: "Napalm", icon: "🔥", color: "#FF8A3A", dmg: 70, radius: 6, max: 6, line: "A sea of fire: everything that drives in burns" },
-  emp: { id: "emp", name: "EMP Grenade", icon: "⚡", color: "#7CF5FF", dmg: 60, radius: 13, max: 6, line: "Stalls every engine near it, drops the drones" },
-  mine: { id: "mine", name: "Road Mines", icon: "⛔", color: "#FF3A5A", dmg: 420, radius: 4.5, max: 6, line: "Three mines dropped behind the truck" },
-  tnt: { id: "tnt", name: "Mega TNT", icon: "🧨", color: "#E8402E", dmg: 1500, radius: 15, max: 2, line: "The biggest bang on the road" },
+  frag: { id: "frag", name: "Frag Grenade", icon: "💣", color: "#4E8E48", dmg: 280, radius: 6, cd: 0.6, line: "A classic: lob it into a pack" },
+  sticky: { id: "sticky", name: "Sticky Bomb", icon: "🧲", color: "#FF5A3A", dmg: 620, radius: 5, cd: 1, line: "Sticks to a vehicle, then blows it apart" },
+  cluster: { id: "cluster", name: "Cluster Bomb", icon: "🎆", color: "#FFD23F", dmg: 170, radius: 4.5, cd: 1.2, line: "Bursts into six bomblets across the road" },
+  fire: { id: "fire", name: "Napalm", icon: "🔥", color: "#FF8A3A", dmg: 70, radius: 6, cd: 1.5, line: "A sea of fire: everything that drives in burns" },
+  emp: { id: "emp", name: "EMP Grenade", icon: "⚡", color: "#7CF5FF", dmg: 60, radius: 13, cd: 3, line: "Stalls every engine near it, drops the drones" },
+  mine: { id: "mine", name: "Road Mines", icon: "⛔", color: "#FF3A5A", dmg: 420, radius: 4.5, cd: 1.5, line: "Three mines dropped behind the truck" },
+  frost: { id: "frost", name: "Frost Bomb", icon: "❄️", color: "#BFF4FF", dmg: 150, radius: 11, cd: 2.5, line: "Freezes every chaser in the blast: they stall and drop back" },
+  shock: { id: "shock", name: "Shock Bomb", icon: "🌩️", color: "#B6FF5C", dmg: 300, radius: 14, cd: 2.5, line: "Lightning arcs to every vehicle near the blast" },
+  barrage: { id: "barrage", name: "Rocket Barrage", icon: "🚀", color: "#FF7A3A", dmg: 520, radius: 7, cd: 4, line: "A flare marks the spot: eight rockets rain down on it" },
+  tnt: { id: "tnt", name: "Mega TNT", icon: "🧨", color: "#E8402E", dmg: 1500, radius: 15, cd: 5, line: "The biggest bang on the road" },
 };
-export const BOMB_IDS: BombId[] = ["frag", "sticky", "cluster", "fire", "emp", "mine", "tnt"];
+export const BOMB_IDS: BombId[] = ["frag", "sticky", "cluster", "fire", "emp", "mine", "frost", "shock", "barrage", "tnt"];
+/** the bomb kinds on your belt (1 = you have it; every kind you have is unlimited) */
 export type Belt = Record<BombId, number>;
 /** the bombs a crate can hold, by how tough the run is */
 export function bombPool(d: number): BombId[] {
-  const p: BombId[] = ["frag", "frag", "sticky", "mine", "cluster"];
-  if (d > 0.2) p.push("fire", "emp");
-  if (d > 0.4) p.push("sticky", "cluster");
-  if (d > 0.55) p.push("tnt");
+  const p: BombId[] = ["sticky", "cluster", "mine", "fire", "frost"];
+  if (d > 0.12) p.push("emp", "shock");
+  if (d > 0.25) p.push("barrage");
+  if (d > 0.4) p.push("tnt");
   return p;
 }
 
@@ -117,7 +124,7 @@ export const CREW: Crew[] = [
   { id: "ace", name: "Ace", title: "The Leader", gun: "rifle", ability: "nitro", knack: "+10% damage", unlockAt: 1, price: 0, color: "#D8342E" },
   { id: "juno", name: "Juno", title: "The Speed Demon", gun: "smg", ability: "drone", knack: "+15% fire rate", unlockAt: 6, price: 3000, color: "#FF6FB8" },
   { id: "moose", name: "Moose", title: "The Wall", gun: "hmg", ability: "oil", knack: "The truck takes 20% less damage", unlockAt: 18, price: 6000, color: "#4E8E48" },
-  { id: "vee", name: "Vee", title: "The Demolisher", gun: "launcher", ability: "airstrike", knack: "Bigger explosions, +2 bombs", unlockAt: 35, price: 9000, color: "#F0A83A" },
+  { id: "vee", name: "Vee", title: "The Demolisher", gun: "launcher", ability: "airstrike", knack: "Bigger explosions, bombs recharge 25% faster", unlockAt: 35, price: 9000, color: "#F0A83A" },
   { id: "hawk", name: "Hawk", title: "The Sharpshooter", gun: "marksman", ability: "focus", knack: "Weak-spot hits do 50% more", unlockAt: 60, price: 14000, color: "#A8542E" },
   { id: "sparks", name: "Sparks", title: "The Inventor", gun: "tesla", ability: "emp", knack: "Abilities recharge 25% faster", unlockAt: 90, price: 20000, color: "#B85AFF" },
 ];
@@ -138,10 +145,10 @@ export interface Upgrade { id: UpgradeId; name: string; line: string; max: numbe
 export const UPGRADES: Upgrade[] = [
   { id: "dmg", name: "Firepower", line: "+7% damage per level, every gun", max: 12, base: 220 },
   { id: "rate", name: "Hair Trigger", line: "+4% fire rate per level", max: 10, base: 260 },
-  { id: "mag", name: "Ammo Belt", line: "+15% power weapon shots per level", max: 8, base: 200 },
+  { id: "mag", name: "Heart Locket", line: "Hearts heal 12% more per level", max: 8, base: 200 },
   { id: "armor", name: "Armour Plating", line: "+10% truck health per level", max: 12, base: 240 },
   { id: "repair", name: "Toolbox", line: "Repair kits fix 15% more per level", max: 6, base: 220 },
-  { id: "grenades", name: "Bomb Belt", line: "+1 frag grenade and bigger blasts per level", max: 6, base: 260 },
+  { id: "grenades", name: "Bomb Belt", line: "Bigger blasts and 6% faster bomb recharge per level", max: 6, base: 260 },
   { id: "ability", name: "Turbo Charger", line: "Abilities recharge 6% faster per level", max: 8, base: 300 },
   { id: "loot", name: "Scrap Magnet", line: "+8% coins per level", max: 8, base: 280 },
 ];
@@ -149,16 +156,16 @@ export type Levels = Record<UpgradeId, number>;
 export const NO_LEVELS: Levels = { dmg: 0, rate: 0, mag: 0, armor: 0, repair: 0, grenades: 0, ability: 0, loot: 0 };
 export const upgradeCost = (id: UpgradeId, lv: number) => Math.round(UPGRADES.find((u) => u.id === id)!.base * Math.pow(1.5, lv));
 
-export interface Stats { dmg: number; rate: number; mag: number; hp: number; repair: number; grenades: number; cd: number; loot: number; reload: number; armor: number; splash: number; crit: number; bombDmg: number }
+export interface Stats { dmg: number; rate: number; mag: number; hp: number; repair: number; bombCd: number; cd: number; loot: number; reload: number; armor: number; splash: number; crit: number; bombDmg: number }
 export function statsFor(crew: CrewId, L: Levels, ride: RideId): Stats {
   const c = crewOf(crew);
   return {
     dmg: (1 + L.dmg * 0.07) * (c.id === "ace" ? 1.1 : 1),
     rate: (1 + L.rate * 0.04) * (c.id === "juno" ? 1.15 : 1),
-    mag: 1 + L.mag * 0.15,
-    hp: Math.round(240 * (1 + L.armor * 0.1) * rideOf(ride).hp),
+    mag: 1 + L.mag * 0.12,
+    hp: Math.round(320 * (1 + L.armor * 0.1) * rideOf(ride).hp),
     repair: 0.3 * (1 + L.repair * 0.15),
-    grenades: 3 + L.grenades + (c.id === "vee" ? 2 : 0),
+    bombCd: (1 - L.grenades * 0.06) * (c.id === "vee" ? 0.75 : 1),
     cd: (1 - L.ability * 0.06) * (c.id === "sparks" ? 0.75 : 1),
     loot: 1 + L.loot * 0.08,
     reload: c.id === "juno" ? 0.7 : 1,
@@ -168,5 +175,5 @@ export function statsFor(crew: CrewId, L: Levels, ride: RideId): Stats {
     bombDmg: (1 + L.grenades * 0.08) * (c.id === "vee" ? 1.25 : 1),
   };
 }
-/** the bombs a run starts with */
-export function startBelt(s: Stats): Belt { return { frag: s.grenades, sticky: 1, cluster: 1, fire: 0, emp: 0, mine: 1, tnt: 0 }; }
+/** the bomb kinds a run starts with (the rest are collected from crates and supply drops) */
+export function startBelt(): Belt { return { frag: 1, sticky: 1, cluster: 1, fire: 0, emp: 0, mine: 0, frost: 0, shock: 0, barrage: 0, tnt: 0 }; }

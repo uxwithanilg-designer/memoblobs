@@ -128,7 +128,7 @@ export type ArcadeSfx =
   | "raid_birdB" | "raid_wind" | "raid_gull" | "raid_owl" | "raid_crickets" | "raid_lava" | "raid_bubbles" | "raid_drip" | "raid_chimes"
   | "raid_frog" | "raid_gears" | "raid_beeps" | "raid_crow" | "raid_drums" | "raid_waves"
   // Getaway Gunner (scripts/gen_getaway_audio.py)
-  | "getaway_scatter" | "getaway_cannon" | "getaway_carbine" | "getaway_autoshot" | "getaway_repeater" | "getaway_lance" | "getaway_rotary" | "getaway_inferno" | "getaway_thunder" | "getaway_laser" | "getaway_mortar" | "getaway_gatling" | "getaway_doom" | "getaway_equip"
+  | "getaway_scatter" | "getaway_cannon" | "getaway_carbine" | "getaway_autoshot" | "getaway_repeater" | "getaway_lance" | "getaway_rotary" | "getaway_inferno" | "getaway_thunder" | "getaway_laser" | "getaway_mortar" | "getaway_gatling" | "getaway_doom" | "getaway_equip" | "getaway_heart"
   | "getaway_rifle" | "getaway_smg" | "getaway_hmg" | "getaway_launcher" | "getaway_marksman" | "getaway_tesla" | "getaway_rocket" | "getaway_minigun" | "getaway_rail"
   | "getaway_flak" | "getaway_spin" | "getaway_dry" | "getaway_reload" | "getaway_reloadDone" | "getaway_swap" | "getaway_pistol" | "getaway_enemyMg" | "getaway_throw"
   | "getaway_hitMetal" | "getaway_hitGlass" | "getaway_hitBody" | "getaway_crit" | "getaway_ping" | "getaway_tirePop" | "getaway_panelOff" | "getaway_plateOff" | "getaway_boom"

@@ -496,6 +496,10 @@ y = blank(0.45)
 for at, f in ((0, 1400), (0.12, 2200)): place(y, filt(noise(0.025), "bp", (f * 0.6, f * 2)) * env(0.025, 0.0005, 0.008), at, 0.8); place(y, thud(f * 0.35, f * 0.2, 0.03), at, 0.35)
 place(y, bell(1900, 0.25, 1.6) * 0.25, 0.14)
 S["equip"] = verb(y, 0.4, 0.2)
+y = blank(0.9)
+for i, m in enumerate((79, 84, 88, 91)): place(y, bell(mtof(m), 0.45, 1.3) * 0.32, i * 0.07)
+place(y, sweep(900, 1800, 0.25) * env(0.25, 0.01, 0.1) * 0.18, 0)
+S["heart"] = verb(y, 0.6, 0.3)
 
 if __name__ == "__main__":
     only = set(filter(None, os.environ.get("GG_ONLY", "").split(",")))

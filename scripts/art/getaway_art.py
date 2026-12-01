@@ -195,7 +195,7 @@ def build():
     img.alpha_composite(fade)
     lg = logo(500); img.alpha_composite(lg, (44, 110))
     pill(img, 56, 130 + lg.height + 24, "3D PIXEL CAR CHASE SHOOTER", 28, AMBER, (40, 12, 0))
-    pill(img, 56, 130 + lg.height + 84, "23 GUNS · 7 BOMBS · 1200+ RUNS", 28, CYAN, (6, 30, 44))
+    pill(img, 56, 130 + lg.height + 84, "23 GUNS · 10 BOMBS · 1200+ RUNS", 28, CYAN, (6, 30, 44))
     img.convert("RGB").save(os.path.join(OUT, "cover.webp"), quality=80)
 
     # og 1200x630

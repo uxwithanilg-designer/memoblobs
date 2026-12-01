@@ -18,7 +18,7 @@ export const GG_SFX = [
   "boom", "boomBig", "boomHuge", "debris", "whoosh", "crackle",
   "bike", "car", "rev", "horn", "skid", "crash", "rotor", "drone", "flame",
   "yell", "laugh", "scream", "bossHorn", "warn", "incoming", "bombFall",
-  "hurt", "hurtBig", "shieldHit", "repair", "coin", "crate", "power", "equip", "nitro", "oil", "airstrike", "focus", "emp", "droneUp", "freed", "lockBreak",
+  "hurt", "hurtBig", "shieldHit", "repair", "coin", "crate", "power", "equip", "heart", "nitro", "oil", "airstrike", "focus", "emp", "droneUp", "freed", "lockBreak",
   "go", "stageStart", "checkpoint", "sectionStart", "clear", "worldClear", "wrecked", "tap", "open", "buy", "upgrade", "combo",
 ] as const;
 export type GgSfx = (typeof GG_SFX)[number];

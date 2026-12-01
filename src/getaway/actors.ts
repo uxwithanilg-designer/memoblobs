@@ -50,11 +50,11 @@ export function makeEnemy(kind: ModelKind, w: World, d: number, o: { variant?: R
   batches(def, key);
   const beh = (BEHAVIOUR as Record<string, (typeof BEHAVIOUR)[VehicleKind]>)[kind] ?? { speed: 1, agile: 0.6, ram: false, shoot: true, range: 50, score: 3000, coins: 200 };
   const tough = 1.25 + d * 2.3;
-  const hpBase = def.hp * (o.boss ? 1.4 + d * 1.7 : tough) * (o.elite ? 3.2 : 1) * (o.armored ? 1.25 : 1);
+  const hpBase = def.hp * (o.boss ? (1.4 + d * 1.7) * 4 : tough) * (o.elite ? 9 : 1) * (o.armored ? 1.25 : 1);
   const partHp = new Float32Array(def.parts.length);
   let plates = 0, weak = 0;
   def.parts.forEach((p, i) => {
-    partHp[i] = p.hp > 0 ? p.hp * (p.plate ? 22 : 14) * (o.boss ? 3 + d * 2 : tough) * (o.armored && p.plate ? 1.5 : 1) : p.weak ? (o.boss ? 0 : 1) : 0;
+    partHp[i] = p.hp > 0 ? p.hp * (p.plate ? 22 : 14) * (o.boss ? (3 + d * 2) * 4 : tough) * (o.armored && p.plate ? 1.5 : 1) : p.weak ? (o.boss ? 0 : 1) : 0;
     if (p.plate && p.hp > 0) plates++;
     if (p.weak && p.hp > 0) weak++;
   });

@@ -127,7 +127,9 @@ export default function GetawayApp({ slug }: { slug: string; title: string }) {
       case "convoyLow": toastIt("⚠ The convoy is badly hurt!", "#FF5A3A", 1800); break;
       case "hint": toastIt(e.text, "#FFD23F", 2000); break;
       case "bombs": toastIt(e.text, "#FF8A3D", 1500); break;
-      case "drop": toastIt("🪂 Supply drop! Shoot it open for guns and bombs", "#FFD23F", 2000); break;
+      case "drop": toastIt("🪂 Supply drop! Shoot it open for guns, bombs and hearts", "#FFD23F", 2000); break;
+      case "newBomb": say("NEW BOMB!", `${e.icon} ${e.name} — unlimited`, "#FF8A3D", 1600); break;
+      case "heart": if (e.hp > 0) toastIt(`❤ +${e.hp} health`, "#FF5A7A", 1100); break;
       default: break;
     }
   }, [say, toastIt, touch, saveProgress]);
@@ -435,7 +437,7 @@ function TouchPad({ game, hud }: { game: React.RefObject<Game | null>; hud: Hud 
         <em style={{ color: hud.mag < 0 ? "#9FE08A" : hud.mag <= Math.ceil(hud.magMax * 0.2) ? "#FF6B5A" : "#fff" }}>{hud.mag < 0 ? "∞" : hud.mag}</em>
       </div>
       <div className={`gg-b gg-gren ${on === "gren" ? "on" : ""}`} {...tap("gren", () => game.current?.throwGrenade())}>
-        <span className="text-2xl leading-none">{hud.bomb.icon}</span><small>BOMB</small><em style={{ color: hud.bomb.count ? "#9FE08A" : "#FF6B5A" }}>{hud.bomb.count}</em>
+        <span className="text-2xl leading-none" style={{ opacity: hud.bomb.ready < 1 ? 0.45 : 1 }}>{hud.bomb.icon}</span><small>{hud.bomb.ready < 1 ? `${Math.round(hud.bomb.ready * 100)}%` : "BOMB"}</small><em style={{ color: "#9FE08A" }}>∞</em>
       </div>
       <div className={`gg-b gg-next ${on === "next" ? "on" : ""}`} {...tap("next", () => game.current?.nextBomb())}><Repeat className="size-4" strokeWidth={2.8} /></div>
       <div className={`gg-b gg-abil ${hud.ability.active ? "act" : ready ? "ready" : "wait"} ${on === "abil" ? "on" : ""}`} {...tap("abil", () => game.current?.ability())}>
@@ -455,7 +457,7 @@ function Loadout({ hud }: { hud: Hud }) {
       {hud.slots.map((sl, i) => (
         <div key={i} className={`gg-slot gg-panel ${hud.slot === i ? "on" : ""} ${sl.power ? "pw" : ""}`}><i>{i + 1}</i>{sl.power ? <span className="text-base leading-none">⚡</span> : <Crosshair className="size-4" />}<span>{sl.name}<br /><u>{sl.power ? sl.mag : "∞"}</u></span></div>
       ))}
-      <div className="gg-slot gg-panel"><i>G</i><span className="text-lg leading-none">{hud.bomb.icon}</span><span>{hud.bomb.name}<br /><u>{hud.bomb.count}</u> <b className="text-[9px] opacity-70">B: next</b></span></div>
+      <div className="gg-slot gg-panel"><i>G</i><span className="text-lg leading-none" style={{ opacity: hud.bomb.ready < 1 ? 0.45 : 1 }}>{hud.bomb.icon}</span><span>{hud.bomb.name}<br /><u>{hud.bomb.ready < 1 ? `${Math.round(hud.bomb.ready * 100)}%` : "∞"}</u> <b className="text-[9px] opacity-70">B: next ({hud.bomb.count})</b></span></div>
       <div className="gg-slot gg-panel" style={{ color: hud.ability.ready >= 1 ? "#7CF5FF" : "#fff" }}><i>E</i><span className="text-lg leading-none">{hud.ability.icon}</span><span>{hud.ability.name}<br /><u>{hud.ability.active ? "ON!" : hud.ability.ready >= 1 ? "ready" : `${Math.round(hud.ability.ready * 100)}%`}</u></span></div>
     </div>
   );
@@ -585,7 +587,7 @@ function Garage({ game, onCrew, onRide, onToast }: { game: React.RefObject<Game 
       })}
       {tab === "guns" && (
         <div>
-          <p className="mb-2 text-xs font-bold opacity-75">You carry three guns: {crewOf(s.crew).name}&apos;s own {GUNS[crewOf(s.crew).gun].name} (1) and two from the Armory (2 and 3). They never run out of rounds. Power weapons from crates and supply drops go on 4.</p>
+          <p className="mb-2 text-xs font-bold opacity-75">You carry three guns: {crewOf(s.crew).name}&apos;s own {GUNS[crewOf(s.crew).gun].name} (1) and two from the Armory (2 and 3). They never run out of rounds. Power weapons from crates and supply drops go on 4 — and never run out either.</p>
           <div className="gg-cards">
             {ARMORY.map((a) => {
               const g = GUNS[a.id], owned = s.guns.includes(a.id), slot = s.slots.indexOf(a.id);
@@ -611,10 +613,11 @@ function Garage({ game, onCrew, onRide, onToast }: { game: React.RefObject<Game 
             })}
           </div>
           <p className="gg-px mb-2 mt-4 text-lg font-bold">Power weapons</p>
-          <p className="mb-2 text-xs font-bold opacity-75">Shoot crates, big rigs, lieutenants and supply drops to grab them. Later runs drop the biggest ones — and they hit harder the further you get.</p>
+          <p className="mb-2 text-xs font-bold opacity-75">Shoot crates, big rigs, lieutenants and supply drops to grab them. Unlimited shots; later runs drop the biggest ones, and they hit harder the further you get.</p>
           <div className="gg-plist">{POWER_IDS.map((id) => <span key={id} style={{ borderColor: `${GUNS[id].color}88` }}><b style={{ color: GUNS[id].color }}>⚡ {GUNS[id].name}</b></span>)}</div>
           <p className="gg-px mb-2 mt-4 text-lg font-bold">Bombs</p>
-          <div className="grid gap-1.5">{BOMB_IDS.map((id) => <div key={id} className="gg-bombrow"><span className="text-xl leading-none">{BOMBS[id].icon}</span><span className="min-w-0 flex-1"><b>{BOMBS[id].name}</b><br /><span className="text-[11px] opacity-75">{BOMBS[id].line} · carry {BOMBS[id].max}</span></span></div>)}</div>
+          <p className="mb-2 text-xs font-bold opacity-75">Unlimited: every kind on your belt recharges in a moment after a throw. You start with frag, sticky and cluster bombs — collect the rest from bomb crates and supply drops.</p>
+          <div className="grid gap-1.5">{BOMB_IDS.map((id) => <div key={id} className="gg-bombrow"><span className="text-xl leading-none">{BOMBS[id].icon}</span><span className="min-w-0 flex-1"><b>{BOMBS[id].name}</b><br /><span className="text-[11px] opacity-75">{BOMBS[id].line} · ∞, recharges in {BOMBS[id].cd}s</span></span></div>)}</div>
         </div>
       )}
       {tab === "crew" && (
@@ -702,11 +705,11 @@ function Help({ onPlay, game, touch }: { onPlay: () => void; game: React.RefObje
   return (
     <div className="grid gap-2 text-[15px]">
       {[
-        [<Crosshair key="i" className="size-5" stroke="#FF6B5A" />, touch ? "Drag anywhere on the screen to aim — your gun fires by itself when the crosshair is on a target (or hold FIRE)." : "Move the mouse to aim (the view turns with it) and click to fire. 1–4, Q or the wheel pick a gun (they never run out of rounds), G or right-click throws the bomb on your belt (B picks the next kind), E (or Space) uses your ability."],
+        [<Crosshair key="i" className="size-5" stroke="#FF6B5A" />, touch ? "Drag anywhere on the screen to aim — your gun fires by itself when the crosshair is on a target (or hold FIRE)." : "Move the mouse to aim (the view turns with it) and click to fire. 1–4, Q or the wheel pick a gun (none of them ever run out), G or right-click throws a bomb (unlimited; B picks the next kind), E (or Space) uses your ability."],
         [<span key="i" className="text-lg leading-none">💥</span>, "Shoot the driver and the vehicle swerves off the road. Blow a tyre and it flips. Hit the glowing fuel tank and it goes up. Armoured rides carry steel plates: shoot them off first. Wrecks crash into whatever is behind them."],
         [<Target key="i" className="size-5" stroke="#FFD23F" />, "Every run is one long road in sections. Each section has a job — wreck the gang, keep the convoy alive, take down the lieutenants, clear the sky, grab the loot off their trucks, free the hostages (shoot the locks), or hold the road — and a checkpoint saves your place."],
         [<Skull key="i" className="size-5" stroke="#FF9AF5" />, "Every fifth run ends with a boss: the War Rig, the Tank, the Gunship, the Mega Truck or the Dozer. Shoot its glowing weak points first — and shoot down the rockets and shells it fires at you."],
-        [<Wrench key="i" className="size-5" stroke="#3EE08F" />, "You carry three guns with unlimited rounds — your crew member's own and two Armory guns (buy more in the Garage). Supply drops float down on parachutes: shoot them open. They, the big rigs and the lieutenants drop power weapons (rockets, a minigun, a railgun, an Inferno flamethrower, the Doom Launcher…), bombs (sticky, cluster, napalm, EMP, mines, mega TNT), repairs and coins. If your truck is wrecked you go back to the section's checkpoint."],
+        [<Wrench key="i" className="size-5" stroke="#3EE08F" />, "You carry three guns with unlimited rounds — your crew member's own and two Armory guns (buy more in the Garage). Supply drops float down on parachutes: shoot them open. They, the big rigs and the lieutenants drop power weapons with unlimited shots (rockets, a minigun, a railgun, an Inferno flamethrower, the Doom Launcher…), new kinds of bomb for your unlimited belt (napalm, EMP, mines, frost, shock, rocket barrage, mega TNT) and coins. Wrecked chasers drop hearts ❤ that heal the truck. If your truck is wrecked you go back to the section's checkpoint."],
       ].map(([i, t], k) => (
         <div key={k} className="flex items-start gap-3 rounded-2xl bg-white/[.06] p-3"><span className="mt-0.5 shrink-0">{i}</span><span>{t}</span></div>
       ))}
