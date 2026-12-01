@@ -69,6 +69,7 @@ const HarvestApp = dynamic(() => import("@/harvest/ui/HarvestApp"), { ssr: false
 const ChopApp = dynamic(() => import("@/chop/ui/ChopApp"), { ssr: false });
 const GinApp = dynamic(() => import("@/gin/ui/GinApp"), { ssr: false });
 const SpiderApp = dynamic(() => import("@/spider/ui/SpiderApp"), { ssr: false });
+const SpadesApp = dynamic(() => import("@/spades/ui/SpadesApp"), { ssr: false });
 const ExpressApp = dynamic(() => import("@/express/ui/ExpressApp"), { ssr: false });
 const TwinkleApp = dynamic(() => import("@/twinkle/ui/TwinkleApp"), { ssr: false });
 const ArcadeHost = dynamic(() => import("@/arcade/ArcadeHost").then((m) => m.ArcadeHost), { ssr: false });
@@ -132,6 +133,7 @@ const ENGINE_CODE: Record<string, () => Promise<unknown>> = {
   chop: () => import("@/chop/ui/ChopApp"),
   gin: () => import("@/gin/ui/GinApp"),
   spider: () => import("@/spider/ui/SpiderApp"),
+  spades: () => import("@/spades/ui/SpadesApp"),
   express: () => import("@/express/ui/ExpressApp"),
   twinkle: () => import("@/twinkle/ui/TwinkleApp"),
   arcade: () => import("@/arcade/ArcadeHost"),
@@ -225,6 +227,7 @@ export function GameView({ game: g, mode }: { game: Game; mode?: Difficulty }) {
     case "chop": return <ChopApp slug={slug} title={g.title} />;
     case "gin": return <GinApp slug={slug} title={g.title} />;
     case "spider": return <SpiderApp slug={slug} title={g.title} />;
+    case "spades": return <SpadesApp slug={slug} title={g.title} />;
     case "express": return <ExpressApp slug={slug} title={g.title} />;
     case "twinkle": return <TwinkleApp slug={slug} title={g.title} />;
     default: return <Arcade g={g} />;

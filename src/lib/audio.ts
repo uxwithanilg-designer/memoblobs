@@ -270,7 +270,12 @@ export type ArcadeSfx =
   // Twinkle Tap pack (scripts/gen_twinkle_audio.py)
   | "twinkle_tap" | "twinkle_gold" | "twinkle_planet" | "twinkle_meteor" | "twinkle_laser" | "twinkle_boss" | "twinkle_bossbreak"
   | "twinkle_zip" | "twinkle_warp" | "twinkle_rain" | "twinkle_chain" | "twinkle_over" | "twinkle_storm" | "twinkle_buy" | "twinkle_clear"
-  | "twinkle_fail" | "twinkle_galaxy" | "twinkle_combo" | "twinkle_open";
+  | "twinkle_fail" | "twinkle_galaxy" | "twinkle_combo" | "twinkle_open"
+  // Spades Night pack (scripts/gen_spades_audio.py)
+  | "spades_shuffle" | "spades_deal" | "spades_pick" | "spades_play" | "spades_trump" | "spades_broken" | "spades_collect" | "spades_bid"
+  | "spades_nil" | "spades_nilmade" | "spades_nilfail" | "spades_made" | "spades_set" | "spades_bagpen" | "spades_win" | "spades_lose"
+  | "spades_match" | "spades_matchlose" | "spades_click" | "spades_coin" | "spades_deny" | "spades_hint" | "spades_select" | "spades_turn"
+  | "spades_swap";
 
 /** "a:<arcade sfx>" or "v:<character>_<mood>" (file: /audio/arcade/voice_<x>.mp3) */
 export type Sound = SfxName | `a:${ArcadeSfx}` | `v:${string}`;
@@ -772,6 +777,15 @@ const MUSIC_META: Record<string, { loop: number; gain?: number }> = {
   "a:melon_night_action": { loop: 43.636364 },
   "a:melon_green_action": { loop: 39.183673 },
   "a:melon_vine_action": { loop: 34.285714 },
+  // Spades Night (scripts/gen_spades_audio.py)
+  "a:spades_lobby_calm": { loop: 103.783784 },
+  "a:spades_soul_action": { loop: 120.0 },
+  "a:spades_porch_action": { loop: 98.181818 },
+  "a:spades_groove_action": { loop: 80.0 },
+  "a:spades_motown_action": { loop: 94.42623 },
+  "a:spades_highlife_action": { loop: 74.482759 },
+  "a:spades_organ_action": { loop: 120.0 },
+  "a:spades_acid_action": { loop: 115.2 },
   // Silkweb Spider Solitaire (scripts/gen_spider_audio.py)
   "a:spider_lobby_calm": { loop: 96.0 },
   "a:spider_nocturne_action": { loop: 127.058824 },

@@ -197,6 +197,16 @@ AUTO_JS = r"""(stage) => {
     setTimeout(() => { try { window.__spiderBoard && window.__spiderBoard.auto(520); } catch (e) {} }, 2500);
     return 'spider-solution';
   }
+  // Spades Night: a club table already dealt and bid; the Hard player takes your seat (again after every new match)
+  if (window.__spades && typeof window.__spades.start === 'function') {
+    window.__spades.speed('fast');
+    if (window.__spades.screen() !== 'table') window.__spades.demo(14);
+    window.__autoT = setInterval(() => { try {
+      if (window.__spades.screen() === 'result') window.__spades.demo(14);
+      if (window.__spadesTable) window.__spadesTable.auto(true);
+    } catch (e) {} }, 700);
+    return 'spades-bot';
+  }
   // Gin Rummy Lounge: the Hard player takes your seat at a table (again after every new match)
   if (window.__gin && typeof window.__gin.start === 'function') {
     window.__gin.speed('normal');

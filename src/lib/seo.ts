@@ -265,6 +265,11 @@ export const GAME_SEO: Record<string, GameSeo> = {
     description: "Swipe to slice flying fruits and vegetables in juicy 3D: chain combos, dodge the thorn bombs and hit every stage's goal. A free slicing game with 1000+ stages.",
     keywords: ["fruit slicing game", "fruit cutting game", "slice fruit online", "3d fruit game", "vegetable cutting game", "swipe game", "slicing game"],
   },
+  "spades-night": {
+    title: "Spades Night — Free Spades Card Game Online vs Computer",
+    description: "Play classic partnership Spades against Easy, Medium or Hard computer players: bid, go Nil or Blind Nil and dodge the bags. Solo, Whiz and more — free.",
+    keywords: ["spades", "spades online", "spades card game", "spades free", "play spades vs computer", "partnership spades", "cutthroat spades", "card games online"],
+  },
   "silkweb-spider-solitaire": {
     title: "Silkweb Spider Solitaire — Free Spider Solitaire, 1, 2 or 4 Suits",
     description: "Play classic Spider Solitaire with 1, 2 or 4 suits. Every deal winnable, unlimited undo, smart hints and 1200 levels — free in your browser.",

@@ -31,7 +31,7 @@ export interface Game {
   released?: string;
   /** "cover" = screenshot cover art, "character" = clay character on a colour card */
   art?: "cover" | "character";
-  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle";
+  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades";
   host?: string;
 }
 
@@ -2814,6 +2814,54 @@ export const GAMES: Game[] = [
     released: "2026-11-30",
     art: "cover",
     engine: "twinkle",
+  },
+  {
+    slug: "spades-night",
+    title: "Spades Night",
+    short: "Classic partnership Spades against the computer: bid, go Nil or Blind Nil, break spades and dodge the bags. Solo, Whiz, Mirror and Suicide too — 1200 club tables",
+    tagline: "Bid it, make it, duck the bags. Classic partnership Spades with a sharp computer partner.",
+    description:
+      "Spades Night is a free online Spades card game with the full classic rules and smart computer players. You and your partner sit opposite each other against two opponents; all 52 cards are dealt and every player bids how many tricks they will take. Your bid and your partner's add up to your contract — make it for 10 points a trick plus a point for every extra trick, miss it and you lose 10 a trick. Spades are always trumps: follow the suit that was led if you can, otherwise trump or throw off, and you can't lead a spade until spades are broken. Bid Nil to take no tricks at all for 100 points, or — when your side is 100 or more behind — bid Blind Nil before you look at your cards for 200, then swap two cards with your partner. Watch the bags: every ten overtricks cost 100 points. The first side to 500 wins, and a side at minus 200 loses. Play the classic Partners game or the Solo (cutthroat), Whiz, Mirror and Suicide variants, and set your own house rules: the target (250, 300, 500 or 1000), the bag penalty, Nil and Blind Nil, the card swap, breaking spades, the 2 of clubs lead, the mercy rule, failed-Nil tricks and 10 for 200. The computer players come in three levels: Easy bids loosely, Medium counts its tricks and covers a Nil partner, and Hard tracks every card and void, hunts your Nil and sets you when it can. The club ladder is 1200 named tables across twelve card clubs, each with its own partner, rivals, music and bonus mission, then endless remix tables. Hints, the last trick, a full score sheet, stats, challenges and card backs are all there, and your match is saved on your device.",
+    status: "live",
+    category: "cards",
+    ages: "",
+    accent: "#7A1F2B",
+    accent2: "#F0B48A",
+    cover: "/games/spades-night/card.webp",
+    hero: "/games/spades-night/cover.webp",
+    character: "/games/spades-night/cover.webp",
+    shots: [],
+    modes: [
+      { id: "easy", label: "Easy", color: "#2E9D63", desc: "Relaxed computer players", coins: 0 },
+      { id: "medium", label: "Medium", color: "#D49A2A", desc: "Players who count their tricks", coins: 0 },
+      { id: "hard", label: "Hard", color: "#C2453F", desc: "Sharp players who track every card", coins: 0 },
+    ],
+    howTo: [
+      { title: "Bid your tricks", text: "Count your sure winners and bid how many tricks you'll take — or Nil for none. Your bid and your partner's make your contract." },
+      { title: "Follow suit", text: "Play the suit that was led if you can. If you can't, a spade trumps the trick — but no spade leads until spades are broken." },
+      { title: "Make the contract", text: "Make your contract for 10 a trick. Extra tricks are bags: ten of them cost 100, so duck once you're safe." },
+      { title: "Reach 500", text: "The first side to 500 wins the match. Go Nil or Blind Nil for a big swing when the cards are low." },
+    ],
+    controls: [
+      { keys: "Tap / Drag", action: "Play a card" },
+      { keys: "1–9, 0, N", action: "Bid (0 = 10, N = Nil)" },
+      { keys: "← → Enter", action: "Choose and play a card" },
+      { keys: "H", action: "Hint" },
+      { keys: "L", action: "Last trick" },
+      { keys: "Esc", action: "Pause" },
+    ],
+    faq: [
+      { q: "Is Spades Night free?", a: "Yes. It is free to play in your browser with no sign-up and nothing to download." },
+      { q: "How does scoring work?", a: "Make your side's contract and score 10 points per trick bid plus 1 per extra trick (a bag). Miss it and lose 10 per trick bid. Every 10 bags cost 100. Nil is worth 100 and Blind Nil 200, won or lost." },
+      { q: "When can I bid Blind Nil?", a: "When your side is 100 or more points behind, you can bid Blind Nil before looking at your cards. You and your partner then swap two cards (this swap can be turned off)." },
+      { q: "What are Solo, Whiz, Mirror and Suicide?", a: "Solo is cutthroat Spades with no partners. In Whiz you bid your number of spades or Nil, in Mirror you must bid your number of spades, and in Suicide one partner bids Nil and the other at least 4." },
+      { q: "How good are the computer players?", a: "Easy players bid loosely and make mistakes, Medium players count their tricks and cover a Nil, and Hard players track every card, go after your Nil and set you when they can." },
+      { q: "Does it work on phones?", a: "Yes. The table fits phones in portrait and landscape, the cards are big and easy to tap, and your match is saved on your device." },
+    ],
+    skills: ["Planning", "Teamwork", "Counting", "Strategy"],
+    released: "2026-12-01",
+    art: "cover",
+    engine: "spades",
   },
 ];
 
