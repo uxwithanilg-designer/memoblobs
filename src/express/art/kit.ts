@@ -45,22 +45,34 @@ export function merge(parts: G[]): G {
   return g;
 }
 
+// ---------------------------------------------------------------- detail
+// Models drawn by the dozen (the train's cars, wheels, obstacles, coins, the scenery) are built with about half the
+// segments on their round parts: the same outline from the runner's camera, a fraction of the triangles for a phone.
+// The hero and the close-up characters keep full detail.
+let low = false;
+/** build models with the low-detail round primitives */
+export function lowPoly<T>(build: () => T): T { const was = low; low = true; try { return build(); } finally { low = was; } }
+/** a segment count: halved in low detail (never below `min`, never above what was asked) */
+const sg = (seg: number, min: number) => (low ? Math.min(seg, Math.max(min, Math.round(seg / 2))) : seg);
+
 // ---------------------------------------------------------------- primitives (each returns a painted geometry)
 export const box = (w: number, h: number, d: number, c: string, x = 0, y = 0, z = 0, ry = 0) => at(paint(boxUV(w, h, d), c), x, y, z, 0, ry);
 export const rbox = (w: number, h: number, d: number, r: number, c: string, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0) =>
-  at(paint(new RoundedBoxGeometry(w, h, d, 2, Math.min(r, w / 2 - 0.001, h / 2 - 0.001, d / 2 - 0.001)), c), x, y, z, rx, ry, rz);
+  at(paint(new RoundedBoxGeometry(w, h, d, low ? 1 : 2, Math.min(r, w / 2 - 0.001, h / 2 - 0.001, d / 2 - 0.001)), c), x, y, z, rx, ry, rz);
 export const cyl = (rt: number, rb: number, h: number, c: string, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0, seg = 16) =>
-  at(paint(new THREE.CylinderGeometry(rt, rb, h, seg, 1), c), x, y, z, rx, ry, rz);
-export const sph = (r: number, c: string, x = 0, y = 0, z = 0, sx = 1, sy = 1, sz = 1, seg = 14) =>
-  at(paint(new THREE.SphereGeometry(r, seg, Math.max(6, Math.round(seg * 0.7))), c), x, y, z, 0, 0, 0, sx, sy, sz);
+  at(paint(new THREE.CylinderGeometry(rt, rb, h, sg(seg, 6), 1), c), x, y, z, rx, ry, rz);
+export const sph = (r: number, c: string, x = 0, y = 0, z = 0, sx = 1, sy = 1, sz = 1, seg = 14) => {
+  const s = sg(seg, 7);
+  return at(paint(new THREE.SphereGeometry(r, s, Math.max(low ? 5 : 6, Math.round(s * 0.7))), c), x, y, z, 0, 0, 0, sx, sy, sz);
+};
 export const cap = (r: number, len: number, c: string, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0) =>
-  at(paint(new THREE.CapsuleGeometry(r, len, 4, 12), c), x, y, z, rx, ry, rz);
+  at(paint(new THREE.CapsuleGeometry(r, len, low ? 2 : 4, low ? 7 : 12), c), x, y, z, rx, ry, rz);
 export const tor = (r: number, t: number, c: string, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0, arc = Math.PI * 2) =>
-  at(paint(new THREE.TorusGeometry(r, t, 8, 20, arc), c), x, y, z, rx, ry, rz);
+  at(paint(new THREE.TorusGeometry(r, t, low ? 5 : 8, low ? 12 : 20, arc), c), x, y, z, rx, ry, rz);
 export const cone = (r: number, h: number, c: string, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0, seg = 14) =>
-  at(paint(new THREE.ConeGeometry(r, h, seg, 1), c), x, y, z, rx, ry, rz);
+  at(paint(new THREE.ConeGeometry(r, h, sg(seg, 6), 1), c), x, y, z, rx, ry, rz);
 export function lathe(profile: [number, number][], c: string, x = 0, y = 0, z = 0, seg = 18): G {
-  return at(paint(new THREE.LatheGeometry(profile.map(([r, h]) => new THREE.Vector2(r, h)), seg), c), x, y, z);
+  return at(paint(new THREE.LatheGeometry(profile.map(([r, h]) => new THREE.Vector2(r, h)), sg(seg, 8)), c), x, y, z);
 }
 /** a box whose uvs are in metres (so tiled textures keep their size on every face) */
 export function boxUV(w: number, h: number, d: number): G {

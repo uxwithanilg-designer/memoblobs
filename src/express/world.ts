@@ -8,7 +8,7 @@
 import * as THREE from "three";
 import { groundTex, grainTex, puffTex, rnd, sparkTex, strataTex, worldUV, type G } from "./art/kit";
 import { archGeo, beamGeo, bisonGeo, buildingGeo, gantryGeo, landformGeo, platformGeo, propGeo, towerGeo, trackGeo, trestleGeo, tunnelGeo, yardCraneGeo } from "./art/props";
-import { rock } from "./art/kit";
+import { lowPoly, rock } from "./art/kit";
 import { regionOf, type Region, type RegionId, type Sky, type TimeOfDay } from "./regions";
 import type { SetKind } from "./stages";
 import { DECK } from "./const";
@@ -132,11 +132,11 @@ export class World {
     this.matProp = worldUV(new THREE.MeshStandardMaterial({ vertexColors: true, map: this.tex.grain, roughness: 0.8, metalness: 0.02 }), 0.35);
     this.matGlow = new THREE.MeshBasicMaterial({ vertexColors: true, fog: false });
     // the overhead hazards (built once; they're the same everywhere)
-    this.over = {
+    this.over = lowPoly(() => ({
       gantry: new Pool(gantryGeo(DECK), this.matProp, 6, true),
       spout: new Pool(towerGeo(DECK), this.matProp, 6, true),
       beam: new Pool(beamGeo(DECK), this.matProp, 8, true),
-    };
+    }));
     for (const p of Object.values(this.over)) this.group.add(p.mesh);
   }
 
@@ -149,22 +149,23 @@ export class World {
     this.region = regionOf(id); this.regionB = second ? regionOf(second) : null;
     const r = this.region, low = this.quality === "low";
     const mk = (key: string, geos: G[], mat: THREE.Material, cap: number, cast = false) => { this.pools[key] = geos.map((g) => { const p = new Pool(g, mat, cap, cast); this.group.add(p.mesh); return p; }); };
-    mk("track", [trackGeo(r)], this.matProp, 260);
+    // (models drawn by the dozen use the low-detail round parts; the big landforms keep theirs)
+    mk("track", lowPoly(() => [trackGeo(r)]), this.matProp, 260);
     mk("land", [0, 1, 2, 3].map((k) => landformGeo(k < 2 ? r.landform : r.landform2, r, 100 + k)), this.matRock, low ? 10 : 14);
     mk("arch", [archGeo(r, 7, 34), archGeo(r, 9, 40)], this.matRock, 3);
     const kinds = [...new Set(r.props)];
-    mk("prop", kinds.map((k, i) => propGeo(k, r, 200 + i)), this.matProp, low ? 36 : 56);
+    mk("prop", lowPoly(() => kinds.map((k, i) => propGeo(k, r, 200 + i))), this.matProp, low ? 36 : 56);
     mk("wall", [0, 1, 2].map((k) => { const g = rock(1, r.rock, r.rock2, 300 + k, 1.6, 2); g.scale(9, 16, 7); return g; }), this.matRock, 44);
     mk("cliff", [0, 1].map((k) => { const g = rock(1, r.rock2, r.rock, 400 + k, 2.2, 2); g.scale(9, 26, 8); g.translate(0, -26, 0); return g; }), this.matRock, 60);
-    mk("post", [propGeo("post", r, 9)], this.matProp, 16);
-    mk("tunnel", [tunnelGeo(r, 1), tunnelGeo(r, 2)], this.matRock, 60);
-    mk("trestle", [trestleGeo()], this.matProp, 70);
-    mk("building", [0, 1, 2, 3, 4, 5].map((i) => buildingGeo(i, r)), this.matProp, 8);
-    mk("platform", [platformGeo()], this.matProp, 5);
-    mk("crane", [yardCraneGeo()], this.matProp, 6);
-    mk("bison", [bisonGeo(r)], this.matProp, 14, true);
+    mk("post", lowPoly(() => [propGeo("post", r, 9)]), this.matProp, 16);
+    mk("tunnel", lowPoly(() => [tunnelGeo(r, 1), tunnelGeo(r, 2)]), this.matRock, 60);
+    mk("trestle", lowPoly(() => [trestleGeo()]), this.matProp, 70);
+    mk("building", lowPoly(() => [0, 1, 2, 3, 4, 5].map((i) => buildingGeo(i, r))), this.matProp, 8);
+    mk("platform", lowPoly(() => [platformGeo()]), this.matProp, 5);
+    mk("crane", lowPoly(() => [yardCraneGeo()]), this.matProp, 6);
+    mk("bison", lowPoly(() => [bisonGeo(r)]), this.matProp, 14, true);
     mk("lamp", [new THREE.SphereGeometry(0.16, 8, 6).toNonIndexed()].map((g) => { const c = new Float32Array(g.attributes.position.count * 3).fill(1); c.forEach((_, i) => { c[i] = i % 3 === 0 ? 1 : i % 3 === 1 ? 0.82 : 0.45; }); g.setAttribute("color", new THREE.BufferAttribute(c, 3)); return g; }), this.matGlow, 60);
-    if (this.regionB) { const b = this.regionB; mk("landB", [0, 1].map((k) => landformGeo(k === 0 ? b.landform : b.landform2, b, 500 + k)), this.matRock, 10); mk("propB", [...new Set(b.props)].map((k, i) => propGeo(k, b, 600 + i)), this.matProp, 40); }
+    if (this.regionB) { const b = this.regionB; mk("landB", [0, 1].map((k) => landformGeo(k === 0 ? b.landform : b.landform2, b, 500 + k)), this.matRock, 10); mk("propB", lowPoly(() => [...new Set(b.props)].map((k, i) => propGeo(k, b, 600 + i))), this.matProp, 40); }
     this.groundMat.color.set(r.ground);
     this.hemi.groundColor.set(r.ground2);
     this.laid = { track: 0, prop: 0, land: 0, post: 0, set: 0, wall: 0, arch: 0, bison: 0 };

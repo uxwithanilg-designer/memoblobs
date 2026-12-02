@@ -15,7 +15,7 @@ import { stagePlan, SET_HINT, SET_NAME, type SetKind, type StagePlan } from "./s
 import { World, type OverKind, type Zone } from "./world";
 import { Fx } from "./fx";
 import { carModel, deckGeo, rodGeo, wheelGeo } from "./art/train";
-import { grainTex, grateTex, planksTex, puffTex, sparkTex, worldUV } from "./art/kit";
+import { grainTex, grateTex, lowPoly, planksTex, puffTex, sparkTex, worldUV } from "./art/kit";
 import { barrelGeo, barrierGeo, boomGeo, boulderGeo, coinGeo, cowGeo, crateGeo, dynamiteGeo, glowDiscGeo, hatchGeo, hayGeo, heartGeo, powerGeo, stackGeo, ticketGeo, ventGeo, type PowerKind } from "./art/props";
 import { heroRig, outfitOf, outlawRig, poseHero, poseOutlaw, type Outlaw, type PoseState, type Rig } from "./art/hero";
 import { regionOf } from "./regions";
@@ -56,19 +56,30 @@ function compose(x: number, y: number, z: number, rx: number, ry: number, rz: nu
 
 /** instances with a free list */
 class Kit {
-  mesh: THREE.InstancedMesh; private free: number[] = [];
+  mesh: THREE.InstancedMesh; private free: number[] = []; private used: Uint8Array; private hi = -1; private cap: number;
   constructor(geo: THREE.BufferGeometry, mat: THREE.Material, cap: number, scene: THREE.Object3D, cast = true, recv = false, colors = false) {
     this.mesh = new THREE.InstancedMesh(geo, mat, cap);
     this.mesh.castShadow = cast; this.mesh.receiveShadow = recv; this.mesh.frustumCulled = false;
+    this.cap = cap; this.used = new Uint8Array(cap);
     for (let i = cap - 1; i >= 0; i--) { this.free.push(i); this.mesh.setMatrixAt(i, HIDE); }
     if (colors) { for (let i = 0; i < cap; i++) this.mesh.setColorAt(i, cc.set(0xffffff)); }
+    // only the slots up to the highest one in use are drawn (and shadowed), not the whole capacity
+    this.mesh.count = 0;
     scene.add(this.mesh);
   }
-  take(): number { const i = this.free.pop(); return i ?? -1; }
-  put(i: number) { if (i < 0) return; this.mesh.setMatrixAt(i, HIDE); this.free.push(i); this.mesh.instanceMatrix.needsUpdate = true; }
+  take(): number {
+    const i = this.free.pop() ?? -1;
+    if (i >= 0) { this.used[i] = 1; if (i > this.hi) { this.hi = i; this.mesh.count = i + 1; } }
+    return i;
+  }
+  put(i: number) {
+    if (i < 0) return;
+    this.mesh.setMatrixAt(i, HIDE); this.free.push(i); this.used[i] = 0; this.mesh.instanceMatrix.needsUpdate = true;
+    if (i === this.hi) { while (this.hi >= 0 && !this.used[this.hi]) this.hi--; this.mesh.count = this.hi + 1; }
+  }
   set(i: number, m: THREE.Matrix4) { if (i < 0) return; this.mesh.setMatrixAt(i, m); this.mesh.instanceMatrix.needsUpdate = true; }
   tint(i: number, c: THREE.Color) { if (i < 0 || !this.mesh.instanceColor) return; this.mesh.setColorAt(i, c); this.mesh.instanceColor.needsUpdate = true; }
-  reset() { this.free.length = 0; for (let i = this.mesh.count - 1; i >= 0; i--) { this.free.push(i); this.mesh.setMatrixAt(i, HIDE); } this.mesh.instanceMatrix.needsUpdate = true; }
+  reset() { this.free.length = 0; for (let i = this.cap - 1; i >= 0; i--) { this.free.push(i); this.mesh.setMatrixAt(i, HIDE); } this.used.fill(0); this.hi = -1; this.mesh.count = 0; this.mesh.instanceMatrix.needsUpdate = true; }
   dispose() { this.mesh.geometry.dispose(); this.mesh.dispose(); this.mesh.removeFromParent(); }
 }
 
@@ -93,9 +104,9 @@ export class Game {
   private pose: PoseState = { run: 0, phase: 0, air: 0, vy: 0, slide: 0, lean: 0, stumble: 0, cheer: 0, zip: 0, throwT: 0, idle: 1 };
   // train and things
   private carKits: Partial<Record<CarType, { paint: Kit; fixed: Kit; model: ReturnType<typeof carModel> }>> = {};
-  private deck: Record<"planks" | "grate" | "hay", Kit>; private wheels: Kit; private rods: Kit;
+  private deck!: Record<"planks" | "grate" | "hay", Kit>; private wheels!: Kit; private rods!: Kit;
   private obKits: Partial<Record<ObKind, Kit>> = {};
-  private coinKit: Kit; private pickKits: Partial<Record<PickKind, Kit>> = {}; private glowKit: Kit;
+  private coinKit!: Kit; private pickKits: Partial<Record<PickKind, Kit>> = {}; private glowKit!: Kit;
   private builtLo = 0; private builtHi = -1;
   private obLo = 0; private coinLo = 0;
   private overhead: { kind: OverKind; W: number; slot: number; hit: boolean; warned: boolean }[] = [];
@@ -149,26 +160,29 @@ export class Game {
     const shinyMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.25, metalness: 0.55, emissive: 0x3a2400 });
     const glowMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.35, depthWrite: false, map: spark, blending: THREE.AdditiveBlending });
 
-    // ---- the train
-    const CAP: Record<CarType, number> = { box: 22, flat: 14, tank: 12, cattle: 12, gondola: 12, coach: 12, mail: 10, crane: 10, caboose: 3, tender: 3, loco: 3 };
-    for (const t of Object.keys(CAP) as CarType[]) {
-      const model = carModel(t);
-      this.carKits[t] = { model, paint: new Kit(model.paint, paintMat, CAP[t], this.scene, true, true, true), fixed: new Kit(model.fixed, fixedMat, CAP[t], this.scene, true, true) };
-    }
-    const dg = deckGeo();
-    this.deck = { planks: new Kit(dg, plankMat, 200, this.scene, false, true), grate: new Kit(dg.clone(), grateMat, 90, this.scene, false, true), hay: new Kit(dg.clone(), hayMat, 30, this.scene, false, true) };
-    this.wheels = new Kit(wheelGeo(), fixedMat, 420, this.scene, false, false);
-    this.rods = new Kit(rodGeo(), fixedMat, 8, this.scene, false, false);
-    // ---- obstacles
-    const OB: [ObKind, THREE.BufferGeometry, number][] = [["crate", crateGeo(), 70], ["stack", stackGeo(), 50], ["barLow", barrierGeo(3, 0.52, 0.32), 24], ["barHigh", barrierGeo(3, 1.22, 0.4), 24], ["hatch", hatchGeo(), 40], ["vent", ventGeo(), 30], ["hay", hayGeo(), 40], ["barrel", barrelGeo(), 26], ["cow", cowGeo(), 20], ["boom", boomGeo(), 10], ["steam", ventGeo(), 16], ["boulder", boulderGeo(regionOf("mesa")), 10]];
-    for (const [k, g, cap] of OB) this.obKits[k] = new Kit(g, toyMat, cap, this.scene, true, false);
-    this.dynKit = new Kit(dynamiteGeo(), toyMat, 12, this.scene, true, false);
-    // ---- pickups
-    this.coinKit = new Kit(coinGeo(), shinyMat, 260, this.scene, false, false);
-    this.pickKits.heart = new Kit(heartGeo(), shinyMat, 6, this.scene, false);
-    this.pickKits.ticket = new Kit(ticketGeo(), shinyMat, 4, this.scene, false);
-    for (const k of ["magnet", "shield", "boots", "double", "turbo", "lasso"] as PowerKind[]) this.pickKits[k] = new Kit(powerGeo(k), shinyMat, 6, this.scene, false);
-    this.glowKit = new Kit(glowDiscGeo(), glowMat, 30, this.scene, false);
+    // the train, the obstacles and the pickups are drawn by the dozen: built with the low-detail round parts
+    lowPoly(() => {
+      // ---- the train
+      const CAP: Record<CarType, number> = { box: 22, flat: 14, tank: 12, cattle: 12, gondola: 12, coach: 12, mail: 10, crane: 10, caboose: 3, tender: 3, loco: 3 };
+      for (const t of Object.keys(CAP) as CarType[]) {
+        const model = carModel(t);
+        this.carKits[t] = { model, paint: new Kit(model.paint, paintMat, CAP[t], this.scene, true, true, true), fixed: new Kit(model.fixed, fixedMat, CAP[t], this.scene, true, true) };
+      }
+      const dg = deckGeo();
+      this.deck = { planks: new Kit(dg, plankMat, 200, this.scene, false, true), grate: new Kit(dg.clone(), grateMat, 90, this.scene, false, true), hay: new Kit(dg.clone(), hayMat, 30, this.scene, false, true) };
+      this.wheels = new Kit(wheelGeo(), fixedMat, 420, this.scene, false, false);
+      this.rods = new Kit(rodGeo(), fixedMat, 8, this.scene, false, false);
+      // ---- obstacles
+      const OB: [ObKind, THREE.BufferGeometry, number][] = [["crate", crateGeo(), 70], ["stack", stackGeo(), 50], ["barLow", barrierGeo(3, 0.52, 0.32), 24], ["barHigh", barrierGeo(3, 1.22, 0.4), 24], ["hatch", hatchGeo(), 40], ["vent", ventGeo(), 30], ["hay", hayGeo(), 40], ["barrel", barrelGeo(), 26], ["cow", cowGeo(), 20], ["boom", boomGeo(), 10], ["steam", ventGeo(), 16], ["boulder", boulderGeo(regionOf("mesa")), 10]];
+      for (const [k, g, cap] of OB) this.obKits[k] = new Kit(g, toyMat, cap, this.scene, true, false);
+      this.dynKit = new Kit(dynamiteGeo(), toyMat, 12, this.scene, true, false);
+      // ---- pickups
+      this.coinKit = new Kit(coinGeo(), shinyMat, 260, this.scene, false, false);
+      this.pickKits.heart = new Kit(heartGeo(), shinyMat, 6, this.scene, false);
+      this.pickKits.ticket = new Kit(ticketGeo(), shinyMat, 4, this.scene, false);
+      for (const k of ["magnet", "shield", "boots", "double", "turbo", "lasso"] as PowerKind[]) this.pickKits[k] = new Kit(powerGeo(k), shinyMat, 6, this.scene, false);
+      this.glowKit = new Kit(glowDiscGeo(), glowMat, 30, this.scene, false);
+    });
 
     // ---- Rivet
     this.hero = heroRig(outfitOf(opts.outfit));
