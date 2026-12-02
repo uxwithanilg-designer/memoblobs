@@ -240,6 +240,14 @@ export type ArcadeSfx =
   | "stand_elite" | "stand_bossIntro" | "stand_tick" | "stand_go" | "stand_tap" | "stand_open" | "stand_buy" | "stand_upgrade" | "stand_equip" | "stand_wind" | "stand_rain" | "stand_gulls"
   | "stand_crickets" | "stand_city" | "stand_organ" | "stand_owl" | "stand_desert" | "stand_ice" | "stand_machines" | "stand_chimes" | "stand_frogs" | "stand_siren" | "stand_crows" | "stand_lava"
   | "stand_drip" | "stand_hum" | "stand_radio"
+  // Stickman Neonstrike (scripts/gen_stick_audio.py)
+  | "stick_swing" | "stick_swing_heavy" | "stick_slash_hit" | "stick_slash_crit" | "stick_clang" | "stick_deflect" | "stick_gun_blaster" | "stick_gun_smg" | "stick_gun_shotgun" | "stick_gun_rail"
+  | "stick_gun_minigun" | "stick_gun_rocket" | "stick_gun_laser" | "stick_gun_tesla" | "stick_grenade" | "stick_cluster" | "stick_emp" | "stick_orbital" | "stick_blackhole" | "stick_clones"
+  | "stick_boom" | "stick_boom_big" | "stick_jump" | "stick_land" | "stick_dash" | "stick_step" | "stick_hurt" | "stick_punch" | "stick_kick" | "stick_thud"
+  | "stick_glitch" | "stick_enemy_shot" | "stick_sniper_lock" | "stick_sniper_shot" | "stick_drone" | "stick_jet" | "stick_throw" | "stick_slam" | "stick_roar" | "stick_laser_wall"
+  | "stick_cage" | "stick_pylon" | "stick_core_alarm" | "stick_gem" | "stick_life" | "stick_medkit" | "stick_power" | "stick_zone" | "stick_zone_clear" | "stick_stage_clear"
+  | "stick_portal" | "stick_fail" | "stick_start" | "stick_boss" | "stick_warn" | "stick_combo" | "stick_tap" | "stick_open" | "stick_buy" | "stick_upgrade"
+  | "stick_equip" | "stick_whoosh"
   // Rumble Rally (scripts/gen_rumble_audio.py)
   | "rumble_coin" | "rumble_coinBig" | "rumble_gem" | "rumble_fuel" | "rumble_heart" | "rumble_power" | "rumble_nitro" | "rumble_shield" | "rumble_magnet"
   | "rumble_rocketPick" | "rumble_launch" | "rumble_blast" | "rumble_hit" | "rumble_ram" | "rumble_shieldHit" | "rumble_land" | "rumble_landHard"

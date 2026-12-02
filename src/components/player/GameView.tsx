@@ -78,6 +78,7 @@ const BrawlApp = dynamic(() => import("@/brawl/ui/BrawlApp"), { ssr: false });
 const StandApp = dynamic(() => import("@/stand/ui/StandApp"), { ssr: false });
 const IslesApp = dynamic(() => import("@/isles/ui/IslesApp"), { ssr: false });
 const HordeApp = dynamic(() => import("@/horde/ui/HordeApp"), { ssr: false });
+const StickApp = dynamic(() => import("@/stick/ui/StickApp"), { ssr: false });
 const TwinkleApp = dynamic(() => import("@/twinkle/ui/TwinkleApp"), { ssr: false });
 const SiegeApp = dynamic(() => import("@/siege/ui/SiegeApp"), { ssr: false });
 const WobbleApp = dynamic(() => import("@/wobble/ui/WobbleApp"), { ssr: false });
@@ -151,6 +152,7 @@ const ENGINE_CODE: Record<string, () => Promise<unknown>> = {
   stand: () => import("@/stand/ui/StandApp"),
   isles: () => import("@/isles/ui/IslesApp"),
   horde: () => import("@/horde/ui/HordeApp"),
+  stick: () => import("@/stick/ui/StickApp"),
   twinkle: () => import("@/twinkle/ui/TwinkleApp"),
   siege: () => import("@/siege/ui/SiegeApp"),
   wobble: () => import("@/wobble/ui/WobbleApp"),
@@ -254,6 +256,7 @@ export function GameView({ game: g, mode }: { game: Game; mode?: Difficulty }) {
     case "stand": return <StandApp slug={slug} title={g.title} />;
     case "isles": return <IslesApp slug={slug} title={g.title} />;
     case "horde": return <HordeApp slug={slug} title={g.title} />;
+    case "stick": return <StickApp slug={slug} title={g.title} />;
     case "twinkle": return <TwinkleApp slug={slug} title={g.title} />;
     case "siege": return <SiegeApp slug={slug} title={g.title} />;
     case "wobble": return <WobbleApp slug={slug} title={g.title} />;

@@ -213,6 +213,12 @@ export const GAME_SEO: Record<string, GameSeo> = {
     keywords: ["jet fighter game", "air combat game", "dogfight game online", "3d airplane shooting game", "fighter plane game browser", "air war game", "plane battle game", "sky fighter game"],
     updated: "2026-12-01",
   },
+  "stickman-neonstrike": {
+    title: "Stickman Neonstrike — Free 3D Stickman Shooting Game, Sword & Gun Fight",
+    description: "Slash and shoot through endless neon streets as a stickman hero: sword combos, guns, bombs and giant bosses in a free 3D stickman game online.",
+    keywords: ["stickman shooting game", "stickman fighting game", "3d stickman game", "stickman sword game", "stickman games online", "stickman war game", "neon action game", "free stickman game"],
+    updated: "2026-12-02",
+  },
   "horde-breakers": {
     title: "Horde Breakers — Free 3D Zombie Shooting Game, Squad Defense",
     description: "Lead a growing squad up the road, mow down zombie hordes, free survivors and blow up giant bosses in a free 3D zombie shooter. Play in your browser.",

@@ -31,7 +31,7 @@ export interface Game {
   released?: string;
   /** "cover" = screenshot cover art, "character" = clay character on a colour card */
   art?: "cover" | "character";
-  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles";
+  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick";
   host?: string;
 }
 
@@ -3285,6 +3285,53 @@ export const GAMES: Game[] = [
     released: "2026-12-02",
     art: "cover",
     engine: "isles",
+  },
+  {
+    slug: "stickman-neonstrike",
+    title: "Stickman Neonstrike",
+    short: "A 3D stickman sword-and-gun war on endless neon streets: slash combos, deflect bullets, blow up bosses",
+    tagline: "Slash. Shoot. Rule the neon streets.",
+    description:
+      "Stickman Neonstrike is a free 3D stickman shooting and fighting game. Your stickman runs, double-jumps and dashes along endless neon streets with a glowing blade in one hand and a gun in the other: the gun fires by itself at the nearest enemy while you swing the blade in three-hit combos that launch them into the air, and a well-timed slash knocks bullets straight back at the shooter. Enemy stickmen come in waves — fist grunts, sword fighters, gunners, riot shields that block from the front, fast ninjas, hulking brutes with hammers, grenade bombers, snipers with red laser sights, attack drones, jetpack troopers and elite blade masters — and every knock-out turns into a tumbling ragdoll that glitches away. Every stage is a long run of zones that roll straight into each other: assaults up the street, lockdowns behind laser walls, sniper nests, drone swarms, hostage rescues where freed stickmen fight beside you, defending a data core, blowing up reactor pylons, ninja ambushes, brute squads and duels with elite blade masters — and then a boss: a giant titan, a warlord with a shield and a hammer, the mirror twins, a walking mech or a sky wyrm, whose attacks are marked in red on the ground and who staggers every quarter of its health. Collect gems, hearts, medkits, bomb packs and power-ups — rage, a shield, rapid fire, a gem magnet and a time warp — and spend gems in the Armory on ten stickman heroes, six blades (from the Neon Katana to the Void Scythe and the Quake Hammer), eight guns (blaster, SMG, scatter cannon, rail rifle, minigun, rockets, a photon beam and an arc caster), six special bombs (plasma grenades, cluster bombs, an EMP, an orbital lance, a black hole and shadow clones) and seven upgrades. There are 1,200 stages across twelve worlds — Neon Grid City, the Data Core, Rooftop Rain, the Sakura Dojo, Solar Dunes, the Frost Lab, the Magma Forge, Sky Port, the Toxic Sewer, the Circuit Jungle, the Void Rift and the Crimson Citadel — each with its own 3D skyline, landmarks, weather, sky and music, and after that remix stages never end. The camera swoops over the skyline at every start, swings to each boss and slows down for finishers; the next stage starts by itself, and your progress is saved at the start of every zone.",
+    status: "live",
+    category: "shoot",
+    ages: "",
+    accent: "#5AF0FF",
+    accent2: "#FF4AD8",
+    cover: "/games/stickman-neonstrike/card.webp",
+    hero: "/games/stickman-neonstrike/cover.webp",
+    character: "/games/stickman-neonstrike/cover.webp",
+    shots: [],
+    modes: [
+      { id: "stages", label: "Stages", color: "#5AF0FF", desc: "1200 stages across 12 neon worlds, then endless remix stages", coins: 0 },
+    ],
+    howTo: [
+      { title: "Run and jump", text: "On a phone, slide a thumb on the left side to run and push it up to jump (or tap JUMP; tap again in the air for a double jump). On a computer, A / D run and W or Space jumps." },
+      { title: "Slash combos", text: "Tap or hold SLASH (J or a click) for three-hit combos; the third hit launches them. Slashing a bullet sends it back. Your gun fires by itself." },
+      { title: "Dash and bombs", text: "DASH (L or Shift) zips through attacks and cuts whoever is in the way. SPECIAL (K) throws your bomb: grenade, cluster bomb, EMP, orbital lance, black hole or shadow clones." },
+      { title: "Beat the boss", text: "Clear every zone, then dodge the red marks and hit the boss hard when it staggers. A portal opens and the next stage starts by itself." },
+    ],
+    controls: [
+      { keys: "Left thumb / A D / Arrows", action: "Run" },
+      { keys: "Push up / JUMP / W / Space", action: "Jump (twice for a double jump)" },
+      { keys: "SLASH / J / Click", action: "Blade combo, deflect bullets" },
+      { keys: "Automatic", action: "Shoot" },
+      { keys: "DASH / L / Shift", action: "Dash" },
+      { keys: "SPECIAL / K", action: "Special bomb" },
+      { keys: "Esc", action: "Pause" },
+    ],
+    faq: [
+      { q: "Is Stickman Neonstrike free?", a: "Yes. Stickman Neonstrike is free to play in your browser with no sign-up and nothing to download." },
+      { q: "What kind of game is it?", a: "A 3D stickman action shooter: run along neon streets, fight enemy stickmen with sword combos and a gun that fires by itself, use special bombs and beat giant bosses." },
+      { q: "How long is a stage?", a: "Long: each stage is 7 to 13 zones and a boss — around twenty minutes at the start and over half an hour later on. There is no timer; the next stage starts by itself, and you're saved at the start of every zone." },
+      { q: "How many levels are there?", a: "1,200 stages across twelve neon worlds, each with its own skyline, weather and music. After that, remix stages never end." },
+      { q: "What weapons are there?", a: "Six blades, eight guns, six special bombs, ten stickman heroes and seven upgrades, plus power-ups like rage, a shield, rapid fire, a gem magnet and a time warp." },
+      { q: "Does it work on phones?", a: "Yes. It's made for phones first, with a thumb joystick and big SLASH, JUMP, DASH and SPECIAL buttons, and plays with the keys and mouse on a computer." },
+    ],
+    skills: ["Reflexes", "Timing", "Aim", "Strategy"],
+    released: "2026-12-02",
+    art: "cover",
+    engine: "stick",
   },
 ];
 
