@@ -31,7 +31,7 @@ export interface Game {
   released?: string;
   /** "cover" = screenshot cover art, "character" = clay character on a colour card */
   art?: "cover" | "character";
-  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon" | "sink" | "burrow" | "reef" | "finley" | "sugar" | "honk" | "nights";
+  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon" | "sink" | "burrow" | "reef" | "finley" | "sugar" | "honk" | "nights" | "cubecake";
   host?: string;
 }
 
@@ -3948,6 +3948,53 @@ export const GAMES: Game[] = [
     released: "2026-12-03",
     art: "cover",
     engine: "nights",
+  },
+  {
+    slug: "cubecake-merge",
+    title: "Cubecake Merge: 3D Pixel Candy Shop",
+    short: "A 3D voxel candy merge puzzle: drop, merge and serve candies in 12 cosy pixel shops across 1,000 stages",
+    tagline: "Drop. Merge. Serve the sweetest shop in town.",
+    description:
+      "Cubecake Merge is a free 3D pixel-art candy merge puzzle game you play in your browser. You run a little voxel candy shop: tap the gumball machine to drop a candy onto the tray, drag two equal candies together and they bake into the next treat — Peppermint, Jelly Bean, Gummy Bear, Lollipop, Cupcake, Donut, Ice Cream, Candy Apple, Macaron Tower, Cake Slice, Rainbow Cake and the golden Crown Cake. Customers walk up to the counter with their orders floating above their heads; drag the right candies up onto them to fill the order, earn coins and win back sugar for the machine. Every drop costs one sugar from the jar, so every merge is a small puzzle about space and timing. Every stage has its own concept and one target, and only meeting it clears the stage: serve a busy counter, bake a masterpiece of a set tier, unwrap gift boxes by merging next to their ribbons, hunt the gold stars hidden inside some of them, thaw candies frozen in ice, keep rush-hour customers from walking out, or mix two of those at once. Every fifth stage a sour gremlin attacks the shop and throws sour blobs onto the tray — every merge hits it, and bigger candies hit harder. The journey runs through twelve hand-built voxel shops, each with its own look, view, band and gremlin: the Pinkberry Pâtisserie, the Mint Breeze Parlor by the sea, the Cocoa Works, Lollipop Lane Market, the Neon Night Market, the Gingerbread Lodge, the Cotton Cloud Café, the Jelly Lab, the Taffy Galley, the Caramel Oasis Bazaar, the Sakura Teahouse and the Moonbeam Bakery, and comes back to each at a new hour of the day. It gets tougher stage after stage: the sugar budget of every stage is worked out by replaying it, so it's always beatable with smart merging but never a gift. There are 1,000 designed stages, then endless remix stages that mix concepts and add twists. A cinematic camera flies into the shop at the start of every stage, swings to the gremlin, pushes in on every new candy and circles the tray when you win; every stage has its own song, the shop has its own sounds all around you, the next stage starts by itself, and your tray is saved after every move so you can leave and come back to the same stage.",
+    status: "live",
+    category: "puzzle",
+    ages: "",
+    accent: "#FF5D9E",
+    accent2: "#4AD0A8",
+    cover: "/games/cubecake-merge/card.webp",
+    hero: "/games/cubecake-merge/cover.webp",
+    character: "/games/cubecake-merge/cover.webp",
+    shots: [],
+    modes: [
+      { id: "journey", label: "The Journey", color: "#FF5D9E", desc: "1,000 stages across 12 voxel candy shops, a sour gremlin every fifth stage, then endless remixes", coins: 0 },
+    ],
+    howTo: [
+      { title: "Drop candies", text: "Tap DROP or the gumball machine and a candy lands on the tray. Every drop uses one sugar from the jar; moving and merging are free." },
+      { title: "Merge them up", text: "Drag a candy onto an equal one and they bake into the next candy, from Peppermint all the way to the Crown Cake. Drag a candy onto an empty cell to move it." },
+      { title: "Serve the customers", text: "Customers show their orders above their heads. Drag a candy up past the tray onto them. A full order pays coins and gives two sugar back; rush-hour customers only wait a few drops." },
+      { title: "Meet the stage's target", text: "Each stage has one target: serve customers, bake a candy of a set tier, unwrap gift boxes, find hidden gold stars, thaw frozen candies, beat the rush or beat the sour gremlin. Run out of sugar and the stage starts over." },
+      { title: "Boosters", text: "The Magic Whisk bakes a candy one tier up, the Big Spoon scoops away a candy, sour blob, ice or gift box, and +10 Sugar saves a stage you were about to lose. Buy more with the coins you earn." },
+    ],
+    controls: [
+      { keys: "Tap DROP / the machine", action: "Drop a candy onto the tray" },
+      { keys: "Drag a candy", action: "Merge it into an equal candy, or move it" },
+      { keys: "Drag up onto a customer", action: "Serve their order" },
+      { keys: "Space / Enter", action: "Drop a candy" },
+      { keys: "1 / 2 / 3", action: "Magic Whisk / Big Spoon / +10 Sugar" },
+      { keys: "Esc", action: "Pause" },
+    ],
+    faq: [
+      { q: "Is Cubecake Merge free?", a: "Yes. Cubecake Merge is free to play in your browser with no sign-up and nothing to download." },
+      { q: "How many levels are there?", a: "1,000 designed stages across twelve voxel candy shops, with a sour gremlin boss every fifth stage. After stage 1,000 the remix stages mix two concepts and add twists like a tiny tray or extra ice, and they never end." },
+      { q: "How do I merge candies?", a: "Drag one candy onto another candy of the same kind. The two bake into the next candy in the line, from Peppermint to Jelly Bean, Gummy Bear, Lollipop, Cupcake and on up to the Crown Cake." },
+      { q: "Is it hard?", a: "It starts gentle and gets tough. Every stage's sugar is worked out by replaying it, so it's always beatable with smart merging, but the margin shrinks as you go — later stages need planning about space, orders and obstacles." },
+      { q: "What happens when I run out of sugar?", a: "The stage starts over by itself, or you can add ten sugar with a booster. The game saves your tray after every move, so leaving and coming back puts you on the same stage." },
+      { q: "Does it work on phones?", a: "Yes. It's built for phones first: the shop fills the screen in portrait, with the targets on top and a big DROP button and the boosters at the bottom. It also plays with a mouse or keyboard on computers." },
+    ],
+    skills: ["Planning ahead", "Spatial thinking", "Strategy", "Focus"],
+    released: "2026-12-03",
+    art: "cover",
+    engine: "cubecake",
   },
 ];
 

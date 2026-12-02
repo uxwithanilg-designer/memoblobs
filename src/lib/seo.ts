@@ -269,6 +269,12 @@ export const GAME_SEO: Record<string, GameSeo> = {
     keywords: ["candy match 3", "match 3 game", "pixel match 3", "candy puzzle game", "match 3 puzzle online", "candy crush style game", "free match 3 games", "2d candy game"],
     updated: "2026-12-02",
   },
+  "cubecake-merge": {
+    title: "Cubecake Merge — 3D Pixel Candy Merge Puzzle with 1000 Stages",
+    description: "Drop, merge and serve voxel candies in 12 cosy 3D pixel candy shops. Bake cupcakes to crown cakes, beat sour gremlins and clear 1,000 stages. Free merge game online.",
+    keywords: ["candy merge game", "merge puzzle game", "3d merge game", "candy shop game", "pixel candy game", "merge candies online", "free merge games", "voxel puzzle game"],
+    updated: "2026-12-03",
+  },
   "moonblade-ninja": {
     title: "Moonblade Ninja — 2D Pixel Ninja Game: Sword, Shuriken & Bosses",
     description: "Slash, throw shuriken and wall-jump as a shadow ninja through 12 pixel lands: 1,000 long stages, 12 bosses and 6 ninjas. A free 2D ninja game online.",

@@ -254,6 +254,12 @@ export type ArcadeSfx =
   | "sugar_rivalTaunt" | "sugar_duelWin" | "sugar_duelLose" | "sugar_cheer" | "sugar_worry" | "sugar_friendCheer" | "sugar_birds" | "sugar_breeze" | "sugar_chimes" | "sugar_wind" | "sugar_rattle" | "sugar_hawk"
   | "sugar_snowWind" | "sugar_bells" | "sugar_frogs" | "sugar_crickets" | "sugar_bubbleGlug" | "sugar_cityHum" | "sugar_rain" | "sugar_fizz" | "sugar_whale" | "sugar_waves" | "sugar_owl" | "sugar_bats"
   | "sugar_bell" | "sugar_lava" | "sugar_rumble" | "sugar_fire" | "sugar_drip" | "sugar_cave" | "sugar_crystal" | "sugar_stream" | "sugar_cosmic"
+  // Cubecake Merge (scripts/gen_cubecake_audio.py)
+  | "cubecake_tap" | "cubecake_open" | "cubecake_close" | "cubecake_buy" | "cubecake_coin" | "cubecake_nope" | "cubecake_pick" | "cubecake_place" | "cubecake_crank" | "cubecake_drop" | "cubecake_merge" | "cubecake_combo1"
+  | "cubecake_combo2" | "cubecake_combo3" | "cubecake_combo4" | "cubecake_newTier" | "cubecake_royal" | "cubecake_whisk" | "cubecake_spoon" | "cubecake_ribbon" | "cubecake_unwrap" | "cubecake_ice" | "cubecake_thaw" | "cubecake_splat"
+  | "cubecake_sourPop" | "cubecake_sourThrow" | "cubecake_star" | "cubecake_starIn" | "cubecake_serve" | "cubecake_pay" | "cubecake_cheer" | "cubecake_huff" | "cubecake_doorbell" | "cubecake_stageStart" | "cubecake_nextStage" | "cubecake_stageClear"
+  | "cubecake_fail" | "cubecake_sugarLow" | "cubecake_goal" | "cubecake_bossIntro" | "cubecake_bossLaugh" | "cubecake_bossHit" | "cubecake_bossDown" | "cubecake_chatter" | "cubecake_birds" | "cubecake_waves" | "cubecake_gulls" | "cubecake_steam"
+  | "cubecake_machines" | "cubecake_bubble" | "cubecake_rain" | "cubecake_city" | "cubecake_fire" | "cubecake_bells" | "cubecake_wind" | "cubecake_chimes" | "cubecake_beeps" | "cubecake_creak" | "cubecake_stream" | "cubecake_cosmic"
   // Blockshot Rivals (scripts/gen_rivals_audio.py)
   | "rivals_ar" | "rivals_burst" | "rivals_kilo" | "rivals_smg" | "rivals_shotgun" | "rivals_sniper" | "rivals_dmr" | "rivals_lmg" | "rivals_pulse" | "rivals_bow" | "rivals_paint" | "rivals_pistol"
   | "rivals_cannon" | "rivals_star" | "rivals_minigun" | "rivals_rocket" | "rivals_popper" | "rivals_laser" | "rivals_magOut" | "rivals_magIn" | "rivals_pump" | "rivals_bolt" | "rivals_dry" | "rivals_swap"
