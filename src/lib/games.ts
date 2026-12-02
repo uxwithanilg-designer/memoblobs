@@ -31,7 +31,7 @@ export interface Game {
   released?: string;
   /** "cover" = screenshot cover art, "character" = clay character on a colour card */
   art?: "cover" | "character";
-  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon" | "sink" | "burrow" | "reef";
+  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon" | "sink" | "burrow" | "reef" | "finley";
   host?: string;
 }
 
@@ -3766,6 +3766,51 @@ export const GAMES: Game[] = [
     released: "2026-12-02",
     art: "cover",
     engine: "reef",
+  },
+  {
+    slug: "finleys-reef-rescue",
+    title: "Finley's Reef Rescue",
+    short: "A 3D pixel save-the-fish puzzle: pull the pins, turn the pipes and outsmart sharks, lava and bosses across 12 seas and 1,000 stages",
+    tagline: "Pull the pin. Save the fish. Rescue the reef.",
+    description:
+      "Finley's Reef Rescue is a free 3D pixel puzzle game you play in your browser: a pull-the-pin, save-the-fish adventure under the sea. Finley, a brave little clownfish-turned-explorer with a red bandana, has to rescue the reef's baby fish, and every room is a new trap to solve. In the pin tanks, golden pins hold back water, lava, green ooze, pearls, bombs, sharks and piranhas — pull them in the right order so the water reaches the fish. Lava burns, ooze poisons, a bomb that lands in lava explodes, and sharks swim through any water that joins them to the fish, but water poured onto lava cools it into stone, ooze spoils clean water, and a predator dropped into a dry room is stranded. Some tanks want every pearl brought to the fish, every shark gone or every lava pool cooled. In the pipe rooms you tap tiles to turn them and lead the water from the valve to Finley's pool before the turns run out — through every pearl, past the bolted tiles and without waking the electric eel. In the riddle rooms you pick the one item that saves Finley from a fan, a net, a jellyfish swarm, a hungry crab, a cannon, a seagull, an oil slick or the dark. Every stage is a long dive of eight to twenty rooms with its own target — rescue the fry, open the pearl vaults, clear the shark tanks, cool the fire vents, restore the pipeworks or solve the riddles — and the camera swims with Finley from room to room. The journey crosses twelve seas built from 3D voxels and drawn as crisp pixel art: the Sunlit Coral Reef, the Kelp Forest Cathedral, the Sunken Galleon, the Glacier Grotto, the Fire Vents Trench, the Glowing Abyss, the Drowned Temple, the Mermaid Palace, the Sunset Mangrove Lagoon, the Pirate Cove Docks, the Crystal Caverns and the Stormy Open Sea — and comes back to each by sunset, by night and in a storm. Every fifth stage ends with a boss looming behind three tanks: Captain Gnash the Pirate Shark, Old Krakenna, Voltorrent the Eel King, King Clawdius the Crab Tyrant, Lumina the Ghost Angler and Frostjaw the Glacier Orca. Earn coins for outfits, use a hint when you're stuck, and keep going: there are 1,000 designed stages that grow longer and tougher, and after them the remix stages never end. Your dive is saved at every room, the next stage starts by itself, and the music changes as you swim.",
+    status: "live",
+    category: "puzzle",
+    ages: "",
+    accent: "#3EC8D8",
+    accent2: "#FFB03A",
+    cover: "/games/finleys-reef-rescue/card.webp",
+    hero: "/games/finleys-reef-rescue/cover.webp",
+    character: "/games/finleys-reef-rescue/cover.webp",
+    shots: [],
+    modes: [
+      { id: "journey", label: "The Dive", color: "#3EC8D8", desc: "1,000 stages across 12 seas, a boss every fifth stage, then endless remixes", coins: 0 },
+    ],
+    howTo: [
+      { title: "Pull the pins", text: "Tap or click a golden pin to pull it. What it held falls or flows into the next room of the tank. The water has to reach Finley (or the baby fish) for the room to be won." },
+      { title: "Know the rules of the sea", text: "Lava burns and green ooze poisons the fish. Water poured onto lava cools it into stone. A bomb that lands in lava explodes. Sharks and piranhas swim through water to the fish, but one dropped into a dry room is stranded." },
+      { title: "Meet the stage's target", text: "Some tanks want more: every pearl brought to the fish, every shark gone or every lava pool cooled. The target is shown at the top of the screen." },
+      { title: "Pipes and riddles", text: "In pipe rooms, tap tiles to turn them and connect the valve to the pool before the turns run out. In riddle rooms, pick the one item that saves Finley." },
+      { title: "Hints, retries and bosses", text: "Stuck? HINT lights the right pin (three free every stage), and RETRY resets the room. Every fifth stage ends with a sea boss and three boss tanks." },
+    ],
+    controls: [
+      { keys: "Tap / click", action: "Pull a pin, turn a pipe, pick an item" },
+      { keys: "H", action: "Hint" },
+      { keys: "R", action: "Retry the room" },
+      { keys: "Esc", action: "Pause" },
+    ],
+    faq: [
+      { q: "Is Finley's Reef Rescue free?", a: "Yes. It's free to play in your browser with no sign-up and nothing to download." },
+      { q: "How many levels are there?", a: "1,000 designed stages across twelve seas, with a boss every fifth stage, and each stage is a long dive of eight to twenty rooms. After stage 1,000 the remix stages mix the seas and targets and never end." },
+      { q: "How do I save the fish?", a: "Pull the pins in the right order so that water reaches the fish while lava, ooze, bombs and predators stay away from it. Water cools lava into stone, which is often the trick." },
+      { q: "Is it hard?", a: "The first stages teach one idea at a time; later tanks have more pins, more dangers and fewer winning orders. Pipe rooms give you a limited number of turns. A hint is always there if you need one." },
+      { q: "Does it save my progress?", a: "Yes, after every room. Come back later and you continue in the same room of the same stage." },
+      { q: "Does it work on phones?", a: "Yes. It's made for touch: everything is a tap, it plays full screen, and it works in portrait and landscape." },
+    ],
+    skills: ["Logic", "Planning", "Problem solving", "Cause and effect"],
+    released: "2026-12-02",
+    art: "cover",
+    engine: "finley",
   },
 ];
 

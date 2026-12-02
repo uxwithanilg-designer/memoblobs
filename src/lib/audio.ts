@@ -225,6 +225,14 @@ export type ArcadeSfx =
   | "horde_power" | "horde_recruit" | "horde_gate" | "horde_gate_bad" | "horde_crate" | "horde_cage" | "horde_shield" | "horde_warn" | "horde_stomp" | "horde_throw"
   | "horde_roar" | "horde_respawn" | "horde_sector" | "horde_sector_clear" | "horde_stage_clear" | "horde_fail" | "horde_start" | "horde_boss" | "horde_tap" | "horde_open"
   | "horde_buy" | "horde_upgrade" | "horde_equip" | "horde_combo" | "horde_whoosh"
+  // Finley's Reef Rescue (scripts/gen_finley_audio.py)
+  | "fin_tap" | "fin_open" | "fin_buy" | "fin_equip" | "fin_pin" | "fin_pinStuck" | "fin_pour" | "fin_splash" | "fin_fill" | "fin_lavaPour" | "fin_hiss" | "fin_stone"
+  | "fin_oozePour" | "fin_bubble" | "fin_fizz" | "fin_spoil" | "fin_burn" | "fin_poison" | "fin_boom" | "fin_fuse" | "fin_chomp" | "fin_snap" | "fin_bite" | "fin_strand"
+  | "fin_piranha" | "fin_zap" | "fin_pearl" | "fin_coin" | "fin_gold" | "fin_rotate" | "fin_rotateBolt" | "fin_flow" | "fin_flowDone" | "fin_eelWake" | "fin_noMoves" | "fin_whoosh"
+  | "fin_smash" | "fin_pop" | "fin_snip" | "fin_lullaby" | "fin_toot" | "fin_pinch" | "fin_cannon" | "fin_plug" | "fin_drain" | "fin_unlock" | "fin_boing" | "fin_crack"
+  | "fin_sizzle" | "fin_glow" | "fin_feathers" | "fin_munch" | "fin_stuck" | "fin_happy" | "fin_cheer" | "fin_scared" | "fin_oops" | "fin_fail" | "fin_win" | "fin_roomClear"
+  | "fin_stageClear" | "fin_nextStage" | "fin_stageStart" | "fin_swim" | "fin_hint" | "fin_bossIntro" | "fin_bossRoar" | "fin_bossHit" | "fin_bossDown" | "fin_bubbles" | "fin_whale" | "fin_reef"
+  | "fin_creak" | "fin_bell" | "fin_ice" | "fin_rumble" | "fin_hiss2" | "fin_deep" | "fin_chime" | "fin_frogs" | "fin_storm"
   // Moonblade Ninja (scripts/gen_moon_audio.py)
   | "moon_tap" | "moon_open" | "moon_buy" | "moon_upgrade" | "moon_equip" | "moon_step" | "moon_jump" | "moon_djump" | "moon_land" | "moon_wallslide" | "moon_walljump" | "moon_dash"
   | "moon_slash1" | "moon_slash2" | "moon_slash3" | "moon_airslash" | "moon_dstab" | "moon_hit" | "moon_hitHeavy" | "moon_kill" | "moon_clank" | "moon_parry" | "moon_throw" | "moon_starHit"

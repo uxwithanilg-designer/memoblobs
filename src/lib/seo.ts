@@ -252,6 +252,12 @@ export const GAME_SEO: Record<string, GameSeo> = {
     keywords: ["battle royale game", "fantasy battle royale", "3d arena fighting game", "io battle game", "sword fighting game", "champions arena game", "free shooting game", "battle royale online free"],
     updated: "2026-12-02",
   },
+  "finleys-reef-rescue": {
+    title: "Finley's Reef Rescue — Save the Fish: Pull the Pin 3D Puzzle",
+    description: "Pull the pins, turn the pipes and save the fish from lava, sharks and bosses in a 3D pixel sea: 1,000 long puzzle stages across 12 seas. Free online.",
+    keywords: ["save the fish game", "pull the pin game", "fish puzzle game", "pin puzzle", "fish rescue game", "underwater puzzle game", "3d puzzle game online", "free puzzle games online"],
+    updated: "2026-12-02",
+  },
   "moonblade-ninja": {
     title: "Moonblade Ninja — 2D Pixel Ninja Game: Sword, Shuriken & Bosses",
     description: "Slash, throw shuriken and wall-jump as a shadow ninja through 12 pixel lands: 1,000 long stages, 12 bosses and 6 ninjas. A free 2D ninja game online.",
