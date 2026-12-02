@@ -229,6 +229,13 @@ AUTO_JS = r"""(stage) => {
     return 'gin-bot';
   }
   // games with a bot of their own: switch it on (again after every restart)
+  // Chomp Reef 3D: a feast stage in the Coral Garden; the player's fish eats its way round (it can't be eaten in
+  // the clip), stages roll on by themselves
+  if (window.__reef && typeof window.__reef.start === 'function') {
+    try { window.__reef.autopilot(true); window.__reef.start(62); } catch (e) {}
+    window.__autoT = setInterval(() => { try { const x = window.__reef; x.autopilot(true); x.world.immortal = true; } catch (e) {} }, 300);
+    return 'reef-autopilot';
+  }
   // Burrow Worms: a sky-snatch stage in Candy Crust; the player's worm digs itself up and leaps out of the ground after
   // the critters (it can't crash in the clip), stages roll on by themselves
   if (window.__burrow && typeof window.__burrow.start === 'function') {

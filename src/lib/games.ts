@@ -31,7 +31,7 @@ export interface Game {
   released?: string;
   /** "cover" = screenshot cover art, "character" = clay character on a colour card */
   art?: "cover" | "character";
-  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon" | "sink" | "burrow";
+  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon" | "sink" | "burrow" | "reef";
   host?: string;
 }
 
@@ -3721,6 +3721,51 @@ export const GAMES: Game[] = [
     released: "2026-12-02",
     art: "cover",
     engine: "burrow",
+  },
+  {
+    slug: "chomp-reef",
+    title: "Chomp Reef 3D",
+    short: "A 3D voxel fish game: eat smaller fish, flee bigger ones and grow through 20 seas and 1000 stages",
+    tagline: "Eat. Grow. Rule the reef.",
+    description:
+      "Chomp Reef 3D is a free online 3D fish game in a crisp pixel-cube (voxel) style. You start as a tiny fish in a big blue sea: eat fish smaller than you to grow, and keep away from the ones bigger than you — they will eat you. Fill the growth bar to jump to the next of eight sizes, and the sharks and groupers that hunted you become lunch. Every stage has its own target, and the next one starts by itself as soon as you reach it: grow to a size, eat a number of fish, hunt one kind of fish, open clams for pearls, chain a big combo of bites, survive waves of hunters, lead lost baby fish home to their anemone, swim through current rings against the clock, dive to the bottom of a dark trench, open sunken treasure chests or win a feeding frenzy against the timer. Halfway through and at the end of every sea a giant boss fish hunts you: dodge its charge so it crashes into the rocks, then bite its glowing tail. Each of the twelve fish you can play has its own special move on the big button — Coral the clownfish dashes, Puffy puffs up into a spiky ball, Inka the squid squirts ink, Volt the eel zaps, Lumi the anglerfish lures fish to her jaws, Shelby the turtle hides in her shell, Echo the dolphin uses sonar, Blade the swordfish charges, Ray the manta makes a whirlpool, Goldie the koi turns golden, Frost freezes the water and Rex the shark goes into a frenzy. The sea is full of life and danger: schools of sardines, butterflyfish, angelfish, parrotfish, lionfish, moray eels, barracudas, tuna, swordfish, orcas and sharks, with jellyfish, sea urchins, fishing hooks, nets, old sea mines, strong currents and hot vents. The adventure crosses 20 seas, each with its own colours, sea floor, plants and music — the Sunny Lagoon, the Coral Garden, the Kelp Forest, Shipwreck Bay, Mangrove Roots, the Arctic Ice Sea, Volcanic Vents, the Sunken City, Jellyfish Lake, the Pearl Grotto, the Seagrass Meadow, the Neon Night Reef, Pirate Cove, the Twilight Zone, the Crystal Caves, Rusty Harbor, the Candy Reef, the Abyss Trench, Atlantis Gates and the Leviathan Deep — with light shafts, caustics dancing on the sand and a cinematic camera that swoops in at the start of a stage and circles your fish when it grows. After 1000 stages the sea never ends: remix stages mix two seas. Every stage gets its own song, and the game remembers the stage you are on.",
+    status: "live",
+    category: "adventure",
+    ages: "",
+    accent: "#7AFFF0",
+    accent2: "#FFD23F",
+    cover: "/games/chomp-reef/card.webp",
+    hero: "/games/chomp-reef/cover.webp",
+    character: "/games/chomp-reef/cover.webp",
+    shots: [],
+    modes: [
+      { id: "sea", label: "The big blue", color: "#7AFFF0", desc: "1000 stages across 20 seas with 40 boss fish, then an endless remix sea", coins: 0 },
+    ],
+    howTo: [
+      { title: "Swim", text: "Drag anywhere on the screen to swim. With a mouse, your fish swims toward the pointer; the arrow keys or WASD work too." },
+      { title: "Eat and grow", text: "Eat fish smaller than you to fill the growth bar and grow to the next size. Fish bigger than you will eat you — keep away!" },
+      { title: "Special move", text: "Every fish has its own move on the big button (or Space, or a mouse click): dash, puff up, ink, zap, lure, shell and more." },
+      { title: "Reach the target", text: "Every stage shows its target at the top and an arrow points the way. Reach it and the next stage starts by itself. You have three hearts per stage." },
+      { title: "Beat the bosses", text: "Boss fish charge at you. Dodge so they crash into the rocks or the sea floor, then bite their glowing tail while they're stunned." },
+    ],
+    controls: [
+      { keys: "Drag", action: "Swim (touch)" },
+      { keys: "Mouse", action: "Swim toward the pointer" },
+      { keys: "Arrows / WASD", action: "Swim" },
+      { keys: "Button / Space / Click", action: "Special move" },
+      { keys: "Esc", action: "Pause" },
+    ],
+    faq: [
+      { q: "Is Chomp Reef 3D free?", a: "Yes. Chomp Reef 3D is free to play in your browser with no sign-up and nothing to download." },
+      { q: "Is it a fish eat fish game?", a: "Yes — eat fish smaller than you, grow bigger and avoid bigger fish, like the classic feeding frenzy games, but in 3D voxel style with a target in every stage, bosses and special moves." },
+      { q: "How many stages are there?", a: "1000 stages across 20 seas, with a boss fish halfway through and at the end of each sea. After that the sea goes on forever with remix stages." },
+      { q: "What happens when I lose all my hearts?", a: "The same stage starts again right away. Your progress is saved, so you always come back to the stage you were on." },
+      { q: "Does it work on phones?", a: "Yes. It's made for phones first: drag anywhere to swim and tap the big button for your special move. It also plays with a mouse or a keyboard." },
+    ],
+    skills: ["Reflexes", "Planning ahead", "Spatial awareness", "Timing"],
+    released: "2026-12-02",
+    art: "cover",
+    engine: "reef",
   },
 ];
 

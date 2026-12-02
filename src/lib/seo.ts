@@ -16,6 +16,11 @@ export interface GameSeo { title: string; description: string; keywords: string[
 const SEO_PASS = "2026-11-22";
 
 export const GAME_SEO: Record<string, GameSeo> = {
+  "chomp-reef": {
+    title: "Chomp Reef 3D — Fish Eat Fish 3D Game Online",
+    description: "Eat smaller fish, dodge bigger ones and grow to the top of the food chain in a 3D voxel fish game. 20 seas, boss fish and 1000 stages, free online.",
+    keywords: ["fish game", "fish eat fish", "feeding frenzy", "3d fish game", "hungry fish game", "fish io game", "voxel fish game", "fish games online"],
+  },
   "burrow-worms": {
     title: "Burrow Worms — Pixel Worm io Digging Game",
     description: "Dig tunnels, grow your worm and leap out of the ground in a side-view worm io game. 20 underground lands, boss worms and 1000 stages, free online.",
