@@ -31,7 +31,7 @@ export interface Game {
   released?: string;
   /** "cover" = screenshot cover art, "character" = clay character on a colour card */
   art?: "cover" | "character";
-  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon" | "sink" | "burrow" | "reef" | "finley";
+  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon" | "sink" | "burrow" | "reef" | "finley" | "sugar";
   host?: string;
 }
 
@@ -3811,6 +3811,52 @@ export const GAMES: Game[] = [
     released: "2026-12-02",
     art: "cover",
     engine: "finley",
+  },
+  {
+    slug: "sugarfall",
+    title: "Sugarfall: Pixel Candy Match 3",
+    short: "A 2D pixel candy match 3 puzzle: long multi-round stages, bosses, rival duels and 1,000 stages across 12 candy lands",
+    tagline: "Swap. Match. Outsmart the Sour.",
+    description:
+      "Sugarfall is a free 2D pixel-art candy match 3 puzzle game you play in your browser. The Sour has crept into the candy lands, and Pip, a little gumdrop candy courier, sets out with a friend in every land to make them sweet again. Swap two neighbouring candies to line up three or more of the same flavour — strawberry hearts, orange gummies, lemon stars, mint gumdrops, blueberry drops and grape gems, each with its own shape as well as its own colour. Line up four for a Rocket that clears a whole row or column, an L or T for a Bomb, a 2×2 square for a Pixie that flies to whatever the round needs, and five in a row for a Prism that clears a whole flavour; swap two specials together for cross rockets, triple rockets, mega bombs, pixies carrying bombs, a Prism that turns a flavour into rockets, or a board wipe. Every stage is long: three to eight rounds, each on a new board shape with its own target, and only meeting the target clears the round. Clear jelly from under the candies, break sugar frosting and toffee crates, stop chocolate that grows whenever you leave it alone, free candies tied down by licorice, bring cherries down to the bottom, collect the flavours a land asks for, make specials on demand, or out-collect Zest the Sourling in a Sour Duel where the rival plays the same board. Every fifth stage ends with a boss who strikes back every few moves by freezing, locking and burying candies: Baron Sourbite the Lemon Tyrant, Rattlesnap the Caramel Viper, Frostfang the Yeti, Grumbleglop the Cocoa Bog, DJ Fizzbang, Gumbo the Gumball Kraken, Lady Licorice, Thundermallow, Magmaw the Toffee Drake, Geodon the Crystal Golem, the Wasabi Oni and Sourvoid, Emperor of the Sour Dark. The journey crosses twelve candy lands painted in deep pixel parallax — Gumdrop Meadows, Caramel Canyon, Peppermint Peaks, Cocoa Bayou, Soda Pop City, Jelly Reef, Licorice Keep, Marshmallow Heights, Toffee Volcano, Rock Candy Caverns, the Mochi Blossom Garden and the Starlight Bakery — and comes back to each at a new hour of the day. It is a real mind game: move counts are tight, difficulty rises with every stage, and there are 1,000 designed stages before the endless remix stages begin. Every round has its own song, every blast has its own sound, the camera sweeps across each land and closes in on every boss, and the next round and stage start by themselves — your place is saved, so you can stop and come back to the same round.",
+    status: "live",
+    category: "puzzle",
+    ages: "",
+    accent: "#FF5FA8",
+    accent2: "#FFD36F",
+    cover: "/games/sugarfall/card.webp",
+    hero: "/games/sugarfall/cover.webp",
+    character: "/games/sugarfall/cover.webp",
+    shots: [],
+    modes: [
+      { id: "journey", label: "The Journey", color: "#FF5FA8", desc: "1,000 long stages across 12 candy lands, a boss every fifth stage, then endless remixes", coins: 0 },
+    ],
+    howTo: [
+      { title: "Swap and match", text: "Swipe a candy into its neighbour (or tap one, then the other) to line up three or more of the same flavour. A 2×2 square counts too. Swaps that don't match slide back and cost nothing." },
+      { title: "Make specials", text: "Four in a row makes a Rocket, an L or T makes a Bomb, a 2×2 square makes a Pixie that flies to the target, and five in a row makes a Prism that clears a whole flavour. Swap two specials together for a combo." },
+      { title: "Meet every round's target", text: "Each stage is three to eight rounds, and each round has its own target: flavours to collect, jelly, frosting, toffee crates, chocolate, licorice locks, cherries to bring down, specials to make, a boss to beat or a rival to out-collect. Run out of moves and the round starts over." },
+      { title: "Bosses and duels", text: "Every fifth stage ends with a boss who strikes back every few moves. In Sour Duels, Zest the Sourling plays the same board — have more of the flavour than Zest when the moves run out." },
+      { title: "Boosters", text: "The hammer smashes one candy or obstacle, shuffle mixes the board, the rocket drop turns a candy into a rocket, and +5 moves saves a round you were about to lose. Buy more with the coins you earn." },
+    ],
+    controls: [
+      { keys: "Swipe / drag", action: "Swap two neighbouring candies" },
+      { keys: "Tap / click twice", action: "Pick a candy, then its neighbour" },
+      { keys: "Arrow keys + Space", action: "Move the cursor and pick candies" },
+      { keys: "1 / 2 / 3", action: "Hammer / Shuffle / Rocket drop" },
+      { keys: "Esc", action: "Pause" },
+    ],
+    faq: [
+      { q: "Is Sugarfall free?", a: "Yes. Sugarfall is free to play in your browser with no sign-up and nothing to download." },
+      { q: "How many levels are there?", a: "1,000 designed stages across twelve candy lands, each made of three to eight rounds, with a boss every fifth stage. After stage 1,000 the remix stages mix two concepts and add twists, and never end." },
+      { q: "Is it hard?", a: "It starts gentle and gets tough. Every round's move count is worked out by replaying the round, so it's always beatable with sharp play, but the margin shrinks as you go — later stages need planning, specials and combos." },
+      { q: "What happens when I run out of moves?", a: "The round starts over by itself (or you can add five moves with a booster). Rounds you already cleared stay cleared, and the game remembers the stage and round you're on." },
+      { q: "What are the specials?", a: "Rockets clear a row or column, Bombs blow up the candies around them, Pixies fly to whatever the round needs most, and Prisms clear every candy of one flavour. Swapping two specials together makes a bigger combo." },
+      { q: "Does it work on phones?", a: "Yes. It's built for touch screens first — the board fills the screen in portrait with the targets above and the boosters below — and it plays with a mouse or the keyboard on computers." },
+    ],
+    skills: ["Pattern spotting", "Planning ahead", "Strategy", "Focus"],
+    released: "2026-12-02",
+    art: "cover",
+    engine: "sugar",
   },
 ];
 

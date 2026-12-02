@@ -258,6 +258,12 @@ export const GAME_SEO: Record<string, GameSeo> = {
     keywords: ["save the fish game", "pull the pin game", "fish puzzle game", "pin puzzle", "fish rescue game", "underwater puzzle game", "3d puzzle game online", "free puzzle games online"],
     updated: "2026-12-02",
   },
+  "sugarfall": {
+    title: "Sugarfall — Pixel Candy Match 3 Puzzle with 1000 Stages",
+    description: "Swap and match pixel candies, make rockets, bombs and prisms, beat 12 candy bosses and rival duels across 1,000 long stages. A free match 3 game in your browser.",
+    keywords: ["candy match 3", "match 3 game", "pixel match 3", "candy puzzle game", "match 3 puzzle online", "candy crush style game", "free match 3 games", "2d candy game"],
+    updated: "2026-12-02",
+  },
   "moonblade-ninja": {
     title: "Moonblade Ninja — 2D Pixel Ninja Game: Sword, Shuriken & Bosses",
     description: "Slash, throw shuriken and wall-jump as a shadow ninja through 12 pixel lands: 1,000 long stages, 12 bosses and 6 ninjas. A free 2D ninja game online.",

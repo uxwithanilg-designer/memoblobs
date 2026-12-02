@@ -244,6 +244,15 @@ export type ArcadeSfx =
   | "moon_bossFan" | "moon_bossCall" | "moon_spikeUp" | "moon_charge" | "moon_beam" | "moon_vanish" | "moon_gust" | "moon_bubble" | "moon_splashUp" | "moon_bossDown" | "moon_bossPhase" | "moon_saw"
   | "moon_flame" | "moon_pendulum" | "moon_barrier" | "moon_crickets" | "moon_bambooWind" | "moon_owl" | "moon_birds" | "moon_templeBell" | "moon_wind" | "moon_fire" | "moon_bell" | "moon_waterfall"
   | "moon_frogs" | "moon_snowWind" | "moon_rain" | "moon_cityHum" | "moon_thunder" | "moon_drip" | "moon_cave" | "moon_waves" | "moon_chimes" | "moon_spirit"
+  // Sugarfall (scripts/gen_sugar_audio.py)
+  | "sugar_tap" | "sugar_open" | "sugar_close" | "sugar_buy" | "sugar_coin" | "sugar_select" | "sugar_swap" | "sugar_nope" | "sugar_land" | "sugar_pop" | "sugar_pop2" | "sugar_sweet1"
+  | "sugar_sweet2" | "sugar_sweet3" | "sugar_sweet4" | "sugar_sweet5" | "sugar_shuffle" | "sugar_hint" | "sugar_makeRocket" | "sugar_makeBomb" | "sugar_makePixie" | "sugar_makePrism" | "sugar_rocket" | "sugar_bomb"
+  | "sugar_pixie" | "sugar_pixieHit" | "sugar_prism" | "sugar_cross" | "sugar_megabomb" | "sugar_wipe" | "sugar_convert" | "sugar_jelly" | "sugar_frost" | "sugar_frostBreak" | "sugar_crate" | "sugar_crateBreak"
+  | "sugar_choco" | "sugar_chocoSpread" | "sugar_lockBreak" | "sugar_treatDrop" | "sugar_treatLand" | "sugar_goalTick" | "sugar_goalDone" | "sugar_movesLow" | "sugar_outOfMoves" | "sugar_roundClear" | "sugar_stageClear" | "sugar_stageStart"
+  | "sugar_nextStage" | "sugar_roundStart" | "sugar_rushRocket" | "sugar_star" | "sugar_bossIntro" | "sugar_bossRoar" | "sugar_bossHit" | "sugar_bossHurt" | "sugar_bossCast" | "sugar_bossAttack" | "sugar_bossDown" | "sugar_rivalMove"
+  | "sugar_rivalTaunt" | "sugar_duelWin" | "sugar_duelLose" | "sugar_cheer" | "sugar_worry" | "sugar_friendCheer" | "sugar_birds" | "sugar_breeze" | "sugar_chimes" | "sugar_wind" | "sugar_rattle" | "sugar_hawk"
+  | "sugar_snowWind" | "sugar_bells" | "sugar_frogs" | "sugar_crickets" | "sugar_bubbleGlug" | "sugar_cityHum" | "sugar_rain" | "sugar_fizz" | "sugar_whale" | "sugar_waves" | "sugar_owl" | "sugar_bats"
+  | "sugar_bell" | "sugar_lava" | "sugar_rumble" | "sugar_fire" | "sugar_drip" | "sugar_cave" | "sugar_crystal" | "sugar_stream" | "sugar_cosmic"
   // Blockshot Rivals (scripts/gen_rivals_audio.py)
   | "rivals_ar" | "rivals_burst" | "rivals_kilo" | "rivals_smg" | "rivals_shotgun" | "rivals_sniper" | "rivals_dmr" | "rivals_lmg" | "rivals_pulse" | "rivals_bow" | "rivals_paint" | "rivals_pistol"
   | "rivals_cannon" | "rivals_star" | "rivals_minigun" | "rivals_rocket" | "rivals_popper" | "rivals_laser" | "rivals_magOut" | "rivals_magIn" | "rivals_pump" | "rivals_bolt" | "rivals_dry" | "rivals_swap"
