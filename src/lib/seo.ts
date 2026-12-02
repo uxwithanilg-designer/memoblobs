@@ -16,6 +16,11 @@ export interface GameSeo { title: string; description: string; keywords: string[
 const SEO_PASS = "2026-11-22";
 
 export const GAME_SEO: Record<string, GameSeo> = {
+  "honk-out": {
+    title: "Honk Out 3D — Car Out Parking Jam Puzzle Online",
+    description: "Tap the cars out of the parking jam, fill them with passengers of their colour and keep the pickup bays moving. A 3D voxel car out puzzle with 1000 stages, free online.",
+    keywords: ["car out", "parking jam", "car parking puzzle", "parking jam 3d", "unblock car game", "car out jam", "bus jam puzzle", "traffic jam puzzle", "parking games online"],
+  },
   "chomp-reef": {
     title: "Chomp Reef 3D — Fish Eat Fish 3D Game Online",
     description: "Eat smaller fish, dodge bigger ones and grow to the top of the food chain in a 3D voxel fish game. 20 seas, boss fish and 1000 stages, free online.",

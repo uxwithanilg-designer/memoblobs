@@ -229,6 +229,13 @@ AUTO_JS = r"""(stage) => {
     return 'gin-bot';
   }
   // games with a bot of their own: switch it on (again after every restart)
+  // Honk Out 3D: the Mega Jam on Beach Boulevard (one big packed lot); the autopilot taps the cars out, the bays fill
+  // and passengers hop in, stages roll on by themselves
+  if (window.__honk && typeof window.__honk.start === 'function') {
+    try { window.__honk.autopilot(true); window.__honk.start(125); } catch (e) {}
+    window.__autoT = setInterval(() => { try { window.__honk.autopilot(true); } catch (e) {} }, 300);
+    return 'honk-autopilot';
+  }
   // Chomp Reef 3D: a feast stage in the Coral Garden; the player's fish eats its way round (it can't be eaten in
   // the clip), stages roll on by themselves
   if (window.__reef && typeof window.__reef.start === 'function') {
