@@ -31,7 +31,7 @@ export interface Game {
   released?: string;
   /** "cover" = screenshot cover art, "character" = clay character on a colour card */
   art?: "cover" | "character";
-  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade";
+  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals";
   host?: string;
 }
 
@@ -3480,6 +3480,62 @@ export const GAMES: Game[] = [
     released: "2026-12-02",
     art: "cover",
     engine: "blade",
+  },
+  {
+    slug: "blockshot-rivals",
+    title: "Blockshot Rivals",
+    short: "A 3D pixel arena FPS: Free-for-All, Team Deathmatch, Gun Game, Capture the Flag, Bomb Strike and more against 20 rival crews — 1,000 match nights",
+    tagline: "Lock in. Light them up.",
+    description:
+      "Blockshot Rivals is a free 3D pixel arena shooter you play in your browser, first person, against crews of pixel rivals. You are a rookie agent in the Blockshot League, a tournament that tours twenty arenas — Blockport Plaza, Sunny Boardwalk, the Gridline Lab, Dune Outpost, Frostbite Fort, Harbor Yard, Jungle Ruins, Cherry Dojo, Lava Forge, Neon Downtown, Pirate Cove, Sky Islands, Spooky Hollow, Crystal Mines, the Clockwork Factory, Moonbase Zero, Castle Courtyard, Chrome Canyon, Aurora Peak and the Void Colosseum. Every arena is a real venue: a block battlefield built fresh for each night with buildings you can climb, rooftops, towers you reach by jump pad, cover walls, crates and containers, ringed by stands packed with a cheering pixel crowd, floodlights and giant score screens, with a city skyline, the sea, dunes, mountains or the Moon behind. Every match night is one named event of eight or nine rounds, each a different game with its own target: Free-for-All (first to the kill count), Team Deathmatch with your squad of Blockshot Rookies, Gun Game (a kill with every gun, then one with your blade), King of the Hill on a moving hill, Domination of flags A, B and C, Capture the Flag, Bomb Strike (plant at site A or B or defuse theirs), Elimination with no respawns, Bounty Hunt, VIP Escort, Blades Only, Sniper Showdown — and on every tenth night, a duel with the rival crew's champion. Lose a round and it's a rematch; win them all and the next night starts by itself. Twenty rival crews — the Neon Vipers, Frost Wolves, Sunset Ronin, Junkyard Rats, Chrome Knights, Pixel Pirates, Lava Lords, Glitch Ghosts, Candy Crew, Desert Scorpions, Astro Ops, Jungle Jaguars, Thunder Bolts, Shadow Ninjas, Royal Guard, Street Kings, Mecha Unit, Coral Sharks, Pumpkin Patch and the Void Legion — each with their own gear and colours, favourite guns and a champion with a fighting style of their own: jetpacks and rockets, shield walls, blink-teleports, miniguns, decoy clones, rooftop snipers, katana dashes, grenade storms, healing auras and a titan's ground slam. The rivals see you, react, strafe, slide, take cover, throw grenades and play every objective. Twelve primary guns and four sidearms, each with its own magazine, reload and recoil — the Brick AR, Zip SMG, Boomstick, Tri-Burst, Longbolt sniper, Kilo-47, Hammer LMG, Neon Bow, Splat Cannon, Marksman 14, Drum Shotty, Pulse Rifle, Pocket Pistol, Hand Cannon, Star Throw shurikens and Twin Zips — four blades, six throwables (frag, flashbang, smoke, sticky bomb, shock orb, lava jar) and supply-drop power weapons. Ten agents with their own perks and powers: Nova's Overdrive, Brick's Bubble Shield, Dash's Blink, Patch's Med Burst, Hawk's Pulse Scan, Boom's Airstrike, Jet's Jetpack, Ghost's Cloak, Volt's Shock Drone and Blaze's Rocket Barrage. There are 1,000 designed match nights, fifty per arena, getting longer and tougher as you climb, and after night 1,000 the remix nights never end. The camera flies in over the arena and the crowd, lines up the rival crew, frames the champion's entrance, shows you who got you, slows down for the last kill of a round and puts you on the podium when the night is won. The music changes every round, and your progress is saved on your device, so you come back to the same round.",
+    status: "live",
+    category: "shoot",
+    ages: "",
+    accent: "#3AF0FF",
+    accent2: "#FF4AD8",
+    cover: "/games/blockshot-rivals/card.webp",
+    hero: "/games/blockshot-rivals/cover.webp",
+    character: "/games/blockshot-rivals/cover.webp",
+    shots: [],
+    modes: [
+      { id: "nights", label: "Match Nights", color: "#3AF0FF", desc: "1,000 match nights across 20 arenas, then endless remixes", coins: 0 },
+    ],
+    howTo: [
+      { title: "Aim, shoot and reload", text: "Look around and aim with the mouse (or drag on the right on a phone), click or hold FIRE to shoot and right-click or AIM to look down the sights. Every gun has its own magazine — R reloads, and it reloads by itself when it runs dry." },
+      { title: "Play the round", text: "Every match night is eight or nine rounds, each a different game: Free-for-All, Team Deathmatch, Gun Game, King of the Hill, Domination, Capture the Flag, Bomb Strike, Elimination, Bounty Hunt, VIP Escort, Blades Only and Sniper Showdown. The score bug at the top shows the target; markers and the radar point to the objective." },
+      { title: "Move like a pro", text: "Sprint with Shift (or push the stick all the way), slide with C, jump with Space, and take the jump pads up to the towers. Rooftops are reached by their stairs." },
+      { title: "Blades, throwables and powers", text: "F slashes with your blade (a hit from behind does double), G throws a frag, flashbang, smoke, sticky bomb, shock orb or lava jar, and Q fires your agent's power. Supply crates drop power weapons." },
+      { title: "Climb the League", text: "Coins from kills, rounds and nights buy agents, guns, blades and Locker upgrades. Agents and gear also join by themselves as you reach their night, and every night is tougher than the last." },
+    ],
+    controls: [
+      { keys: "WASD / left stick", action: "Move (Shift or push the stick all the way to run)" },
+      { keys: "Mouse / drag right side", action: "Look and aim" },
+      { keys: "Click / FIRE", action: "Shoot" },
+      { keys: "Right-click / AIM", action: "Aim down the sights (scopes zoom in)" },
+      { keys: "C / SLIDE", action: "Slide" },
+      { keys: "Space", action: "Jump" },
+      { keys: "R", action: "Reload" },
+      { keys: "F", action: "Blade" },
+      { keys: "G / X", action: "Throw / next throwable" },
+      { keys: "Q", action: "Agent power" },
+      { keys: "1 2 3 / wheel", action: "Switch guns" },
+      { keys: "Tab", action: "Scoreboard" },
+      { keys: "Esc", action: "Pause" },
+    ],
+    faq: [
+      { q: "Is Blockshot Rivals free?", a: "Yes. Blockshot Rivals is free to play in your browser with no sign-up and nothing to download." },
+      { q: "Is it multiplayer?", a: "You play against crews of pixel rivals with your own squad of Rookies, so it works offline-fast on any connection and you never wait for a lobby. The rivals aim, strafe, slide, use cover, throw grenades and play every objective." },
+      { q: "What game modes are there?", a: "Free-for-All, Team Deathmatch, Gun Game, King of the Hill, Domination, Capture the Flag, Bomb Strike, Elimination, Bounty Hunt, VIP Escort, Blades Only, Sniper Showdown and Champion Duels — mixed into every match night." },
+      { q: "How long is a match night?", a: "Half an hour and more each, with eight or nine rounds, and they get longer and tougher as you climb. Your progress is saved, so you can stop and come back to the same round." },
+      { q: "What happens if I lose a round?", a: "It's a rematch: the round starts over and you go again. Win every round to win the night." },
+      { q: "What weapons are there?", a: "Twelve primary guns and four sidearms — assault rifles, SMGs, shotguns, snipers, an LMG, a bow, a paintball cannon, a pulse rifle, pistols, a hand cannon and shurikens — four blades, six throwables and four supply-drop power weapons." },
+      { q: "How many stages are there?", a: "1,000 designed match nights across twenty arenas, with a champion every tenth night, and after that the remix nights never end." },
+      { q: "Does it work on phones?", a: "Yes. It's made for touch screens first — a thumb stick, drag to look, a big FIRE button that aims for you, and buttons for aim, jump, slide, reload, blade, throwables and powers — and plays with mouse and keyboard on computers." },
+    ],
+    skills: ["Aim", "Reflexes", "Strategy", "Teamwork"],
+    released: "2026-12-02",
+    art: "cover",
+    engine: "rivals",
   },
 ];
 

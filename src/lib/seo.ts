@@ -237,6 +237,12 @@ export const GAME_SEO: Record<string, GameSeo> = {
     keywords: ["battle royale game", "fantasy battle royale", "3d arena fighting game", "io battle game", "sword fighting game", "champions arena game", "free shooting game", "battle royale online free"],
     updated: "2026-12-02",
   },
+  "blockshot-rivals": {
+    title: "Blockshot Rivals — 3D Pixel Arena FPS: Team Battles & Gun Game",
+    description: "A free 3D pixel arena shooter: Free-for-All, Team Deathmatch, Gun Game, Capture the Flag and Bomb Strike against 20 rival crews, 1,000 match nights.",
+    keywords: ["pixel fps game", "arena shooter online", "io shooter game", "block gun game", "team deathmatch game", "capture the flag game", "gun game online", "3d pixel shooter free"],
+    updated: "2026-12-02",
+  },
   "cubeland-commando": {
     title: "Cubeland Commando — 3D Pixel FPS: Save Your Block World",
     description: "Blast pixel mobs in first person, seal Rift portals, purify the Blight and beat bosses in a free 3D block shooter with 1,000 stages — play in your browser.",
