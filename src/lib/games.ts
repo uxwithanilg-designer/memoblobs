@@ -31,7 +31,7 @@ export interface Game {
   released?: string;
   /** "cover" = screenshot cover art, "character" = clay character on a colour card */
   art?: "cover" | "character";
-  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand";
+  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles";
   host?: string;
 }
 
@@ -3236,6 +3236,55 @@ export const GAMES: Game[] = [
     released: "2026-12-02",
     art: "cover",
     engine: "stand",
+  },
+  {
+    slug: "throttle-isles",
+    title: "Throttle Isles",
+    short: "A 3D pixel motorcycle stunt game: ride plank roads between floating sky islands, flip and spin over the gaps, outrun collapsing bridges and blast bosses — 1,000 big stages",
+    tagline: "Full throttle. Don't look down.",
+    description:
+      "Throttle Isles is a free 3D pixel motorcycle stunt game you play in your browser. Plank roads are strung between floating islands high above the clouds, and you ride them: hold the throttle, steer, jump the gaps, burn nitro, and in the air throw backflips, frontflips and 360 spins — then land with the wheels down or wipe out. Every stage is one long named ride of fourteen to eighteen sections, half an hour and more at the start, and every section ends at a gate with a job: make it through, grab the stars on the riskiest lines, land a number of tricks, collect the coins, outrun the bridge collapsing right behind you, stretch your fuel from can to can, and on every tenth stage blast the boss — a sky dragon, a rusty airship, a stone golem, a kraken or a phoenix — by riding over cannon pads while it bombs the road ahead. Miss the job and you ride that section again; fall off or crash and you're back at the last checkpoint flag. The roads get narrower, faster and nastier as you go: sweeping curves, ramps over gaps, hills that throw you into the air, narrow beams, bridges full of holes, step-downs, ice and mud, boost pads and bounce pads, rolling barrels, sweeper bars, slamming pistons, swinging hammers, sliding blocks, wind fans that push you to the edge, fire wheels, pop-up spikes, lasers and falling rocks. Ten pixel riders, each with their own helmet and perk — Dash, Kiko, Rocco, Zip, Luna, Blaze, Frost, Volt, Ranger and Ace — and ten bikes: the Dirt Kid, the Zoomer scooter, the Trailblazer enduro, the Supermoto, the Iron Horse chopper, the Hopper trials bike, the Café Racer, the Dune Raider, the Redline sport bike and the Skyglider hoverbike. Spend your coins in the Garage on a bigger engine, lighter gears, sticky tyres, spring forks, a long-range tank, twin nitro and a coin magnet. There are 1,000 designed stages across twenty sky worlds — Meadow Isles, Canyon Skyway, Frostpeak Pass, Neon Overdrive, Lava Forge, Candy Clouds, Temple Canopy, Pirate Cove, Crystal Caverns, Cloud Kingdom, Sandsea Pyramids, Cyber Circuit, Maple Heights, Hollow Hills, Blossom Peaks, Storm Fortress, Toybox Towers, the low-gravity Orbit Station, Glowshroom Wilds and the Sky Citadel — each with its own islands, landmark, sky, weather, music and boss, and every stage harder than the last. After stage 1,000 the remix stages never end. The camera sweeps in over every stage, slows down from the side for big air, frames the boss's entrance and circles you at the finish; sections and stages start by themselves, the music changes at every gate, and your progress is saved on your device, so you come back to the same section.",
+    status: "live",
+    category: "racing",
+    ages: "",
+    accent: "#FFB627",
+    accent2: "#3AC8FF",
+    cover: "/games/throttle-isles/card.webp",
+    hero: "/games/throttle-isles/cover.webp",
+    character: "/games/throttle-isles/cover.webp",
+    shots: [],
+    modes: [
+      { id: "stages", label: "Stages", color: "#FFB627", desc: "1,000 rides across 20 sky worlds, then endless remixes", coins: 0 },
+    ],
+    howTo: [
+      { title: "Ride, steer and jump", text: "The bike keeps the throttle on by itself. Steer left and right to stay on the planks, jump the gaps and brake when the road gets narrow. On a phone use the big thumb pads; on a computer A and D steer and Space jumps." },
+      { title: "Flip and spin in the air", text: "Off a ramp, flip with W and S (hold JUMP or BRAKE on a phone) and spin with A and D. Land with the wheels down and straight — tricks pay coins and fill your nitro; a crooked landing is a wipeout." },
+      { title: "Do each section's job", text: "Every section ends at a gate: just make it, grab the stars, land the tricks, collect the coins, outrun the falling bridge or stretch your fuel. Miss it and you ride that section again." },
+      { title: "Beat the boss", text: "Every tenth stage something big hunts the road and drops bombs on it. Ride over the red cannon pads to blast it out of the sky." },
+      { title: "Upgrade and keep going", text: "Coins buy riders, bikes and Garage upgrades. Riders and bikes also join by themselves as you reach their stage, and every stage is harder than the last." },
+    ],
+    controls: [
+      { keys: "A / D or ◀ ▶", action: "Steer (spin in the air)" },
+      { keys: "Space / JUMP", action: "Jump" },
+      { keys: "W / S", action: "Flip forward / back in the air (S brakes on the road)" },
+      { keys: "Hold JUMP / BRAKE in the air", action: "Backflip / frontflip on a phone" },
+      { keys: "Shift / NITRO", action: "Burn nitro" },
+      { keys: "Esc", action: "Pause" },
+    ],
+    faq: [
+      { q: "Is Throttle Isles free?", a: "Yes. Throttle Isles is free to play in your browser with no sign-up and nothing to download." },
+      { q: "How do I finish a stage?", a: "Ride through all of its sections. Each one ends at a gate with a job — make it, grab the stars, land tricks, collect coins, outrun the collapsing bridge, stretch your fuel or blast the boss. Pass the last gate and the next stage starts by itself." },
+      { q: "How long is a stage?", a: "Half an hour and more each, with fourteen to eighteen long sections, and they get longer and tougher as you go. Your progress is saved at every gate and checkpoint flag, so you can stop and come back to the same section." },
+      { q: "What happens when I crash or fall off?", a: "You're back at the last checkpoint flag in a moment, with what you've collected kept. On collapsing bridges and fuel runs you start that section again." },
+      { q: "How do tricks work?", a: "In the air, flip forward or back and spin left or right. Each full flip or spin you land counts as a trick and pays coins and nitro; a perfect landing pays more. Land crooked and you wipe out." },
+      { q: "What riders and bikes are there?", a: "Ten pixel riders, each with a helmet and a perk, and ten bikes — from the Dirt Kid and a scooter to a chopper, a trials bike, a sport bike and a hoverbike — plus seven Garage upgrades." },
+      { q: "How many stages are there?", a: "1,000 designed stages across twenty sky worlds, with a boss every tenth stage, and after that the remix stages never end." },
+      { q: "Does it work on phones?", a: "Yes. It's made for touch screens first — automatic throttle and big thumb pads — and plays with the keyboard on computers." },
+    ],
+    skills: ["Timing", "Reflexes", "Balance", "Focus"],
+    released: "2026-12-02",
+    art: "cover",
+    engine: "isles",
   },
 ];
 

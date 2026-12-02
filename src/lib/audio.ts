@@ -222,6 +222,13 @@ export type ArcadeSfx =
   | "horde_power" | "horde_recruit" | "horde_gate" | "horde_gate_bad" | "horde_crate" | "horde_cage" | "horde_shield" | "horde_warn" | "horde_stomp" | "horde_throw"
   | "horde_roar" | "horde_respawn" | "horde_sector" | "horde_sector_clear" | "horde_stage_clear" | "horde_fail" | "horde_start" | "horde_boss" | "horde_tap" | "horde_open"
   | "horde_buy" | "horde_upgrade" | "horde_equip" | "horde_combo" | "horde_whoosh"
+  // Throttle Isles (scripts/gen_isles_audio.py)
+  | "isles_jump" | "isles_land" | "isles_landHard" | "isles_perfect" | "isles_trick" | "isles_crash" | "isles_fall" | "isles_respawn" | "isles_skid" | "isles_bounce" | "isles_boostPad" | "isles_crumble"
+  | "isles_creak" | "isles_coin" | "isles_star" | "isles_fuel" | "isles_nitro" | "isles_nitroPick" | "isles_shield" | "isles_magnet" | "isles_empty" | "isles_warn" | "isles_cannon" | "isles_boom"
+  | "isles_bossRoar" | "isles_bossHit" | "isles_bossDown" | "isles_bossSwoop" | "isles_hammer" | "isles_piston" | "isles_sweeper" | "isles_laser" | "isles_fan" | "isles_fire" | "isles_barrel" | "isles_rock"
+  | "isles_checkpoint" | "isles_gate" | "isles_gateFail" | "isles_stageStart" | "isles_stageClear" | "isles_go" | "isles_combo" | "isles_tap" | "isles_open" | "isles_buy" | "isles_upgrade" | "isles_equip"
+  | "isles_ambWind" | "isles_ambBirds" | "isles_ambGulls" | "isles_ambCrickets" | "isles_ambCity" | "isles_ambLava" | "isles_ambChimes" | "isles_ambJungle" | "isles_ambOwl" | "isles_ambThunder" | "isles_ambHum" | "isles_ambDesert"
+  | "isles_ambIce" | "isles_ambMusic"
   // Last Block Standing (scripts/gen_stand_audio.py)
   | "stand_pistol" | "stand_smg" | "stand_shotgun" | "stand_rifle" | "stand_twins" | "stand_lmg" | "stand_launcher" | "stand_arc" | "stand_frost" | "stand_flame" | "stand_rail" | "stand_plasma"
   | "stand_minigun" | "stand_rocket" | "stand_laser" | "stand_doom" | "stand_swap" | "stand_throw" | "stand_bounce" | "stand_boom" | "stand_boomBig" | "stand_boomHuge" | "stand_fire" | "stand_freeze"

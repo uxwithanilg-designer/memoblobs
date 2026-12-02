@@ -219,6 +219,12 @@ export const GAME_SEO: Record<string, GameSeo> = {
     keywords: ["zombie shooting game", "zombie defense game", "3d zombie shooter", "army zombie game", "zombie horde game online", "squad shooter game", "zombie road game", "free zombie game"],
     updated: "2026-12-02",
   },
+  "throttle-isles": {
+    title: "Throttle Isles — 3D Motorcycle Stunt Game: Flip Bikes Over Sky Islands",
+    description: "Ride plank roads between floating islands, flip and spin over the gaps, outrun collapsing bridges and blast bosses in a free 3D pixel motorcycle stunt game with 1,000 stages.",
+    keywords: ["motorcycle game", "bike stunt game", "crazy motorcycle game", "motorbike game online", "3d bike game", "dirt bike game", "moto stunt game", "free motorcycle games online"],
+    updated: "2026-12-02",
+  },
   "last-block-standing": {
     title: "Last Block Standing — 3D Pixel Zombie Survival Shooter: Survive the Horde",
     description: "Hold the arena against waves of blocky zombies: burn nests, rescue survivors, power generators and beat bosses in a free 3D pixel zombie survival shooter with 1,000 stages.",
