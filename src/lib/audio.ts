@@ -222,6 +222,18 @@ export type ArcadeSfx =
   | "horde_power" | "horde_recruit" | "horde_gate" | "horde_gate_bad" | "horde_crate" | "horde_cage" | "horde_shield" | "horde_warn" | "horde_stomp" | "horde_throw"
   | "horde_roar" | "horde_respawn" | "horde_sector" | "horde_sector_clear" | "horde_stage_clear" | "horde_fail" | "horde_start" | "horde_boss" | "horde_tap" | "horde_open"
   | "horde_buy" | "horde_upgrade" | "horde_equip" | "horde_combo" | "horde_whoosh"
+  // Cubeland Commando (scripts/gen_commando_audio.py)
+  | "commando_pistol" | "commando_smg" | "commando_shotgun" | "commando_rifle" | "commando_twins" | "commando_sniper" | "commando_lmg" | "commando_launcher" | "commando_crystal" | "commando_frost" | "commando_flame" | "commando_rail"
+  | "commando_minigun" | "commando_bazooka" | "commando_laser" | "commando_tntcannon" | "commando_magOut" | "commando_magIn" | "commando_pump" | "commando_dry" | "commando_knife" | "commando_knifeHit" | "commando_swap" | "commando_throw"
+  | "commando_bounce" | "commando_boom" | "commando_boomBig" | "commando_boomHuge" | "commando_fire" | "commando_freeze" | "commando_shock" | "commando_vortex" | "commando_turret" | "commando_hit" | "commando_head" | "commando_armor"
+  | "commando_cover" | "commando_riftHit" | "commando_riftSeal" | "commando_grunt" | "commando_growl" | "commando_moan" | "commando_rattle" | "commando_hiss" | "commando_squish" | "commando_flap" | "commando_rumble" | "commando_bow"
+  | "commando_spit" | "commando_hex" | "commando_fuse" | "commando_blink" | "commando_dig" | "commando_burst" | "commando_claw" | "commando_smash" | "commando_pop" | "commando_poof" | "commando_bossRoar" | "commando_bossSlam"
+  | "commando_bossStep" | "commando_bossCharge" | "commando_hurt" | "commando_hurtBig" | "commando_heal" | "commando_jump" | "commando_land" | "commando_dash" | "commando_slam" | "commando_ready" | "commando_down" | "commando_respawn"
+  | "commando_step" | "commando_gem" | "commando_heart" | "commando_power" | "commando_nuke" | "commando_x2" | "commando_shield" | "commando_totemStart" | "commando_totemOn" | "commando_free" | "commando_safe" | "commando_grab"
+  | "commando_alarm" | "commando_objDown" | "commando_lantern" | "commando_cartRoll" | "commando_cartArrive" | "commando_tntTick" | "commando_defuse" | "commando_bell" | "commando_blightBurn" | "commando_purify" | "commando_waveHorn" | "commando_waveClear"
+  | "commando_phaseClear" | "commando_stageStart" | "commando_stageClear" | "commando_champ" | "commando_bossIntro" | "commando_tick" | "commando_go" | "commando_tap" | "commando_open" | "commando_buy" | "commando_upgrade" | "commando_equip"
+  | "commando_ambWind" | "commando_ambRain" | "commando_ambGulls" | "commando_ambCrickets" | "commando_ambBirds" | "commando_ambOwl" | "commando_ambDesert" | "commando_ambIce" | "commando_ambChimes" | "commando_ambFrogs" | "commando_ambCrows" | "commando_ambLava"
+  | "commando_ambDrip" | "commando_ambHum" | "commando_ambWaves" | "commando_ambJungle" | "commando_ambGears" | "commando_ambBells"
   // Throttle Isles (scripts/gen_isles_audio.py)
   | "isles_jump" | "isles_land" | "isles_landHard" | "isles_perfect" | "isles_trick" | "isles_crash" | "isles_fall" | "isles_respawn" | "isles_skid" | "isles_bounce" | "isles_boostPad" | "isles_crumble"
   | "isles_creak" | "isles_coin" | "isles_star" | "isles_fuel" | "isles_nitro" | "isles_nitroPick" | "isles_shield" | "isles_magnet" | "isles_empty" | "isles_warn" | "isles_cannon" | "isles_boom"

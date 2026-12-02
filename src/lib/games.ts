@@ -31,7 +31,7 @@ export interface Game {
   released?: string;
   /** "cover" = screenshot cover art, "character" = clay character on a colour card */
   art?: "cover" | "character";
-  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt";
+  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando";
   host?: string;
 }
 
@@ -3379,6 +3379,60 @@ export const GAMES: Game[] = [
     released: "2026-12-02",
     art: "cover",
     engine: "hunt",
+  },
+  {
+    slug: "cubeland-commando",
+    title: "Cubeland Commando",
+    short: "A 3D pixel first-person shooter: blast the mob armies pouring out of the Rift, purify your block world and beat the bosses — 1,000 big stages",
+    tagline: "Lock and load. Save the blocks.",
+    description:
+      "Cubeland Commando is a free 3D pixel first-person shooter you play in your browser. A crack has torn open across the sky of Cubeland, a world of block meadows, mines, villages and castles, and the Mob Legion is pouring out of it — and everywhere the mobs walk, the ground turns to a creeping purple Blight. You are a commando of the Cubeland Guard: aim down the sights, spray, reload, slash with your knife, throw dynamite and fight to take the land back block by block. Every stage is one big named mission of eight or nine phases, half an hour and more at the start: hold out against waves pouring over the hills, smash a body count, shoot the crystals that keep the Rift portals open, light the purifier totems that blast the Blight back in a wave of green, free caged villagers and walk them to the village bell, mine glowing ore, keep the village's houses standing, light the lanterns, escort the minecart down the rails, defuse the TNT the Boomcaps planted before it blows a crater in the field, hunt named champions — and on every tenth stage beat the boss: a walking hill of stone, a giant spider queen, a lava colossus, a slime monarch or a horned herald of the Rift. Twelve kinds of pixel mob join stage by stage: mossy Mosslings, Bonepicker archers, pouncing Skitterlings, Boomcaps that run at you and explode, Gloopcubes that split in two, stone Cragbacks, Emberwings that fly and spit fire, Hexers that shield the others and spread the Blight, Burrowmoles that tunnel up under your feet, armoured Shellbacks, teleporting Blinkwraiths and swarms of Riftmites. Kill them on the Blight and the ground turns green again. Twelve Armory guns, each with its own magazine and reload — the Pebble Pistol, Buzzsaw SMG, Blockbuster shotgun, Cobble Rifle, Twin Peppers, the scoped Longshot sniper, Drum LMG, Pumpkin Popper, Crystal Lance, Frostbite, Lava Hose and Thunder Rail — plus power weapons from supply crates: the Mega Minigun, Block Bazooka, Star Laser and TNT Cannon. Ten pixel commandos with their own looks, perks and powers — Rook the miner, Ivy the ranger, Brick the builder, Bolt the tinker, Kit the fox scout, Mara the corsair, Sol the sun knight, Ember the lava mage, Pixel the robot and Echo the Rift walker — and six grenades from dynamite to the Rift Orb. Spend the gems the mobs drop in the Forge. There are 1,000 designed stages across twenty regions — Greenhollow Meadows, Birchwater Lakes, Sunscorch Dunes, Jade Jungle, Frostpeak Summit, Mushroom Isles, Redrock Mesa, Blossom Valley, Glowstone Caverns, Murkfen Swamp, Coral Coast, Emberforge Wastes, Amethyst Spires, Skyreach Isles, Pumpkin Hollow, Skull Cove, Sunken Ruins, Clockwork Citadel, Aurora Taiga and the Hollow Rift — each a block valley ringed by its own voxel landscape and landmark, with its own sky, weather, music and boss. After stage 1,000 the remix stages never end. The camera sweeps in over every region, cranes up to each new job, frames the boss climbing out of the Rift and slows down for the big kills; phases and stages start by themselves, the music changes with every phase, and your progress is saved on your device, so you come back to the same phase and wave.",
+    status: "live",
+    category: "shoot",
+    ages: "",
+    accent: "#7CE84A",
+    accent2: "#C84AFF",
+    cover: "/games/cubeland-commando/card.webp",
+    hero: "/games/cubeland-commando/cover.webp",
+    character: "/games/cubeland-commando/cover.webp",
+    shots: [],
+    modes: [
+      { id: "stages", label: "Stages", color: "#7CE84A", desc: "1,000 missions across 20 regions, then endless remixes", coins: 0 },
+    ],
+    howTo: [
+      { title: "Aim, shoot and reload", text: "Look around and aim with the mouse (or drag on the right on a phone), click or hold FIRE to shoot and right-click or AIM to look down the sights. Every gun has its own magazine — R reloads, and it reloads by itself when it runs dry." },
+      { title: "Do each phase's job", text: "Every mission is eight or nine phases: hold out against waves, smash a body count, seal the Rift portals, light the totems, rescue villagers, mine ore, guard the village, light lanterns, escort the minecart, defuse TNT or hunt champions. The arrows and the radar point to the job." },
+      { title: "Purify the Blight", text: "The purple Blight spreads where the mobs walk, makes them faster and burns you. Kill mobs on it, seal the rifts and light the totems to turn the land green again." },
+      { title: "Use your knife, grenades and power", text: "F slashes with your knife, G throws a grenade and Q fires your commando's power — TNT, a healing bloom, a ground slam, lightning, a blade rush and more." },
+      { title: "Upgrade and keep going", text: "Gems buy commandos, guns and Forge upgrades. Commandos and guns also join by themselves as you reach their stage, and every stage is harder than the last." },
+    ],
+    controls: [
+      { keys: "WASD / left stick", action: "Move (Shift or push the stick all the way to run)" },
+      { keys: "Mouse / drag right side", action: "Look and aim" },
+      { keys: "Click / FIRE", action: "Shoot" },
+      { keys: "Right-click / AIM", action: "Aim down the sights (the sniper zooms in)" },
+      { keys: "R", action: "Reload" },
+      { keys: "F", action: "Knife" },
+      { keys: "G / X", action: "Throw a grenade / next grenade" },
+      { keys: "Q", action: "Commando power" },
+      { keys: "Space", action: "Jump" },
+      { keys: "1 2 3 / wheel", action: "Switch guns" },
+      { keys: "Esc", action: "Pause" },
+    ],
+    faq: [
+      { q: "Is Cubeland Commando free?", a: "Yes. Cubeland Commando is free to play in your browser with no sign-up and nothing to download." },
+      { q: "How do I finish a stage?", a: "Get through all of its phases. Each one has its own job — survive the waves, smash the mobs, seal the rifts, light the totems, rescue the villagers, mine ore, guard the village, light lanterns, escort the minecart, defuse TNT, hunt champions or beat the boss. When the last phase is done the next stage starts by itself." },
+      { q: "How long is a stage?", a: "Half an hour and more each, with eight or nine big phases, and they get longer and tougher as you go. Your progress is saved after every phase and wave, so you can stop and come back to the same spot." },
+      { q: "What is the Blight?", a: "A purple corruption that spreads over the ground from the Rift portals and wherever the mobs walk. Mobs run faster on it and it burns you. Kill mobs standing on it, seal the rifts and light the purifier totems to turn the land green again." },
+      { q: "What happens when I go down?", a: "You're back on your feet at the start of the wave you fell in, with your gems kept. If the village or the minecart is lost, that phase starts over." },
+      { q: "What weapons are there?", a: "Twelve Armory guns, each with its own magazine and reload — pistol, SMG, shotgun, rifle, twin machine pistols, a scoped sniper, an LMG, a pumpkin launcher, a crystal lightning lance, a freeze ray, a lava hose and a railgun — four power weapons from supply crates, six grenades and a knife." },
+      { q: "How many stages are there?", a: "1,000 designed stages across twenty regions, with a boss every tenth stage, and after that the remix stages never end." },
+      { q: "Does it work on phones?", a: "Yes. It's made for touch screens first — a thumb stick, drag to look, a big FIRE button that aims for you, and buttons for aim, reload, knife, grenades and powers — and plays with mouse and keyboard on computers." },
+    ],
+    skills: ["Aim", "Reflexes", "Strategy", "Focus"],
+    released: "2026-12-02",
+    art: "cover",
+    engine: "commando",
   },
 ];
 

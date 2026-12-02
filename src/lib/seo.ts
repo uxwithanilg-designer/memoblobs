@@ -231,6 +231,12 @@ export const GAME_SEO: Record<string, GameSeo> = {
     keywords: ["zombie shooting game", "zombie defense game", "3d zombie shooter", "army zombie game", "zombie horde game online", "squad shooter game", "zombie road game", "free zombie game"],
     updated: "2026-12-02",
   },
+  "cubeland-commando": {
+    title: "Cubeland Commando — 3D Pixel FPS: Save Your Block World",
+    description: "Blast pixel mobs in first person, seal Rift portals, purify the Blight and beat bosses in a free 3D block shooter with 1,000 stages — play in your browser.",
+    keywords: ["pixel fps game", "block shooter game", "mine shooter game", "first person shooter online", "pixel gun game", "mob shooter game", "3d fps game free", "blocky shooting game"],
+    updated: "2026-12-02",
+  },
   "throttle-isles": {
     title: "Throttle Isles — 3D Motorcycle Stunt Game: Flip Bikes Over Sky Islands",
     description: "Ride plank roads between floating islands, flip and spin over the gaps, outrun collapsing bridges and blast bosses in a free 3D pixel motorcycle stunt game with 1,000 stages.",
