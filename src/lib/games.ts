@@ -31,7 +31,7 @@ export interface Game {
   released?: string;
   /** "cover" = screenshot cover art, "character" = clay character on a colour card */
   art?: "cover" | "character";
-  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon";
+  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon" | "sink";
   host?: string;
 }
 
@@ -3433,6 +3433,51 @@ export const GAMES: Game[] = [
     released: "2026-12-02",
     art: "cover",
     engine: "commando",
+  },
+  {
+    slug: "sinkhole-havoc",
+    title: "Sinkhole Havoc",
+    short: "A 3D hole game: swallow people, cars, trains and skyscrapers, grow huge, battle rival holes with guns and bombs and swallow titan bosses",
+    tagline: "Swallow the city. Rule the streets.",
+    description:
+      "Sinkhole Havoc is a free 3D hole game you play in your browser. You are a hungry sinkhole in the ground of a living city seen from above, and anything that fits through your glowing rim tips over the edge and drops in: people out for a walk, dogs, cows, chickens and camels, bikes, cones and benches, cars, taxis, buses and fire engines, whole trains, trees, houses, shops, towers and, in the end, the giant landmarks. The more you swallow the wider you grow, and the bigger things fit. Rival holes roam the same streets, and the bigger hole swallows the smaller one — run from holes with red names, chase the green ones and swallow them whole. Your hole spits what it swallowed back out as ammo with seven guns (the Junk Spitter, Twin Spitter, Scatter Burst, Rail Spike, homing Rocket Pod, Tesla Coil and Gravity Mortar), and throws bombs — quake, freeze, magnet and nova bombs — that topple buildings into rubble you can swallow and shake rival holes down a size. Grab coins, hearts, bomb and ammo crates and power-ups: magnet, turbo, mega size, a shield, freeze and coin frenzy. Every stage is a named operation of eight to fourteen phases in fresh districts of the city, and the day goes by as you play it, from morning to sunset, night and dawn: Feast (grow to a size), Hit List (swallow the marked cars, people or buildings), Hole Brawl (swallow rival holes as they drop in), Coin Rush, Demolition (shoot and bomb marked towers down), Train Heist (swallow a running train car by car) and Sky Drop (catch what falls from the sky) — and at the end a titan boss to shoot, bomb and finally swallow: Mega Mecha, the Iron Crab, the Hedge Golem, Jack-in-the-Titan, the Sand Scarab, the Frost Yeti, the Neon Dragon, the Robo Rooster, the Stone Ape, the Jet Titan, the Steam Golem and the Moon Walker. There are 1,200 stages across twelve cities — Brightport City, Gullwater Harbor, Maple Grove, Funfair Bay, Dune Oasis, Frostpeak Village, Neon Nightcity, Haystack Valley, Emerald Ruins, Skyport Terminal, Ironworks Yard and the Lunar Colony — each with its own streets, buildings, people, vehicles, landmark, skyline, weather and music, and after that remix stages never end. Stages are long, twenty to forty minutes and more, and the next phase and the next stage start by themselves. The camera flies over every new district, dips low when something big goes down, looks up at every titan and circles you when a phase is won. Coins buy twelve hole skins, guns, bombs and eight upgrades in the Shop, and your progress is saved at every phase, so you come back right where you left off.",
+    status: "live",
+    category: "shoot",
+    ages: "",
+    accent: "#3AF2C0",
+    accent2: "#FF4A9A",
+    cover: "/games/sinkhole-havoc/card.webp",
+    hero: "/games/sinkhole-havoc/cover.webp",
+    character: "/games/sinkhole-havoc/cover.webp",
+    shots: [],
+    modes: [
+      { id: "stages", label: "Campaign", color: "#3AF2C0", desc: "1200 stages across 12 cities, then endless remix stages", coins: 0 },
+    ],
+    howTo: [
+      { title: "Move your hole", text: "On a phone, slide a thumb on the left. On a computer, W A S D or the arrows, or hold the mouse button and point." },
+      { title: "Swallow and grow", text: "Anything that fits through your rim falls in. The more you swallow, the bigger you grow and the bigger things fit — people, cars, buses, trees, houses, towers." },
+      { title: "Rival holes", text: "Bigger holes swallow smaller ones. Run from red names, chase green ones. FIRE spits junk at them; BOMB shakes them down a size." },
+      { title: "Phases and titans", text: "Clear every phase — Feast, Hit List, Hole Brawl, Coin Rush, Demolition, Train Heist, Sky Drop — then shoot, bomb and swallow the titan. The next stage starts by itself." },
+    ],
+    controls: [
+      { keys: "Left thumb / W A S D / arrows", action: "Move" },
+      { keys: "Hold the mouse", action: "Move toward the pointer" },
+      { keys: "FIRE / Space / Right-click", action: "Spit swallowed junk (auto-fire can do it)" },
+      { keys: "BOMB / Q", action: "Throw a bomb" },
+      { keys: "Esc", action: "Pause" },
+    ],
+    faq: [
+      { q: "Is Sinkhole Havoc free?", a: "Yes. Sinkhole Havoc is free to play in your browser with no sign-up and nothing to download." },
+      { q: "What kind of game is it?", a: "A 3D hole game: you are a sinkhole that swallows a living city — people, cars, trains, trees and skyscrapers — and grows bigger, battles rival holes with guns and bombs, and swallows titan bosses." },
+      { q: "How long is a stage?", a: "Long: each stage is eight to fourteen phases in different districts plus a titan — twenty to forty minutes and more. The next phase and stage start by themselves, and you're saved at every phase." },
+      { q: "How many levels are there?", a: "1,200 stages across twelve cities, each with its own streets, landmark, weather, titan and music. After that, remix stages never end." },
+      { q: "Can other holes swallow me?", a: "Yes — a bigger rival hole swallows a smaller one. Their names turn red when they can swallow you and green when you can swallow them. You have lives, and a shield power-up keeps you safe." },
+      { q: "Does it work on phones?", a: "Yes. It's made for phones first, with a thumb joystick, big FIRE and BOMB buttons and auto-fire, and plays with the keys and mouse on a computer." },
+    ],
+    skills: ["Reflexes", "Strategy", "Timing", "Planning"],
+    released: "2026-12-02",
+    art: "cover",
+    engine: "sink",
   },
   {
     slug: "stormblade-royale",

@@ -248,6 +248,12 @@ export const GAME_SEO: Record<string, GameSeo> = {
     keywords: ["ninja game", "pixel ninja game", "shadow ninja game", "2d ninja platformer", "samurai game online", "shuriken game", "ninja fighting game", "free ninja games online"],
     updated: "2026-12-02",
   },
+  "sinkhole-havoc": {
+    title: "Sinkhole Havoc — Free 3D Hole Game: Swallow the City & Battle Rival Holes",
+    description: "Grow a hungry sinkhole by swallowing people, cars, trains and skyscrapers, battle rival holes with guns and bombs, and beat titan bosses in 1200 stages.",
+    keywords: ["hole game", "swallow the city game", "black hole game", "3d hole game online", "eat everything game", "sinkhole game", "io battle game", "city destruction game"],
+    updated: "2026-12-02",
+  },
   "blockshot-rivals": {
     title: "Blockshot Rivals — 3D Pixel Arena FPS: Team Battles & Gun Game",
     description: "A free 3D pixel arena shooter: Free-for-All, Team Deathmatch, Gun Game, Capture the Flag and Bomb Strike against 20 rival crews, 1,000 match nights.",

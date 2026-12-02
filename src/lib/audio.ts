@@ -259,6 +259,13 @@ export type ArcadeSfx =
   | "commando_phaseClear" | "commando_stageStart" | "commando_stageClear" | "commando_champ" | "commando_bossIntro" | "commando_tick" | "commando_go" | "commando_tap" | "commando_open" | "commando_buy" | "commando_upgrade" | "commando_equip"
   | "commando_ambWind" | "commando_ambRain" | "commando_ambGulls" | "commando_ambCrickets" | "commando_ambBirds" | "commando_ambOwl" | "commando_ambDesert" | "commando_ambIce" | "commando_ambChimes" | "commando_ambFrogs" | "commando_ambCrows" | "commando_ambLava"
   | "commando_ambDrip" | "commando_ambHum" | "commando_ambWaves" | "commando_ambJungle" | "commando_ambGears" | "commando_ambBells"
+  // Sinkhole Havoc (scripts/gen_sink_audio.py)
+  | "sink_gulp" | "sink_gulp_mid" | "sink_gulp_big" | "sink_gulp_huge" | "sink_crunch" | "sink_glass" | "sink_scream" | "sink_honk" | "sink_moo" | "sink_bark" | "sink_cluck" | "sink_splash"
+  | "sink_crumble" | "sink_rumble" | "sink_coin" | "sink_gem" | "sink_power" | "sink_heart" | "sink_sizeup" | "sink_sizeup_big" | "sink_combo" | "sink_frenzy" | "sink_shot" | "sink_twin"
+  | "sink_scatter" | "sink_rail" | "sink_rocket" | "sink_tesla" | "sink_mortar" | "sink_hit" | "sink_hit_bld" | "sink_throw" | "sink_boom" | "sink_boom_big" | "sink_freeze" | "sink_magnet"
+  | "sink_nova" | "sink_eat_rival" | "sink_eaten" | "sink_respawn" | "sink_shield" | "sink_turbo" | "sink_warn" | "sink_stomp" | "sink_roar" | "sink_laser" | "sink_siren" | "sink_train"
+  | "sink_drop" | "sink_land" | "sink_phase" | "sink_phase_clear" | "sink_stage_clear" | "sink_fail" | "sink_start" | "sink_boss" | "sink_tap" | "sink_open" | "sink_buy" | "sink_upgrade"
+  | "sink_equip" | "sink_whoosh"
   // Stormblade Royale (scripts/gen_blade_audio.py)
   | "blade_swing" | "blade_swing_heavy" | "blade_swing_fast" | "blade_hit" | "blade_hit_heavy" | "blade_crit" | "blade_clang" | "blade_charge" | "blade_dash" | "blade_block"
   | "blade_shot" | "blade_bolt" | "blade_blunder" | "blade_magic" | "blade_fireball" | "blade_cannon" | "blade_arc" | "blade_nova" | "blade_blink" | "blade_slam"
