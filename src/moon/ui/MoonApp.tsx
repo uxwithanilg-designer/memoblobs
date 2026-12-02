@@ -4,8 +4,10 @@
 // Settings as bottom sheets), the pixel HUD (hearts, shuriken, the moon gauge, coins, the mission tracker with a dot for
 // every section, the boss's bar), cinematic cards and banners that never stop play ("Stage 13 started!", the stage
 // card, checkpoints, TARGET COMPLETE, the boss's name, STAGE CLEARED), and the controls: keys and mouse on computers,
-// a handheld-console thumb pad on phones in portrait and overlay buttons in landscape.
+// full-screen play on phones with the thumb controls of the site's shooting games: a floating joystick on the left (slide
+// to run, push up to jump, pull down to drop) and big round SLASH, JUMP, DASH, STAR and MOON buttons on the right.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { ArrowBigUp, ChevronsRight, Moon, Move, Sword } from "lucide-react";
 import { Pixelify_Sans } from "next/font/google";
 import { usePlayer } from "@/components/player/PlayerContext";
 import { audio } from "@/lib/audio";
@@ -74,6 +76,49 @@ function Face({ id }: { id: HeroId }) {
 /** keep a finger's button pressed even if it slides off (some browsers refuse; that's fine) */
 function grab(e: React.PointerEvent) { try { (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId); } catch { /* not capturable */ } }
 
+/** an action button for the thumb: presses on touch-down; SLASH keeps slashing while held, so the combo flows */
+function ActBtn({ cls, label, c1, off, cnt, fill, hold, onPress, onRelease, children }: { cls: string; label: string; c1: string; off?: boolean; cnt?: number; fill?: number; hold?: boolean; onPress: () => void; onRelease: () => void; children: React.ReactNode }) {
+  const timer = useRef<number | null>(null);
+  const down = useRef(false);
+  const [on, setOn] = useState(false);
+  const up = () => { if (!down.current) return; down.current = false; setOn(false); onRelease(); if (timer.current) { window.clearInterval(timer.current); timer.current = null; } };
+  useEffect(() => () => { if (timer.current) window.clearInterval(timer.current); }, []);
+  return (
+    <button type="button" aria-label={label} className={`mn-act ${cls} ${off ? "off" : ""} ${on ? "on" : ""}`} style={{ ["--b1" as string]: c1 }}
+      onPointerDown={(e) => { e.preventDefault(); e.stopPropagation(); grab(e); down.current = true; setOn(true); onPress(); if (hold) timer.current = window.setInterval(onPress, 150); }}
+      onPointerUp={up} onPointerCancel={up} onPointerLeave={up} onContextMenu={(e) => e.preventDefault()}>
+      {children}
+      {fill !== undefined && fill < 1 && <span className="fill" style={{ ["--p" as string]: `${Math.round(fill * 360)}deg` }} />}
+      {cnt !== undefined && <b className="cnt">{cnt}</b>}
+      <small>{label}</small>
+    </button>
+  );
+}
+
+/** the floating joystick: put a thumb anywhere on the left, slide to run, push up to jump, pull down to drop */
+function Joystick({ game }: { game: React.RefObject<Game | null> }) {
+  const [st, setSt] = useState<{ x: number; y: number; kx: number; ky: number } | null>(null);
+  const id = useRef<number | null>(null);
+  const jumping = useRef(false);
+  const end = () => { id.current = null; setSt(null); const g = game.current; if (!g) return; g.setMove(0); g.setDown(false); if (jumping.current) { jumping.current = false; g.press("jump", false); } };
+  return (
+    <div className="mn-joy"
+      onPointerDown={(e) => { if (id.current !== null) return; id.current = e.pointerId; grab(e); const r = e.currentTarget.getBoundingClientRect(); setSt({ x: e.clientX - r.left, y: e.clientY - r.top, kx: 0, ky: 0 }); }}
+      onPointerMove={(e) => {
+        if (id.current !== e.pointerId || !st) return;
+        const g = game.current; if (!g) return;
+        const r = e.currentTarget.getBoundingClientRect(), dx = e.clientX - r.left - st.x, dy = e.clientY - r.top - st.y, d = Math.hypot(dx, dy), l = Math.min(52, d) / (d || 1);
+        setSt({ ...st, kx: dx * l, ky: dy * l });
+        g.setMove(Math.abs(dx) < 9 ? 0 : Math.max(-1, Math.min(1, dx / 38)));
+        g.setDown(dy > 34 && Math.abs(dy) > Math.abs(dx));
+        if (dy < -34 && !jumping.current) { jumping.current = true; g.press("jump", true); } else if (dy > -14 && jumping.current) { jumping.current = false; g.press("jump", false); }
+      }}
+      onPointerUp={end} onPointerCancel={end}>
+      {st ? <><span className="base" style={{ left: st.x, top: st.y }} /><span className="knob" style={{ left: st.x + st.kx, top: st.y + st.ky }} /></> : <span className="ghost"><Move className="size-5" /><i>MOVE</i></span>}
+    </div>
+  );
+}
+
 export default function MoonApp({ slug }: { slug: string; title: string }) {
   const ready = useMoonHydrated();
   const { setLoading, setInRound, setImmersive, setMenu, paused, goLandscape, reportScore } = usePlayer();
@@ -87,8 +132,6 @@ export default function MoonApp({ slug }: { slug: string; title: string }) {
   const [cleared, setCleared] = useState<{ n: number; kills: number; coins: number; rescued: number; boss: boolean } | null>(null);
   const [tip, setTip] = useState<string | null>(null);
   const [touch] = useState(() => typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches);
-  const [layout, setLayout] = useState({ portrait: false, viewH: 0, padH: 0 });
-  const [held, setHeld] = useState<Record<string, boolean>>({});
   const root = useRef<HTMLDivElement>(null);
   const host = useRef<HTMLDivElement>(null);
   const gameRef = useRef<Game | null>(null);
@@ -181,20 +224,6 @@ export default function MoonApp({ slug }: { slug: string; title: string }) {
     return () => { clearInterval(flush); ro.disconnect(); useMoon.getState().setCoins(g.coins); g.dispose(); gameRef.current = null; };
   }, [ready, touch]);
 
-  // portrait phones: the game on top, a handheld pad below
-  useEffect(() => {
-    const el = root.current; if (!el) return;
-    const fit = () => {
-      const r = el.getBoundingClientRect();
-      const portrait = touch && r.height > r.width * 1.05;
-      const viewH = portrait ? Math.round(Math.min(r.width / 1.08, r.height * 0.56)) : r.height;
-      setLayout({ portrait, viewH, padH: Math.round(r.height - viewH) });
-    };
-    fit();
-    const ro = new ResizeObserver(fit); ro.observe(el);
-    return () => ro.disconnect();
-  }, [touch]);
-
   useEffect(() => {
     const g = gameRef.current; if (!g) return;
     if (paused) { g.stop(); music.current?.pause(); useMoon.getState().setCoins(g.coins); } else { g.start(); music.current?.resume(); }
@@ -259,34 +288,13 @@ export default function MoonApp({ slug }: { slug: string; title: string }) {
     return () => { window.removeEventListener("keydown", kd); window.removeEventListener("keyup", ku); el.removeEventListener("mousedown", md); window.removeEventListener("mouseup", mu); el.removeEventListener("contextmenu", cm); window.removeEventListener("blur", blur); blur(); };
   }, [screen, touch]);
 
-  // ---------------------------------------------------------------- the thumb pad
-  const btn = useCallback((a: Action) => ({
-    onPointerDown: (e: React.PointerEvent) => { e.preventDefault(); grab(e); gameRef.current?.press(a, true); setHeld((h) => ({ ...h, [a]: true })); },
-    onPointerUp: () => { gameRef.current?.press(a, false); setHeld((h) => ({ ...h, [a]: false })); },
-    onPointerCancel: () => { gameRef.current?.press(a, false); setHeld((h) => ({ ...h, [a]: false })); },
-  }), []);
-  const dpad = useRef<HTMLDivElement>(null);
-  const steer = useCallback((e: React.PointerEvent, on: boolean) => {
-    const g = gameRef.current, el = dpad.current; if (!g || !el) return;
-    if (!on) { g.setMove(0); g.setDown(false); setHeld((h) => ({ ...h, l: false, r: false, dn: false })); return; }
-    const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-    const down = y > 0.62 && x > 0.3 && x < 0.7, mx = down ? 0 : x < 0.5 ? -1 : 1;
-    g.setMove(mx); g.setDown(down);
-    setHeld((h) => (h.l === (mx < 0) && h.r === (mx > 0) && h.dn === down ? h : { ...h, l: mx < 0, r: mx > 0, dn: down }));
-  }, []);
-
   if (!ready) return <div className={`mn ${font.variable}`}><style>{MN_CSS}</style></div>;
   const plan = stagePlan(save.stage);
   const hero = heroOf(save.hero);
-  const P = layout.portrait;
-  const sz = (n: number) => Math.round(n * (P ? 1.16 : 1));
-  const B = P ? Math.max(28, Math.round(layout.padH * 0.18)) : 18;
-  const padStyle = P ? ({ ["--padh" as string]: `${layout.padH}px` } as React.CSSProperties) : undefined;
-
   return (
-    <div ref={root} className={`mn ${font.variable} ${P ? "portrait" : ""}`} data-slug={slug}>
+    <div ref={root} className={`mn ${font.variable} ${touch ? "touch" : ""}`} data-slug={slug}>
       <style>{MN_CSS}</style>
-      <div ref={host} className="mn-view" style={P ? { height: layout.viewH } : undefined} />
+      <div ref={host} className="mn-view" />
 
       {screen === "home" && (
         <div className="mn-home">
@@ -323,24 +331,24 @@ export default function MoonApp({ slug }: { slug: string; title: string }) {
       )}
 
       {screen === "play" && hud && (
-        <div className="mn-hud mn-pix" style={P ? { bottom: layout.padH } : undefined}>
+        <div className="mn-hud mn-pix">
           <div className="mn-hl">
             <div className="mn-hearts">{Array.from({ length: hud.maxHp }, (_, i) => <Heart key={i} full={i < hud.hp} />)}</div>
             <span className="mn-stat"><Star /> {hud.stars}<span style={{ marginLeft: 8 }}><Coin size={14} /></span> {hud.coins.toLocaleString()}</span>
             <div className={`mn-gauge ${hud.skillReady ? "full" : ""}`}><i style={{ width: `${Math.round(hud.energy * 100)}%` }} /></div>
             <span className="mn-stat" style={{ fontSize: 11, color: "#aab2e0" }}>Stage {hud.stage}</span>
           </div>
-          {!P && <div className="mn-hc">
+          <div className="mn-hc">
             <span className={`mn-chip ${hud.done ? "done" : ""}`}>{MISSION_ICON[hud.mission]} {hud.done ? "Reach the Moon Gate" : hud.mission === "boss" || hud.mission === "hunt" || hud.mission === "escape" ? hud.label : `${hud.label} ${hud.count}/${hud.target}`}</span>
             <div className="mn-dots">{Array.from({ length: Math.min(hud.secs, 18) }, (_, i) => <i key={i} className={i < hud.sec ? "on" : i === hud.sec ? "cur" : ""} />)}</div>
-          </div>}
+          </div>
           {hud.boss && <div className="mn-boss"><div className="nm">{hud.boss.name} — {hud.boss.title}</div><div className="bar"><i style={{ width: `${Math.round(hud.boss.hp * 100)}%` }} /></div></div>}
           {!touch && <div className="mn-keys">A D move · W jump · J slash · K shuriken · L dash · I special</div>}
         </div>
       )}
 
       {intro && screen === "play" && (
-        <div className="mn-intro mn-pix" style={P ? { bottom: layout.padH + 12 } : undefined}>
+        <div className="mn-intro mn-pix">
           <div className="mn-panel box">
             <div className="s">Stage {intro.n} · {intro.icon} {intro.label}</div>
             <div className="t">{intro.title}</div>
@@ -350,40 +358,32 @@ export default function MoonApp({ slug }: { slug: string; title: string }) {
         </div>
       )}
       {banner && screen === "play" && (
-        <div className="mn-banner mn-pix" key={banner.id} style={{ color: banner.color ?? "#fff", top: P ? layout.viewH * 0.36 : undefined }}>
+        <div className="mn-banner mn-pix" key={banner.id} style={{ color: banner.color ?? "#fff" }}>
           {banner.kick && <div className="k">{banner.kick}</div>}
           <div className="big">{banner.big}</div>
           {banner.sub && <div className="sub">{banner.sub}</div>}
         </div>
       )}
       {cleared && screen === "play" && (
-        <div className="mn-clear mn-pix" style={P ? { top: layout.viewH * 0.45 } : undefined}>
+        <div className="mn-clear mn-pix">
           <div className="big">STAGE {cleared.n} CLEARED!</div>
           <div className="st"><span>⚔️ {cleared.kills}</span><span><Coin size={14} /> {cleared.coins}</span>{cleared.rescued > 0 && <span>⛓️ {cleared.rescued}</span>}{cleared.boss && <span>👹 Boss</span>}</div>
         </div>
       )}
-      {toast && screen === "play" && <div className="mn-toast mn-pix" key={toast.id} style={{ color: toast.color, bottom: P ? layout.padH + 16 : undefined }}>{toast.text}</div>}
-      {tip && screen === "play" && <div className="mn-tip mn-panel mn-pix" style={P ? { bottom: layout.padH + 56 } : undefined}>{tip}</div>}
+      {toast && screen === "play" && <div className="mn-toast mn-pix" key={toast.id} style={{ color: toast.color }}>{toast.text}</div>}
+      {tip && screen === "play" && <div className="mn-tip mn-panel mn-pix">{tip}</div>}
 
-      {screen === "play" && touch && (
-        <div className="mn-pad" style={padStyle}>
-          {P && hud && (
-            <div className="mn-console mn-pix">
-              <div className="ttl">{plan.world.name} · Stage {hud.stage}</div>
-              <span className={`mn-chip ${hud.done ? "done" : ""}`}>{MISSION_ICON[hud.mission]} {hud.done ? "Reach the Moon Gate" : hud.mission === "boss" || hud.mission === "hunt" || hud.mission === "escape" ? hud.label : `${hud.label} ${hud.count}/${hud.target}`}</span>
-              <div className="mn-dots">{Array.from({ length: Math.min(hud.secs, 18) }, (_, i) => <i key={i} className={i < hud.sec ? "on" : i === hud.sec ? "cur" : ""} />)}</div>
-            </div>
-          )}
-          <div ref={dpad} className="k" style={{ left: 14, bottom: B, width: sz(150), height: sz(96), borderRadius: 18, justifyContent: "space-between", padding: "0 14px" }}
-            onPointerDown={(e) => { e.preventDefault(); grab(e); steer(e, true); }} onPointerMove={(e) => { if (e.buttons || e.pointerType === "touch") steer(e, true); }} onPointerUp={(e) => steer(e, false)} onPointerCancel={(e) => steer(e, false)}>
-            <b style={{ opacity: held.l ? 1 : 0.7, fontSize: 30 }}>◀</b><b style={{ opacity: held.dn ? 1 : 0.5, fontSize: 18, alignSelf: "flex-end", marginBottom: 6 }}>▼</b><b style={{ opacity: held.r ? 1 : 0.7, fontSize: 30 }}>▶</b>
+      {screen === "play" && touch && hud && (
+        <>
+          <Joystick game={gameRef} />
+          <div className="mn-acts mn-pix">
+            <ActBtn cls="mn-moon" label="MOON" c1="#ffd23f" off={!hud.skillReady} fill={hud.energy} onPress={() => gameRef.current?.press("skill", true)} onRelease={() => gameRef.current?.press("skill", false)}><Moon className="size-6" strokeWidth={2.6} /></ActBtn>
+            <ActBtn cls="mn-star" label="STAR" c1="#9fe8ff" off={hud.stars <= 0} cnt={hud.stars} onPress={() => gameRef.current?.press("throw", true)} onRelease={() => gameRef.current?.press("throw", false)}><Star /></ActBtn>
+            <ActBtn cls="mn-dash" label="DASH" c1="#b06aff" onPress={() => gameRef.current?.press("dash", true)} onRelease={() => gameRef.current?.press("dash", false)}><ChevronsRight className="size-7" strokeWidth={2.6} /></ActBtn>
+            <ActBtn cls="mn-jump" label="JUMP" c1="#2ae88a" onPress={() => gameRef.current?.press("jump", true)} onRelease={() => gameRef.current?.press("jump", false)}><ArrowBigUp className="size-8" strokeWidth={2.4} /></ActBtn>
+            <ActBtn cls="mn-slash" label="SLASH" c1="#ff4a62" hold onPress={() => { const g = gameRef.current; g?.press("attack", false); g?.press("attack", true); }} onRelease={() => gameRef.current?.press("attack", false)}><Sword className="size-10" strokeWidth={2.4} /></ActBtn>
           </div>
-          <div className={`k ${held.dash ? "on" : ""}`} style={{ left: 14 + sz(48), bottom: B + sz(108), width: sz(54), height: sz(54) }} {...btn("dash")}><b>💨</b></div>
-          <div className={`k ${held.jump ? "on" : ""}`} style={{ right: 16, bottom: B, width: sz(78), height: sz(78) }} {...btn("jump")}><b>⤒</b></div>
-          <div className={`k ${held.attack ? "on" : ""}`} style={{ right: 16 + sz(88), bottom: B + sz(10), width: sz(70), height: sz(70) }} {...btn("attack")}><b>🗡</b></div>
-          <div className={`k ${held.throw ? "on" : ""} ${hud && hud.stars <= 0 ? "off" : ""}`} style={{ right: 16 + sz(10), bottom: B + sz(92), width: sz(58), height: sz(58) }} {...btn("throw")}><b>✴</b></div>
-          <div className={`k ${held.skill ? "on" : ""} ${hud?.skillReady ? "ready" : "off"}`} style={{ right: 16 + sz(94), bottom: B + sz(96), width: sz(56), height: sz(56) }} {...btn("skill")}><b>🌙</b></div>
-        </div>
+        </>
       )}
 
       {sheet && (

@@ -24,7 +24,7 @@ import type { FoeId } from "./worlds";
 import { sfx, sfxAt, ear, Ambience } from "./sound";
 import { canvas, ctx2d, clamp, damp, lerp, mix, rgba, easeInOut, TAU } from "./util";
 
-export const VH = 240;
+export const BASE_VH = 240;
 export type Mode = "attract" | "intro" | "play" | "down" | "clear";
 export interface Hud {
   hp: number; maxHp: number; stars: number; maxStars: number; energy: number; coins: number; stage: number; sec: number; secs: number;
@@ -51,7 +51,7 @@ export class Game {
   // display
   private cv: HTMLCanvasElement; private out: CanvasRenderingContext2D;
   private buf: HTMLCanvasElement; private B: CanvasRenderingContext2D;
-  VW = 427; private vig: HTMLCanvasElement | null = null; private fogBand: HTMLCanvasElement | null = null;
+  VW = 427; VH = BASE_VH; private vig: HTMLCanvasElement | null = null; private fogBand: HTMLCanvasElement | null = null;
   // world
   plan!: StagePlan; level!: Level; private tiles!: TileArt; private bg!: Backdrop; private sky!: HTMLCanvasElement;
   private spr!: Sprites; private smear!: Record<string, Spr[]>; private fig!: Fig; hero!: Hero;
@@ -84,12 +84,12 @@ export class Game {
     this.cv.style.cssText = "position:absolute;left:0;top:0;width:100%;height:100%;image-rendering:pixelated;display:block;touch-action:none";
     el.appendChild(this.cv);
     this.out = ctx2d(this.cv);
-    this.buf = canvas(427, VH); this.B = ctx2d(this.buf);
+    this.buf = canvas(427, BASE_VH); this.B = ctx2d(this.buf);
     this.spr = buildSprites();
     for (let i = 0; i < 90; i++) this.proj.push({ on: false, kind: "", x: 0, y: 0, vx: 0, vy: 0, t: 0, life: 0, dmg: 0, mine: false, spin: 0, hit: 0, grav: 0, pierce: false, freeze: false });
     for (let i = 0; i < 700; i++) this.parts.push({ on: false, x: 0, y: 0, vx: 0, vy: 0, t: 0, life: 0, size: 1, c: "#fff", add: false, grav: 0, drag: 0, shape: 0 });
     for (let i = 0; i < 14; i++) this.ghosts.push({ on: false, sheet: null, f: 0, x: 0, y: 0, face: 1, t: 0 });
-    for (let i = 0; i < 110; i++) this.weather.push({ on: true, x: Math.random() * 600, y: Math.random() * VH, vx: 0, vy: 0, t: Math.random() * 10, life: 0, size: 1, c: "#fff", add: false, grav: 0, drag: Math.random(), shape: 0 });
+    for (let i = 0; i < 110; i++) this.weather.push({ on: true, x: Math.random() * 600, y: Math.random() * this.VH, vx: 0, vy: 0, t: Math.random() * 10, life: 0, size: 1, c: "#fff", add: false, grav: 0, drag: Math.random(), shape: 0 });
     for (let i = 0; i < 9; i++) this.scarf.push({ x: 0, y: 0, px: 0, py: 0 });
     this.setHero(opts.hero);
     this.host = this.makeHost();
@@ -109,15 +109,17 @@ export class Game {
   resize(w: number, h: number) {
     const dpr = 1;
     const aspect = w / Math.max(1, h);
-    const VW = clamp(Math.round((VH * aspect) / 2) * 2, 256, 560);
-    if (VW !== this.VW || !this.vig) {
-      this.VW = VW; this.buf.width = VW; this.buf.height = VH; this.B = ctx2d(this.buf);
-      this.vig = vignette(VW, VH);
-      if (this.plan) { this.sky = paintSky(this.plan.world, VW, VH, variantTint(this.plan.variant)); this.fogBand = fogBand(VW, this.plan.world.fog); }
+    let VW: number, VHn: number;
+    if (aspect >= 1.06) { VHn = BASE_VH; VW = clamp(Math.round((BASE_VH * aspect) / 2) * 2, 256, 560); }
+    else { VW = 256; VHn = clamp(Math.round(VW / aspect / 2) * 2, BASE_VH, ROWS * T); }
+    if (VW !== this.VW || VHn !== this.VH || !this.vig) {
+      this.VW = VW; this.VH = VHn; this.buf.width = VW; this.buf.height = VHn; this.B = ctx2d(this.buf);
+      this.vig = vignette(VW, this.VH);
+      if (this.plan) { this.sky = paintSky(this.plan.world, VW, this.VH, variantTint(this.plan.variant)); this.fogBand = fogBand(VW, this.plan.world.fog); }
     }
-    this.cv.width = VW * dpr; this.cv.height = VH * dpr; this.out = ctx2d(this.cv);
+    this.cv.width = VW * dpr; this.cv.height = this.VH * dpr; this.out = ctx2d(this.cv);
     // keep the picture's shape: bars on the sides of very wide screens, top and bottom on narrow ones
-    const k = Math.min(w / VW, h / VH), cw = Math.round(VW * k), chh = Math.round(VH * k);
+    const k = Math.min(w / VW, h / this.VH), cw = Math.round(VW * k), chh = Math.round(this.VH * k);
     const st = this.cv.style; st.width = `${cw}px`; st.height = `${chh}px`; st.left = `${Math.round((w - cw) / 2)}px`; st.top = `${Math.round((h - chh) / 2)}px`;
     ear.w = VW;
   }
@@ -129,8 +131,8 @@ export class Game {
     this.level = buildLevel(this.plan);
     const w = this.plan.world;
     this.tiles = new TileArt(this.level, w);
-    this.bg = backdrop(w, this.plan.seed, VH);
-    this.sky = paintSky(w, this.VW, VH, variantTint(this.plan.variant));
+    this.bg = backdrop(w, this.plan.seed, BASE_VH);
+    this.sky = paintSky(w, this.VW, this.VH, variantTint(this.plan.variant));
     this.fogBand = fogBand(this.VW, w.fog);
     this.crumbles.clear(); this.bossWakeT = 0; this.nextT = 0; this.zoomBackT = 0;
     this.foes = this.level.spawns.map((s) => new Foe(s.kind, s.x, s.y, s.elite, s.role, s.sec, s.id, s.wave, s.arena, this.plan.d + (this.plan.mods.includes("bloodmoon") ? 0.4 : 0)));
@@ -175,7 +177,8 @@ export class Game {
   dispose() { this.stop(); this.cv.remove(); this.tiles?.clearCache(); }
   private loop = (now: number) => {
     if (!this.running) return;
-    const dt = Math.min(0.05, (now - this.last) / 1000); this.last = now;
+    // a frame's timestamp can be older than the moment the game (re)started when the browser stalls: never step backwards
+    const dt = Math.max(0, Math.min(0.05, (now - this.last) / 1000)); this.last = Math.max(this.last, now);
     this.frame(dt);
     this.raf = requestAnimationFrame(this.loop);
   };
@@ -863,9 +866,9 @@ export class Game {
     else if (this.mode === "attract") { tx = this.camX; ty = this.camY; }
     else {
       this.lead = damp(this.lead, this.face * 44 + this.vx * 0.12, 3, dt);
-      tx = this.x + this.lead; ty = this.y - 46 + (this.down && this.ground ? 34 : 0);
+      tx = this.x + this.lead; ty = this.y - this.lift() + (this.down && this.ground ? 34 : 0);
       const b = this.boss;
-      if (b && this.arena && !b.dead) { const bx = b.hidden ? (this.arena.x0 + this.arena.x1) / 2 : b.serpent ? b.hole : b.x; tx = lerp(this.x, bx, 0.45); ty = lerp(ty, this.arena.floor - 74, 0.5); }
+      if (b && this.arena && !b.dead) { const bx = b.hidden ? (this.arena.x0 + this.arena.x1) / 2 : b.serpent ? b.hole : b.x; tx = lerp(this.x, bx, 0.45); ty = lerp(ty, this.arena.floor - this.lift() - 28, 0.5); }
     }
     const k = this.cine ? 3.2 : 7;
     this.camX = damp(this.camX, tx, k, dt);
@@ -874,32 +877,32 @@ export class Game {
     this.bars = damp(this.bars, this.barsTo, 5, dt);
     this.shakeK = Math.max(0, this.shakeK - dt * 2.2);
     this.flashW = Math.max(0, this.flashW - dt * 2.5); this.flashR = Math.max(0, this.flashR - dt * 2);
-    const hw = this.VW / 2, hh = VH / 2, Wp = this.level.cols * T, Hp = ROWS * T;
-    this.camX = clamp(this.camX, hw, Wp - hw); this.camY = clamp(this.camY, hh, Hp - hh);
+    const hw = this.VW / 2, hh = this.VH / 2, Wp = this.level.cols * T, Hp = ROWS * T;
+    this.camX = clamp(this.camX, hw, Wp - hw); this.camY = clamp(this.camY, hh - Math.max(0, this.VH - BASE_VH), Hp - hh);
     ear.x = this.camX; ear.y = this.camY;
   }
 
   // ---------------------------------------------------------------- drawing
   private draw() {
     const B = this.B, VW = this.VW, w = this.plan.world;
-    const L = Math.round(this.camX - VW / 2), Tp = Math.round(this.camY - VH / 2);
+    const L = Math.round(this.camX - VW / 2), Tp = Math.round(this.camY - this.VH / 2);
     B.globalCompositeOperation = "source-over"; B.globalAlpha = 1;
     B.drawImage(this.sky, 0, 0);
-    if (this.lightning > 0) { B.globalAlpha = this.lightning * 0.5; B.fillStyle = "#e8f0ff"; B.fillRect(0, 0, VW, VH); B.globalAlpha = 1; }
+    if (this.lightning > 0) { B.globalAlpha = this.lightning * 0.5; B.fillStyle = "#e8f0ff"; B.fillRect(0, 0, VW, this.VH); B.globalAlpha = 1; }
     this.drawStars(B);
     // parallax
     const layers = this.bg.layers;
     for (let i = 0; i < layers.length; i++) {
       const ly = layers[i];
-      const yy = Math.round(VH * ly.y - LH - (Tp - (this.camRef - VH / 2)) * ly.f * 0.45);
+      const yy = Math.round(BASE_VH * ly.y - LH + this.tallShift() - (Tp - (this.camRef - this.VH / 2)) * ly.f * 0.45);
       let ox = -Math.round(L * ly.f) % LW; if (ox > 0) ox -= LW;
       for (let x = ox; x < VW; x += LW) B.drawImage(ly.img, x, yy);
-      if (yy + LH < VH) { B.fillStyle = ly.bottom; B.fillRect(0, yy + LH, VW, VH - yy - LH); }
-      if (i === 1 && this.fogBand) B.drawImage(this.fogBand, 0, Math.round(VH * 0.55 - (Tp - (this.camRef - VH / 2)) * 0.3));
+      if (yy + LH < this.VH) { B.fillStyle = ly.bottom; B.fillRect(0, yy + LH, VW, this.VH - yy - LH); }
+      if (i === 1 && this.fogBand) B.drawImage(this.fogBand, 0, Math.round(BASE_VH * 0.55 + this.tallShift() - (Tp - (this.camRef - this.VH / 2)) * 0.3));
       if (i === 1) this.drawWeather(B, L, Tp, true);
     }
     // the ground
-    const c0 = Math.floor(L / CH), c1 = Math.floor((L + VW) / CH), r0 = Math.max(0, Math.floor(Tp / CH)), r1 = Math.floor((Tp + VH) / CH);
+    const c0 = Math.floor(L / CH), c1 = Math.floor((L + VW) / CH), r0 = Math.max(0, Math.floor(Tp / CH)), r1 = Math.floor((Tp + this.VH) / CH);
     for (let cy = r0; cy <= r1; cy++) for (let cx = c0; cx <= c1; cx++) { if (cx < 0) continue; B.drawImage(this.tiles.chunk(cx, cy), cx * CH - L, cy * CH - Tp); }
     this.drawLiquid(B, L, Tp);
     this.drawThings(B, L, Tp, false);
@@ -916,7 +919,7 @@ export class Game {
     for (const p of this.parts) if (p.on && !p.add) this.drawPart(B, p, L, Tp);
     // the land's darkness, then every light on top
     if (w.dark > 0 || this.plan.variant === 1 || this.plan.mods.includes("fog")) {
-      B.globalCompositeOperation = "multiply"; B.globalAlpha = Math.min(0.75, w.dark + (this.plan.variant === 1 ? 0.18 : 0) + (this.plan.mods.includes("fog") ? 0.25 : 0)); B.fillStyle = w.ambient; B.fillRect(0, 0, VW, VH);
+      B.globalCompositeOperation = "multiply"; B.globalAlpha = Math.min(0.75, w.dark + (this.plan.variant === 1 ? 0.18 : 0) + (this.plan.mods.includes("fog") ? 0.25 : 0)); B.fillStyle = w.ambient; B.fillRect(0, 0, VW, this.VH);
       B.globalAlpha = 1; B.globalCompositeOperation = "source-over";
     }
     B.globalCompositeOperation = "lighter";
@@ -925,24 +928,28 @@ export class Game {
     B.globalCompositeOperation = "source-over";
     // foreground and weather
     let fx = -Math.round(L * this.bg.foreF) % LW; if (fx > 0) fx -= LW;
-    const fy = VH - this.bg.fore.height + 40 - Math.round((Tp - (this.camRef - VH / 2)) * 0.2);
+    const fy = this.VH - this.bg.fore.height + 40 - Math.round((Tp - (this.camRef - this.VH / 2)) * 0.2);
     for (let x = fx; x < VW; x += LW) B.drawImage(this.bg.fore, x, fy);
     this.drawWeather(B, L, Tp, false);
-    if (this.plan.variant === 2) { B.globalCompositeOperation = "soft-light"; B.fillStyle = "#ff8a3a"; B.globalAlpha = 0.25; B.fillRect(0, 0, VW, VH); B.globalAlpha = 1; B.globalCompositeOperation = "source-over"; }
-    if (this.plan.mods.includes("bloodmoon")) { B.globalCompositeOperation = "multiply"; B.fillStyle = "#ff7a6a"; B.globalAlpha = 0.35; B.fillRect(0, 0, VW, VH); B.globalAlpha = 1; B.globalCompositeOperation = "source-over"; }
+    if (this.plan.variant === 2) { B.globalCompositeOperation = "soft-light"; B.fillStyle = "#ff8a3a"; B.globalAlpha = 0.25; B.fillRect(0, 0, VW, this.VH); B.globalAlpha = 1; B.globalCompositeOperation = "source-over"; }
+    if (this.plan.mods.includes("bloodmoon")) { B.globalCompositeOperation = "multiply"; B.fillStyle = "#ff7a6a"; B.globalAlpha = 0.35; B.fillRect(0, 0, VW, this.VH); B.globalAlpha = 1; B.globalCompositeOperation = "source-over"; }
     if (this.vig) B.drawImage(this.vig, 0, 0);
-    if (this.flashR > 0) { B.fillStyle = rgba("#ff2a3a", this.flashR * 0.45); B.fillRect(0, 0, VW, VH); }
-    if (this.flashW > 0) { B.fillStyle = rgba("#ffffff", this.flashW * 0.6); B.fillRect(0, 0, VW, VH); }
+    if (this.flashR > 0) { B.fillStyle = rgba("#ff2a3a", this.flashR * 0.45); B.fillRect(0, 0, VW, this.VH); }
+    if (this.flashW > 0) { B.fillStyle = rgba("#ffffff", this.flashW * 0.6); B.fillRect(0, 0, VW, this.VH); }
     // onto the screen: zoom about the centre, shake, letterbox bars
     const O = this.out, z = this.zoom, sk = this.shakeK * this.shakeK * 5;
     const sx = (Math.random() - 0.5) * sk, sy = (Math.random() - 0.5) * sk;
-    const sw = VW / z, shh = VH / z;
-    O.drawImage(this.buf, (VW - sw) / 2 + sx, (VH - shh) / 2 + sy, sw, shh, 0, 0, this.cv.width, this.cv.height);
-    if (this.bars > 0.01) { const bh = Math.round(this.bars * VH * 0.11); O.fillStyle = "#000"; O.fillRect(0, 0, this.cv.width, bh); O.fillRect(0, this.cv.height - bh, this.cv.width, bh); }
+    const sw = VW / z, shh = this.VH / z;
+    O.drawImage(this.buf, (VW - sw) / 2 + sx, (this.VH - shh) / 2 + sy, sw, shh, 0, 0, this.cv.width, this.cv.height);
+    if (this.bars > 0.01) { const bh = Math.round(this.bars * this.VH * 0.11); O.fillStyle = "#000"; O.fillRect(0, 0, this.cv.width, bh); O.fillRect(0, this.cv.height - bh, this.cv.width, bh); }
   }
+  /** how far above the ninja the camera looks: on a tall portrait screen it frames them low, with the sky above */
+  private lift() { return this.VH > BASE_VH ? Math.round(this.VH * 0.17) : 46; }
+  /** how far the backdrop moves down on a portrait screen taller than 240 */
+  private tallShift() { return Math.round((this.VH - BASE_VH) * 0.6); }
   private drawStars(B: CanvasRenderingContext2D) {
     if (!this.plan.world.stars) return;
-    for (let i = 0; i < 14; i++) { const x = (i * 97 + 13) % this.VW, y = (i * 53 + 7) % (VH * 0.5), a = 0.5 + 0.5 * Math.sin(this.time * 2 + i * 1.7); B.globalAlpha = a; B.fillStyle = "#ffffff"; B.fillRect(x, y, 1, 1); }
+    for (let i = 0; i < 14; i++) { const x = (i * 97 + 13) % this.VW, y = (i * 53 + 7) % (this.VH * 0.5), a = 0.5 + 0.5 * Math.sin(this.time * 2 + i * 1.7); B.globalAlpha = a; B.fillStyle = "#ffffff"; B.fillRect(x, y, 1, 1); }
     B.globalAlpha = 1;
   }
   private blit(B: CanvasRenderingContext2D, sh: Sheet, f: number, x: number, y: number, face: number, white: boolean, tint?: string, rot = 0) {
@@ -1057,7 +1064,7 @@ export class Game {
     const S = this.spr, VW = this.VW;
     for (const t of this.level.things) {
       const x = t.x - L, y = t.y - Tp;
-      if (x < -60 || x > VW + 60 || y < -100 || y > VH + 100) continue;
+      if (x < -60 || x > VW + 60 || y < -100 || y > this.VH + 100) continue;
       const pick = t.kind === "coin" || t.kind === "heart" || t.kind === "stars" || t.kind === "orb" || t.kind === "scroll" || t.kind === "mooncoin";
       if (front !== pick) continue;
       if (t.done && t.kind !== "cage" && t.kind !== "lantern" && t.kind !== "shrine" && t.kind !== "gate") continue;
@@ -1088,7 +1095,7 @@ export class Game {
     // crumbling stone
     if (!front) {
       const Lv = this.level, c0 = Math.max(0, Math.floor(L / T)), c1 = Math.min(Lv.cols - 1, Math.floor((L + VW) / T));
-      for (let c = c0; c <= c1; c++) for (let r = Math.max(0, Math.floor(Tp / T)); r <= Math.min(ROWS - 1, Math.floor((Tp + VH) / T)); r++) {
+      for (let c = c0; c <= c1; c++) for (let r = Math.max(0, Math.floor(Tp / T)); r <= Math.min(ROWS - 1, Math.floor((Tp + this.VH) / T)); r++) {
         if (Lv.grid[r * Lv.cols + c] !== CRUMBLE) continue;
         const tm = this.crumbles.get(r * Lv.cols + c), jig = tm !== undefined && tm > 0 ? Math.round((Math.random() - 0.5) * 2) : 0;
         B.drawImage(S.crumble.img, c * T - L + jig, r * T - Tp);
@@ -1100,12 +1107,12 @@ export class Game {
   private drawLiquid(B: CanvasRenderingContext2D, L: number, Tp: number) {
     const w = this.plan.world; if (w.liquid === "void") return;
     const Lv = this.level, r = ROWS - 2, y = r * T - Tp;
-    if (y > VH) return;
+    if (y > this.VH) return;
     const c0 = Math.max(0, Math.floor(L / T)), c1 = Math.min(Lv.cols - 1, Math.floor((L + this.VW) / T));
     B.fillStyle = w.liquidC;
     for (let c = c0; c <= c1; c++) if (Lv.grid[r * Lv.cols + c] === LIQUID) {
       const x = c * T - L;
-      B.fillStyle = w.liquidC; B.fillRect(x, y + 3, T, VH - y);
+      B.fillStyle = w.liquidC; B.fillRect(x, y + 3, T, this.VH - y);
       for (let i = 0; i < T; i += 2) { const wy = Math.round(Math.sin((c * T + i) * 0.2 + this.time * 3) * 1.5); B.fillStyle = this.liqHi; B.fillRect(x + i, y + 2 + wy, 2, 1); }
     }
   }
@@ -1113,17 +1120,17 @@ export class Game {
     const x = Math.round(this.wallX - L); if (x < -60) return;
     const lava = this.plan.world.liquid === "lava" || this.plan.world.id === "ember", water = this.plan.world.liquid === "water";
     const c = lava ? "#ff5a1a" : water ? "#3a8ac8" : "#1a0a2a";
-    for (let i = 0; i < 40; i++) { B.fillStyle = rgba(c, 0.85 - i * 0.02); B.fillRect(x - 40 + i, 0, 1, VH); }
-    B.fillStyle = c; B.fillRect(0, 0, Math.max(0, x - 40), VH);
-    if (Math.random() < 0.5) { if (lava) this.fire(this.wallX + Math.random() * 6, this.camY - VH / 2 + Math.random() * VH, 1); else this.part(this.wallX, this.camY - VH / 2 + Math.random() * VH, 40, -20, 0.5, 2, water ? "#bfe8ff" : "#8a4aff", true, 0, 1); }
+    for (let i = 0; i < 40; i++) { B.fillStyle = rgba(c, 0.85 - i * 0.02); B.fillRect(x - 40 + i, 0, 1, this.VH); }
+    B.fillStyle = c; B.fillRect(0, 0, Math.max(0, x - 40), this.VH);
+    if (Math.random() < 0.5) { if (lava) this.fire(this.wallX + Math.random() * 6, this.camY - this.VH / 2 + Math.random() * this.VH, 1); else this.part(this.wallX, this.camY - this.VH / 2 + Math.random() * this.VH, 40, -20, 0.5, 2, water ? "#bfe8ff" : "#8a4aff", true, 0, 1); }
     void Tp;
   }
   private drawLights(B: CanvasRenderingContext2D, L: number, Tp: number) {
     const VW = this.VW, w = this.plan.world;
-    if (w.orb === "moon" || w.orb === "blood" || w.orb === "eclipse") { B.globalAlpha = 0.25; const g = glow(w.orb === "blood" ? "#ff5a3a" : "#cfe4ff", 60); B.drawImage(g, Math.round(w.orbX * VW - 60), Math.round(w.orbY * VH - 60)); B.globalAlpha = 1; }
+    if (w.orb === "moon" || w.orb === "blood" || w.orb === "eclipse") { B.globalAlpha = 0.25; const g = glow(w.orb === "blood" ? "#ff5a3a" : "#cfe4ff", 60); B.drawImage(g, Math.round(w.orbX * VW - 60), Math.round(w.orbY * this.VH - 60)); B.globalAlpha = 1; }
     for (const l of this.level.lights) {
       const x = l.x - L, y = l.y - Tp;
-      if (x < -l.r || x > VW + l.r || y < -l.r || y > VH + l.r) continue;
+      if (x < -l.r || x > VW + l.r || y < -l.r || y > this.VH + l.r) continue;
       B.globalAlpha = 0.55 * (1 - l.fl + l.fl * Math.sin(this.time * 9 + l.x));
       const g = glow(l.c, l.r); B.drawImage(g, Math.round(x - l.r), Math.round(y - l.r));
     }
@@ -1135,7 +1142,7 @@ export class Game {
   }
   private drawPart(B: CanvasRenderingContext2D, p: Part, L: number, Tp: number) {
     const k = 1 - p.t / p.life, x = Math.round(p.x - L), y = Math.round(p.y - Tp);
-    if (x < -10 || x > this.VW + 10 || y < -10 || y > VH + 10) return;
+    if (x < -10 || x > this.VW + 10 || y < -10 || y > this.VH + 10) return;
     B.globalAlpha = p.shape === 2 ? k * 0.8 : Math.min(1, k * 1.5);
     B.fillStyle = p.c;
     const s = p.shape === 2 ? Math.max(1, Math.round(p.size * (1.4 - k * 0.6))) : p.size;
@@ -1143,7 +1150,7 @@ export class Game {
     else B.fillRect(x - (s >> 1), y - (s >> 1), s, s);
     B.globalAlpha = 1;
   }
-  private resetWeather(p: Part, any: boolean) { p.x = Math.random() * (this.VW + 40) - 20; p.y = any ? Math.random() * VH : -6; p.drag = Math.random(); p.t = Math.random() * 10; }
+  private resetWeather(p: Part, any: boolean) { p.x = Math.random() * (this.VW + 40) - 20; p.y = any ? Math.random() * this.VH : -6; p.drag = Math.random(); p.t = Math.random() * 10; }
   private drawWeather(B: CanvasRenderingContext2D, L: number, Tp: number, back: boolean) {
     const kinds = this.wkinds;
     const n = this.weather.length;
@@ -1165,7 +1172,7 @@ export class Game {
       }
       p.x += (vx / 60) * depth; p.y += (vy / 60) * depth;
       const px = ((p.x - L * (depth - 1) * 0.3) % (this.VW + 40) + this.VW + 40) % (this.VW + 40) - 20;
-      if (p.y > VH + 8 || p.y < -10) { this.resetWeather(p, false); p.y = vy < 0 ? VH + 4 : -6; }
+      if (p.y > this.VH + 8 || p.y < -10) { this.resetWeather(p, false); p.y = vy < 0 ? this.VH + 4 : -6; }
       if (add) B.globalCompositeOperation = "lighter";
       B.globalAlpha = kind === "mist" ? 0.06 : kind === "fireflies" || kind === "spirits" ? 0.5 + 0.5 * Math.sin(p.t * 3 + i) : back ? 0.5 : 0.85;
       B.fillStyle = col;

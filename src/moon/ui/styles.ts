@@ -1,11 +1,10 @@
 // Moonblade Ninja — the screens' styles: ink-and-moonlight panels with pixel edges, a pixel display font, app-style
-// sheets and tab bar, the in-game HUD, cinematic cards and banners, and the thumb pad (a handheld console layout in
-// portrait, overlay buttons in landscape). Phone-first; nothing blurs over the game.
+// sheets and tab bar, the in-game HUD, cinematic cards and banners, and the thumb controls over a full-screen game (a
+// floating joystick and round action buttons, as in the site's shooting games). Phone-first; nothing blurs over the game.
 export const MN_CSS = `
 .mn{position:absolute;inset:0;overflow:hidden;background:#05040a;color:#eef2ff;font-family:var(--font-mn),ui-sans-serif,system-ui;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 .mn *{box-sizing:border-box}
 .mn-view{position:absolute;left:0;right:0;top:0;bottom:0;background:#05040a}
-.mn.portrait .mn-view{bottom:auto}
 .mn-pix{font-family:var(--font-mn),monospace;letter-spacing:.02em}
 .mn-btn{appearance:none;border:0;cursor:pointer;font:inherit;color:inherit;background:none;padding:0}
 .mn-panel{background:linear-gradient(180deg,rgba(22,18,40,.94),rgba(10,8,20,.96));border:2px solid #2c2650;box-shadow:0 0 0 2px #05040a,0 8px 0 rgba(0,0,0,.35);border-radius:6px}
@@ -74,15 +73,30 @@ export const MN_CSS = `
 .mn-clear .st{display:flex;gap:14px;justify-content:center;margin-top:8px;font-weight:700;font-size:15px;text-shadow:0 2px 0 #05040a}
 .mn-tip{position:absolute;left:50%;bottom:18%;transform:translateX(-50%);max-width:min(520px,92%);padding:8px 12px;text-align:center;font-size:13px;line-height:1.35;pointer-events:none}
 .mn-keys{position:absolute;right:10px;bottom:8px;font-size:11px;color:#8a92c0;text-shadow:0 1px 0 #05040a;pointer-events:none}
-/* thumb pad */
-.mn-pad{position:absolute;inset:0;pointer-events:none}
-.mn-pad .k{position:absolute;pointer-events:auto;display:flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(14,10,28,.55);border:2px solid rgba(160,170,240,.35);color:#eef2ff;font-weight:700;font-size:13px;touch-action:none}
-.mn-pad .k.on{background:rgba(255,90,106,.45);border-color:#ff8a9a}
-.mn-pad .k b{font-size:20px;line-height:1}
-.mn-pad .k.ready{border-color:#ffd23f;box-shadow:0 0 16px rgba(255,210,63,.7);animation:mnPulse .5s infinite alternate}
-.mn-pad .k.off{opacity:.45}
-.mn.portrait .mn-pad{top:auto;height:var(--padh);background:linear-gradient(180deg,#0e0b1c,#05040a);border-top:2px solid #2c2650}
-.mn.portrait .mn-pad .k{background:rgba(255,255,255,.06)}
-.mn-console{position:absolute;left:0;right:0;top:14px;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}
-.mn-console .ttl{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#9aa4d8}
+/* thumb controls (as in the site's shooting games): a floating joystick on the left, round action buttons on the right */
+.mn{--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--sb:env(safe-area-inset-bottom,0px)}
+.mn-joy{position:absolute;left:0;bottom:0;width:50%;height:62%;pointer-events:auto;touch-action:none;z-index:5}
+.mn-joy .base{position:absolute;width:124px;height:124px;margin:-62px 0 0 -62px;border-radius:50%;border:2px solid rgba(160,210,255,.5);background:radial-gradient(circle,rgba(120,190,255,.14),rgba(120,190,255,.03));box-shadow:0 0 22px -4px rgba(120,190,255,.6)}
+.mn-joy .knob{position:absolute;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#f2f8ff,#8ac8ff 60%,#2a5ab0);box-shadow:0 0 18px rgba(140,200,255,.85),0 4px 0 rgba(0,0,0,.4)}
+.mn-joy .ghost{position:absolute;left:calc(var(--sl) + 70px);bottom:calc(var(--sb) + 70px);width:100px;height:100px;margin:0 0 -50px -50px;border-radius:50%;border:2px dashed rgba(160,210,255,.4);display:grid;place-items:center;align-content:center;gap:2px;color:rgba(210,230,255,.75)}
+.mn-joy .ghost i{font-style:normal;font-size:10px;letter-spacing:.14em;font-weight:700}
+.mn-acts{position:absolute;right:calc(var(--sr) + 12px);bottom:calc(var(--sb) + 18px);width:246px;height:200px;pointer-events:none;z-index:6;transform-origin:bottom right}
+.mn-act{position:absolute;display:grid;place-items:center;border:0;padding:0;border-radius:50%;color:#fff;cursor:pointer;pointer-events:auto;touch-action:none;-webkit-touch-callout:none;background:radial-gradient(circle at 50% 28%,var(--b1),#120c24 82%);box-shadow:0 6px 0 rgba(0,0,0,.5),inset 0 2px 0 rgba(255,255,255,.35),0 0 0 2px rgba(255,255,255,.16),0 0 22px -6px var(--b1);transition:transform .07s}
+.mn-act:active,.mn-act.on{transform:translateY(4px) scale(.94)}
+.mn-act small{position:absolute;bottom:-15px;font-weight:700;font-size:10px;letter-spacing:.12em;white-space:nowrap;text-shadow:0 1px 3px #000}
+.mn-act .cnt{position:absolute;right:-5px;top:-5px;min-width:22px;height:22px;padding:0 5px;display:grid;place-items:center;border-radius:11px;background:#0e0a1c;border:2px solid #9fe8ff;font-size:11px;font-weight:700}
+.mn-act.off{filter:grayscale(.85);opacity:.55}
+.mn-act .fill{position:absolute;inset:0;border-radius:50%;background:conic-gradient(transparent var(--p),rgba(0,0,0,.55) 0)}
+.mn-act.mn-moon:not(.off){animation:mnPulse .55s infinite alternate;box-shadow:0 6px 0 rgba(0,0,0,.5),inset 0 2px 0 rgba(255,255,255,.35),0 0 0 2px #ffd23f,0 0 26px #ffd23f}
+.mn-slash{right:0;bottom:0;width:94px;height:94px}
+.mn-jump{right:106px;bottom:2px;width:70px;height:70px}
+.mn-dash{right:110px;bottom:94px;width:60px;height:60px}
+.mn-star{right:18px;bottom:114px;width:62px;height:62px}
+.mn-moon{right:184px;bottom:40px;width:56px;height:56px}
+@media (orientation:landscape) and (max-height:500px){.mn-acts{transform:scale(.84)}.mn-joy .ghost{transform:scale(.85)}}
+@media (orientation:portrait){.mn-acts{transform:scale(.92)}}
+.mn.touch .mn-keys{display:none}
+.mn.touch .mn-tip{bottom:42%}
+.mn.touch .mn-toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 74px)}
+.mn.touch .mn-intro{bottom:auto;top:24%}
 `;
