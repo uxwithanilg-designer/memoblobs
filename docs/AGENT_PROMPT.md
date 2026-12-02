@@ -197,6 +197,20 @@ The look is scoped to `.app` (its colours and fonts are set there; the fonts loa
 games — run in a frame on game pages, and on `/play` without the site frame — keep the brand fonts, colours and
 `btn-clay` look. Never restyle a game's own UI from the site's CSS.
 
+### Player accounts, scores, admin and blog (the Worker)
+
+Full brief and the owner's one-time setup: `docs/ACCOUNTS.md`. The site stays static; `worker/` runs only for `/api`,
+`/auth` and `/blog` (with a D1 database).
+
+- **Optional sign-in:** signing in (Google, Facebook) is optional and never needed to play. Signed-out players get a
+  sign-in offer when a game starts; "Play as guest" goes straight on.
+- **Scores:** plays, play time and coins are counted for every game automatically. To put a game on the leaderboard,
+  call `usePlayer().reportScore(score, { level, mode, won })` when a run or level ends.
+- **Blog links:** link to the blog with a plain `<a href="/blog/…">`, never `next/link`. Posts are written in `/admin`
+  and go live from the database without a deploy.
+- **Database:** new tables or columns go in a new `migrations/000N_….sql`. Secrets only in the Cloudflare dashboard,
+  never in code.
+
 ## 7. Before you say you're done
 
 - `npm run check:types` (TypeScript, incremental) and `npm run lint:changed` (ESLint on the files changed since

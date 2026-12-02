@@ -10,6 +10,7 @@ import { CoinIcon } from "@/components/brand/CoinPill";
 import { ALL_PAGES } from "@/components/layout/nav";
 import { toast } from "@/components/ui/Toaster";
 import { playHref } from "@/lib/catalog";
+import { AccountCard } from "@/components/account/AccountCard";
 
 export function ProfileClient() {
   const ok = useHydrated();
@@ -66,6 +67,8 @@ export function ProfileClient() {
           </div>
         </div>
       </section>
+
+      <AccountCard />
 
       <nav aria-label="On this page" className="no-scrollbar -mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
         <div className="tabs">

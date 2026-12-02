@@ -23,6 +23,7 @@ import { loadCatalog } from "@/lib/catalog-data";
 import { AVATARS, useHydrated, useProfile } from "@/lib/store";
 import { SITE } from "@/lib/site";
 import { audio } from "@/lib/audio";
+import { canSignIn, loginHref, startAccount, useAccount } from "@/lib/account";
 
 type SbState = "auto" | "open" | "closed";
 const SB_KEY = "momoblobs-sidebar";
@@ -40,6 +41,7 @@ function pageName(path: string) {
     return id === "3d" ? "3D games" : `${CATEGORIES.find((c) => c.id === id)?.label ?? "Category"} games`;
   }
   if (path === "/categories") return "Explore";
+  if (path === "/blog" || path.startsWith("/blog/") || path === "/blog-post") return "Blog";
   return ALL_PAGES.find((p) => p.href === path)?.label ?? "MOMOBLOBS";
 }
 
@@ -54,6 +56,17 @@ const TOP_TABS = [
 function Avatar({ size = 36, ring = true }: { size?: number; ring?: boolean }) {
   const ok = useHydrated();
   const id = useProfile((s) => s.avatar);
+  const me = useAccount((s) => s.me);
+  // signed in: the account's own photo (Google / Facebook), else its initial
+  if (me) {
+    return (
+      <span className={`relative grid shrink-0 place-items-center overflow-hidden rounded-full bg-gradient-to-b from-[#ff9a3c] to-[#ff3d7f] font-display font-bold text-white ${ring ? "ring-2 ring-[#ffc21a]/70" : ""}`} style={{ width: size, height: size, fontSize: size * 0.42 }}>
+        {me.avatar
+          ? <img src={me.avatar} alt="" width={size} height={size} referrerPolicy="no-referrer" className="size-full object-cover" />
+          : me.name.slice(0, 1).toUpperCase()}
+      </span>
+    );
+  }
   const a = AVATARS.find((x) => x.id === (ok ? id : "momo")) ?? AVATARS[0];
   return (
     <span className={`relative grid shrink-0 place-items-center overflow-hidden rounded-full bg-gradient-to-b from-[#3b4a7a] to-[#1b2540] ${ring ? "ring-2 ring-[#ffc21a]/70" : ""}`} style={{ width: size, height: size }}>
@@ -72,20 +85,32 @@ function useGreeting() {
 function Nick({ className = "" }: { className?: string }) {
   const ok = useHydrated();
   const name = useProfile((s) => s.nickname);
-  return <span className={className}>{ok ? name : "Player"}</span>;
+  const me = useAccount((s) => s.me);
+  return <span className={className}>{me ? me.name : ok ? name : "Player"}</span>;
+}
+
+/** signed out, with sign-in switched on: a Sign in button for the top bar */
+function SignInButton({ className = "" }: { className?: string }) {
+  const status = useAccount((s) => s.status);
+  const providers = useAccount((s) => s.providers);
+  if (status !== "out" || !canSignIn(providers)) return null;
+  return <a href={loginHref()} onClick={(e) => { e.currentTarget.href = loginHref(); }} className={`btn-y btn-sm ${className}`}>Sign in</a>;
 }
 
 function Item({ item, path, count, onNav }: { item: NavItem; path: string; count?: number; onNav?: () => void }) {
   const on = isActive(path, item.href);
   const Icon = item.icon;
-  return (
-    <Link href={item.href} onClick={onNav} aria-current={on ? "page" : undefined}
-      className="sb-item group flex h-10 items-center gap-3 rounded-xl px-3 text-[14px] font-semibold text-white/68 transition-colors hover:bg-white/[0.045] hover:text-white">
+  const inner = (
+    <>
       <Icon className="sb-ico size-[18px] shrink-0 text-white/50 transition-colors group-hover:text-white/85" strokeWidth={2.2} />
       <span className="min-w-0 flex-1 truncate">{item.label}</span>
       {count != null && <span className="rounded-md bg-white/[0.06] px-1.5 py-px text-[11px] font-bold text-white/55 tabular-nums">{count}</span>}
-    </Link>
+    </>
   );
+  const cls = "sb-item group flex h-10 items-center gap-3 rounded-xl px-3 text-[14px] font-semibold text-white/68 transition-colors hover:bg-white/[0.045] hover:text-white";
+  // pages the Worker makes (the blog) are plain links: the in-app router has no data files for them
+  if (item.plain) return <a href={item.href} onClick={onNav} aria-current={on ? "page" : undefined} className={cls}>{inner}</a>;
+  return <Link href={item.href} onClick={onNav} aria-current={on ? "page" : undefined} className={cls}>{inner}</Link>;
 }
 
 function Group({ label, children }: { label: string; children: React.ReactNode }) {
@@ -167,6 +192,8 @@ export function AppShell({ children, counts = {} }: { children: React.ReactNode;
 
   // site pages are silent: whatever game music was playing stops when a site page shows
   useEffect(() => { audio.stopMusic(0.3); }, [path]);
+  // who is signed in (asks the Worker only when the browser has signed in before)
+  useEffect(() => { startAccount(); }, []);
 
   // close the drawer when the route changes
   const [lastPath, setLastPath] = useState(path);
@@ -249,6 +276,7 @@ export function AppShell({ children, counts = {} }: { children: React.ReactNode;
             <button onClick={random} aria-label="Random game" title="Random game" className="icon-btn hidden md:grid"><Dices className="size-5" /></button>
             <Link href="/saved" aria-label="Saved games" title="Saved games" className="icon-btn hidden md:grid"><Bookmark className="size-5" /></Link>
             <CoinPill compact />
+            <SignInButton className="hidden sm:inline-flex" />
             <Link href="/profile" aria-label="My profile" className="hidden items-center gap-2 rounded-xl py-1 pr-2 pl-1 transition hover:bg-white/[0.06] lg:flex">
               <Avatar size={34} />
               <Nick className="max-w-[9rem] truncate font-display text-sm font-bold text-white" />

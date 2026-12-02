@@ -11,6 +11,8 @@ import { PlayerContext, type MenuAction, type PlayerApi } from "@/components/pla
 import { SettingsForm } from "@/components/settings/SettingsForm";
 import { CoinPill } from "@/components/brand/CoinPill";
 import { LoadingSplash } from "@/components/player/LoadingSplash";
+import { SignInOffer, markOffered, shouldOffer } from "@/components/account/SignIn";
+import { flushEvents, reportEvent, reportScore, setCurrentGame, startAccount, useAccount } from "@/lib/account";
 import { useHydrated, useSettings } from "@/lib/store";
 import { audio } from "@/lib/audio";
 import { installFrameCap, setLiteUi } from "@/lib/perf";
@@ -69,6 +71,34 @@ export function GamePlayer({ game, children, embedded = false, onExit }: { game:
   /** the round and pause state for event listeners that live longer than one render */
   const live = useRef({ inRound, paused });
   useEffect(() => { live.current.inRound = inRound; }, [inRound]);
+
+  // ---------- a signed-in player's account: each round started, the time played (every 15 s of an unpaused round),
+  // and the coins the game hands out (counted for this game)
+  useEffect(() => {
+    startAccount();
+    setCurrentGame(game.slug);
+    return () => { flushEvents(); setCurrentGame(null); };
+  }, [game.slug]);
+  useEffect(() => { if (inRound) reportEvent({ t: "start", g: game.slug }); }, [inRound, game.slug]);
+  // signed out: once the game is up, offer to sign in (or play as a guest). On a game page the page offers it instead.
+  const acct = useAccount((s) => s.status);
+  const provs = useAccount((s) => s.providers);
+  const [offer, setOffer] = useState(false);
+  const offered = useRef(false);
+  const ready = loading === null;
+  useEffect(() => {
+    if (embedded || !ready || offered.current || acct === "unknown" || !provs) return;
+    offered.current = true;
+    if (!shouldOffer(game.slug)) return;
+    // a moment after the loading screen has faded away
+    const t = setTimeout(() => { markOffered(game.slug); setOffer(true); }, 600);
+    return () => clearTimeout(t);
+  }, [embedded, ready, acct, provs, game.slug]);
+  useEffect(() => {
+    if (!inRound || paused) return;
+    const iv = setInterval(() => { if (!document.hidden) reportEvent({ t: "play", g: game.slug, s: 15 }); }, 15_000);
+    return () => clearInterval(iv);
+  }, [inRound, paused, game.slug]);
 
   const setPaused = useCallback((p: boolean) => {
     live.current.paused = p;
@@ -270,7 +300,8 @@ export function GamePlayer({ game, children, embedded = false, onExit }: { game:
     immersive,
     setImmersive,
     goLandscape,
-  }), [paused, setPaused, settings, immersive, goLandscape]);
+    reportScore: (score, o) => reportScore(game.slug, score, o),
+  }), [paused, setPaused, settings, immersive, goLandscape, game.slug]);
 
   const exit = () => {
     const d = document as FsDoc;
@@ -340,6 +371,8 @@ export function GamePlayer({ game, children, embedded = false, onExit }: { game:
             </motion.div>
           )}
         </AnimatePresence>
+
+        <SignInOffer open={offer} title={game.title} onGuest={() => setOffer(false)} />
 
         {/* pause menu */}
         <AnimatePresence>

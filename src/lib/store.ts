@@ -4,6 +4,7 @@
 import { useSyncExternalStore } from "react";
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
+import { currentGame, reportEvent, reportScore } from "@/lib/account";
 
 export type Difficulty = "easy" | "medium" | "hard";
 export type Quality = "auto" | "low" | "medium" | "high";
@@ -242,6 +243,9 @@ export const useProfile = create<ProfileStore>()(
         const fresh = checkTrophies(next);
         if (fresh.length) next.trophies = { ...p.trophies, ...Object.fromEntries(fresh.map((id) => [id, Date.now()])) };
         set(next);
+        // a signed-in player's account gets the round too (score = the level reached)
+        reportScore(r.game, r.correct ? r.level + 1 : r.level, { level: r.level + (r.correct ? 1 : 0), mode: r.difficulty, won: r.correct });
+        if (r.coins) reportEvent({ t: "coins", g: r.game, n: r.coins });
         return fresh;
       },
       addPlayTime: (game, seconds) => {
@@ -270,6 +274,8 @@ export const useProfile = create<ProfileStore>()(
         const fresh = checkTrophies(next);
         if (fresh.length) next.trophies = { ...p.trophies, ...Object.fromEntries(fresh.map((id) => [id, Date.now()])) };
         set(next);
+        reportScore(slug, score, { level: run ? level : level + 1, mode: d, won: !run });
+        if (coins) reportEvent({ t: "coins", g: slug, n: coins });
         return fresh;
       },
       arcadeTouch: (slug, d, seconds = 0) => {
@@ -285,7 +291,7 @@ export const useProfile = create<ProfileStore>()(
         set({ coins: p.coins + amount, totalCoins: p.totalCoins + amount, lastGift: today() });
         return amount;
       },
-      earnCoins: (amount) => { const p = get(); const a = Math.max(0, Math.round(amount)); set({ coins: p.coins + a, totalCoins: p.totalCoins + a, playDays: p.playDays.includes(today()) ? p.playDays : [...p.playDays, today()].slice(-60) }); },
+      earnCoins: (amount) => { const p = get(); const a = Math.max(0, Math.round(amount)); if (a) reportEvent({ t: "coins", g: currentGame() ?? undefined, n: a }); set({ coins: p.coins + a, totalCoins: p.totalCoins + a, playDays: p.playDays.includes(today()) ? p.playDays : [...p.playDays, today()].slice(-60) }); },
       spendCoins: (amount) => { const p = get(); if (p.coins < amount) return false; set({ coins: p.coins - amount }); return true; },
       buy: (id, price) => {
         const p = get();

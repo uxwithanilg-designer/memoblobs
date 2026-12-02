@@ -1,10 +1,17 @@
-// Cloudflare Workers: the site is a static export (npm run build:static -> out/) served as static assets.
+// Cloudflare Workers: the site is a static export (npm run build:static -> out/) served as static assets, plus a small
+// Worker script (worker/index.ts) for the paths in assets.run_worker_first: sign-in (/auth), accounts, scores and the
+// admin dashboard (/api), and the blog (/blog), with a D1 database and the R2 bucket for blog pictures.
+//
+// One-time setup by the owner (see docs/ACCOUNTS.md): create the D1 database "momoblobs" and put its id below; give the
+// GitHub deploy token "D1: Edit"; add the secrets (Google / Facebook sign-in, SESSION_SECRET, ADMIN_EMAILS) in the
+// Cloudflare dashboard. Until the id is in, `npm run deploy` publishes the static site alone, as before.
 {
   "name": "momoblobs",
   // the MOMOBLOBS Cloudflare account: deploys and R2 uploads only ever go here (logged in elsewhere, they stop with an
   // authentication error instead of landing in another account)
   "account_id": "6976a1ec5baced3c56380c66503a5efa",
   "compatibility_date": "2026-11-01",
+  "main": "worker/index.ts",
   // the site's own domain (Cloudflare makes the DNS records and the SSL certificate); the old workers.dev address keeps
   // working too (it has to be switched on by name once routes are set)
   "workers_dev": true,
@@ -14,7 +21,27 @@
   ],
   "assets": {
     "directory": "./out",
+    "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
-    "not_found_handling": "404-page"
-  }
+    "not_found_handling": "404-page",
+    // only these run the script; every other request is a static file, served without it (and free)
+    "run_worker_first": ["/api/*", "/auth/*", "/blog", "/blog/*", "/blog-post", "/blog-sitemap.xml", "/media/*"]
+  },
+  "vars": {
+    "SITE_URL": "https://momoblobs.com",
+    "ASSET_BASE": "https://assets.momoblobs.com"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "momoblobs",
+      // from Cloudflare dashboard → Storage & Databases → D1 → momoblobs (not a secret)
+      "database_id": "SET-ME-D1-DATABASE-ID",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [
+    { "binding": "BUCKET", "bucket_name": "momoblobs-assets" }
+  ],
+  "observability": { "enabled": true }
 }

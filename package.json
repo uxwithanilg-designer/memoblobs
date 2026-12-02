@@ -14,7 +14,9 @@
     "gen:index": "node scripts/gen-game-index.mjs",
     "check:types": "tsc --noEmit -p .",
     "lint:changed": "node scripts/lint-changed.mjs",
-    "deploy": "npm run build:static && npm run upload:r2 && npx --yes wrangler@4 deploy"
+    "deploy": "npm run build:static && npm run upload:r2 && node scripts/deploy-worker.mjs",
+    "check:worker": "tsc --noEmit -p worker",
+    "dev:worker": "node scripts/dev-worker.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",
@@ -28,6 +30,7 @@
     "zustand": "^5.1.0"
   },
   "devDependencies": {
+    "@cloudflare/workers-types": "^4.20260702.1",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",

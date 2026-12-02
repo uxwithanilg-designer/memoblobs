@@ -20,6 +20,8 @@ export interface PlayerApi {
   setImmersive: (on: boolean) => void;
   /** phones: go fullscreen and lock to landscape where the browser allows it (call from a tap) */
   goLandscape: () => Promise<void>;
+  /** a finished run or level: saved to a signed-in player's account (their best per game is the leaderboard) */
+  reportScore: (score: number, o?: { level?: number; mode?: string; won?: boolean }) => void;
 }
 
 export const PlayerContext = createContext<PlayerApi | null>(null);

@@ -1,10 +1,11 @@
 import {
   Box, Brain, CarFront, Calculator, Clock, Compass, Crosshair, Flame, Gamepad2, House, Layers, Puzzle, Settings,
-  Sparkles, Bookmark, Spade, Trophy, UserRound, Users, Zap, Footprints, Target, type LucideIcon,
+  Sparkles, Bookmark, Spade, Trophy, UserRound, Users, Zap, Footprints, Target, Newspaper, type LucideIcon,
 } from "lucide-react";
 import type { Category } from "@/lib/game-index";
 
-export interface NavItem { href: string; label: string; icon: LucideIcon; color: string }
+/** plain: a page the Worker makes (the blog) — a plain link, not the in-app router */
+export interface NavItem { href: string; label: string; icon: LucideIcon; color: string; plain?: boolean }
 
 /** the side menu: main lists, then the categories, then the player's own pages */
 export const NAV_MAIN: NavItem[] = [
@@ -14,6 +15,7 @@ export const NAV_MAIN: NavItem[] = [
   { href: "/top", label: "Top picks", icon: Flame, color: "#FF8A3D" },
   { href: "/c/3d", label: "3D games", icon: Box, color: "#9FB8FF" },
   { href: "/saved", label: "Saved", icon: Bookmark, color: "#FF6F91" },
+  { href: "/blog", label: "Blog", icon: Newspaper, color: "#7FD0FF", plain: true },
 ];
 
 export const CATEGORY_ICON: Record<Category, { icon: LucideIcon; color: string }> = {

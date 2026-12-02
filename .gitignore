@@ -57,3 +57,8 @@ next-env.d.ts
 /public/data/
 /public/audio/families/
 /public/audio/index.json
+
+# local Worker secrets for `wrangler dev` (never committed; the real ones are set in the Cloudflare dashboard)
+.dev.vars
+.dev.vars.*
+wrangler.static.tmp.json

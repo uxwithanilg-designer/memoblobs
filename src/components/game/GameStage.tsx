@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Bookmark, Maximize, Minimize, Play, Share2, Smartphone, ThumbsDown, ThumbsUp, Volume2, VolumeX } from "lucide-react";
 import { QrModal } from "@/components/game/QrModal";
+import { SignInOffer, markOffered, shouldOffer } from "@/components/account/SignIn";
 import { warmGame } from "@/components/player/GameView";
 import { whenIdle } from "@/lib/preload";
 import { toast } from "@/components/ui/Toaster";
@@ -46,12 +47,18 @@ export function GameStage({ game: g }: { game: GameCard }) {
     try { if (document.fullscreenElement || d.webkitFullscreenElement) await (document.exitFullscreen?.() ?? d.webkitExitFullscreen?.()); } catch { /* not allowed */ }
   }, []);
 
-  const start = useCallback((full = false) => {
+  const begin = useCallback((full = false) => {
     if (touchFirst()) { router.push(playHref(slug)); return; }
     useLibrary.getState().touch(slug);
     setPlaying(true);
     if (full) void enterFs();
   }, [router, slug, enterFs]);
+  // signed out: Play first offers to sign in (to save scores) — "Play as guest" starts the game straight away
+  const [offer, setOffer] = useState<null | { full: boolean }>(null);
+  const start = useCallback((full = false) => {
+    if (shouldOffer(slug)) { markOffered(slug); setOffer({ full }); return; }
+    begin(full);
+  }, [slug, begin]);
   const stop = useCallback(() => { void exitFs(); setPlaying(false); }, [exitFs]);
 
   // while the player looks at the page, the game's code and menu sounds download, so Play opens it almost at once
@@ -195,6 +202,7 @@ export function GameStage({ game: g }: { game: GameCard }) {
         </div>
       </div>
       <QrModal game={g} open={qr} onClose={() => setQr(false)} />
+      <SignInOffer open={offer !== null} title={g.title} back={`/games/${slug}`} onGuest={() => { const full = offer?.full ?? false; setOffer(null); begin(full); }} />
     </div>
   );
 }
