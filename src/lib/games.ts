@@ -31,7 +31,7 @@ export interface Game {
   released?: string;
   /** "cover" = screenshot cover art, "character" = clay character on a colour card */
   art?: "cover" | "character";
-  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando";
+  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade";
   host?: string;
 }
 
@@ -3433,6 +3433,53 @@ export const GAMES: Game[] = [
     released: "2026-12-02",
     art: "cover",
     engine: "commando",
+  },
+  {
+    slug: "stormblade-royale",
+    title: "Stormblade Royale",
+    short: "A 3D fantasy battle royale: champions with giant blades, guns and magic fight in storm rings, loot chests and beat bosses",
+    tagline: "Fight. Loot. Be the last champion standing.",
+    description:
+      "Stormblade Royale is a free 3D fantasy battle royale game you play in your browser. Pick a champion and step into a dark battlefield seen from above, where rival champions fight each other as hard as they fight you. Move with the thumb stick or W A S D, and your attack finds the nearest enemy: great blades, axes, hammers, spears and scythes cut in wide glowing arcs, and flintlocks, crossbows, a blunderbuss, longbows, staffs, a fire wand and a hand-cannon shoot. Hold the attack to charge, then let go to dash-strike straight through a crowd. Every champion has a special power of their own — Ember's fire nova, Vex's shadow blink, Bastion's earth slam, Drako's storm javelin, Moira's thunderstorm, Ossian's cannon barrage, Kodiak's whirlwind, Lumen's sun aegis, Sable's shadow clones, Rook's grenade volley, Frostbeard's frost ring and Nyx's void rift — and bombs fly where you aim: fire bombs, frost bombs, thunder orbs, plague flasks, cluster bombs and the sun relic. Each stage is a war campaign of battle rings that flow straight into each other: royales, where you must be the last champion standing while the storm closes in; monster hordes; holding the crown circle; treasure hunts for the great chests; sieges on dark obelisks that call up monsters; duels with named warlords; and at the end a giant boss — the Behemoth, the Lich, the Elder Treant, the Wyrm, the Stone Colossus or the Kraken — whose big attacks are shown first by red marks on the ground. Monsters fight their own way: skeletons, imps, wolves, cultists, golems, bats, spiders and slimes. Smash chests for gold, gems and potions, grab power-ups (rage, haste, a shield, bloodthirst, a gold magnet and giant mode) and power weapons, and level up as you fight through the stage. Gold buys twelve champions, sixteen weapons, six bombs and eight upgrades in the Armory. There are 1,200 stages across twelve realms — Emberfall Wastes, Gravemourn Fields, Frosthold Peaks, Wildthorn Grove, Sunscar Tombs, Aetherspire Isles, Wreckers' Coast, Crystalheart Deep, Witchmire Bog, Sakura Warcourt, Ironclad Foundry and the Voidcrown Abyss — each with its own ground, scenery, giant landmarks on the horizon, weather, times of day, monsters, bosses and music, and after that remix stages never end. Stages are long, twenty to thirty minutes and more with no timer; the camera sweeps in for every stage, circles the last champion standing and looks up at every boss, and the next stage starts by itself. Your progress is saved at the start of every round, so you come back right where you left off.",
+    status: "live",
+    category: "shoot",
+    ages: "",
+    accent: "#D82A3A",
+    accent2: "#F2C870",
+    cover: "/games/stormblade-royale/card.webp",
+    hero: "/games/stormblade-royale/cover.webp",
+    character: "/games/stormblade-royale/cover.webp",
+    shots: [],
+    modes: [
+      { id: "stages", label: "Campaign", color: "#F2C870", desc: "1200 stages across 12 realms, then endless remix stages", coins: 0 },
+    ],
+    howTo: [
+      { title: "Move", text: "On a phone, slide a thumb on the left to move. On a computer, W A S D move and the mouse aims." },
+      { title: "Attack and charge", text: "ATTACK (a click) strikes the nearest enemy — blades cut in wide arcs, guns and magic shoot. Hold it to charge, let go to dash-strike. AUTO strikes by itself." },
+      { title: "Special and bombs", text: "SPECIAL (Space or right-click) is your champion's own power. BOMB (Q) throws your bomb where you aim. Tab swaps weapons." },
+      { title: "Win the rings", text: "Be the last champion in the royale, clear the hordes, hold the crown circle, smash the great chests, topple the obelisks, beat the warlords and the boss. The next stage starts by itself." },
+    ],
+    controls: [
+      { keys: "Left thumb / W A S D", action: "Move" },
+      { keys: "Mouse", action: "Aim" },
+      { keys: "ATTACK / Click / J", action: "Attack (hold to charge, release to dash-strike)" },
+      { keys: "SPECIAL / Space / Right-click", action: "Champion special" },
+      { keys: "BOMB / Q", action: "Throw a bomb" },
+      { keys: "Swap / Tab", action: "Swap weapon" },
+      { keys: "Esc", action: "Pause" },
+    ],
+    faq: [
+      { q: "Is Stormblade Royale free?", a: "Yes. Stormblade Royale is free to play in your browser with no sign-up and nothing to download." },
+      { q: "What kind of game is it?", a: "A 3D fantasy battle royale and arena fighter seen from above: champions with giant blades, guns, bows and magic battle rival champions, monsters and bosses in storm rings, loot chests and level up." },
+      { q: "How long is a stage?", a: "Long: each stage is 10 to 17 battle rounds and a boss — twenty to thirty minutes and more. There is no timer; the next stage starts by itself, and you're saved at the start of every round." },
+      { q: "How many levels are there?", a: "1,200 stages across twelve realms, each with its own battlefield, landmarks, weather, monsters, bosses and music. After that, remix stages never end." },
+      { q: "What weapons are there?", a: "Sixteen weapons — nine melee weapons from broadswords and twin daggers to war hammers, katanas and a void scythe, and seven ranged ones from a flintlock to a longbow, a phoenix wand and a hand-cannon — plus six bombs, twelve champions with special powers and eight upgrades." },
+      { q: "Does it work on phones?", a: "Yes. It's made for phones first, with a thumb joystick, big ATTACK, SPECIAL and BOMB buttons and an auto-attack switch, and plays with the keys and mouse on a computer." },
+    ],
+    skills: ["Reflexes", "Strategy", "Aim", "Timing"],
+    released: "2026-12-02",
+    art: "cover",
+    engine: "blade",
   },
 ];
 

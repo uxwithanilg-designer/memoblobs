@@ -234,6 +234,15 @@ export type ArcadeSfx =
   | "commando_phaseClear" | "commando_stageStart" | "commando_stageClear" | "commando_champ" | "commando_bossIntro" | "commando_tick" | "commando_go" | "commando_tap" | "commando_open" | "commando_buy" | "commando_upgrade" | "commando_equip"
   | "commando_ambWind" | "commando_ambRain" | "commando_ambGulls" | "commando_ambCrickets" | "commando_ambBirds" | "commando_ambOwl" | "commando_ambDesert" | "commando_ambIce" | "commando_ambChimes" | "commando_ambFrogs" | "commando_ambCrows" | "commando_ambLava"
   | "commando_ambDrip" | "commando_ambHum" | "commando_ambWaves" | "commando_ambJungle" | "commando_ambGears" | "commando_ambBells"
+  // Stormblade Royale (scripts/gen_blade_audio.py)
+  | "blade_swing" | "blade_swing_heavy" | "blade_swing_fast" | "blade_hit" | "blade_hit_heavy" | "blade_crit" | "blade_clang" | "blade_charge" | "blade_dash" | "blade_block"
+  | "blade_shot" | "blade_bolt" | "blade_blunder" | "blade_magic" | "blade_fireball" | "blade_cannon" | "blade_arc" | "blade_nova" | "blade_blink" | "blade_slam"
+  | "blade_javelin" | "blade_storm" | "blade_barrage" | "blade_whirl" | "blade_aegis" | "blade_clones" | "blade_grenade" | "blade_freeze" | "blade_rift" | "blade_throw"
+  | "blade_boom" | "blade_boom_big" | "blade_frost" | "blade_thunder" | "blade_poison" | "blade_holy" | "blade_step" | "blade_hurt" | "blade_down" | "blade_revive"
+  | "blade_levelup" | "blade_growl" | "blade_screech" | "blade_bones" | "blade_squish" | "blade_howl" | "blade_rival_down" | "blade_crowd" | "blade_storm_wind" | "blade_chest"
+  | "blade_coin" | "blade_gem" | "blade_potion" | "blade_power" | "blade_life" | "blade_crown" | "blade_obelisk" | "blade_obelisk_fall" | "blade_spawn" | "blade_roar"
+  | "blade_boss_slam" | "blade_warn" | "blade_round" | "blade_round_clear" | "blade_stage_clear" | "blade_victory" | "blade_portal" | "blade_start" | "blade_fail" | "blade_boss"
+  | "blade_tap" | "blade_open" | "blade_buy" | "blade_upgrade" | "blade_equip" | "blade_whoosh" | "blade_combo"
   // Throttle Isles (scripts/gen_isles_audio.py)
   | "isles_jump" | "isles_land" | "isles_landHard" | "isles_perfect" | "isles_trick" | "isles_crash" | "isles_fall" | "isles_respawn" | "isles_skid" | "isles_bounce" | "isles_boostPad" | "isles_crumble"
   | "isles_creak" | "isles_coin" | "isles_star" | "isles_fuel" | "isles_nitro" | "isles_nitroPick" | "isles_shield" | "isles_magnet" | "isles_empty" | "isles_warn" | "isles_cannon" | "isles_boom"

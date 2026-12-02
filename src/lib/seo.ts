@@ -231,6 +231,12 @@ export const GAME_SEO: Record<string, GameSeo> = {
     keywords: ["zombie shooting game", "zombie defense game", "3d zombie shooter", "army zombie game", "zombie horde game online", "squad shooter game", "zombie road game", "free zombie game"],
     updated: "2026-12-02",
   },
+  "stormblade-royale": {
+    title: "Stormblade Royale — Free 3D Fantasy Battle Royale Game with Champions & Guns",
+    description: "Be the last champion standing: giant blades, guns, magic, bombs and bosses in a free 3D fantasy battle royale arena game with 12 realms and 1200 stages.",
+    keywords: ["battle royale game", "fantasy battle royale", "3d arena fighting game", "io battle game", "sword fighting game", "champions arena game", "free shooting game", "battle royale online free"],
+    updated: "2026-12-02",
+  },
   "cubeland-commando": {
     title: "Cubeland Commando — 3D Pixel FPS: Save Your Block World",
     description: "Blast pixel mobs in first person, seal Rift portals, purify the Blight and beat bosses in a free 3D block shooter with 1,000 stages — play in your browser.",
