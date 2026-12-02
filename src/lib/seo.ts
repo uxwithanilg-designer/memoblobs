@@ -242,6 +242,12 @@ export const GAME_SEO: Record<string, GameSeo> = {
     keywords: ["battle royale game", "fantasy battle royale", "3d arena fighting game", "io battle game", "sword fighting game", "champions arena game", "free shooting game", "battle royale online free"],
     updated: "2026-12-02",
   },
+  "moonblade-ninja": {
+    title: "Moonblade Ninja — 2D Pixel Ninja Game: Sword, Shuriken & Bosses",
+    description: "Slash, throw shuriken and wall-jump as a shadow ninja through 12 pixel lands: 1,000 long stages, 12 bosses and 6 ninjas. A free 2D ninja game online.",
+    keywords: ["ninja game", "pixel ninja game", "shadow ninja game", "2d ninja platformer", "samurai game online", "shuriken game", "ninja fighting game", "free ninja games online"],
+    updated: "2026-12-02",
+  },
   "blockshot-rivals": {
     title: "Blockshot Rivals — 3D Pixel Arena FPS: Team Battles & Gun Game",
     description: "A free 3D pixel arena shooter: Free-for-All, Team Deathmatch, Gun Game, Capture the Flag and Bomb Strike against 20 rival crews, 1,000 match nights.",

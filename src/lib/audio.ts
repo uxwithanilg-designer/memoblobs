@@ -223,6 +223,17 @@ export type ArcadeSfx =
   | "horde_power" | "horde_recruit" | "horde_gate" | "horde_gate_bad" | "horde_crate" | "horde_cage" | "horde_shield" | "horde_warn" | "horde_stomp" | "horde_throw"
   | "horde_roar" | "horde_respawn" | "horde_sector" | "horde_sector_clear" | "horde_stage_clear" | "horde_fail" | "horde_start" | "horde_boss" | "horde_tap" | "horde_open"
   | "horde_buy" | "horde_upgrade" | "horde_equip" | "horde_combo" | "horde_whoosh"
+  // Moonblade Ninja (scripts/gen_moon_audio.py)
+  | "moon_tap" | "moon_open" | "moon_buy" | "moon_upgrade" | "moon_equip" | "moon_step" | "moon_jump" | "moon_djump" | "moon_land" | "moon_wallslide" | "moon_walljump" | "moon_dash"
+  | "moon_slash1" | "moon_slash2" | "moon_slash3" | "moon_airslash" | "moon_dstab" | "moon_hit" | "moon_hitHeavy" | "moon_kill" | "moon_clank" | "moon_parry" | "moon_throw" | "moon_starHit"
+  | "moon_hurt" | "moon_down" | "moon_respawn" | "moon_heal" | "moon_coin" | "moon_orb" | "moon_scroll" | "moon_mooncoin" | "moon_heart" | "moon_starsPick" | "moon_cage" | "moon_thanks"
+  | "moon_lanternLit" | "moon_checkpoint" | "moon_gateOpen" | "moon_gateSealed" | "moon_stageStart" | "moon_stageClear" | "moon_nextStage" | "moon_missionDone" | "moon_spring" | "moon_hook" | "moon_swing" | "moon_crumble"
+  | "moon_splash" | "moon_fall" | "moon_crescent" | "moon_whirl" | "moon_quake" | "moon_inferno" | "moon_frost" | "moon_clone" | "moon_skillReady" | "moon_alert" | "moon_growl" | "moon_thrust"
+  | "moon_foeSlash" | "moon_dashFoe" | "moon_bark" | "moon_bite" | "moon_slam" | "moon_bow" | "moon_arrowHit" | "moon_cock" | "moon_gun" | "moon_throwFoe" | "moon_fuse" | "moon_boom"
+  | "moon_caw" | "moon_fireball" | "moon_spiderDrop" | "moon_foeHurt" | "moon_foeDie" | "moon_alarm" | "moon_takedown" | "moon_bossIntro" | "moon_roar" | "moon_bossDash" | "moon_bossLeap" | "moon_bossSlash"
+  | "moon_bossFan" | "moon_bossCall" | "moon_spikeUp" | "moon_charge" | "moon_beam" | "moon_vanish" | "moon_gust" | "moon_bubble" | "moon_splashUp" | "moon_bossDown" | "moon_bossPhase" | "moon_saw"
+  | "moon_flame" | "moon_pendulum" | "moon_barrier" | "moon_crickets" | "moon_bambooWind" | "moon_owl" | "moon_birds" | "moon_templeBell" | "moon_wind" | "moon_fire" | "moon_bell" | "moon_waterfall"
+  | "moon_frogs" | "moon_snowWind" | "moon_rain" | "moon_cityHum" | "moon_thunder" | "moon_drip" | "moon_cave" | "moon_waves" | "moon_chimes" | "moon_spirit"
   // Blockshot Rivals (scripts/gen_rivals_audio.py)
   | "rivals_ar" | "rivals_burst" | "rivals_kilo" | "rivals_smg" | "rivals_shotgun" | "rivals_sniper" | "rivals_dmr" | "rivals_lmg" | "rivals_pulse" | "rivals_bow" | "rivals_paint" | "rivals_pistol"
   | "rivals_cannon" | "rivals_star" | "rivals_minigun" | "rivals_rocket" | "rivals_popper" | "rivals_laser" | "rivals_magOut" | "rivals_magIn" | "rivals_pump" | "rivals_bolt" | "rivals_dry" | "rivals_swap"

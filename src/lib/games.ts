@@ -31,7 +31,7 @@ export interface Game {
   released?: string;
   /** "cover" = screenshot cover art, "character" = clay character on a colour card */
   art?: "cover" | "character";
-  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga";
+  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon";
   host?: string;
 }
 
@@ -3581,6 +3581,56 @@ export const GAMES: Game[] = [
     released: "2026-12-02",
     art: "cover",
     engine: "saga",
+  },
+  {
+    slug: "moonblade-ninja",
+    title: "Moonblade Ninja",
+    short: "A 2D pixel ninja action game: slash, throw shuriken, wall-jump and dash through 12 lands, 1,000 long stages and 12 bosses",
+    tagline: "One blade. One moon. No way back.",
+    description:
+      "Moonblade Ninja is a free 2D pixel ninja action game you play in your browser. The Ashen Shogun has stolen the moon's light and scattered the Moonblade clan, and you are Kaito, the last of them, with a katana, a pouch of shuriken and one big move charged by the moon. Run, jump and double-jump, slide down walls and kick off them, dash through danger, grab swing hooks over the chasms, cut a three-hit combo, slash in the air or drop a down-stab that bounces off heads, throw shuriken that find the nearest foe, and cut arrows, kunai and teppo shots straight out of the air — a cut arrow flies back at the archer. The Ashen Clan and its yokai fight their own way: ashigaru with yari, archers, teppo gunners with a red aim line, shield samurai who block from the front, kunoichi, oni brutes whose club cracks the ground into shockwaves, bomb monks, karasu crows that swoop, paper-lantern ghosts that spit fire, shadow hounds, crystal spiders on their threads and rival ninja who parry your blade. Every stage is a long journey of eight to sixteen sections, each with a checkpoint shrine and its own song, and each stage has its own target: recover the Moon Scrolls, break the cages and free the villagers, purge a garrison, relight the spirit lanterns, take out lookouts from behind before they ring the alarm, gather moon coins, hunt a general who flees in smoke every time he is hurt, outrun a wall of fire, flood or shadow, win the duels, or hold a shrine against waves. Traps wait everywhere: spike beds, pits over water and lava, saw blades, fire jets, swinging blades, crumbling stone, moving rafts and bamboo springs. The journey crosses twelve lands painted in deep pixel parallax — the Moonlit Bamboo Grove, Sakura Temple Valley, the burning Ember Village, Misty Falls Gorge, Frostpeak Monastery under the aurora, the Neon Edo Rooftops in the rain, the Autumn Torii Path, the Crystal Ember Mines, Stormbreak Harbor, the Spirit Lantern Realm, the Shogun's Jade Castle and the Thunderclap Sky Fortress — and comes back to each at a new hour, by night, dusk or storm. Every fifth stage ends with a boss: Kurogane the Master of Shadows, the Tengu Lord, the Oni Warlord, the Mist Serpent, the Frost General, the Clockwork Samurai, the Nine-Tailed Fox, the Spider Queen, the Storm Serpent, the Crow King, the Ashen Shogun and his Eclipse form, each with its own moves shown before they land. Free the clan as you go and play as six ninjas — Kaito with the Crescent Moon wave, Aya's Whirlwind of twin kama, Haru's Earth Splitter naginata, Ren's Inferno Dash with a nodachi, Yuki's Frost Fan of ice kunai and Kage's Shadow Clones — and train hearts, blade, shuriken, dash, focus, a coin magnet and an iron will in the Dojo. There are 1,000 designed stages that grow longer and tougher, and after that the remix stages never end. The camera sweeps over every land as a stage starts, swings to each boss, slows time for the last blow and letterboxes the big moments; the next stage starts by itself, and your progress is saved at every shrine.",
+    status: "live",
+    category: "shoot",
+    ages: "",
+    accent: "#5AB8FF",
+    accent2: "#FF4A62",
+    cover: "/games/moonblade-ninja/card.webp",
+    hero: "/games/moonblade-ninja/cover.webp",
+    character: "/games/moonblade-ninja/cover.webp",
+    shots: [],
+    modes: [
+      { id: "journey", label: "The Journey", color: "#5AB8FF", desc: "1,000 stages across 12 lands, a boss every fifth stage, then endless remixes", coins: 0 },
+    ],
+    howTo: [
+      { title: "Move like a ninja", text: "Run with A and D (or the left pad), jump with W or Space and jump again in the air to double-jump. Hold against a wall to slide down it and jump to kick off; jump near a hook to swing across a gap. L or Shift dashes through danger." },
+      { title: "Blade and shuriken", text: "J slashes — press it again for a three-hit combo. In the air, hold S (down) and slash for a down-stab that bounces off foes. Slash arrows, kunai and shots to send them back. K throws shuriken at the nearest foe; they come back slowly by themselves." },
+      { title: "Meet the stage's target", text: "Each stage has its own target — Moon Scrolls, cages to break, lanterns to relight, lookouts to take from behind, moon coins, a general to hunt, duels, a shrine to hold or a wall to outrun. Meet it and the Moon Gate at the end opens." },
+      { title: "Shrines and specials", text: "Light every checkpoint shrine: it heals you and saves your progress. Hits fill the moon gauge; when it glows, press I for your ninja's special move." },
+      { title: "Grow the clan", text: "Coins buy Dojo training and new ninjas, and the clan's ninjas join by themselves as you reach their stage. Every fifth stage ends with a boss." },
+    ],
+    controls: [
+      { keys: "A / D or ← →", action: "Run" },
+      { keys: "W / ↑ / Space", action: "Jump (twice to double-jump, at a wall to wall-jump, near a hook to swing)" },
+      { keys: "S / ↓", action: "Drop through platforms; hold for a down-stab" },
+      { keys: "J / left click", action: "Slash (combo, air slash, cuts projectiles back)" },
+      { keys: "K / right click", action: "Throw shuriken" },
+      { keys: "L / Shift", action: "Dash" },
+      { keys: "I", action: "Special move" },
+      { keys: "Esc", action: "Pause" },
+    ],
+    faq: [
+      { q: "Is Moonblade Ninja free?", a: "Yes. Moonblade Ninja is free to play in your browser with no sign-up and nothing to download." },
+      { q: "How many stages are there?", a: "1,000 designed stages across twelve lands, with a boss every fifth stage. After stage 1,000 the remix stages mix lands, targets and mutators and never end." },
+      { q: "How long is a stage?", a: "Each stage is a long run of eight to sixteen sections with a checkpoint shrine in each, and they grow longer and tougher as you go. Your progress is saved at every shrine, so you can stop and come back to the same place." },
+      { q: "What are the stage targets?", a: "Recover the Moon Scrolls, free the villagers, purge a garrison, relight the spirit lanterns, take out lookouts unseen, gather moon coins, hunt a fleeing general, escape a wall of fire or flood, win the duels, hold a shrine against waves, or defeat the boss." },
+      { q: "Can I play as other ninjas?", a: "Yes — six ninjas, each with their own weapon and special move: Kaito, Aya, Haru, Ren, Yuki and Kage. They join as you reach their stage, or you can recruit them sooner with coins." },
+      { q: "Does it work on phones?", a: "Yes. It's built for touch screens — in portrait the game sits above a handheld-style pad, in landscape the buttons sit over the game — and it plays with the keyboard and mouse on computers." },
+      { q: "What happens when I lose all my hearts?", a: "You go back to the last shrine you lit with full hearts. Anything you already found stays found." },
+    ],
+    skills: ["Reflexes", "Timing", "Platforming", "Strategy"],
+    released: "2026-12-02",
+    art: "cover",
+    engine: "moon",
   },
 ];
 
