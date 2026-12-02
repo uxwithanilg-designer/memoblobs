@@ -299,6 +299,12 @@ export const GAME_SEO: Record<string, GameSeo> = {
     keywords: ["motorcycle game", "bike stunt game", "crazy motorcycle game", "motorbike game online", "3d bike game", "dirt bike game", "moto stunt game", "free motorcycle games online"],
     updated: "2026-12-02",
   },
+  "emberwood-nights": {
+    title: "Emberwood Nights — Forest Survival Shooter: Keep the Campfire Alive",
+    description: "Chop wood, feed the campfire, rescue lost cubs and survive the night against forest creatures and exploding raider trucks in 3D pixel. 1,000 stages, free online.",
+    keywords: ["forest survival game", "survive the night game", "campfire survival game", "night survival shooter", "3d pixel survival game", "monster survival game online", "voxel survival shooter", "free survival games online"],
+    updated: "2026-12-03",
+  },
   "last-block-standing": {
     title: "Last Block Standing — 3D Pixel Zombie Survival Shooter: Survive the Horde",
     description: "Hold the arena against waves of blocky zombies: burn nests, rescue survivors, power generators and beat bosses in a free 3D pixel zombie survival shooter with 1,000 stages.",

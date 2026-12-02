@@ -302,6 +302,18 @@ export type ArcadeSfx =
   | "isles_checkpoint" | "isles_gate" | "isles_gateFail" | "isles_stageStart" | "isles_stageClear" | "isles_go" | "isles_combo" | "isles_tap" | "isles_open" | "isles_buy" | "isles_upgrade" | "isles_equip"
   | "isles_ambWind" | "isles_ambBirds" | "isles_ambGulls" | "isles_ambCrickets" | "isles_ambCity" | "isles_ambLava" | "isles_ambChimes" | "isles_ambJungle" | "isles_ambOwl" | "isles_ambThunder" | "isles_ambHum" | "isles_ambDesert"
   | "isles_ambIce" | "isles_ambMusic"
+  // Emberwood Nights (scripts/gen_nights_audio.py)
+  | "nights_pistol" | "nights_smg" | "nights_shotgun" | "nights_rifle" | "nights_twins" | "nights_lmg" | "nights_launcher" | "nights_arc" | "nights_frost" | "nights_flame" | "nights_rail" | "nights_plasma"
+  | "nights_minigun" | "nights_rocket" | "nights_laser" | "nights_doom" | "nights_swap" | "nights_throw" | "nights_bounce" | "nights_boom" | "nights_boomBig" | "nights_boomHuge" | "nights_fire" | "nights_freeze"
+  | "nights_shock" | "nights_vortex" | "nights_turret" | "nights_hit" | "nights_head" | "nights_armor" | "nights_cover" | "nights_splat" | "nights_gib" | "nights_nestHit" | "nights_groanA" | "nights_groanB"
+  | "nights_groanC" | "nights_growl" | "nights_scream" | "nights_spit" | "nights_acid" | "nights_leap" | "nights_brute" | "nights_tank" | "nights_pop" | "nights_claw" | "nights_crawl" | "nights_bossRoar"
+  | "nights_bossSlam" | "nights_bossStep" | "nights_bossCharge" | "nights_hurt" | "nights_hurtBig" | "nights_heal" | "nights_jump" | "nights_land" | "nights_dash" | "nights_slam" | "nights_ready" | "nights_down"
+  | "nights_respawn" | "nights_step" | "nights_coin" | "nights_heart" | "nights_power" | "nights_crate" | "nights_nuke" | "nights_x2" | "nights_shield" | "nights_genStart" | "nights_genOn" | "nights_nestPop"
+  | "nights_beacon" | "nights_free" | "nights_safe" | "nights_grab" | "nights_alarm" | "nights_objDown" | "nights_capture" | "nights_waveHorn" | "nights_waveClear" | "nights_phaseClear" | "nights_stageStart" | "nights_stageClear"
+  | "nights_elite" | "nights_bossIntro" | "nights_tick" | "nights_go" | "nights_tap" | "nights_open" | "nights_buy" | "nights_upgrade" | "nights_equip" | "nights_fireFeed" | "nights_fireHit" | "nights_fireCrackle"
+  | "nights_fireLow" | "nights_fireOut" | "nights_fireRoar" | "nights_chop" | "nights_treeFall" | "nights_logPick" | "nights_nightfall" | "nights_dawn" | "nights_engine" | "nights_rev" | "nights_skid" | "nights_crash"
+  | "nights_carBoom" | "nights_horn" | "nights_ride" | "nights_howl" | "nights_cubFree" | "nights_cubSafe" | "nights_wind" | "nights_rain" | "nights_gulls" | "nights_crickets" | "nights_city" | "nights_organ"
+  | "nights_owl" | "nights_desert" | "nights_ice" | "nights_machines" | "nights_chimes" | "nights_frogs" | "nights_siren" | "nights_crows" | "nights_lava" | "nights_drip" | "nights_hum" | "nights_radio"
   // Last Block Standing (scripts/gen_stand_audio.py)
   | "stand_pistol" | "stand_smg" | "stand_shotgun" | "stand_rifle" | "stand_twins" | "stand_lmg" | "stand_launcher" | "stand_arc" | "stand_frost" | "stand_flame" | "stand_rail" | "stand_plasma"
   | "stand_minigun" | "stand_rocket" | "stand_laser" | "stand_doom" | "stand_swap" | "stand_throw" | "stand_bounce" | "stand_boom" | "stand_boomBig" | "stand_boomHuge" | "stand_fire" | "stand_freeze"

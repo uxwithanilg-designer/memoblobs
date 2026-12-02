@@ -31,7 +31,7 @@ export interface Game {
   released?: string;
   /** "cover" = screenshot cover art, "character" = clay character on a colour card */
   art?: "cover" | "character";
-  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon" | "sink" | "burrow" | "reef" | "finley" | "sugar" | "honk";
+  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon" | "sink" | "burrow" | "reef" | "finley" | "sugar" | "honk" | "nights";
   host?: string;
 }
 
@@ -3899,6 +3899,55 @@ export const GAMES: Game[] = [
     released: "2026-12-02",
     art: "cover",
     engine: "honk",
+  },
+  {
+    slug: "emberwood-nights",
+    title: "Emberwood Nights",
+    short: "A 3D pixel forest survival shooter: chop wood, keep the campfire burning, rescue lost cubs and survive the night against creatures and raider trucks — 1,000 big stages",
+    tagline: "Keep the fire burning. Survive the night.",
+    description:
+      "Emberwood Nights is a free 3D pixel survival shooter you play in your browser. You wake in a forest clearing with one campfire, a hatchet and a gun, and the woods go dark every night. By day you swing your axe at the pines, oaks, birches and maples around the camp until they creak and topple, carry the logs on your back and throw them on the fire; you find the lost cubs that the Ashen cult has caged in the woods and lead them home to the firelight, burn the cult's totems, grab the rangers' supply drops, light the old watch-fires and run down the Ashen raiders on a quad bike, a dirt bike or the ranger jeep. Raider bikes circle the camp throwing firebombs and their trucks roar in to dump cultists — shoot them to pieces and they go up in real blasts, wheels and panels flying and the wrecks burning. By night the fire's light is the only safe place: the dark outside its ring hurts, and the creatures of the night come for the fire itself — Ashen Hoods, Shadow Stalkers, Mire Crawlers, Barkhides, Ember Witches who throw fire, Pyre Monks who burst, Antler Guards, Howlers, Night Leapers, giant Stumpgiants and swarms of Wisps, led by named alphas. Every claw at the fire puts some of it out, and if it ever goes out at night, the night starts again. Every stage is a long expedition of six or seven jobs, by day and by night, with its own target, and it ends with a boss on the showdown nights: Old Grizzlemaw, the Marsh Mother, Frostjaw, the White Stag, Cinderhorn, the Black Knight of Elderwood and, at the heart of the forest, the Antlered King. The journey crosses twenty forests — Pinewood Hollow, Firefly Marsh, Misty Lakeshore, the Old Summer Camp, the Redwood Giants, Route 9 Woods, Frostpine Peaks, Birchlight Glade, the Old Logging Mill, Autumn Ridge, the Bamboo Shrine Woods, the Weeping Bayou, the Ranger Outpost, the Hollow Graves, the Ashfall Woods, the Old Rail Forest, the Canyon Pines, Elderwood Keep, Mushroom Hollow and the Heart of the Forest — each with its own trees, sky, weather, music and creatures, and every night the sky darkens, the stars and the moon come out and the firelight flickers on the trees. Play as ten survivors with their own powers, carry two of twelve guns plus power weapons and six kinds of grenade, and upgrade in the Workshop. There are 1,000 designed stages that get bigger and tougher, and after them the remix stages never end; the next stage starts by itself and your progress is saved as you go.",
+    status: "live",
+    category: "shoot",
+    ages: "",
+    accent: "#FFB03A",
+    accent2: "#7A9AFF",
+    cover: "/games/emberwood-nights/card.webp",
+    hero: "/games/emberwood-nights/cover.webp",
+    character: "/games/emberwood-nights/cover.webp",
+    shots: [],
+    modes: [
+      { id: "journey", label: "The Expedition", color: "#FFB03A", desc: "1,000 stages of days and nights across 20 forests, a boss on every tenth, then endless remixes", coins: 0 },
+    ],
+    howTo: [
+      { title: "Keep the fire burning", text: "The campfire burns down all the time, faster at night. Chop trees with the axe (F, or the AXE button), pick up the logs and walk them to the fire — each log feeds it. Its light is your safe ring at night." },
+      { title: "Survive the night", text: "At night the creatures come for the fire and the dark outside its light hurts you. Shoot them before they reach it — if the fire goes out at night, the night starts again." },
+      { title: "Do the day's jobs", text: "Each stage has its own target: bring logs, rescue the lost cubs and lead them to the fire, burn the cult totems, grab supply drops, light the watch-fires, hunt the alphas or wreck the raider rides." },
+      { title: "Ride and blast", text: "Hop on the quad, the dirt bike or the jeep by camp (R, or RIDE) to cross the forest fast and ram the creatures. Shoot raider bikes and trucks to make them blow up." },
+      { title: "Grow your camp", text: "Coins buy survivors, guns and Workshop upgrades. Survivors and guns also join as you reach their stage." },
+    ],
+    controls: [
+      { keys: "WASD / stick", action: "Move (drive when riding)" },
+      { keys: "Mouse / drag", action: "Look and aim" },
+      { keys: "Click / FIRE", action: "Shoot" },
+      { keys: "F / AXE", action: "Swing the axe: chop trees, hit creatures" },
+      { keys: "R / RIDE", action: "Get on or off a ride" },
+      { keys: "Space", action: "Jump" },
+      { keys: "G / E", action: "Grenade / survivor power" },
+      { keys: "Esc", action: "Pause" },
+    ],
+    faq: [
+      { q: "Is Emberwood Nights free?", a: "Yes. It's free to play in your browser with no sign-up and nothing to download." },
+      { q: "How many stages are there?", a: "1,000 designed stages across twenty forests, with a boss on every tenth. After stage 1,000 the remix stages mix the forests, creatures and twists and never end." },
+      { q: "How long is a stage?", a: "A stage is a long expedition of six or seven jobs by day and by night, and they grow bigger and tougher as you go. Your progress is saved as you play, so you come back to the same place." },
+      { q: "What happens if the fire goes out?", a: "By day you can light it again with more logs. At night the dark rushes in and the night starts over, so keep it fed." },
+      { q: "Can I drive?", a: "Yes — a quad bike, a dirt bike and a ranger jeep wait by the camp. Drive them to cross the forest, ram creatures and run down the Ashen raiders." },
+      { q: "Does it work on phones?", a: "Yes. It's built for touch screens with a thumb stick, FIRE, AXE, RIDE, JUMP, grenade and power buttons, and plays with the mouse and keyboard on computers." },
+    ],
+    skills: ["Reflexes", "Aim", "Strategy", "Survival"],
+    released: "2026-12-03",
+    art: "cover",
+    engine: "nights",
   },
 ];
 

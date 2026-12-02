@@ -52,7 +52,7 @@ export const GAMES_3D = ALL_PLAYABLE.filter(is3D);
  * shows in the New games row); change this list by hand to change the hero.
  */
 export const HERO_SLUGS = [
-  "finleys-reef-rescue", "sinkhole-havoc", "moonblade-ninja", "blockshot-rivals", "stormblade-royale", "cubeland-commando", "stickman-cube-hunter", "stickman-neonstrike", "throttle-isles", "last-block-standing", "horde-breakers", "skybrawl-aces", "jetstorm-squadron", "getaway-gunner", "blockfire-raiders", "runaway-toy-express", "voxel-vanguard", "cube-clash", "treasure-smash", "wake-racers", "sky-roll", "highway-heat",
+  "emberwood-nights", "finleys-reef-rescue", "sinkhole-havoc", "moonblade-ninja", "blockshot-rivals", "stormblade-royale", "cubeland-commando", "stickman-cube-hunter", "stickman-neonstrike", "throttle-isles", "last-block-standing", "horde-breakers", "skybrawl-aces", "jetstorm-squadron", "getaway-gunner", "blockfire-raiders", "runaway-toy-express", "voxel-vanguard", "cube-clash", "treasure-smash", "wake-racers", "sky-roll", "highway-heat",
   "blockstorm", "crumble-crew", "obby-bike-blaster", "nitro-rush",
 ];
 /** the hero: the owner's picks in their order — 3D games and, when the owner adds one, 2D games too */

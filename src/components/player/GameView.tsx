@@ -77,6 +77,7 @@ const ExpressApp = dynamic(() => import("@/express/ui/ExpressApp"), { ssr: false
 const JetApp = dynamic(() => import("@/jet/ui/JetApp"), { ssr: false });
 const BrawlApp = dynamic(() => import("@/brawl/ui/BrawlApp"), { ssr: false });
 const StandApp = dynamic(() => import("@/stand/ui/StandApp"), { ssr: false });
+const NightsApp = dynamic(() => import("@/nights/ui/NightsApp"), { ssr: false });
 const IslesApp = dynamic(() => import("@/isles/ui/IslesApp"), { ssr: false });
 const CommandoApp = dynamic(() => import("@/commando/ui/CommandoApp"), { ssr: false });
 const RivalsApp = dynamic(() => import("@/rivals/ui/RivalsApp"), { ssr: false });
@@ -163,6 +164,7 @@ const ENGINE_CODE: Record<string, () => Promise<unknown>> = {
   jet: () => import("@/jet/ui/JetApp"),
   brawl: () => import("@/brawl/ui/BrawlApp"),
   stand: () => import("@/stand/ui/StandApp"),
+  nights: () => import("@/nights/ui/NightsApp"),
   isles: () => import("@/isles/ui/IslesApp"),
   commando: () => import("@/commando/ui/CommandoApp"),
   rivals: () => import("@/rivals/ui/RivalsApp"),
@@ -279,6 +281,7 @@ export function GameView({ game: g, mode }: { game: Game; mode?: Difficulty }) {
     case "jet": return <JetApp slug={slug} title={g.title} />;
     case "brawl": return <BrawlApp slug={slug} title={g.title} />;
     case "stand": return <StandApp slug={slug} title={g.title} />;
+    case "nights": return <NightsApp slug={slug} title={g.title} />;
     case "isles": return <IslesApp slug={slug} title={g.title} />;
     case "commando": return <CommandoApp slug={slug} title={g.title} />;
     case "rivals": return <RivalsApp slug={slug} title={g.title} />;
