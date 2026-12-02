@@ -68,7 +68,7 @@ export const BLADE_CSS = `
 .sb-tr{position:absolute;right:calc(var(--safe-right) + 62px);top:calc(var(--safe-top) + 8px);display:flex;flex-direction:column;align-items:flex-end;gap:5px;max-width:46vw}
 .sb-powers{display:flex;gap:5px;flex-wrap:wrap}
 .sb-power{position:relative;width:34px;height:34px;display:grid;place-items:center;background:rgba(14,8,20,.92);clip-path:${CHS}}
-.sb-power svg.ring{position:absolute;inset:0;transform:rotate(-90deg)}
+.sb-power svg.pring{position:absolute;inset:0;transform:rotate(-90deg)}
 .sb-wpn{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;font-size:12px;font-weight:900;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sb-wpn.hot{box-shadow:inset 0 0 0 2px #F2C870}
 .sb-feed{display:flex;flex-direction:column;align-items:flex-end;gap:3px}

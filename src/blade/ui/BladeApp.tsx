@@ -211,7 +211,7 @@ export default function BladeApp({ slug }: { slug: string; title: string }) {
               <div className="sb-powers">
                 {hud.powers.map((p) => (
                   <div key={p.id} className="sb-power">
-                    <svg className="ring" viewBox="0 0 34 34"><circle cx="17" cy="17" r="14" fill="none" stroke="rgba(255,255,255,.15)" strokeWidth="3" /><circle cx="17" cy="17" r="14" fill="none" stroke={POWER_COLOR[p.id]} strokeWidth="3" strokeDasharray={`${(p.left / p.secs) * 88} 200`} /></svg>
+                    <svg className="pring" viewBox="0 0 34 34"><circle cx="17" cy="17" r="14" fill="none" stroke="rgba(255,255,255,.15)" strokeWidth="3" /><circle cx="17" cy="17" r="14" fill="none" stroke={POWER_COLOR[p.id]} strokeWidth="3" strokeDasharray={`${(p.left / p.secs) * 88} 200`} /></svg>
                     {POWER_ICON[p.id]}
                   </div>
                 ))}
