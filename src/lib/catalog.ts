@@ -49,6 +49,7 @@ export const MOODS: { id: string; label: string; href: string; img: string; from
   { id: "adventure", label: "Big adventures", href: "/c/adventure", img: "/games/puddo-clayland/puddo.webp", from: "#1F6B3A", to: "#0D2E1A", text: "#8CF08F" },
   { id: "race", label: "Race & drift", href: "/c/racing", img: "/brand/chars/turbo-happy.webp", from: "#1D3B8F", to: "#0E1B44", text: "#7FC4FF" },
   { id: "shoot", label: "Blast & shoot", href: "/c/shoot", img: "/games/blockstorm/hero.webp", from: "#8F1D2E", to: "#3A0B14", text: "#FF9AA8" },
+  { id: "snake", label: "Slither & grow", href: "/c/snake", img: "/brand/cats/snake.webp", from: "#1F7A5A", to: "#0B2E22", text: "#7AFFC9" },
   { id: "puzzle", label: "Puzzles", href: "/c/puzzle", img: "/brand/chars/zib-happy.webp", from: "#2E4F9E", to: "#121F45", text: "#9FB8FF" },
   { id: "brain", label: "Train your brain", href: "/c/brain", img: "/brand/chars/hoot-happy.webp", from: "#5B2E9E", to: "#25124A", text: "#D2A8FF" },
   { id: "memory", label: "Memory masters", href: "/c/memory", img: "/brand/chars/pip-happy.webp", from: "#17707A", to: "#0A3035", text: "#7FF0E6" },

@@ -1,6 +1,6 @@
 import {
   Box, Brain, CarFront, Calculator, Clock, Compass, Crosshair, Flame, Gamepad2, House, Layers, Puzzle, Settings,
-  Sparkles, Bookmark, Spade, Trophy, UserRound, Users, Zap, Footprints, Target, Newspaper, type LucideIcon,
+  Sparkles, Bookmark, Spade, Trophy, UserRound, Users, Zap, Footprints, Target, Newspaper, Worm, type LucideIcon,
 } from "lucide-react";
 import type { Category } from "@/lib/game-index";
 
@@ -23,6 +23,7 @@ export const CATEGORY_ICON: Record<Category, { icon: LucideIcon; color: string }
   adventure: { icon: Compass, color: "#74C94E" },
   racing: { icon: CarFront, color: "#5BB5FF" },
   shoot: { icon: Target, color: "#FF5A5A" },
+  snake: { icon: Worm, color: "#7AFFC9" },
   puzzle: { icon: Puzzle, color: "#9FB8FF" },
   brain: { icon: Brain, color: "#D2A8FF" },
   cards: { icon: Spade, color: "#7FE3B0" },

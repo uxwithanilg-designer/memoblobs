@@ -184,6 +184,39 @@ const MODELS = {
     return g;
   },
   // Shooting: a bullseye target with a dart in the middle
+  // Snake: a glossy striped toy snake in an S coil, eyes on the camera, a forked tongue and a red apple
+  snake() {
+    const g = new THREE.Group();
+    const green = "#34d27a", yellow = "#ffd23f";
+    const pts = [[1.45, 0.95, 0.1], [0.7, 1.15, 0.15], [-0.15, 0.85, 0.2], [-0.35, 0.15, 0.25], [0.35, -0.3, 0.25], [0.75, -0.95, 0.2], [0.05, -1.4, 0.1], [-0.85, -1.25, 0.0], [-1.35, -0.75, -0.05]].map((q) => new THREE.Vector3(...q));
+    const curve = new THREE.CatmullRomCurve3(pts, false, "catmullrom", 0.5);
+    const N = 16;
+    for (let i = 0; i < N; i++) {
+      const t0 = i / N, t1 = (i + 1) / N, r = 0.4 - 0.27 * Math.pow(i / (N - 1), 1.3);
+      const sub = new THREE.CatmullRomCurve3(Array.from({ length: 6 }, (_, k) => curve.getPoint(t0 + ((t1 - t0) * k) / 5)));
+      const mat = plastic(i % 2 ? yellow : green);
+      g.add(mesh(new THREE.TubeGeometry(sub, 10, r, 32, false), mat));
+      const cap = mesh(new THREE.SphereGeometry(r, 32, 20), mat); cap.position.copy(curve.getPoint(t1)); g.add(cap);
+    }
+    // the head: a rounded snout at the top of the coil, looking right
+    const hp = curve.getPoint(0);
+    const head = mesh(new THREE.SphereGeometry(0.5, 48, 32), plastic(green)); head.scale.set(1.3, 0.92, 1.0); head.position.set(hp.x + 0.28, hp.y + 0.05, hp.z + 0.05); g.add(head);
+    for (const [dx, dz] of [[-0.02, 0.4], [0.36, 0.34]]) {
+      const e = mesh(new THREE.SphereGeometry(0.17, 32, 20), plastic("#ffffff")); e.position.set(head.position.x + dx, head.position.y + 0.2, head.position.z + dz); g.add(e);
+      const pu = mesh(new THREE.SphereGeometry(0.095, 24, 16), plastic("#14142a")); pu.position.set(e.position.x + 0.06, e.position.y + 0.01, e.position.z + 0.11); g.add(pu);
+      const hi = mesh(new THREE.SphereGeometry(0.035, 12, 8), plastic("#ffffff")); hi.position.set(pu.position.x - 0.03, pu.position.y + 0.04, pu.position.z + 0.07); g.add(hi);
+    }
+    // a forked tongue
+    const tongue = plastic("#ff3a5a");
+    const t1 = rbox(0.34, 0.06, 0.06, 0.02, tongue); t1.position.set(head.position.x + 0.78, head.position.y - 0.12, head.position.z + 0.1); g.add(t1);
+    for (const sgn of [-1, 1]) { const f = rbox(0.18, 0.05, 0.05, 0.02, tongue); f.position.set(t1.position.x + 0.22, t1.position.y + sgn * 0.05, t1.position.z); f.rotation.z = sgn * 0.5; g.add(f); }
+    // an apple in front of the coil
+    const ap = mesh(new THREE.SphereGeometry(0.34, 48, 32), plastic("#ff4d4d")); ap.scale.set(1, 0.92, 1); ap.position.set(1.45, -1.2, 0.35); g.add(ap);
+    const st = cyl(0.03, 0.03, 0.18, plastic("#6b3a1f")); st.position.set(1.45, -0.84, 0.35); g.add(st);
+    const leaf = mesh(new THREE.SphereGeometry(0.11, 24, 16), plastic("#3ee08f")); leaf.scale.set(1.6, 0.5, 0.8); leaf.position.set(1.58, -0.8, 0.35); leaf.rotation.z = 0.5; g.add(leaf);
+    g.rotation.set(0.12, -0.32, 0);
+    return g;
+  },
   shoot() {
     const g = new THREE.Group();
     const disc = new THREE.Group();

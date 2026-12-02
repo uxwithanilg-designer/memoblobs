@@ -606,7 +606,7 @@ export const GAME_SEO: Record<string, GameSeo> = {
 };
 
 const CATEGORY_WORDS: Record<Game["category"], string> = {
-  runner: "running game", adventure: "adventure game", racing: "racing game", shoot: "shooting game", puzzle: "puzzle game", brain: "brain game", cards: "card game",
+  runner: "running game", adventure: "adventure game", racing: "racing game", shoot: "shooting game", snake: "snake game", puzzle: "puzzle game", brain: "brain game", cards: "card game",
   memory: "memory game", focus: "focus game", reflex: "reaction game", numbers: "number game",
 };
 

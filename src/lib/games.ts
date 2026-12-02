@@ -2260,7 +2260,7 @@ export const GAMES: Game[] = [
     description:
       "Bead Rush is a free online 3D snake and blocks runner. Drag left and right to steer a chain of glossy beads up a glowing runway. Eat bead orbs to grow longer, and run into numbered blocks to chew through them — every point costs one bead, so a block bigger than your snake ends the run. Reach the finish gate with any beads left; the more you bring home, the more stars you earn. It gets hard fast: whole walls of blocks where only one or two lanes get through, glowing walls that stop you sliding across, red orbs that take beads away, ×2 and ½ gates, longer tracks and more speed — and the cheapest block right now can lead you into a dead end. Levels never end and arrive one after another: 600 designed tracks across twelve worlds — Neon Run, Candy Lane, Laser Walls, Red Zone, Turbo Tube, Twin Gates, Crystal Cave, Sunset Strip, Frost Line, Lava Loop, Galaxy Road and Hyper Core — each with its own colours and music, a long track halfway and a finale. After level 600 the tracks keep coming forever as remixes. Every track is planned so the best route gets home, and shields, revives and saved progress help along the way.",
     status: "live",
-    category: "reflex",
+    category: "snake",
     ages: "",
     accent: "#FFD23A",
     accent2: "#3AD86A",
@@ -2301,7 +2301,7 @@ export const GAMES: Game[] = [
     description:
       "Wiggle Way is a free online 3D gravity worm puzzle. Guide a plump green worm around chunky grass-topped islands one cell at a time. Eat apples to grow one segment longer — long enough to bridge gaps, reach across pits and climb up ledges — and wriggle into the swirling portal to finish. But gravity never sleeps: if no part of your worm rests on something, the whole worm falls, and a fall into a pit or onto spikes ends the try. Later worlds add spikes, purple plums that make you shorter, bigger boards and longer solutions. Levels never end and arrive one after another: 600 designed levels across twelve worlds — Sunny Meadow, Apple Orchard, Spike Canyon, Mossy Cave, Plum Grove, Windy Cliffs, Mushroom Glen, Autumn Hills, Frost Peaks, Desert Dunes, Night Garden and Candy Clouds — each with its own sky and music, a big board halfway and a finale. After level 600 the levels keep coming forever as remixes. A solver checks every board: each one is solvable, and you can't reach the portal without eating apples. Undo, hints and saved progress help along the way.",
     status: "live",
-    category: "puzzle",
+    category: "snake",
     ages: "",
     accent: "#5AD04A",
     accent2: "#E8283A",
@@ -3545,7 +3545,7 @@ export const GAMES: Game[] = [
     description:
       "Pixel Snake Saga is a free online pixel art snake game with an adventure to follow. Steer your snake through big arenas, eat glowing food to grow longer and make rival snakes crash into your body. Every stage has its own target — grow to a length, eat the land's feast fruit, defeat rivals, collect gems or coins, rescue lost snakelings and lead them to their nest, race through glowing rings, hold the crown zone, loop orbs with your body, survive a shrinking storm, or become the biggest snake in the arena — and when you reach it, the next stage starts on its own. Halfway through and at the end of every land a giant boss snake waits: make it crash its head into your body until it falls. The saga crosses 20 hand-painted pixel lands — Meadow Hollow, Mushroom Mire, Sandscale Dunes, Coral Shallows, Frostfang Peaks, Ember Caverns, Neon Arcade City, Candy Kingdom, Haunted Hollow, Jade Temple, Crystal Caves, Clockwork Works, Sky Isles, Glowmarsh, Pharaoh Tombs, Blossom Valley, Storm Coast, Toybox Town, Starfall Station and Dragon's Crown — each with its own scenery, weather, traps and music, from sticky mud, ice and wind to lava pools, spike tiles, meteors and pitch-dark nights. Twelve snake heroes join your team as you go, each with a pixel look of their own and a small perk. After 1000 stages the saga never ends: remix stages blend two lands and mix their goals and traps. Every stage gets a new chiptune song, and the game remembers the stage you are on.",
     status: "live",
-    category: "reflex",
+    category: "snake",
     ages: "",
     accent: "#7AFFC9",
     accent2: "#FFD84A",
