@@ -25,7 +25,7 @@ export const GOAL_INFO: Record<Goal, { icon: string; label: string; tip: string 
   clear: { icon: "🅿️", label: "Clear", tip: "Tap a car to drive it out. Passengers hop into cars of their colour. Keep the pickup bays free!" },
   moves: { icon: "👆", label: "Moves", tip: "Every tap counts — a car that bumps into another wastes a move. Plan the order!" },
   rush: { icon: "⏱️", label: "Rush", tip: "Beat the clock! Every passenger you drive away adds a little time." },
-  coins: { icon: "🪙", label: "Coins", tip: "Coins lie on the lot. A car collects them when it drives over them." },
+  coins: { icon: "💰", label: "Coins", tip: "Coins lie on the lot. A car collects them when it drives over them." },
   vip: { icon: "⭐", label: "VIP", tip: "VIPs in gold only ride the gold limo. Get the limo to a bay when the VIPs are next in line." },
   perfect: { icon: "💎", label: "Perfect", tip: "One jam and the stage starts again. Watch the bays!" },
   traffic: { icon: "🚦", label: "Traffic", tip: "Cars race round the road. Wait for a gap before you send a car out!" },

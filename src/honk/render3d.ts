@@ -1,24 +1,23 @@
-// Honk Out — the 3D renderer. The street is drawn in real 3D, then shown at a low resolution and scaled up with no
-// smoothing, so every cube stays a crisp pixel ("3D pixel art"). Each lot sits in its own city block: a painted
-// ground (grass, the ring road, parking stalls, the pickup bays, a tiled plaza for the queue, the avenue, cross
-// streets, crossings and the shadows of everything standing on it), curbs, rows of district buildings facing the
-// street, trees, lamps and street things, queue rails and a bus stop. Far up the avenue the district's skyline, hills
-// and clouds close the view. On top: the vehicle characters (one mesh each, they lurch, bump, hop and get towed), the
-// passengers (instanced per look), seat lights over cars in the bays, arrows, sleepy Zs, locks and keys, coins,
-// traffic, avenue cars and walkers, weather, confetti, smoke and floating pixel text. Night districts light their
-// windows, lamps and headlights.
+// Honk Out — the 3D renderer: a bright, glossy toy-town look at full resolution. Each lot sits in its own city
+// block: a painted ground (grass, the ring road, parking stalls, the pickup bays, a tiled plaza for the queue, the
+// avenue, cross streets and crossings), curbs, rows of district buildings facing the street, trees, lamps and street
+// things, queue rails and a bus stop. Far up the avenue the district's skyline, hills and clouds close the view. On
+// top: the vehicle characters (one glossy mesh each; they lurch, bump, hop and get towed), the passengers (instanced
+// per look), seat lights over cars in the bays, roof arrows, sleepy Zs, locks and keys, coins, traffic, avenue cars and
+// walkers, weather, confetti, exhaust puffs and floating text. Soft real-time shadows follow the lot you are clearing
+// (blob shadows on low-end phones); night districts light their windows, lamps and headlights.
 import * as THREE from "three";
-import { FrameGovernor, pixelRatioFor, type Quality } from "@/lib/perf";
+import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
+import { FrameGovernor, antialiasFor, pixelRatioFor, shadowsFor, type Quality } from "@/lib/perf";
 import type { Cam } from "./camera";
 import { Rng, clamp, hash, mix, shade } from "./core";
-import { textCanvas } from "./font";
 import { COLORS, VIP, type Land } from "./lands";
-import { VSPEC, buildingGrid, itemGrid, personGrid, propGrid, treeGrid, vehicleGrid, type PStyle, type PropKind, type TreeKind, type VType } from "./models";
+import { VSPEC, type PStyle, type PropKind, type TreeKind, type VType } from "./models";
 import { VIP_COLOR } from "./puzzle";
-import { Grid, geometryOf } from "./voxel";
+import { building, busStop, cloud, item, person, prop, tree, vehicle } from "./shapes";
 import { BAY_DZ, LANE, Q_DZ, SPACING, type Car, type Lot, type Person, type World } from "./world";
 
-const PPU = 10;            // ground texture pixels per unit (one pixel = one voxel)
+const PPU = 20;            // ground texture pixels per unit
 const SX = 24;             // half-width of a painted ground section
 const RING = LANE * 2;     // the ring road's width
 const WALK = 0.6;          // sidewalk width
@@ -26,9 +25,8 @@ const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Eule
 const U = { uTime: { value: 0 }, uNight: { value: 0 } };
 export const colorOf = (c: number) => (c === VIP_COLOR ? VIP : COLORS[c] ?? "#ffffff");
 
-/** Lambert with vertex colours; at night lit windows, lamps and headlights glow (picked out by their warm colour) */
-function voxMat(extra?: THREE.MeshLambertMaterialParameters) {
-  const m = new THREE.MeshLambertMaterial({ vertexColors: true, ...extra });
+/** at night lit windows, lamps and headlights glow (picked out by their warm colour) */
+function nightGlow<T extends THREE.Material>(m: T): T {
   m.onBeforeCompile = (sh) => {
     sh.uniforms.uNight = U.uNight;
     sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\nuniform float uNight;").replace("#include <emissivemap_fragment>", `#include <emissivemap_fragment>
@@ -36,9 +34,12 @@ function voxMat(extra?: THREE.MeshLambertMaterialParameters) {
         float lit = step(0.62, vColor.r) * step(0.72, gr) * step(0.3, br) * step(br, 0.52);
         totalEmissiveRadiance += vColor.rgb * lit * uNight * 1.6; }`);
   };
-  m.customProgramCacheKey = () => "honk-vox";
+  m.customProgramCacheKey = () => "honk-glow";
   return m;
 }
+/** the city: matte; the vehicles: glossy toy paint */
+const cityMat = (q: Quality) => nightGlow(q === "low" ? new THREE.MeshLambertMaterial({ vertexColors: true }) : new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85, metalness: 0, envMapIntensity: 0.35 }));
+const paintMat = (q: Quality) => nightGlow(q === "low" ? new THREE.MeshLambertMaterial({ vertexColors: true }) : new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.3, metalness: 0, envMapIntensity: 0.45 }));
 
 /** many models merged into one mesh (the static street: one draw per block) */
 class Merge {
@@ -84,7 +85,7 @@ class Merge {
   }
 }
 
-interface CarView { car: Car; mesh: THREE.Mesh; mat: THREE.MeshLambertMaterial; top: number; flash: number; hop: number }
+interface CarView { car: Car; mesh: THREE.Mesh; mat: THREE.MeshStandardMaterial | THREE.MeshLambertMaterial; top: number; flash: number; hop: number }
 interface Part { x: number; y: number; z: number; vx: number; vy: number; vz: number; life: number; max: number; col: THREE.Color; s: number; on: boolean; g: number; spin: number }
 interface Txt { s: THREE.Sprite; x: number; y: number; z: number; t: number; on: boolean; big: boolean }
 interface Shadow { x: number; z: number; w: number; d: number; h: number }
@@ -96,17 +97,18 @@ export class Honk3D {
   readonly scene = new THREE.Scene();
   readonly camera = new THREE.PerspectiveCamera(35, 1, 0.5, 420);
   private gov: FrameGovernor;
-  private fullPr = 1;
+  private basePr = 1;
+  readonly shadows: boolean;
   private w = 1; private h = 1;
   private stage = new THREE.Group();
-  private hemi = new THREE.HemisphereLight("#ffffff", "#6a7a5a", 1.5);
-  private amb = new THREE.AmbientLight("#ffffff", 0.7);
-  private sun = new THREE.DirectionalLight("#ffffff", 2.0);
+  private hemi = new THREE.HemisphereLight("#ffffff", "#6a7a5a", 1.1);
+  private amb = new THREE.AmbientLight("#ffffff", 0.35);
+  private sun = new THREE.DirectionalLight("#ffffff", 2.4);
   private fog = new THREE.Fog("#cfe8ff", 40, 160);
   private land!: Land;
   private landKey = "";
   private geoCache = new Map<string, THREE.BufferGeometry>();
-  private statMat = voxMat();
+  private statMat: THREE.Material;
   private cars: CarView[] = [];
   private traffic: THREE.Mesh[] = [];
   private deco: Deco[] = [];
@@ -116,7 +118,7 @@ export class Honk3D {
   private seatCol: THREE.InstancedBufferAttribute | null = null;
   private zs: THREE.Sprite[] = [];
   private ripples: { m: THREE.Mesh; t: number }[] = [];
-  private parts: Part[] = []; private partMesh: THREE.InstancedMesh;
+  private parts: Part[] = []; private partMesh: THREE.InstancedMesh; private puffMesh: THREE.InstancedMesh;
   private texts: Txt[] = []; private texCache = new Map<string, THREE.CanvasTexture>();
   private weather: THREE.Points | null = null; private wPos: Float32Array | null = null; private wVel: Float32Array | null = null;
   private skyTex: THREE.CanvasTexture | null = null;
@@ -132,39 +134,48 @@ export class Honk3D {
 
   constructor(host: HTMLElement, quality: Quality) {
     this.q = quality;
-    // pixel art: no anti-aliasing — the low-resolution buffer scaled up with crisp pixels is the look
-    this.renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: "high-performance", stencil: false });
-    this.renderer.setPixelRatio(pixelRatioFor(quality));
-    this.fullPr = this.renderer.getPixelRatio();
+    this.renderer = new THREE.WebGLRenderer({ antialias: antialiasFor(quality), powerPreference: "high-performance", stencil: false });
+    this.basePr = pixelRatioFor(quality);
+    this.renderer.setPixelRatio(this.basePr);
     this.gov = new FrameGovernor((k) => { this.applySize(k); });
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.NoToneMapping;
+    this.shadows = shadowsFor(quality);
+    this.renderer.shadowMap.enabled = this.shadows;
+    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     host.appendChild(this.renderer.domElement);
-    Object.assign(this.renderer.domElement.style, { position: "absolute", inset: "0", width: "100%", height: "100%", touchAction: "none", imageRendering: "pixelated" });
+    Object.assign(this.renderer.domElement.style, { position: "absolute", inset: "0", width: "100%", height: "100%", touchAction: "none" });
     const sc = this.scene;
     sc.fog = this.fog;
+    if (quality !== "low") { const pm = new THREE.PMREMGenerator(this.renderer); sc.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; pm.dispose(); }
+    this.statMat = cityMat(quality);
     sc.add(this.hemi, this.amb, this.sun, this.sun.target, this.stage);
-    this.sun.position.set(14, 30, 22);
-    const box = new THREE.BoxGeometry(1, 1, 1);
+    this.sun.position.set(10, 22, 14);
+    this.sun.castShadow = this.shadows;
+    if (this.shadows) {
+      const S = this.sun.shadow; S.mapSize.set(quality === "high" ? 2048 : 1024, quality === "high" ? 2048 : 1024);
+      Object.assign(S.camera, { left: -15, right: 15, top: 15, bottom: -15, near: 1, far: 70 }); S.camera.updateProjectionMatrix();
+      S.bias = -0.0006; S.normalBias = 0.03; S.radius = 3;
+    }
+    const box = new THREE.BoxGeometry(1, 0.22, 0.6);
     this.partMesh = new THREE.InstancedMesh(box, new THREE.MeshBasicMaterial({ color: "#ffffff" }), 240);
+    this.puffMesh = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 1), new THREE.MeshLambertMaterial({ color: "#ffffff", transparent: true, opacity: 0.85 }), 120);
+    this.puffMesh.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(120 * 3), 3);
+    this.puffMesh.frustumCulled = false; this.puffMesh.count = 0; sc.add(this.puffMesh);
     this.partMesh.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(240 * 3), 3);
     this.partMesh.frustumCulled = false; this.partMesh.count = 0;
     for (let i = 0; i < 240; i++) this.parts.push({ x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, life: 0, max: 1, col: new THREE.Color(), s: 0.1, on: false, g: 0, spin: 0 });
     sc.add(this.partMesh);
-    for (let i = 0; i < 18; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ transparent: true, depthTest: false, fog: false })); s.visible = false; s.renderOrder = 10; sc.add(s); this.texts.push({ s, x: 0, y: 0, z: 0, t: 0, on: false, big: false }); }
+    for (let i = 0; i < 18; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ transparent: true, depthTest: false, fog: false, toneMapped: false })); s.visible = false; s.renderOrder = 10; sc.add(s); this.texts.push({ s, x: 0, y: 0, z: 0, t: 0, on: false, big: false }); }
     for (let i = 0; i < 4; i++) {
       const m = new THREE.Mesh(new THREE.RingGeometry(0.8, 1, 24), new THREE.MeshBasicMaterial({ color: "#ffffff", transparent: true, opacity: 0, depthWrite: false, fog: false }));
       m.rotation.x = -Math.PI / 2; m.visible = false; sc.add(m); this.ripples.push({ m, t: 1 });
     }
   }
 
-  // ---------------------------------------------------------------- size: a small buffer, scaled up crisp
+  // ---------------------------------------------------------------- size
   private applySize(k: number) {
-    // a fixed pixel height whatever the screen: that's the pixel size of the art (taller than the action games,
-    // so every car and passenger stays readable on a phone)
-    const target = this.q === "low" ? 400 : this.q === "medium" ? 500 : 580;
-    const pr = clamp(target / Math.max(1, this.h), 0.12, this.fullPr) * k;
-    this.renderer.setPixelRatio(pr);
+    this.renderer.setPixelRatio(this.basePr * k);
     this.renderer.setSize(this.w, this.h, false);
   }
   resize(w: number, h: number) {
@@ -180,18 +191,14 @@ export class Honk3D {
     if (!g) { g = make(); g.computeBoundingBox(); this.geoCache.set(key, g); }
     return g;
   }
-  private vehicleGeo(type: VType, paint: string) {
-    return this.geo(`v|${type}|${paint}`, () => { const g = vehicleGrid(type, paint, hash(type.length, paint.length, 7)); return geometryOf(g, 0.1, [g.sx / 2, 0, g.sz / 2], 0.04); });
-  }
-  private personGeo(style: PStyle, shirt: string, v: number) {
-    return this.geo(`p|${style}|${shirt}|${v}`, () => { const g = personGrid(style, shirt, 11 + v * 31); return geometryOf(g, 0.058, [g.sx / 2, 0, g.sz / 2], 0.05); });
-  }
+  private vehicleGeo(type: VType, paint: string) { return this.geo(`v|${type}|${paint}`, () => vehicle(type, paint)); }
+  private personGeo(style: PStyle, shirt: string, v: number) { return this.geo(`p|${style}|${shirt}|${v}`, () => person(style, shirt, v)); }
   private buildingGeo(bi: number, v: number) {
     const b = this.land.buildings[bi % this.land.buildings.length];
-    return this.geo(`b|${this.land.id}|${bi}|${v}`, () => { const g = buildingGrid(b.s, b.cols, hash(bi, v, 31)); return geometryOf(g, 1, [g.sx / 2, 0, g.sz / 2], 0.06); });
+    return this.geo(`b|${this.land.id}|${bi}|${v}`, () => building(b.s, b.cols, hash(bi, v, 31)));
   }
-  private treeGeo(kind: TreeKind, v: number) { return this.geo(`t|${kind}|${v}`, () => { const g = treeGrid(kind, 5 + v * 17); return geometryOf(g, 1, [g.sx / 2, 0, g.sz / 2], 0.08); }); }
-  private propGeo(kind: PropKind, accent: string) { return this.geo(`r|${kind}|${accent}`, () => { const g = propGrid(kind, accent, 3); return geometryOf(g, 1, [g.sx / 2, 0, g.sz / 2], 0.05); }); }
+  private treeGeo(kind: TreeKind, v: number) { return this.geo(`t|${kind}|${v}`, () => tree(kind, v)); }
+  private propGeo(kind: PropKind, accent: string) { return this.geo(`r|${kind}|${accent}`, () => prop(kind, accent)); }
 
   // ---------------------------------------------------------------- building a stage
   setWorld(w: World) {
@@ -211,8 +218,9 @@ export class Honk3D {
     this.skyTex = new THREE.CanvasTexture(cv); this.skyTex.colorSpace = THREE.SRGBColorSpace;
     this.scene.background = this.skyTex;
     this.hemi.color.set(this.night ? "#8a9ad8" : mix("#ffffff", L.sky[0], 0.15)); this.hemi.groundColor.set(this.night ? "#2a2a4a" : mix("#8a8a7a", L.grass, 0.3));
-    this.hemi.intensity = this.night ? 1.2 : 1.5; this.amb.intensity = this.night ? 0.7 : 0.7;
-    this.sun.color.set(this.night ? "#b8c4ff" : L.sun); this.sun.intensity = this.night ? 1.1 : 2.0;
+    const low = this.q === "low";
+    this.hemi.intensity = (this.night ? 0.85 : 1.0) * (low ? 1.4 : 1); this.amb.intensity = (this.night ? 0.4 : 0.22) * (low ? 1.8 : 1);
+    this.sun.color.set(this.night ? "#b8c4ff" : L.sun); this.sun.intensity = this.night ? 1.0 : 2.1;
     // at night the lot you are clearing sits under warm floodlights
     const pc = document.createElement("canvas"); pc.width = pc.height = 64;
     const px = pc.getContext("2d")!; const pg = px.createRadialGradient(32, 32, 4, 32, 32, 32);
@@ -223,7 +231,7 @@ export class Honk3D {
     U.uNight.value = this.night ? 1 : 0;
     // the far ground under everything
     const far = new THREE.Mesh(new THREE.PlaneGeometry(900, 900), new THREE.MeshLambertMaterial({ color: shade(L.grass, -0.06) }));
-    far.rotation.x = -Math.PI / 2; far.position.set(0, -0.03, -w.lots.length * SPACING / 2); this.stage.add(far);
+    far.rotation.x = -Math.PI / 2; far.position.set(0, -0.03, -w.lots.length * SPACING / 2); far.receiveShadow = this.shadows; this.stage.add(far);
     // the blocks: one before the first lot, one per lot, one past the last
     const n = w.lots.length;
     for (let i = -1; i <= n; i++) this.block(w, i, r);
@@ -232,12 +240,12 @@ export class Honk3D {
     // the cars
     for (const lot of w.lots) for (const c of lot.cars) this.addCar(c);
     // ring traffic (traffic stages)
-    for (let i = 0; i < 6; i++) { const m = new THREE.Mesh(this.vehicleGeo("sedan", ["#e8e8f0", "#8a8a9a", "#3a3a4a", "#c8a050"][i % 4]), this.statMat); m.visible = false; this.stage.add(m); this.traffic.push(m); }
+    for (let i = 0; i < 6; i++) { const m = new THREE.Mesh(this.vehicleGeo("sedan", ["#e8e8f0", "#8a8a9a", "#3a3a4a", "#c8a050"][i % 4]), this.statMat); m.visible = false; m.castShadow = this.shadows; this.stage.add(m); this.traffic.push(m); }
     // avenue cars going the other way, and people out walking
     for (let i = 0; i < 5; i++) {
       const t = r.pick(L.vehicles.filter((v) => VSPEC[v].len < 3).length ? L.vehicles.filter((v) => VSPEC[v].len < 3) : ["sedan" as VType]);
       const m = new THREE.Mesh(this.vehicleGeo(t, r.pick(["#f0f0f4", "#9a9aa8", "#4a4a58", "#d8c8a0", "#a85a4a"])), this.statMat);
-      m.rotation.y = -Math.PI / 2; this.stage.add(m); this.deco.push({ mesh: m, z: r.range(-30, 20), v: r.range(4.5, 6.5) });
+      m.rotation.y = -Math.PI / 2; m.castShadow = this.shadows; this.stage.add(m); this.deco.push({ mesh: m, z: r.range(-30, 20), v: r.range(4.5, 6.5) });
     }
     for (let i = 0; i < 8; i++) this.walkers.push({ style: r.pick(L.people), col: r.pick(["#e8e8f0", "#8a9ab0", "#c8a888", "#7a8a6a", "#5a5a6a", "#d8b0a0"]), x: 0, z: r.range(-25, 15), dir: r.chance(0.5) ? 1 : -1, v: r.range(0.9, 1.4), lane: i % 3, hop: r.next() * 6 });
     // overlays
@@ -254,9 +262,10 @@ export class Honk3D {
 
   private addCar(c: Car) {
     const geo = this.vehicleGeo(c.type, colorOf(c.color));
-    const mat = voxMat();
+    const mat = paintMat(this.q);
     const mesh = new THREE.Mesh(geo, mat);
     mesh.position.set(c.px, 0, c.pz); mesh.rotation.y = c.yaw;
+    mesh.castShadow = this.shadows; mesh.receiveShadow = this.shadows;
     this.stage.add(mesh);
     this.cars.push({ car: c, mesh, mat, top: geo.boundingBox!.max.y, flash: 0, hop: 0 });
   }
@@ -272,7 +281,7 @@ export class Honk3D {
       const bi = r.int(0, L.buildings.length - 1), g = this.buildingGeo(bi, r.int(0, 3)), bb = g.boundingBox!;
       const gw = bb.max.x - bb.min.x, gd = bb.max.z - bb.min.z, gh = bb.max.y;
       const side = rot !== 0;
-      const s = Math.min(0.26, maxH / gh, maxW / gw);
+      const s = Math.min(1, maxH / gh, maxW / gw);
       const fw = (side ? gd : gw) * s, fd = (side ? gw : gd) * s;
       let x: number, z: number;
       if (!side) { x = a + fw / 2; z = back ? line + fd / 2 : line - fd / 2; }
@@ -281,8 +290,8 @@ export class Honk3D {
       shadows.push({ x, z, w: fw, d: fd, h: gh * s });
       return side ? fd : fw;
     };
-    const tree = (x: number, z: number, s = 0.13) => { const k = r.pick(L.trees), g = this.treeGeo(k, r.int(0, 2)); M.add(g, x, 0, z, r.int(0, 3) * Math.PI / 2, s * r.range(0.85, 1.15)); shadows.push({ x, z, w: 1.2, d: 1.2, h: 2.2 }); };
-    const prop = (k: PropKind, x: number, z: number, rot = 0, s = 0.1) => M.add(this.propGeo(k, L.buildings[0].cols[2] ?? "#ff5a5a"), x, 0, z, rot, s);
+    const tree = (x: number, z: number, s = 1) => { const k = r.pick(L.trees), g = this.treeGeo(k, r.int(0, 2)); M.add(g, x, 0, z, r.next() * Math.PI * 2, s * r.range(0.85, 1.15)); shadows.push({ x, z, w: 1.2, d: 1.2, h: 2.2 }); };
+    const prop = (k: PropKind, x: number, z: number, rot = 0, s = 1) => M.add(this.propGeo(k, L.buildings[0].cols[2] ?? "#ff5a5a"), x, 0, z, rot, s);
     const extra = L.props.filter((p) => p !== "lamp" && p !== "bench" && p !== "hydrant");
     // --- the ground
     const cv = document.createElement("canvas"); cv.width = SX * 2 * PPU; cv.height = SPACING * PPU;
@@ -290,18 +299,18 @@ export class Honk3D {
     const X = (x: number) => Math.round((x + SX) * PPU), Z = (z: number) => Math.round((z - zN) * PPU);
     const rect = (x0: number, z0: number, x1: number, z1: number, col: string) => { g.fillStyle = col; g.fillRect(X(x0), Z(z0), X(x1) - X(x0), Z(z1) - Z(z0)); };
     g.fillStyle = L.grass; g.fillRect(0, 0, cv.width, cv.height);
-    for (let k = 0; k < 2600; k++) { g.fillStyle = k % 3 ? shade(L.grass, -0.08) : shade(L.grass, 0.1); g.fillRect(r.int(0, cv.width - 1), r.int(0, cv.height - 1), 1 + (k % 2), 1); }
+    // soft patches in the grass
+    for (let k = 0; k < 70; k++) { const gx = r.int(0, cv.width), gz = r.int(0, cv.height), gr = r.int(18, 60); const rg = g.createRadialGradient(gx, gz, 0, gx, gz, gr); rg.addColorStop(0, k % 2 ? shade(L.grass, 0.07) + "aa" : shade(L.grass, -0.06) + "aa"); rg.addColorStop(1, L.grass + "00"); g.fillStyle = rg; g.fillRect(gx - gr, gz - gr, gr * 2, gr * 2); }
     const walk = L.walk, walkD = shade(L.walk, -0.12), asph = L.asphalt, line = L.line;
     const tiles = (x0: number, z0: number, x1: number, z1: number) => {
       rect(x0, z0, x1, z1, walk);
-      g.fillStyle = walkD;
-      for (let x = X(x0); x < X(x1); x += 5) g.fillRect(x, Z(z0), 1, Z(z1) - Z(z0));
-      for (let z = Z(z0); z < Z(z1); z += 5) g.fillRect(X(x0), z, X(x1) - X(x0), 1);
+      g.fillStyle = walkD + "66";
+      for (let x = X(x0); x < X(x1); x += PPU) g.fillRect(x, Z(z0), 1, Z(z1) - Z(z0));
+      for (let z = Z(z0); z < Z(z1); z += PPU) g.fillRect(X(x0), z, X(x1) - X(x0), 1);
     };
     // the avenue and its sidewalks
     tiles(xa - 1.1 - WALK, zN, xa - 1.1, zS); tiles(xa + 1.1, zN, xa + 1.1 + WALK, zS);
     rect(xa - 1.1, zN, xa + 1.1, zS, asph);
-    g.fillStyle = shade(asph, 0.08); for (let k = 0; k < 160; k++) g.fillRect(X(xa - 1.1) + r.int(0, 21), r.int(0, cv.height - 1), 1, 1);
     for (let z = zN; z < zS; z += 1.2) rect(xa - 0.05, z, xa + 0.05, z + 0.6, line);
     rect(xa - 1.0, zN, xa - 0.95, zS, shade(line, -0.2)); rect(xa + 0.95, zN, xa + 1.0, zS, shade(line, -0.2));
     // curbs along the avenue
@@ -310,7 +319,7 @@ export class Honk3D {
     const curbX = (z: number, x0: number, x1: number) => { if (x1 > x0) M.box(x0, 0, z - 0.06, x1, 0.1, z + 0.06, CURB); };
     curbZ(xa + 1.1, zN, zS);
     // lamps and trees along the avenue
-    for (let z = zN + 2; z < zS; z += 6) { prop("lamp", xa - 1.1 - WALK / 2, z, Math.PI, 0.1); prop("lamp", xa + 1.1 + WALK / 2, z + 3, 0, 0.1); }
+    for (let z = zN + 2; z < zS; z += 6) { prop("lamp", xa - 1.1 - WALK / 2, z, 0, 1); prop("lamp", xa + 1.1 + WALK / 2, z + 3, Math.PI, 1); }
     for (let z = zN + 4.5; z < zS; z += 6) tree(xa + 1.1 + WALK + 0.9, z);
     // east of the avenue: two rows of buildings facing it
     for (let z = zN + 0.3; z < zS - 1;) z += bld(-Math.PI / 2, xa + 1.1 + WALK + 2.0, z, 7.5, 3.8) + 0.35;
@@ -325,7 +334,7 @@ export class Honk3D {
       for (let x = -SX + 1; x < xa - 5;) x += bld(0, zc - 1.9, x, i < 0 ? 4 : 9, 3.8) + 0.5;
       for (let x = -SX + 2; x < xa - 5;) x += bld(0, zc + 1.9, x, i < 0 ? 4 : 9, 3.8, true) + 0.5;
       for (let x = -SX + 3; x < xa - 3; x += 3.4) { tree(x, zc - 7.6); tree(x + 1.6, zc + 7.8); }
-      for (let k = 0; k < 4; k++) prop(r.pick(extra.length ? extra : ["bush" as PropKind]), r.range(-SX + 2, xa - 3), zc + r.pick([-9.5, 9.6]), 0, 0.1);
+      for (let k = 0; k < 4; k++) prop(r.pick(extra.length ? extra : ["bush" as PropKind]), r.range(-SX + 2, xa - 3), zc + r.pick([-9.5, 9.6]), 0, 1);
     } else {
       const hw = lot.w / 2, hh = lot.h / 2, z0 = oz - hh - LANE;
       const rx0 = -hw - RING, rx1 = hw + RING, rz0 = oz - hh - RING, rz1 = oz + hh + RING;
@@ -336,39 +345,40 @@ export class Honk3D {
       tiles(rx0 - WALK, pz0, xa - 1.1 - WALK, pz1);
       tiles(xa - 1.1 - WALK, zN, xa - 1.1, zS);
       // a pattern on the plaza
-      g.fillStyle = shade(walk, -0.2);
-      for (let x = rx0; x < xa - 2; x += 1) for (let z = pz0 + 0.5; z < pz1; z += 1) if (((x * 7 + z * 3) | 0) % 3 === 0) g.fillRect(X(x) + 1, Z(z) + 1, 3, 3);
+      g.fillStyle = shade(walk, -0.1);
+      for (let x = rx0; x < xa - 2; x += 1) for (let z = pz0 + 0.5; z < pz1; z += 1) if (((x * 7 + z * 3) | 0) % 3 === 0) { g.beginPath(); g.arc(X(x + 0.5), Z(z + 0.5), PPU * 0.32, 0, Math.PI * 2); g.fill(); }
       // the ring road, the connector to the avenue and the bay pocket
       rect(rx0, rz0, rx1, rz1, asph);
       rect(rx1, z0 - LANE, xa - 1.1, z0 + LANE, asph);
       rect(b0, bz, b1, z0 - LANE + 0.01, asph);
-      g.fillStyle = shade(asph, 0.07); for (let k = 0; k < 500; k++) g.fillRect(X(rx0) + r.int(0, X(rx1) - X(rx0)), Z(rz0) + r.int(0, Z(rz1) - Z(rz0)), 1, 1);
       // the lane line round the ring
       const dash = (ax: number, az: number, bx: number, bz2: number) => { const n = Math.max(1, Math.round(Math.hypot(bx - ax, bz2 - az) / 0.8)); for (let k = 0; k < n; k += 2) { const t0 = k / n, t1 = Math.min(1, (k + 1) / n); const x0 = ax + (bx - ax) * t0, x1 = ax + (bx - ax) * t1, zz0 = az + (bz2 - az) * t0, zz1 = az + (bz2 - az) * t1; rect(Math.min(x0, x1) - 0.04, Math.min(zz0, zz1) - 0.04, Math.max(x0, x1) + 0.04, Math.max(zz0, zz1) + 0.04, shade(line, -0.1)); } };
       const lx0 = -hw - LANE, lx1 = hw + LANE, lz0 = z0, lz1 = oz + hh + LANE;
       dash(lx0, lz0, lx0, lz1); dash(lx0, lz1, lx1, lz1); dash(lx1, lz1, lx1, lz0); dash(lx1, lz0, lx0, lz0);
       dash(lx1 + 1, lz0, xa - 1.1, lz0);
       // the lot: a lighter surface, stall lines, a yellow edge
-      const lotCol = mix(asph, "#ffffff", 0.1);
-      rect(-hw, oz - hh, hw, oz + hh, lotCol);
-      g.fillStyle = shade(lotCol, -0.08); for (let k = 0; k < 260; k++) g.fillRect(X(-hw) + r.int(0, lot.w * PPU - 1), Z(oz - hh) + r.int(0, lot.h * PPU - 1), 1, 1);
-      g.fillStyle = mix(lotCol, line, 0.45);
-      for (let x = 1; x < lot.w; x++) for (let z = 0; z < lot.h; z++) { g.fillRect(X(-hw + x), Z(oz - hh + z) + 1, 1, 2); g.fillRect(X(-hw + x), Z(oz - hh + z + 1) - 3, 1, 2); }
-      for (let z = 1; z < lot.h; z++) for (let x = 0; x < lot.w; x++) { g.fillRect(X(-hw + x) + 1, Z(oz - hh + z), 2, 1); g.fillRect(X(-hw + x + 1) - 3, Z(oz - hh + z), 2, 1); }
-      g.strokeStyle = "#ffd23f"; g.lineWidth = 1;
-      g.strokeRect(X(-hw) + 0.5, Z(oz - hh) + 0.5, lot.w * PPU - 1, lot.h * PPU - 1);
+      const lotCol = mix(asph, "#ffffff", 0.14);
+      g.fillStyle = lotCol; g.beginPath(); g.roundRect(X(-hw), Z(oz - hh), lot.w * PPU, lot.h * PPU, PPU * 0.35); g.fill();
+      // soft corner ticks where the stalls meet (the grid you plan on)
+      g.fillStyle = mix(lotCol, "#ffffff", 0.2);
+      for (let x = 1; x < lot.w; x++) for (let z = 1; z < lot.h; z++) { const cx = X(-hw + x), cz = Z(oz - hh + z); g.fillRect(cx - 3, cz - 1, 6, 2); g.fillRect(cx - 1, cz - 3, 2, 6); }
+      g.strokeStyle = "#ffd23f"; g.lineWidth = 3;
+      g.beginPath(); g.roundRect(X(-hw) + 1.5, Z(oz - hh) + 1.5, lot.w * PPU - 3, lot.h * PPU - 3, PPU * 0.35); g.stroke();
       // the pickup bays
       for (const b of lot.bays) {
-        g.strokeStyle = "#ffffff"; g.strokeRect(X(b.x - 0.6) + 0.5, Z(bz) + 0.5, X(b.x + 0.6) - X(b.x - 0.6) - 1, Z(z0 - LANE) - Z(bz) - 1);
-        g.fillStyle = "#ffd23f"; for (let k = 0; k < 3; k++) { const cz = Z(z0 - LANE) - 6 - k * 5; g.fillRect(X(b.x) - 3 + 1, cz, 2, 1); g.fillRect(X(b.x) - 2 + 1, cz - 1, 1, 1); g.fillRect(X(b.x) + 1, cz - 1, 1, 1); g.fillRect(X(b.x) + 1, cz, 2, 1); }
+        g.fillStyle = mix(asph, "#ffffff", 0.08); g.beginPath(); g.roundRect(X(b.x - 0.56), Z(bz) + 4, X(b.x + 0.56) - X(b.x - 0.56), Z(z0 - LANE) - Z(bz) - 8, 8); g.fill();
+        g.strokeStyle = "#ffffff"; g.lineWidth = 2.5; g.stroke();
+        g.strokeStyle = "#ffd23f"; g.lineWidth = 3; g.lineCap = "round";
+        for (let k = 0; k < 2; k++) { const cz = Z(z0 - LANE) - 12 - k * 9; g.beginPath(); g.moveTo(X(b.x) - 7, cz); g.lineTo(X(b.x), cz - 6); g.lineTo(X(b.x) + 7, cz); g.stroke(); }
       }
-      const pick = textCanvas("PICK UP", "#ffd23f", 1);
-      g.drawImage(pick, X((b0 + b1) / 2) - pick.width / 2, Z(z0 - LANE * 0.2) - pick.height / 2);
+      g.font = `900 ${Math.round(PPU * 0.62)}px ${fontFamily()}`; g.textAlign = "center"; g.textBaseline = "middle";
+      g.lineWidth = 4; g.strokeStyle = shade(asph, -0.3); g.strokeText("PICK UP", X((b0 + b1) / 2), Z(z0 - LANE * 0.25));
+      g.fillStyle = "#ffd23f"; g.fillText("PICK UP", X((b0 + b1) / 2), Z(z0 - LANE * 0.25));
       // the cross street to the south
       const cz = rz1 + WALK;
       rect(-SX, cz, xa - 1.1, cz + 2, asph);
       for (let x = -SX; x < xa - 1.1; x += 1.2) rect(x, cz + 0.95, x + 0.6, cz + 1.05, line);
-      for (let x = rx0 + 0.4; x < rx0 + 2.4; x += 0.4) rect(x, cz + 0.1, x + 0.22, cz + 1.9, "#f0f0f0");
+      for (let x = rx0 + 0.4; x < rx0 + 2.4; x += 0.4) rect(x, cz + 0.15, x + 0.24, cz + 1.85, "#f4f4f4");
       tiles(-SX, cz + 2, xa - 1.1 - WALK, cz + 2 + WALK);
       // curbs
       curbZ(rx0 - WALK, rz0 - 0.01, rz1 + WALK); curbX(cz, -SX, xa - 1.1); curbX(cz + 2, -SX, xa - 1.1 - WALK);
@@ -377,19 +387,19 @@ export class Honk3D {
       curbZ(b0, bz, z0 - LANE); curbZ(b1, bz, z0 - LANE); curbX(bz, b0, b1);
       curbX(z0 + LANE, rx1, xa - 1.1);
       // bollards between the bays, the queue rails and the bus stop
-      for (let k = 0; k <= lot.bays.length; k++) { const x = lot.bays[0].x - 0.66 + k * 1.32; M.box(x - 0.05, 0, bz - 0.05, x + 0.05, 0.35, bz + 0.05, "#ffd23f"); }
+      for (let k = 0; k <= lot.bays.length; k++) { const x = lot.bays[0].x - 0.66 + k * 1.32; M.box(x - 0.06, 0, bz - 0.06, x + 0.06, 0.4, bz + 0.06, "#ffd23f"); M.box(x - 0.065, 0.28, bz - 0.065, x + 0.065, 0.33, bz + 0.065, "#2a2a34"); }
       const qx0 = lot.bays[lot.bays.length - 1].x + 1.6, qz = z0 - Q_DZ;
       for (const [zr, x0, x1] of [[qz + 0.32, qx0 - 13 * 0.52 - 0.3, qx0 + 0.3], [qz - 0.31, qx0 - 13 * 0.52 + 0.4, qx0 + 0.3], [qz - 0.93, qx0 - 13 * 0.52 - 0.3, qx0 - 0.4]] as [number, number, number][]) {
-        for (let x = x0; x <= x1 + 0.01; x += (x1 - x0) / 6) M.box(x - 0.035, 0, zr - 0.035, x + 0.035, 0.42, zr + 0.035, "#c8ccd8");
-        M.box(x0, 0.33, zr - 0.02, x1, 0.37, zr + 0.02, "#e83a4a");
+        for (let x = x0; x <= x1 + 0.01; x += (x1 - x0) / 6) { M.box(x - 0.035, 0, zr - 0.035, x + 0.035, 0.44, zr + 0.035, "#c8ccd8"); M.box(x - 0.08, 0, zr - 0.08, x + 0.08, 0.04, zr + 0.08, "#9aa0ac"); }
+        M.box(x0, 0.35, zr - 0.025, x1, 0.4, zr + 0.025, "#e83a4a");
       }
-      this.busStop(M, qx0 + 0.95, qz - 0.3);
-      prop("bench", qx0 - 13 * 0.52 - 1.4, pz0 + 0.5, 0, 0.1); prop("hydrant", rx0 - WALK / 2, z0 + 3, 0, 0.1);
+      M.add(this.geo("busstop", busStop), qx0 + 1.0, 0, qz - 0.3, -Math.PI / 2);
+      prop("bench", qx0 - 13 * 0.52 - 1.4, pz0 + 0.5, 0, 1); prop("hydrant", rx0 - WALK / 2, z0 + 3, 0, 1);
       // trees and lamps round the ring
-      for (let z = rz0 + 1.5; z < rz1; z += 3.2) { tree(rx0 - WALK - 1.0, z); if (z > z0 + LANE + 1) tree(rx1 + WALK + 0.7, z, 0.1); }
-      for (let x = rx0 + 1; x < rx1; x += 3.4) prop("lamp", x, rz1 + WALK / 2, Math.PI / 2, 0.1);
+      for (let z = rz0 + 1.5; z < rz1; z += 3.2) { tree(rx0 - WALK - 1.0, z); if (z > z0 + LANE + 1) tree(rx1 + WALK + 0.7, z, 0.8); }
+      for (let x = rx0 + 1; x < rx1; x += 3.4) prop("lamp", x, rz1 + WALK / 2, Math.PI / 2, 1);
       // the cones on the lot
-      for (const c of lot.cones) M.add(this.propGeo("cone", "#ff7a1a"), -hw + c.x + 0.5, 0, oz - hh + c.y + 0.5, 0, 0.08);
+      for (const c of lot.cones) M.add(this.propGeo("cone", "#ff7a1a"), -hw + c.x + 0.5, 0, oz - hh + c.y + 0.5, 0, 1.1);
       // the west side: two rows of buildings facing the lot, the second taller
       for (let z = pz0; z < cz - 1;) z += bld(Math.PI / 2, rx0 - WALK - 2.0, z, 8, 3.8) + 0.35;
       for (let z = pz0 - 1; z < zS - 1;) z += bld(Math.PI / 2, rx0 - WALK - 6.6, z, 16, 4.4) + 0.6;
@@ -397,25 +407,27 @@ export class Honk3D {
       for (let x = rx0 - WALK + 0.2; x < xa - 4.4;) x += bld(0, pz0 - 0.3, x, 9, 3.8) + 0.3;
       // houses south of the cross street (low, so they never hide the lot)
       for (let x = -SX + 1; x < xa - 5;) x += bld(0, cz + 2 + WALK + 0.4, x, 3.5, 3.8, true) + 0.6;
-      for (let k = 0; k < 3; k++) prop(r.pick(extra.length ? extra : ["bush" as PropKind]), rx0 - WALK - 0.6, pz0 + 1 + k * 1.2, 0, 0.1);
-      prop(r.pick(extra.length ? extra : ["flowers" as PropKind]), qx0 + 2.2, pz1 - 0.6, 0, 0.1);
+      for (let k = 0; k < 3; k++) prop(r.pick(extra.length ? extra : ["bush" as PropKind]), rx0 - WALK - 0.6, pz0 + 1 + k * 1.2, 0, 1);
+      prop(r.pick(extra.length ? extra : ["flowers" as PropKind]), qx0 + 2.2, pz1 - 0.6, 0, 1);
     }
     // building shadows: painted once, softly, onto the ground (the sun is behind the camera, to the right)
-    const sh = document.createElement("canvas"); sh.width = cv.width; sh.height = cv.height;
-    const sg = sh.getContext("2d")!; sg.fillStyle = "#000000";
-    for (const s of shadows) {
-      const steps = 6, dx = -s.h * 0.22, dz = -s.h * 0.32;
-      for (let k = 0; k <= steps; k++) { const t = k / steps; sg.fillRect(X(s.x - s.w / 2 + dx * t), Z(s.z - s.d / 2 + dz * t), Math.round(s.w * PPU), Math.round(s.d * PPU)); }
+    if (!this.shadows) {
+      const sh = document.createElement("canvas"); sh.width = cv.width; sh.height = cv.height;
+      const sg = sh.getContext("2d")!; sg.fillStyle = "#000000";
+      for (const s of shadows) {
+        const steps = 8, dx = -s.h * 0.22, dz = -s.h * 0.32;
+        for (let k = 0; k <= steps; k++) { const t = k / steps; sg.fillRect(X(s.x - s.w / 2 + dx * t), Z(s.z - s.d / 2 + dz * t), Math.round(s.w * PPU), Math.round(s.d * PPU)); }
+      }
+      g.globalAlpha = this.night ? 0.16 : 0.22; g.filter = "blur(3px)"; g.drawImage(sh, 0, 0); g.filter = "none"; g.globalAlpha = 1;
     }
-    g.globalAlpha = this.night ? 0.18 : 0.26; g.drawImage(sh, 0, 0); g.globalAlpha = 1;
     const tex = new THREE.CanvasTexture(cv);
-    tex.colorSpace = THREE.SRGBColorSpace; tex.magFilter = THREE.NearestFilter; tex.minFilter = THREE.LinearMipmapLinearFilter; tex.anisotropy = 4;
+    tex.colorSpace = THREE.SRGBColorSpace; tex.minFilter = THREE.LinearMipmapLinearFilter; tex.anisotropy = 8;
     const plane = new THREE.Mesh(new THREE.PlaneGeometry(SX * 2, SPACING), new THREE.MeshLambertMaterial({ map: tex }));
-    plane.rotation.x = -Math.PI / 2; plane.position.set(0, 0, oz);
+    plane.rotation.x = -Math.PI / 2; plane.position.set(0, 0, oz); plane.receiveShadow = this.shadows;
     this.stage.add(plane);
     const objs: THREE.Object3D[] = [plane];
     const geo = M.build();
-    if (geo) { const m = new THREE.Mesh(geo, this.statMat); this.stage.add(m); objs.push(m); }
+    if (geo) { const m = new THREE.Mesh(geo, this.statMat); m.castShadow = this.shadows; m.receiveShadow = this.shadows; this.stage.add(m); objs.push(m); }
     this.blocks.set(i, objs);
   }
   private drop(objs: THREE.Object3D[] | undefined) {
@@ -436,47 +448,33 @@ export class Honk3D {
     this.drop(this.sky); this.skyline(w, this.rng);
     this.built = n;
   }
-  private busStop(M: Merge, x: number, z: number) {
-    const g = new Grid(12, 24, 9);
-    g.box(0, 0, 0, 0, 20, 0, "#5a5a6a"); g.box(11, 0, 0, 11, 20, 0, "#5a5a6a");
-    g.box(0, 21, 0, 11, 22, 8, "#3a7aff"); g.box(0, 23, 0, 11, 23, 8, "#2a5ad8");
-    g.box(1, 4, 0, 10, 18, 0, "#bfe8ff"); g.box(1, 4, 0, 10, 4, 0, "#8ab0c8");
-    g.box(2, 6, 4, 9, 6, 7, "#a8642a");
-    g.box(5, 23, 9, 6, 23, 9, "#ffd23f");
-    const geo = geometryOf(g, 1, [6, 0, 4.5], 0.04);
-    M.add(geo, x, 0, z, -Math.PI / 2, 0.075);
-    geo.dispose();
-    // the sign
-    M.box(x + 0.55, 0, z + 0.55, x + 0.6, 1.3, z + 0.6, "#5a5a6a");
-    M.box(x + 0.42, 1.1, z + 0.55, x + 0.74, 1.4, z + 0.62, "#ffd23f");
-  }
   /** far up the avenue: the district's towers, hills and a few clouds */
   private skyline(w: World, r: Rng) {
     const L = this.land, M = new Merge();
     const zTop = -(w.lots.length + 0.5) * SPACING;
-    for (let k = 0; k < 26; k++) {
+    for (let k = 0; k < 16; k++) {
       const x = r.range(-60, 60), z = zTop - r.range(12, 70);
       const bi = r.int(0, L.buildings.length - 1), g = this.buildingGeo(bi, r.int(0, 3)), bb = g.boundingBox!;
-      M.add(g, x, 0, z, r.int(0, 3) * Math.PI / 2, Math.min(0.55, 22 / bb.max.y) * r.range(0.7, 1.2));
+      M.add(g, x, 0, z, r.int(0, 3) * Math.PI / 2, Math.min(2.2, 22 / bb.max.y) * r.range(0.7, 1.2));
     }
     // clouds
-    const cg = new Grid(20, 6, 12);
-    cg.blob(6, 2, 6, 6, 3, 5, "#ffffff"); cg.blob(12, 3, 6, 6, 3.5, 5, "#ffffff"); cg.blob(15, 2, 5, 4, 2.5, 4, "#f0f4ff");
-    const cloud = geometryOf(cg, 1, [10, 0, 6], 0.02);
-    for (let k = 0; k < 9; k++) M.add(cloud, r.range(-80, 80), r.range(26, 40), zTop - r.range(20, 120), 0, r.range(0.7, 1.4));
-    cloud.dispose();
+    const cl = cloud();
+    for (let k = 0; k < 9; k++) M.add(cl, r.range(-80, 80), r.range(26, 40), zTop - r.range(20, 120), r.range(0, 3), r.range(1.4, 2.6));
+    cl.dispose();
     const geo = M.build();
     this.sky = [];
-    if (geo) { const m = new THREE.Mesh(geo, this.statMat); this.stage.add(m); this.sky.push(m); }
+    if (geo) { const m = new THREE.Mesh(geo, this.statMat); m.receiveShadow = false; this.stage.add(m); this.sky.push(m); }
     // hills: a painted backdrop far away
     const cv = document.createElement("canvas"); cv.width = 256; cv.height = 48;
     const g = cv.getContext("2d")!;
     const hillA = this.night ? shade(L.grass, -0.65) : mix(L.grass, L.sky[1], 0.55), hillB = this.night ? shade(L.grass, -0.55) : mix(L.grass, L.sky[1], 0.3);
     for (const [col, amp, base, f] of [[hillA, 14, 22, 0.05], [hillB, 10, 32, 0.08]] as [string, number, number, number][]) {
       g.fillStyle = col;
-      for (let x = 0; x < 256; x++) { const y = base - Math.sin(x * f + base) * amp * 0.5 - Math.sin(x * f * 2.3) * amp * 0.25; g.fillRect(x, Math.round(y), 1, 48); }
+      g.beginPath(); g.moveTo(0, 48);
+      for (let x = 0; x <= 256; x += 2) g.lineTo(x, base - Math.sin(x * f + base) * amp * 0.5 - Math.sin(x * f * 2.3) * amp * 0.25);
+      g.lineTo(256, 48); g.closePath(); g.fill();
     }
-    const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.magFilter = THREE.NearestFilter;
+    const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
     const back = new THREE.Mesh(new THREE.PlaneGeometry(640, 64), new THREE.MeshBasicMaterial({ map: tex, transparent: true, fog: false, depthWrite: false }));
     back.position.set(0, 8, zTop - 220); back.renderOrder = -5;
     this.stage.add(back); this.sky.push(back);
@@ -485,24 +483,26 @@ export class Honk3D {
     const mk = (key: string, geo: THREE.BufferGeometry, cap: number, mat?: THREE.Material) => {
       const m = new THREE.InstancedMesh(geo, mat ?? this.statMat, cap); m.count = 0; m.frustumCulled = false; this.stage.add(m); this.inst[key] = m; return m;
     };
-    mk("coin", geometryOf(itemGrid("coin"), 0.07, [3.5, 3.5, 1.5]), 48);
-    mk("key", geometryOf(itemGrid("key", "#ffd23f"), 0.06, [4.5, 2, 1]), 16);
-    mk("lock", geometryOf(itemGrid("lock", "#8a8a9a"), 0.07, [3.5, 0, 1.5]), 16);
-    mk("shadow", new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), 96, new THREE.MeshBasicMaterial({ color: "#000000", transparent: true, opacity: 0.26, depthWrite: false }));
+    const pm = paintMat(this.q);
+    mk("coin", item("coin"), 48, pm);
+    mk("key", item("key"), 16, pm);
+    mk("lock", item("lock"), 16, pm);
+    mk("shadow", new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), 96, new THREE.MeshBasicMaterial({ map: blobTex(), color: "#000000", transparent: true, opacity: 0.5, depthWrite: false }));
     // arrows on the parked cars
-    const ac = document.createElement("canvas"); ac.width = ac.height = 16;
+    const ac = document.createElement("canvas"); ac.width = ac.height = 64;
     const ax = ac.getContext("2d")!;
-    ax.fillStyle = "#ffffff"; ax.fillRect(6, 7, 4, 8); for (let y = 1; y <= 6; y++) ax.fillRect(8 - y, y, y * 2, 1);
-    const at = new THREE.CanvasTexture(ac); at.magFilter = THREE.NearestFilter; at.minFilter = THREE.NearestFilter;
-    mk("arrow", new THREE.PlaneGeometry(0.42, 0.42).rotateX(-Math.PI / 2), 64, new THREE.MeshBasicMaterial({ map: at, transparent: true, opacity: 0.85, depthWrite: false, fog: false }));
+    ax.beginPath(); ax.moveTo(32, 6); ax.lineTo(56, 32); ax.lineTo(41, 32); ax.lineTo(41, 58); ax.lineTo(23, 58); ax.lineTo(23, 32); ax.lineTo(8, 32); ax.closePath();
+    ax.lineJoin = "round"; ax.lineWidth = 6; ax.strokeStyle = "rgba(20,20,40,0.35)"; ax.stroke(); ax.fillStyle = "#ffffff"; ax.fill();
+    const at = new THREE.CanvasTexture(ac); at.colorSpace = THREE.SRGBColorSpace;
+    mk("arrow", new THREE.PlaneGeometry(0.4, 0.4).rotateX(-Math.PI / 2), 64, new THREE.MeshBasicMaterial({ map: at, transparent: true, opacity: 0.95, depthWrite: false, fog: false, toneMapped: false }));
     // seat lights over cars in the bays
-    const seat = mk("seat", new THREE.BoxGeometry(0.1, 0.1, 0.1), 80, new THREE.MeshBasicMaterial({ color: "#ffffff", fog: false }));
+    const seat = mk("seat", new THREE.SphereGeometry(0.055, 12, 8), 80, new THREE.MeshBasicMaterial({ color: "#ffffff", fog: false }));
     this.seatCol = new THREE.InstancedBufferAttribute(new Float32Array(80 * 3), 3); seat.instanceColor = this.seatCol;
     // glow on the free bays
     mk("free", new THREE.PlaneGeometry(1.1, 2.3).rotateX(-Math.PI / 2), 8, new THREE.MeshBasicMaterial({ color: "#7affc8", transparent: true, opacity: 0.22, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
     // sleepy Zs
     const zt = this.tex("Z", "#bfe0ff");
-    for (let i = 0; i < 12; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: zt, transparent: true, depthTest: false, fog: false })); s.visible = false; s.renderOrder = 9; this.stage.add(s); this.zs.push(s); }
+    for (let i = 0; i < 12; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: zt, transparent: true, depthTest: false, fog: false, toneMapped: false })); s.visible = false; s.renderOrder = 9; this.stage.add(s); this.zs.push(s); }
   }
   private weatherFx(r: Rng) {
     const kind = this.land.weather;
@@ -536,14 +536,15 @@ export class Honk3D {
     const cols = ["#ff4a4a", "#3a7aff", "#3ad05a", "#ffd23f", "#b45aff", "#ff7ab8", "#ffffff"];
     for (let i = 0; i < n; i++) this.burst(x + (Math.random() - 0.5) * 3, 0.5, z + (Math.random() - 0.5) * 3, cols[i % cols.length], 1, 7, 0.09, 6);
   }
-  smoke(x: number, z: number, n = 3, col = "#d8d8e0") {
+  smoke(x: number, z: number, n = 3, col = "#eef0f6") {
     _c.set(col);
     for (let i = 0; i < n; i++) {
-      const p = this.parts.find((q) => !q.on); if (!p) return;
-      p.x = x + (Math.random() - 0.5) * 0.3; p.y = 0.2; p.z = z + (Math.random() - 0.5) * 0.3; p.vx = (Math.random() - 0.5) * 0.6; p.vz = (Math.random() - 0.5) * 0.6; p.vy = 0.6 + Math.random() * 0.6;
-      p.life = p.max = 0.6 + Math.random() * 0.5; p.col.copy(_c); p.s = 0.12 + Math.random() * 0.1; p.on = true; p.g = -0.5; p.spin = 0;
+      const p = this.puffs.find((q) => !q.on); if (!p) return;
+      p.x = x + (Math.random() - 0.5) * 0.3; p.y = 0.2; p.z = z + (Math.random() - 0.5) * 0.3; p.vx = (Math.random() - 0.5) * 0.5; p.vz = (Math.random() - 0.5) * 0.5; p.vy = 0.5 + Math.random() * 0.5;
+      p.life = p.max = 0.6 + Math.random() * 0.5; p.col.copy(_c); p.s = 0.1 + Math.random() * 0.08; p.on = true; p.g = 0; p.spin = 0;
     }
   }
+  private puffs: Part[] = Array.from({ length: 120 }, () => ({ x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, life: 0, max: 1, col: new THREE.Color(), s: 0.1, on: false, g: 0, spin: 0 }));
   ripple(x: number, z: number, col: string) {
     const R = this.ripples.find((q) => q.t >= 1) ?? this.ripples[0];
     R.t = 0; R.m.position.set(x, 0.05, z); R.m.visible = true; (R.m.material as THREE.MeshBasicMaterial).color.set(col);
@@ -554,7 +555,7 @@ export class Honk3D {
     const key = `${text}|${col}`;
     let t = this.texCache.get(key);
     if (!t) {
-      const c = textCanvas(text, col, 2); t = new THREE.CanvasTexture(c); t.magFilter = THREE.NearestFilter; t.minFilter = THREE.NearestFilter; t.colorSpace = THREE.SRGBColorSpace;
+      const c = smoothText(text, col); t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
       if (this.texCache.size > 90) { this.texCache.forEach((v, k) => { if (k !== "Z|#bfe0ff") v.dispose(); }); const z = this.texCache.get("Z|#bfe0ff"); this.texCache.clear(); if (z) this.texCache.set("Z|#bfe0ff", z); }
       this.texCache.set(key, t);
     }
@@ -595,6 +596,8 @@ export class Honk3D {
     this.fog.near = cam.dist * 1.25; this.fog.far = cam.dist * 4.2 + 30;
     const lot = w.lot;
     if (this.pool) { this.pool.position.set(0.5, 0.04, lot.oz - 1.5); this.pool.scale.set(lot.w + 9, 1, lot.h + 12); }
+    // the sun (and its shadow box) follows what the camera looks at
+    this.sun.target.position.set(cam.tx, 0, cam.tz); this.sun.position.set(cam.tx + 10, 22, cam.tz + 14); this.sun.target.updateMatrixWorld();
     // the cars
     let sh = 0;
     const SH = this.inst.shadow, AR = this.inst.arrow, SE = this.inst.seat, KE = this.inst.key, LO = this.inst.lock;
@@ -620,9 +623,9 @@ export class Honk3D {
       v.mat.color.setRGB(dim, dim, c.locked ? 0.7 : dim);
       const angry = c.mood === "angry" ? 0.22 + Math.sin(t * 16) * 0.12 : 0;
       v.mat.emissive.setRGB(v.flash * 0.55 + angry, v.flash * 0.55, v.flash * 0.45);
-      // its shadow
-      if (sh < 96) {
-        _q.setFromAxisAngle(_up, c.yaw); _p.set(c.px, 0.015, c.pz); _s.set(c.len * 1.0 + 0.1, 1, 0.95);
+      // its shadow (a soft blob when there are no real shadows)
+      if (!this.shadows && sh < 96) {
+        _q.setFromAxisAngle(_up, c.yaw); _p.set(c.px + 0.08, 0.015, c.pz - 0.1); _s.set(c.len * 1.0 + 0.3, 1, 1.15);
         _m.compose(_p, _q, _s); SH.setMatrixAt(sh++, _m);
       }
       if (c.lot !== w.lotI) continue;
@@ -664,14 +667,14 @@ export class Honk3D {
       m.visible = !!tr;
       if (!tr) continue;
       m.position.set(tr.x, Math.abs(Math.sin(t * 16 + i)) * 0.02, tr.z); m.rotation.set(0, tr.yaw, 0);
-      if (sh < 96) { _q.setFromAxisAngle(_up, tr.yaw); _p.set(tr.x, 0.015, tr.z); _s.set(2.1, 1, 0.95); _m.compose(_p, _q, _s); SH.setMatrixAt(sh++, _m); }
+      if (!this.shadows && sh < 96) { _q.setFromAxisAngle(_up, tr.yaw); _p.set(tr.x, 0.015, tr.z); _s.set(2.1, 1, 0.95); _m.compose(_p, _q, _s); SH.setMatrixAt(sh++, _m); }
     }
     // avenue cars heading south past the lot
     for (const d of this.deco) {
       d.z += d.v * dt;
       if (d.z > cam.tz + 22) d.z = cam.tz - 34 - Math.random() * 8;
       d.mesh.position.set(this.xa + 0.5, 0, d.z);
-      if (sh < 96) { _q.setFromAxisAngle(_up, -Math.PI / 2); _p.set(this.xa + 0.5, 0.015, d.z); _s.set(2.1, 1, 0.95); _m.compose(_p, _q, _s); SH.setMatrixAt(sh++, _m); }
+      if (!this.shadows && sh < 96) { _q.setFromAxisAngle(_up, -Math.PI / 2); _p.set(this.xa + 0.5, 0.015, d.z); _s.set(2.1, 1, 0.95); _m.compose(_p, _q, _s); SH.setMatrixAt(sh++, _m); }
     }
     SH.count = sh; SH.instanceMatrix.needsUpdate = true;
     AR.count = ar; AR.instanceMatrix.needsUpdate = true;
@@ -711,10 +714,22 @@ export class Honk3D {
       p.vy -= p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt;
       if (p.y < 0.02 && p.g > 0) { p.y = 0.02; p.vy *= -0.3; p.vx *= 0.6; p.vz *= 0.6; }
       const k = p.g < 0 ? 0.5 + (1 - p.life / p.max) : Math.min(1, (p.life / p.max) * 2.5);
-      _e.set(p.spin * t, p.spin * t * 0.7, 0); _q.setFromEuler(_e); _p.set(p.x, p.y, p.z); _s.setScalar(p.s * k);
+      _e.set(p.spin * t, p.spin * t * 0.7, 0); _q.setFromEuler(_e); _p.set(p.x, p.y, p.z); _s.setScalar(p.s * k * 1.4);
       _m.compose(_p, _q, _s); this.partMesh.setMatrixAt(n, _m); this.partMesh.setColorAt(n, p.col); n++;
     }
     this.partMesh.count = n; this.partMesh.instanceMatrix.needsUpdate = true; if (this.partMesh.instanceColor) this.partMesh.instanceColor.needsUpdate = true;
+    // exhaust puffs: grow and fade as they rise
+    let pn = 0;
+    for (const p of this.puffs) {
+      if (!p.on) continue;
+      p.life -= dt;
+      if (p.life <= 0) { p.on = false; continue; }
+      p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt;
+      const k = 1 - p.life / p.max;
+      _q.identity(); _p.set(p.x, p.y, p.z); _s.setScalar(p.s * (0.6 + k * 1.6) * (k > 0.7 ? (1 - k) / 0.3 : 1));
+      _m.compose(_p, _q, _s); this.puffMesh.setMatrixAt(pn, _m); this.puffMesh.setColorAt(pn, p.col); pn++;
+    }
+    this.puffMesh.count = pn; this.puffMesh.instanceMatrix.needsUpdate = true; if (this.puffMesh.instanceColor) this.puffMesh.instanceColor.needsUpdate = true;
     // tap ripples
     for (const R of this.ripples) {
       if (R.t >= 1) continue;
@@ -754,7 +769,7 @@ export class Honk3D {
   }
   private place(key: string, style: PStyle, col: string, v: number, x: number, y: number, z: number, face: number) {
     let m = this.people.get(key);
-    if (!m) { m = new THREE.InstancedMesh(this.personGeo(style, col, v), this.statMat, 72); m.count = 0; m.frustumCulled = false; this.stage.add(m); this.people.set(key, m); }
+    if (!m) { m = new THREE.InstancedMesh(this.personGeo(style, col, v), this.statMat, 72); m.count = 0; m.frustumCulled = false; m.castShadow = this.shadows; this.stage.add(m); this.people.set(key, m); }
     if (m.count >= 72) return;
     _q.setFromAxisAngle(_up, face); _p.set(x, y, z); _s.set(1, 1, 1);
     _m.compose(_p, _q, _s); m.setMatrixAt(m.count++, _m);
@@ -766,10 +781,39 @@ export class Honk3D {
     this.statMat.dispose();
     this.gov.dispose();
     this.partMesh.geometry.dispose(); (this.partMesh.material as THREE.Material).dispose();
+    this.puffMesh.geometry.dispose(); (this.puffMesh.material as THREE.Material).dispose();
+    this.scene.environment?.dispose();
     for (const x of this.texts) (x.s.material as THREE.SpriteMaterial).dispose();
     for (const R of this.ripples) { R.m.geometry.dispose(); (R.m.material as THREE.Material).dispose(); }
     this.texCache.forEach((t) => t.dispose());
     this.renderer.dispose();
     this.renderer.domElement.remove();
   }
+}
+
+/** the site's rounded display font (falls back to the system UI font) */
+function fontFamily() {
+  const v = typeof document !== "undefined" ? getComputedStyle(document.body).getPropertyValue("--font-fredoka").trim() : "";
+  return v ? `${v}, system-ui, sans-serif` : "system-ui, sans-serif";
+}
+/** floating text: bold rounded letters with a dark outline */
+function smoothText(text: string, col: string): HTMLCanvasElement {
+  const c = document.createElement("canvas"), px = 56;
+  const g = c.getContext("2d")!;
+  const font = `700 ${px}px ${fontFamily()}`;
+  g.font = font;
+  const w = Math.ceil(g.measureText(text).width) + 24;
+  c.width = w; c.height = px + 28;
+  g.font = font; g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round";
+  g.lineWidth = 10; g.strokeStyle = "rgba(24,16,48,0.92)"; g.strokeText(text, w / 2, c.height / 2 + 2);
+  g.fillStyle = col; g.fillText(text, w / 2, c.height / 2);
+  return c;
+}
+/** a soft round shadow */
+function blobTex() {
+  const c = document.createElement("canvas"); c.width = c.height = 64;
+  const g = c.getContext("2d")!; const rg = g.createRadialGradient(32, 32, 6, 32, 32, 32);
+  rg.addColorStop(0, "rgba(255,255,255,1)"); rg.addColorStop(1, "rgba(255,255,255,0)");
+  g.fillStyle = rg; g.fillRect(0, 0, 64, 64);
+  return new THREE.CanvasTexture(c);
 }
