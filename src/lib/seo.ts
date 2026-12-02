@@ -213,6 +213,12 @@ export const GAME_SEO: Record<string, GameSeo> = {
     keywords: ["jet fighter game", "air combat game", "dogfight game online", "3d airplane shooting game", "fighter plane game browser", "air war game", "plane battle game", "sky fighter game"],
     updated: "2026-12-01",
   },
+  "stickman-cube-hunter": {
+    title: "Stickman Cube Hunter — Free 3D Stickman vs Monsters Shooting Game",
+    description: "Fly a jetpack red stickman through blocky worlds and blast cube monsters with 11 guns, bombs and power-ups. A free 3D stickman shooting game with 1200 stages.",
+    keywords: ["stickman shooting game", "red stickman game", "stickman vs monsters", "3d stickman game", "jetpack shooter game", "block monster game", "stickman games online", "free shooting game"],
+    updated: "2026-12-02",
+  },
   "stickman-neonstrike": {
     title: "Stickman Neonstrike — Free 3D Stickman Shooting Game, Sword & Gun Fight",
     description: "Slash and shoot through endless neon streets as a stickman hero: sword combos, guns, bombs and giant bosses in a free 3D stickman game online.",

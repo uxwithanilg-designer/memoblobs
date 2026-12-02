@@ -31,7 +31,7 @@ export interface Game {
   released?: string;
   /** "cover" = screenshot cover art, "character" = clay character on a colour card */
   art?: "cover" | "character";
-  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick";
+  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt";
   host?: string;
 }
 
@@ -3332,6 +3332,53 @@ export const GAMES: Game[] = [
     released: "2026-12-02",
     art: "cover",
     engine: "stick",
+  },
+  {
+    slug: "stickman-cube-hunter",
+    title: "Stickman Cube Hunter",
+    short: "A 3D red stickman jetpack shooter: blast blocky cube monsters across 12 block worlds, open the rune gates and beat giant bosses",
+    tagline: "Run. Fly. Blast the cube monsters.",
+    description:
+      "Stickman Cube Hunter is a free 3D stickman shooting game you play in your browser. Cube monsters have broken loose across a world made of blocks, and you are the red stickman sent to clear them out: run along the blocky land, jump the cliffs and pools, and hold jump to fly your jetpack up to the floating ledges, while your gun aims itself at the nearest monster ahead. Every stage is one long journey of zones, and every zone ends at a rune gate that only opens when its job is done — clear the trail of monsters, smash the monster spawners, shoot the locks off the villagers' cages, stand by the beacon while it charges, jetpack up to the relics, blow up the TNT under the monster towers, live through an ambush from both sides or hunt down the crowned elites. The monsters are all blocks: club-swinging Mosslings, crossbow Skulkers that keep their distance, Jelly cubes that hop at you and split in two, walking Fuse Crates that run in and blow up, swooping Glimwing bats, stone Brutes that slam the ground, Knights hiding behind tower shields, Ember sprites throwing fireballs, snowball-lobbing Yetis, leaping Spinner spiders that spit webs, shambling Mummies, Shades that blink right next to you and Clacker crabs that hide in their shells. Every stage ends with a boss — the Mossy Ogre King, the Slime Queen, the Sand Pharaoh, the Frost Titan, the Storm Wyvern, the Crystal Matriarch, the Magma Golem or the Hollow King — whose attacks are shown first by red marks on the ground, and who staggers at every quarter of its health. Pick up coins, hearts, medkits, bomb packs and power cubes (a shield, rapid fire, double damage, a coin magnet, an endless jetpack and giant mode), and crack open gun crates for 25 seconds with a power gun. Spend coins in the Armory on eight stickman heroes, eleven guns — the Pocket Blaster, a Buzz SMG, the Thunder Pump shotgun, the Ranger AR, the Bulldozer minigun, the Longshot sniper, the Boomstick RPG, the Photon Beam laser, the Dragon Breath flamethrower, the Arc Coil lightning gun and the Nova Cannon — six bombs from frag grenades and cluster bombs to frost bombs, mega TNT, a meteor strike and a sentry bot, and eight upgrades. There are 1,200 stages across twelve deep 3D block worlds — Bloomshire Meadows, Coconut Coast, Glowcap Hollow, Sunscar Dunes, Frostpeak Pass, Vinewild Ruins, Gemvault Mines, Cinderforge Depths, Murkmoor Bayou, Cloudreach Isles, Sakura Steps and the Obsidian Citadel — each with its own landforms going far into the distance, trees, landmarks, weather, times of day, monsters, bosses and music, and after that remix stages never end. Stages are long, twenty to thirty minutes and more with no timer; the camera sweeps in for every stage, swings to each gate as it opens and looks up at every boss, and the next stage starts by itself. Your progress is saved at the start of every zone, so you come back right where you left off.",
+    status: "live",
+    category: "shoot",
+    ages: "",
+    accent: "#FF3A3A",
+    accent2: "#FFC83A",
+    cover: "/games/stickman-cube-hunter/card.webp",
+    hero: "/games/stickman-cube-hunter/cover.webp",
+    character: "/games/stickman-cube-hunter/cover.webp",
+    shots: [],
+    modes: [
+      { id: "stages", label: "Stages", color: "#FFC83A", desc: "1200 stages across 12 block worlds, then endless remix stages", coins: 0 },
+    ],
+    howTo: [
+      { title: "Run, jump and fly", text: "On a phone, slide a thumb on the left to run, push it up to jump and keep it up to fly the jetpack (or hold JUMP). On a computer, A / D run and W or Space jumps — hold it to fly." },
+      { title: "Fire", text: "Hold FIRE (J or a click): the gun aims itself at the nearest monster ahead. Turn AUTO on to fire by itself. Q swaps guns; reloading is automatic." },
+      { title: "Bombs and power-ups", text: "BOMB (G) throws your bomb. Shoot hazard blocks for a free blast, smash crates for coins, and grab hearts, medkits, power cubes and gun crates." },
+      { title: "Open the gates, beat the boss", text: "Do each zone's job to open its rune gate. At the end of the stage, dodge the boss's red marks and hit it hard when it staggers — the portal takes you to the next stage by itself." },
+    ],
+    controls: [
+      { keys: "Left thumb / A D / Arrows", action: "Run" },
+      { keys: "Push up / JUMP / W / Space", action: "Jump (hold to fly the jetpack)" },
+      { keys: "FIRE / J / Click", action: "Shoot (aims by itself)" },
+      { keys: "AUTO", action: "Fire by itself" },
+      { keys: "BOMB / G", action: "Throw a bomb" },
+      { keys: "Swap / Q", action: "Swap gun" },
+      { keys: "Esc", action: "Pause" },
+    ],
+    faq: [
+      { q: "Is Stickman Cube Hunter free?", a: "Yes. Stickman Cube Hunter is free to play in your browser with no sign-up and nothing to download." },
+      { q: "What kind of game is it?", a: "A 3D side-scrolling stickman shooter: a red stickman with a jetpack and a gun runs, jumps and flies across blocky worlds, blasting cube monsters, opening rune gates and beating giant bosses." },
+      { q: "How long is a stage?", a: "Long: each stage is 7 to 13 zones and a boss — twenty to thirty minutes and more. There is no timer; the next stage starts by itself, and you're saved at the start of every zone." },
+      { q: "How many levels are there?", a: "1,200 stages across twelve block worlds, each with its own landscape, weather, monsters, bosses and music. After that, remix stages never end." },
+      { q: "What weapons are there?", a: "Eleven guns from a pistol to a minigun, sniper, rocket launcher, laser, flamethrower, lightning gun and plasma cannon, six bombs, eight stickman heroes and eight upgrades, plus power-ups and power gun crates." },
+      { q: "Does it work on phones?", a: "Yes. It's made for phones first, with a thumb joystick, big FIRE, JUMP and BOMB buttons and an auto-fire switch, and plays with the keys and mouse on a computer." },
+    ],
+    skills: ["Aim", "Reflexes", "Timing", "Strategy"],
+    released: "2026-12-02",
+    art: "cover",
+    engine: "hunt",
   },
 ];
 

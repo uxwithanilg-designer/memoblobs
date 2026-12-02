@@ -248,6 +248,15 @@ export type ArcadeSfx =
   | "stick_cage" | "stick_pylon" | "stick_core_alarm" | "stick_gem" | "stick_life" | "stick_medkit" | "stick_power" | "stick_zone" | "stick_zone_clear" | "stick_stage_clear"
   | "stick_portal" | "stick_fail" | "stick_start" | "stick_boss" | "stick_warn" | "stick_combo" | "stick_tap" | "stick_open" | "stick_buy" | "stick_upgrade"
   | "stick_equip" | "stick_whoosh"
+  // Stickman Cube Hunter (scripts/gen_hunt_audio.py)
+  | "hunt_gun_pistol" | "hunt_gun_smg" | "hunt_gun_shotgun" | "hunt_gun_rifle" | "hunt_gun_minigun" | "hunt_gun_sniper" | "hunt_gun_rocket" | "hunt_gun_laser" | "hunt_gun_flamer" | "hunt_gun_tesla"
+  | "hunt_gun_plasma" | "hunt_reload" | "hunt_empty" | "hunt_throw" | "hunt_boom" | "hunt_boom_big" | "hunt_freeze" | "hunt_meteor" | "hunt_turret" | "hunt_fuse"
+  | "hunt_jump" | "hunt_jet" | "hunt_land" | "hunt_step" | "hunt_hurt" | "hunt_down" | "hunt_revive" | "hunt_hit" | "hunt_squish" | "hunt_crunch"
+  | "hunt_pop" | "hunt_growl" | "hunt_bat" | "hunt_hiss" | "hunt_bolt" | "hunt_fireball" | "hunt_roar" | "hunt_slam" | "hunt_stomp" | "hunt_spawn"
+  | "hunt_shatter" | "hunt_teleport" | "hunt_web" | "hunt_clack" | "hunt_coin" | "hunt_coin_big" | "hunt_relic" | "hunt_life" | "hunt_medkit" | "hunt_power"
+  | "hunt_chest" | "hunt_cage" | "hunt_cheer" | "hunt_beacon" | "hunt_beacon_done" | "hunt_gate" | "hunt_tower" | "hunt_splash" | "hunt_sizzle" | "hunt_zone"
+  | "hunt_zone_clear" | "hunt_stage_clear" | "hunt_portal" | "hunt_start" | "hunt_fail" | "hunt_boss" | "hunt_warn" | "hunt_combo" | "hunt_tap" | "hunt_open"
+  | "hunt_buy" | "hunt_upgrade" | "hunt_equip" | "hunt_whoosh"
   // Rumble Rally (scripts/gen_rumble_audio.py)
   | "rumble_coin" | "rumble_coinBig" | "rumble_gem" | "rumble_fuel" | "rumble_heart" | "rumble_power" | "rumble_nitro" | "rumble_shield" | "rumble_magnet"
   | "rumble_rocketPick" | "rumble_launch" | "rumble_blast" | "rumble_hit" | "rumble_ram" | "rumble_shieldHit" | "rumble_land" | "rumble_landHard"
