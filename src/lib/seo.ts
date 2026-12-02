@@ -16,6 +16,11 @@ export interface GameSeo { title: string; description: string; keywords: string[
 const SEO_PASS = "2026-11-22";
 
 export const GAME_SEO: Record<string, GameSeo> = {
+  "burrow-worms": {
+    title: "Burrow Worms — Pixel Worm io Digging Game",
+    description: "Dig tunnels, grow your worm and leap out of the ground in a side-view worm io game. 20 underground lands, boss worms and 1000 stages, free online.",
+    keywords: ["worm game", "worms zone", "worm io game", "worms io", "digging game", "pixel worm game", "snake io game", "worm game online"],
+  },
   "pixel-snake-saga": {
     title: "Pixel Snake Saga — Snake io Game with 1000 Stages",
     description: "Grow your pixel snake, clash with rivals and beat giant boss snakes across 20 lands and 1000 stages. A free 2D snake game in your browser.",

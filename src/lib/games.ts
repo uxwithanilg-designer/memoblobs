@@ -31,7 +31,7 @@ export interface Game {
   released?: string;
   /** "cover" = screenshot cover art, "character" = clay character on a colour card */
   art?: "cover" | "character";
-  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon" | "sink";
+  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon" | "sink" | "burrow";
   host?: string;
 }
 
@@ -3676,6 +3676,51 @@ export const GAMES: Game[] = [
     released: "2026-12-02",
     art: "cover",
     engine: "moon",
+  },
+  {
+    slug: "burrow-worms",
+    title: "Burrow Worms",
+    short: "A 2D pixel worm io game seen from the side: dig tunnels, grow, leap out of the ground and clash across 20 underground lands and 1000 stages",
+    tagline: "Dig deep. Grow long. Leap for the sky.",
+    description:
+      "Burrow Worms is a free online pixel art worm game with a twist: you see the world from the side. Your worm digs its own tunnels through the earth — munching soil grows it a little, glowing crumbs in the tunnels and caves grow it a lot — while rival worms dig their own. If a worm's head hits another worm's body it crashes and bursts into food, so cut in front of rivals and make them crash into you, just like in your favourite worm io games. Dig up fast and hold BOOST to burst out of the ground and fly through the sky on a big arc, then dive back in; boosting costs a little length. Every stage has its own target and the next one starts by itself when you reach it: grow to a length, munch a number of crumbs, dig down to the Glow Stone deep below, dig up buried gems, leap out and snatch flying critters, knock out rival worms, rescue trapped wormlings and lead them up to their nest, light glowing beacons in order before time runs out, open treasure chests buried inside rock, wear the crown as the longest worm, or escape a flood of lava rising from the depths. Halfway through and at the end of every land a giant boss worm bursts out of the ground: make it crash its head into your body until it falls. Eight elixirs help you on the way — Magnet, Feast ×5, Radar, Speed, Agile, Far sight, Rock drill and Shield. The adventure crosses 20 pixel lands, each with its own sky, earth layers, rocks, caves and music — Meadow Burrows, Apple Orchard, Candy Crust, Sunbaked Dunes, Frostbite Tundra, Jungle Ruins, Mushroom Hollow, Crystal Caverns, Coral Seabed, Magma Core, Pirate Cove, Neon Sewers, Dino Valley, Autumn Hollow, Spooky Graves, Toybox Town, Sky Gardens, Moon Crater, Golden Temple and Dragon's Hoard — with hazards from slippery ice tunnels, heavy clay and low gravity to lava pockets and falling stalactites. The deeper you dig the darker it gets, lit only by your worm, glowing mushrooms, crystals and lava. Twelve worms join your team as you go — Wiggo, Dotty, Zap, Rocco, Mango, Taffy, Drillo, Nova, Blaze, Frosty, Jinx and King Grub — each with its own pattern, hat and perk, and the rivals wear dozens of looks. After 1000 stages the dig never ends: remix stages put one land's earth under another land's sky. Every stage gets its own song, and the game remembers the stage you are on.",
+    status: "live",
+    category: "snake",
+    ages: "",
+    accent: "#FFB4C8",
+    accent2: "#FFD23F",
+    cover: "/games/burrow-worms/card.webp",
+    hero: "/games/burrow-worms/cover.webp",
+    character: "/games/burrow-worms/cover.webp",
+    shots: [],
+    modes: [
+      { id: "dig", label: "The big dig", color: "#FFB4C8", desc: "1000 stages across 20 underground lands with 40 boss worms, then an endless remix dig", coins: 0 },
+    ],
+    howTo: [
+      { title: "Dig", text: "Drag anywhere on the screen to steer your worm through the earth. With a mouse, your worm follows the pointer; the arrow keys or WASD work too." },
+      { title: "Grow", text: "Eat glowing crumbs in tunnels and caves to grow longer. Munching through soil grows you a little too." },
+      { title: "Leap out", text: "Dig up fast and hold BOOST (or Space, or the left mouse button) to burst out of the ground and fly. Boosting costs a little length." },
+      { title: "Clash", text: "If your head hits another worm's body, you crash. Cut in front of rivals so they crash into you instead." },
+      { title: "Reach the target", text: "Every stage shows its target at the top and a depth gauge on the right. Reach it and the next stage starts by itself. You have three hearts per stage." },
+    ],
+    controls: [
+      { keys: "Drag", action: "Steer (touch)" },
+      { keys: "Mouse", action: "Steer toward the pointer" },
+      { keys: "Arrows / WASD", action: "Steer" },
+      { keys: "Hold BOOST / Space / Left click", action: "Boost (leap out of the ground)" },
+      { keys: "Esc", action: "Pause" },
+    ],
+    faq: [
+      { q: "Is Burrow Worms free?", a: "Yes. Burrow Worms is free to play in your browser with no sign-up and nothing to download." },
+      { q: "Is it like Worms Zone or slither games?", a: "It plays like a worm io game — eat, grow and make rivals crash into you — but seen from the side: you dig your own tunnels, leap out of the ground, and every stage has a target, lands, hazards and bosses." },
+      { q: "How many stages are there?", a: "1000 stages across 20 underground lands, with a boss worm in the middle and at the end of each land. After that the game goes on forever with remix stages." },
+      { q: "What happens when I lose all my hearts?", a: "The same stage starts again right away. Your progress is saved, so you always come back to the stage you were on." },
+      { q: "Does it work on phones?", a: "Yes. It's made for phones first: drag anywhere to steer and press the big BOOST button. It also plays with a mouse or a keyboard." },
+    ],
+    skills: ["Reflexes", "Planning ahead", "Spatial awareness", "Timing"],
+    released: "2026-12-02",
+    art: "cover",
+    engine: "burrow",
   },
 ];
 

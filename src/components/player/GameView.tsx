@@ -82,6 +82,7 @@ const CommandoApp = dynamic(() => import("@/commando/ui/CommandoApp"), { ssr: fa
 const RivalsApp = dynamic(() => import("@/rivals/ui/RivalsApp"), { ssr: false });
 const MoonApp = dynamic(() => import("@/moon/ui/MoonApp"), { ssr: false });
 const SinkApp = dynamic(() => import("@/sink/ui/SinkApp"), { ssr: false });
+const BurrowApp = dynamic(() => import("@/burrow/ui/BurrowApp"), { ssr: false });
 const BladeApp = dynamic(() => import("@/blade/ui/BladeApp"), { ssr: false });
 const HordeApp = dynamic(() => import("@/horde/ui/HordeApp"), { ssr: false });
 const StickApp = dynamic(() => import("@/stick/ui/StickApp"), { ssr: false });
@@ -163,6 +164,7 @@ const ENGINE_CODE: Record<string, () => Promise<unknown>> = {
   rivals: () => import("@/rivals/ui/RivalsApp"),
   moon: () => import("@/moon/ui/MoonApp"),
   sink: () => import("@/sink/ui/SinkApp"),
+  burrow: () => import("@/burrow/ui/BurrowApp"),
   blade: () => import("@/blade/ui/BladeApp"),
   horde: () => import("@/horde/ui/HordeApp"),
   stick: () => import("@/stick/ui/StickApp"),
@@ -274,6 +276,7 @@ export function GameView({ game: g, mode }: { game: Game; mode?: Difficulty }) {
     case "rivals": return <RivalsApp slug={slug} title={g.title} />;
     case "moon": return <MoonApp slug={slug} title={g.title} />;
     case "sink": return <SinkApp slug={slug} title={g.title} />;
+    case "burrow": return <BurrowApp slug={slug} title={g.title} />;
     case "blade": return <BladeApp slug={slug} title={g.title} />;
     case "horde": return <HordeApp slug={slug} title={g.title} />;
     case "stick": return <StickApp slug={slug} title={g.title} />;

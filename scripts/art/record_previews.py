@@ -229,6 +229,13 @@ AUTO_JS = r"""(stage) => {
     return 'gin-bot';
   }
   // games with a bot of their own: switch it on (again after every restart)
+  // Burrow Worms: a sky-snatch stage in Candy Crust; the player's worm digs itself up and leaps out of the ground after
+  // the critters (it can't crash in the clip), stages roll on by themselves
+  if (window.__burrow && typeof window.__burrow.start === 'function') {
+    try { window.__burrow.autopilot(true); window.__burrow.start(107); } catch (e) {}
+    window.__autoT = setInterval(() => { try { const x = window.__burrow; x.autopilot(true); x.world.immortal = true; } catch (e) {} }, 300);
+    return 'burrow-autopilot';
+  }
   // Pixel Snake Saga: a busy stage in Candy Kingdom; the player's snake flies itself after the stage goal and rivals
   // crash into it (it can't crash in the clip), stages roll on by themselves
   if (window.__saga && typeof window.__saga.start === 'function') {

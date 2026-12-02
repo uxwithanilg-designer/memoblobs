@@ -14,6 +14,7 @@ export type SfxName =
 
 /** arcade pack sound effects (file: /audio/arcade/sfx_<name>.mp3) */
 export type ArcadeSfx =
+  | "burrow_eat" | "burrow_eat_big" | "burrow_gem" | "burrow_coin" | "burrow_elixir" | "burrow_dig" | "burrow_breach" | "burrow_breach_big" | "burrow_dive" | "burrow_snatch" | "burrow_kill" | "burrow_die" | "burrow_respawn" | "burrow_clear" | "burrow_next" | "burrow_boss" | "burrow_boss_hit" | "burrow_boss_down" | "burrow_chest" | "burrow_baby" | "burrow_deliver" | "burrow_beacon" | "burrow_reset" | "burrow_crown" | "burrow_warn" | "burrow_rumble" | "burrow_rockfall" | "burrow_tap" | "burrow_select" | "burrow_restart" | "burrow_whoosh" | "burrow_bonk" | "burrow_boost"
   | "saga_eat" | "saga_eat_big" | "saga_gem" | "saga_coin" | "saga_power" | "saga_boost" | "saga_kill" | "saga_die" | "saga_respawn" | "saga_clear" | "saga_next" | "saga_boss" | "saga_boss_hit" | "saga_boss_down" | "saga_ring" | "saga_baby" | "saga_deliver" | "saga_lasso" | "saga_meteor_warn" | "saga_meteor" | "saga_warn" | "saga_tap" | "saga_select" | "saga_crown" | "saga_restart" | "saga_whoosh"
   | "bubble" | "bubbles" | "splash" | "gulp" | "slap" | "ding" | "chime" | "bwomp" | "squelch" | "splat" | "wobble"
   | "honk" | "kazoo" | "slideUp" | "slideDown" | "whistle" | "scratch" | "chalk" | "bell" | "page" | "snore" | "zap"
