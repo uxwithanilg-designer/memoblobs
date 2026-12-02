@@ -229,6 +229,13 @@ AUTO_JS = r"""(stage) => {
     return 'gin-bot';
   }
   // games with a bot of their own: switch it on (again after every restart)
+  // Pixel Snake Saga: a busy stage in Candy Kingdom; the player's snake flies itself after the stage goal and rivals
+  // crash into it (it can't crash in the clip), stages roll on by themselves
+  if (window.__saga && typeof window.__saga.start === 'function') {
+    try { window.__saga.autopilot(true); window.__saga.start(363); } catch (e) {}
+    window.__autoT = setInterval(() => { try { const x = window.__saga; x.autopilot(true); x.world.immortal = true; } catch (e) {} }, 300);
+    return 'saga-autopilot';
+  }
   if (window.__vine && typeof window.__vine.setAutopilot === 'function') {
     const on = () => { const v = window.__vine; if (v && !v.auto) v.setAutopilot(true); };
     on(); window.__autoT = setInterval(() => { try { on(); } catch (e) {} }, 500);

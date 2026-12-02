@@ -16,6 +16,11 @@ export interface GameSeo { title: string; description: string; keywords: string[
 const SEO_PASS = "2026-11-22";
 
 export const GAME_SEO: Record<string, GameSeo> = {
+  "pixel-snake-saga": {
+    title: "Pixel Snake Saga — Snake io Game with 1000 Stages",
+    description: "Grow your pixel snake, clash with rivals and beat giant boss snakes across 20 lands and 1000 stages. A free 2D snake game in your browser.",
+    keywords: ["snake game", "pixel snake game", "snake io game", "snake clash game", "snake game online", "2d snake game", "snake boss game", "slither game"],
+  },
   // ------------------------------------------------------------ 3D games
   "momo-shuffle": {
     title: "Momo Shuffle — Free 3D Cup Shuffle Game",

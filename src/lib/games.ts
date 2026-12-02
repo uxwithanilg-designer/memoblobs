@@ -31,7 +31,7 @@ export interface Game {
   released?: string;
   /** "cover" = screenshot cover art, "character" = clay character on a colour card */
   art?: "cover" | "character";
-  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals";
+  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga";
   host?: string;
 }
 
@@ -3536,6 +3536,51 @@ export const GAMES: Game[] = [
     released: "2026-12-02",
     art: "cover",
     engine: "rivals",
+  },
+  {
+    slug: "pixel-snake-saga",
+    title: "Pixel Snake Saga",
+    short: "A 2D pixel snake game with 12 snake heroes, 20 pixel lands, bosses and 1000 stages — then an endless saga",
+    tagline: "Slither, grow and clash across 20 pixel lands.",
+    description:
+      "Pixel Snake Saga is a free online pixel art snake game with an adventure to follow. Steer your snake through big arenas, eat glowing food to grow longer and make rival snakes crash into your body. Every stage has its own target — grow to a length, eat the land's feast fruit, defeat rivals, collect gems or coins, rescue lost snakelings and lead them to their nest, race through glowing rings, hold the crown zone, loop orbs with your body, survive a shrinking storm, or become the biggest snake in the arena — and when you reach it, the next stage starts on its own. Halfway through and at the end of every land a giant boss snake waits: make it crash its head into your body until it falls. The saga crosses 20 hand-painted pixel lands — Meadow Hollow, Mushroom Mire, Sandscale Dunes, Coral Shallows, Frostfang Peaks, Ember Caverns, Neon Arcade City, Candy Kingdom, Haunted Hollow, Jade Temple, Crystal Caves, Clockwork Works, Sky Isles, Glowmarsh, Pharaoh Tombs, Blossom Valley, Storm Coast, Toybox Town, Starfall Station and Dragon's Crown — each with its own scenery, weather, traps and music, from sticky mud, ice and wind to lava pools, spike tiles, meteors and pitch-dark nights. Twelve snake heroes join your team as you go, each with a pixel look of their own and a small perk. After 1000 stages the saga never ends: remix stages blend two lands and mix their goals and traps. Every stage gets a new chiptune song, and the game remembers the stage you are on.",
+    status: "live",
+    category: "reflex",
+    ages: "",
+    accent: "#7AFFC9",
+    accent2: "#FFD84A",
+    cover: "/games/pixel-snake-saga/card.webp",
+    hero: "/games/pixel-snake-saga/cover.webp",
+    character: "/games/pixel-snake-saga/cover.webp",
+    shots: [],
+    modes: [
+      { id: "saga", label: "The saga", color: "#7AFFC9", desc: "1000 stages across 20 pixel lands with 40 bosses, then an endless remix saga", coins: 0 },
+    ],
+    howTo: [
+      { title: "Steer", text: "Drag anywhere on the screen to steer your snake. With a mouse, your snake follows the pointer; the arrow keys or WASD work too." },
+      { title: "Grow and boost", text: "Eat food to grow longer. Hold BOOST (or Space, or the left mouse button) for a burst of speed — it recharges by itself." },
+      { title: "Clash", text: "If your head hits another snake's body, you crash. Cut in front of rivals so they crash into you instead." },
+      { title: "Reach the target", text: "Every stage shows its target at the top. Reach it and the next stage starts by itself. You have three hearts per stage." },
+      { title: "Beat the bosses", text: "Boss snakes can't be eaten: make them crash their head into your body until their health runs out. Stay away from their head!" },
+    ],
+    controls: [
+      { keys: "Drag", action: "Steer (touch)" },
+      { keys: "Mouse", action: "Steer toward the pointer" },
+      { keys: "Arrows / WASD", action: "Steer" },
+      { keys: "Hold BOOST / Space / Left click", action: "Boost" },
+      { keys: "Esc", action: "Pause" },
+    ],
+    faq: [
+      { q: "Is Pixel Snake Saga free?", a: "Yes. Pixel Snake Saga is free to play in your browser with no sign-up and nothing to download." },
+      { q: "Is it like Snake io games?", a: "Yes, it plays like a snake io game — eat, grow and make rivals crash into you — but every stage has a target, lands, traps and bosses, as a long pixel adventure." },
+      { q: "How many stages are there?", a: "1000 stages across 20 lands, with a Guardian boss in the middle of each land and a Warden boss at its end. After that the saga goes on forever with remix stages." },
+      { q: "What happens when I lose all my hearts?", a: "The same stage starts again right away. Your progress is saved, so you always come back to the stage you were on." },
+      { q: "Does it work on phones?", a: "Yes. It's made for phones first: drag anywhere to steer and press the big BOOST button. It also plays with a mouse or a keyboard." },
+    ],
+    skills: ["Reflexes", "Planning ahead", "Spatial awareness", "Timing"],
+    released: "2026-12-02",
+    art: "cover",
+    engine: "saga",
   },
 ];
 
