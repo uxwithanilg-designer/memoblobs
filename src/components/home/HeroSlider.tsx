@@ -1,5 +1,5 @@
 "use client";
-// The home page's hero: the owner's fixed set of 3D games (HERO_SLUGS in src/lib/lists.ts), one at a time. Each slide is an
+// The home page's hero: the owner's fixed set of games (HERO_SLUGS in src/lib/lists.ts; mostly 3D), one at a time. Each slide is an
 // arena banner — the game's box art, its name in big type, a line about it, three facts and Play / Details — over the
 // game's cover with its gameplay clip playing (public/games/<slug>/preview.mp4). It moves on by itself (paused while
 // hovered or scrolled away), with arrows, a thumbnail rail and swipe on phones. No clip with Data Saver or reduced motion.
@@ -8,7 +8,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Box, ChevronLeft, ChevronRight, Gift, Info, Layers, Monitor, Play, Smartphone } from "lucide-react";
 import type { GameCard } from "@/lib/game-index";
-import { categoryLabel, gameHref, playHref, previewOf, thumbOf } from "@/lib/catalog";
+import { categoryLabel, gameHref, is3D, playHref, previewOf, thumbOf } from "@/lib/catalog";
 import { cdn } from "@/lib/cdn";
 
 export interface HeroSlide { g: GameCard; poster: string; modes: number }
@@ -34,6 +34,7 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
   const rail = useRef<HTMLDivElement>(null);
   const n = slides.length;
   const { g, poster, modes } = slides[i];
+  const d3 = is3D(g);
   const clip = clips ? previewOf(g) : undefined;
   const ms = clip ? CLIP_SLIDE_MS : SLIDE_MS;
   const go = useCallback((k: number) => { setI(((k % n) + n) % n); setTick((t) => t + 1); setPlaying(false); }, [n]);
@@ -68,14 +69,14 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
 
   const running = !hold && onScreen;
   const stats: { icon: React.ReactNode; n: string; l: string }[] = [
-    { icon: <Box className="size-5" />, n: "3D", l: "WebGL graphics" },
+    { icon: <Box className="size-5" />, n: d3 ? "3D" : "2D", l: d3 ? "WebGL graphics" : "Pixel art" },
     { icon: <Layers className="size-5" />, n: String(Math.max(1, modes)), l: modes > 1 ? "Game modes" : "Game mode" },
     { icon: <Gift className="size-5" />, n: "Free", l: "No download" },
   ];
   return (
     <section
       ref={box}
-      aria-roledescription="carousel" aria-label="Featured 3D games"
+      aria-roledescription="carousel" aria-label="Featured games"
       onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)}
       onKeyDown={(e) => { if (e.key === "ArrowRight") go(i + 1); else if (e.key === "ArrowLeft") go(i - 1); }}
       onTouchStart={(e) => { touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY }; }}
@@ -121,7 +122,7 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
               <div className="hero-in flex flex-wrap items-center gap-1.5">
                 <span className="tag tag-y"><span className="live-dot !bg-[#1d1400]" /> Featured</span>
                 <span className="tag">{categoryLabel(g)}</span>
-                <span className="tag tag-3d">3D</span>
+                {d3 ? <span className="tag tag-3d">3D</span> : <span className="tag">2D</span>}
                 <span className="tag !hidden !px-1.5 2xl:!inline-flex" title="Computers"><Monitor className="size-3.5" /></span>
                 <span className="tag !hidden !px-1.5 2xl:!inline-flex" title="Phones and tablets"><Smartphone className="size-3.5" /></span>
               </div>

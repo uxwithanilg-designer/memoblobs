@@ -55,7 +55,8 @@ export const HERO_SLUGS = [
   "moonblade-ninja", "blockshot-rivals", "stormblade-royale", "cubeland-commando", "stickman-cube-hunter", "stickman-neonstrike", "throttle-isles", "last-block-standing", "horde-breakers", "skybrawl-aces", "jetstorm-squadron", "getaway-gunner", "blockfire-raiders", "runaway-toy-express", "voxel-vanguard", "cube-clash", "treasure-smash", "wake-racers", "sky-roll", "highway-heat",
   "blockstorm", "crumble-crew", "obby-bike-blaster", "nitro-rush",
 ];
-export const HERO_GAMES: GameCard[] = HERO_SLUGS.map((s) => GAMES_3D.find((g) => g.slug === s)).filter((g): g is GameCard => !!g);
+/** the hero: the owner's picks in their order — 3D games and, when the owner adds one, 2D games too */
+export const HERO_GAMES: GameCard[] = HERO_SLUGS.map((s) => ALL_PLAYABLE.find((g) => g.slug === s)).filter((g): g is GameCard => !!g);
 /** a category's games: the latest release first (a new game is seen at once, not at the end of its row), then the usual order */
 export const newFirst = <T extends { isNew?: boolean }>(l: T[]) => [...l.filter((g) => g.isNew), ...l.filter((g) => !g.isNew)];
 export const inCategory = (c: Category) => newFirst(ALL_PLAYABLE.filter((g) => g.category === c));

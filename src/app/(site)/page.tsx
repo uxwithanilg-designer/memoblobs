@@ -19,7 +19,7 @@ const FAQ = [
 ];
 
 export default function Home() {
-  // the hero: the owner's fixed set of 3D games (HERO_SLUGS), with each one's box art and number of modes
+  // the hero: the owner's fixed set of games (HERO_SLUGS), with each one's box art and number of modes
   const slides: HeroSlide[] = HERO_GAMES.map((g) => ({ g, poster: posterOf(g), modes: getGame(g.slug)?.modes.length ?? 1 }));
   // every game sits in exactly one category, so these rows never show the same game twice
   const catRows = CATEGORIES.map((c) => ({ c, games: inCategory(c.id) })).filter((r) => r.games.length > 0);
