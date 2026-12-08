@@ -258,10 +258,10 @@ export class World {
       k.cd = Math.max(0, k.cd - dt); k.t += dt;
       switch (k.k) {
         case "lamp":
-          if (k.cd <= 0 && P.alive && this.overlap(k.x, k.y, 12, 12, 2)) { k.cd = 1.1; this.refresh(k.x, k.y, dash); this.events.push({ t: "lamp", x: k.x, y: k.y, combo: P.combo }); }
+          if (k.cd <= 0 && P.alive && this.overlap(k.x, k.y, 12, 12, 6)) { k.cd = 1.1; this.refresh(k.x, k.y, dash); this.events.push({ t: "lamp", x: k.x, y: k.y, combo: P.combo }); }
           break;
         case "bomb":
-          if (k.cd <= 0 && P.alive && this.overlap(k.x, k.y, 14, 14, 2)) {
+          if (k.cd <= 0 && P.alive && this.overlap(k.x, k.y, 14, 14, 5)) {
             k.cd = 3; this.refresh(k.x, k.y, false); P.dashT = 0; P.vy = -340; P.vx *= 0.5;
             this.events.push({ t: "bomb", x: k.x, y: k.y });
             for (const f of this.foes) if (f.alive && Math.hypot(f.x - k.x, f.y - k.y) < 48) this.damageFoe(f, 3);

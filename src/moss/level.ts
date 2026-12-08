@@ -57,8 +57,8 @@ const ROOMS: { id: string; from: number; weight: number; make: Room }[] = [
   { id: "gap", from: 0, weight: 1.4, make: (g, x0, fy) => {
     const gap = clamp(2 + Math.round(g.d * 2.2 + g.r.range(-0.6, 0.8)), 2, 5), w = gap + 6;
     g.floor(x0, x0 + 3, fy); g.pit(x0 + 3, x0 + 3 + gap, fy);
-    const fy2 = clamp(fy + g.r.int(-1, 1), minFy, maxFy); g.floor(x0 + 3 + gap, x0 + w, fy2);
-    if (gap >= 5) g.add("lamp", x0 + 3 + gap / 2, fy - 3);
+    const fy2 = clamp(fy + (gap >= 4 ? g.r.int(0, 1) : g.r.int(-1, 1)), minFy, maxFy); g.floor(x0 + 3 + gap, x0 + w, fy2);
+    if (gap >= 5) g.add("lamp", x0 + 3 + gap / 2, fy - 2.6);
     g.air.push([x0 + 3 + gap / 2, fy - 3]);
     return { w, fy: fy2 };
   } },
@@ -74,15 +74,15 @@ const ROOMS: { id: string; from: number; weight: number; make: Room }[] = [
     const n = g.r.int(6, 8 + Math.round(g.d * 4)), w = n + 4;
     g.floor(x0, x0 + w, fy);
     for (let x = x0 + 2; x < x0 + 2 + n; x++) g.set(x, fy - 1, SPIKE_U);
-    for (let x = x0 + 2; x < x0 + 2 + n; x += 3) { g.set(x, fy - 4, PLAT); g.set(x + 1, fy - 4, PLAT); g.air.push([x + 1, fy - 6]); }
+    for (let x = x0 + 2; x < x0 + 2 + n; x += 3) { g.set(x, fy - 2, PLAT); g.set(x + 1, fy - 2, PLAT); g.air.push([x + 1, fy - 4]); }
     if (g.d > 0.3) g.foe(false, x0 + 2 + n / 2, fy - 7);
     return { w, fy };
   } },
   { id: "lamps", from: 0.04, weight: 1.3, make: (g, x0, fy) => {
-    const n = clamp(2 + Math.round(g.d * 2.5 + g.r.range(-0.5, 0.5)), 2, 5), span = 3 + n * 3.4, w = Math.ceil(span) + 6;
+    const n = clamp(1 + Math.round(g.d * 3 + g.r.range(-0.4, 0.4)), 1, 5), span = 2.4 + (n - 1) * 3.2 + 3, w = Math.ceil(span) + 6;
     g.floor(x0, x0 + 3, fy); g.pit(x0 + 3, x0 + 3 + Math.ceil(span), fy);
-    for (let i = 0; i < n; i++) { const lx = x0 + 3 + 2.6 + i * 3.4, ly = fy - 3 - (i % 2) * 1.4; g.add("lamp", lx, ly); g.air.push([lx + 1.7, ly - 1]); }
-    const fy2 = clamp(fy + g.r.int(-2, 1), minFy, maxFy); g.floor(x0 + 3 + Math.ceil(span), x0 + w, fy2);
+    for (let i = 0; i < n; i++) { const lx = x0 + 3 + 2.4 + i * 3.2, ly = fy - 2.6 - (i % 2) * 0.6; g.add("lamp", lx, ly); g.air.push([lx + 1.6, ly - 1]); }
+    const fy2 = clamp(fy + g.r.int(0, 1), minFy, maxFy); g.floor(x0 + 3 + Math.ceil(span), x0 + w, fy2);
     return { w, fy: fy2 };
   } },
   { id: "bombs", from: 0.12, weight: 1, make: (g, x0, fy) => {
@@ -93,6 +93,8 @@ const ROOMS: { id: string; from: number; weight: number; make: Room }[] = [
     return { w, fy: fy2 };
   } },
   { id: "chimney", from: 0.1, weight: 1, make: (g, x0, fy) => {
+    // no room above for a proper chimney: just a stretch of ground
+    if (fy - minFy < 5) { g.floor(x0, x0 + 6, fy); g.air.push([x0 + 3, fy - 3]); return { w: 6, fy }; }
     const h = clamp(g.r.int(5, 6 + Math.round(g.d * 3)), 5, 9), fy2 = Math.max(minFy, fy - h), w = 10;
     g.floor(x0, x0 + 4, fy);
     // a hanging rock on the left (walk in under it) and the cliff face on the right: wall-jump up between them
@@ -159,7 +161,7 @@ const ROOMS: { id: string; from: number; weight: number; make: Room }[] = [
   } },
   { id: "ceiling", from: 0.24, weight: 0.8, make: (g, x0, fy) => {
     const w = g.r.int(10, 14); g.floor(x0, x0 + w, fy);
-    for (let x = x0; x < x0 + w; x++) { for (let y = fy - 5; y >= Math.max(0, fy - 9); y--) g.set(x, y, SOLID); if (x > x0 && x < x0 + w - 1) g.set(x, fy - 4, SPIKE_D); }
+    for (let x = x0; x < x0 + w; x++) { for (let y = fy - 6; y >= Math.max(0, fy - 10); y--) g.set(x, y, SOLID); if (x > x0 && x < x0 + w - 1) g.set(x, fy - 5, SPIKE_D); }
     if (g.d > 0.4) { g.set(x0 + Math.floor(w / 2), fy - 1, SPIKE_U); g.foe(true, x0 + w - 3, fy - 1); }
     g.air.push([x0 + w / 2, fy - 2]);
     return { w, fy };
@@ -173,7 +175,7 @@ const ROOMS: { id: string; from: number; weight: number; make: Room }[] = [
   } },
   { id: "turrets", from: 0.2, weight: 0.8, make: (g, x0, fy) => {
     const w = g.r.int(12, 15); g.floor(x0, x0 + w, fy);
-    const n = Math.max(1, Math.round(1 + g.d * 1.5));
+    const n = Math.min(Math.max(1, Math.round(1 + g.d * 1.5)), Math.floor((w - 6) / 5) + 1);
     for (let i = 0; i < n; i++) { const x = x0 + 4 + i * 5; g.set(x, fy - 1, SOLID); g.set(x + 1, fy - 1, SOLID); g.add("turret", x + 1, fy - 2); }
     g.air.push([x0 + w / 2, fy - 4]); g.ground.push([x0 + 2, fy - 1]);
     return { w, fy };
@@ -210,7 +212,7 @@ export function buildLevel(def: StageDef, land: Land, salt = 0): Level {
       if (q.id !== last) break;
     }
     // stages 1 and 2 stay gentle
-    if (def.n <= 2 && ["chimney", "crushers", "mines", "ceiling", "crumble"].includes(q.id)) q = ROOMS[i % 2 ? 1 : 0];
+    if (def.n <= 2 && !["meadow", "gap", "stairs", "drop"].includes(q.id)) q = ROOMS[[0, 1, 2, 1][i % 4]];
     last = q.id;
     const res = q.make(g, x, fy);
     x += res.w; fy = res.fy;
