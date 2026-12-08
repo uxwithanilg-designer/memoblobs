@@ -18,6 +18,8 @@ const display = Handjet({ subsets: ["latin"], weight: ["700", "800"], variable: 
 const ui = Tiny5({ subsets: ["latin"], weight: "400", variable: "--font-moss", display: "swap" });
 const PANEL = "border-2 border-[#10201a] bg-[#0e2a1e]/80";
 const STICK = 44;
+/** where the stick waits when no thumb is on it */
+const STICK_HOME = { left: "max(18px, env(safe-area-inset-left))", bottom: "max(30px, calc(env(safe-area-inset-bottom) + 20px))" };
 
 export default function MossApp(props: { slug: string; title: string }) {
   void props;
@@ -84,13 +86,19 @@ export default function MossApp(props: { slug: string; title: string }) {
     ]);
   }, [screen, setMenu, setPaused, toTitle]);
 
-  // ---------------------------------------------------------------- touch: a floating stick on the left
-  const moveStick = (x: number, y: number, kx: number, ky: number) => { const s = stickEl.current, k = knobEl.current; if (!s || !k) return; s.style.transform = `translate(${x - 55}px, ${y - 55}px)`; k.style.transform = `translate(${kx}px, ${ky}px)`; };
+  // ---------------------------------------------------------------- touch: a stick that rests bottom-left and follows the thumb
+  /** put the stick under the thumb (client px), or back home in the corner (null) */
+  const placeStick = (x: number | null, y = 0) => {
+    const s = stickEl.current, k = knobEl.current; if (!s || !k) return;
+    if (x === null) { s.style.left = STICK_HOME.left; s.style.top = ""; s.style.bottom = STICK_HOME.bottom; s.dataset.on = ""; k.style.transform = ""; return; }
+    const b = host.current?.getBoundingClientRect();
+    s.style.left = `${x - (b?.left ?? 0) - 55}px`; s.style.top = `${y - (b?.top ?? 0) - 55}px`; s.style.bottom = ""; s.dataset.on = "1";
+  };
+  const moveStick = (kx: number, ky: number) => { const k = knobEl.current; if (k) k.style.transform = `translate(${kx}px, ${ky}px)`; };
   const onDown = (e: React.PointerEvent) => {
     if (screenRef.current !== "game" || e.pointerType === "mouse" || stickId.current !== null) return;
     stickId.current = e.pointerId; origin.current = { x: e.clientX, y: e.clientY };
-    if (stickEl.current) stickEl.current.style.display = "block";
-    moveStick(e.clientX, e.clientY, 0, 0);
+    placeStick(e.clientX, e.clientY); moveStick(0, 0);
     (e.target as HTMLElement).setPointerCapture?.(e.pointerId);
   };
   const onMove = (e: React.PointerEvent) => {
@@ -100,12 +108,12 @@ export default function MossApp(props: { slug: string; title: string }) {
     if (d > STICK) { const k = (d - STICK) / d; origin.current.x += dx * k; origin.current.y += dy * k; dx = e.clientX - origin.current.x; dy = e.clientY - origin.current.y; }
     const nx = Math.abs(dx) < 8 ? 0 : dx / STICK, ny = Math.abs(dy) < 14 ? 0 : dy / STICK;
     sess.current?.setStick(Math.max(-1, Math.min(1, nx * 1.4)), Math.max(-1, Math.min(1, ny * 1.2)));
-    moveStick(origin.current.x, origin.current.y, dx, dy);
+    placeStick(origin.current.x, origin.current.y); moveStick(dx, dy);
   };
   const onUp = (e: React.PointerEvent) => {
     if (e.pointerId !== stickId.current) return;
     stickId.current = null; sess.current?.setStick(0, 0);
-    if (stickEl.current) stickEl.current.style.display = "none";
+    placeStick(null);
   };
   const keyOf = (e: React.PointerEvent) => (e.currentTarget as HTMLElement).dataset.k as "jump" | "dash";
   const onBtnDown = (e: React.PointerEvent) => { e.stopPropagation(); e.preventDefault(); sess.current?.press(keyOf(e), true); (e.currentTarget as HTMLElement).dataset.on = "1"; };
@@ -195,11 +203,13 @@ export default function MossApp(props: { slug: string; title: string }) {
                   <span className="text-[22px] font-extrabold leading-none" style={{ fontFamily: "var(--font-moss-display)" }}>JUMP</span>
                 </button>
               </div>
-              <div ref={stickEl} className="pointer-events-none absolute left-0 top-0" style={{ width: 110, height: 110, display: "none" }}>
-                <div className="absolute inset-0 rounded-full border-2 border-white/40 bg-white/10" />
-                <div ref={knobEl} className="absolute size-12 rounded-full border-2 border-[#0a2a14] bg-[#8aff6a]/90" style={{ left: 31, top: 31 }} />
+              <div ref={stickEl} className="group pointer-events-none absolute" style={{ width: 110, height: 110, left: STICK_HOME.left, bottom: STICK_HOME.bottom }}>
+                <div className="absolute inset-0 rounded-full border-[3px] border-white/50 bg-[#0a2a14]/30 shadow-[0_4px_0_rgba(0,0,0,0.35)] transition-colors group-data-[on='1']:border-white/80 group-data-[on='1']:bg-white/15" />
+                <div className="absolute inset-[30%] rounded-full border border-white/20" />
+                {[0, 90, 180, 270].map((a) => <div key={a} className="absolute left-1/2 top-1/2 size-0 border-x-[6px] border-b-[8px] border-x-transparent border-b-white/55" style={{ transform: `rotate(${a}deg) translate(-50%, -46px)`, transformOrigin: "0 0" }} />)}
+                <div ref={knobEl} className="absolute size-12 rounded-full border-[3px] border-[#0a2a14] bg-[#8aff6a]/85 shadow-[0_3px_0_#0a2a14] group-data-[on='1']:bg-[#b8ff9a]" style={{ left: 31, top: 31 }} />
               </div>
-              {hud.n <= 2 && hud.phase === "play" && !tip && <p className="pointer-events-none absolute left-4 max-w-[48%] text-left text-[12px] leading-relaxed text-white/90" style={{ bottom: "max(26px, calc(env(safe-area-inset-bottom) + 16px))", textShadow: "0 1px 0 #000, 0 0 6px #000" }}>Drag here to move<br />Hold a direction + DASH to slash that way</p>}
+              {hud.n <= 2 && hud.phase === "play" && !tip && <p className="pointer-events-none absolute left-4 max-w-[52%] text-left text-[12px] leading-relaxed text-white/90" style={{ bottom: "max(150px, calc(env(safe-area-inset-bottom) + 140px))", textShadow: "0 1px 0 #000, 0 0 6px #000" }}>Drag the stick to move<br />Hold a direction + DASH to slash that way</p>}
             </>
           ) : (
             hud.n <= 3 && hud.phase === "play" && !tip && <p className="pointer-events-none absolute inset-x-0 text-center text-[12px] text-white/85" style={{ bottom: 18, textShadow: "0 1px 0 #000" }}>Arrows / WASD move · Space or Z jump · X or Shift dash-slash (aim with the arrows)</p>
