@@ -229,6 +229,13 @@ AUTO_JS = r"""(stage) => {
     return 'gin-bot';
   }
   // games with a bot of their own: switch it on (again after every restart)
+  // Mossblade: a combo stage in Mossy Woods; Pip runs it by himself, dash-slashing through lamps and enemies (he
+  // can't die in the clip), stages roll on by themselves
+  if (window.__moss && typeof window.__moss.start === 'function') {
+    try { window.__moss.autopilot(true); window.__moss.start(4); } catch (e) {}
+    window.__autoT = setInterval(() => { try { window.__moss.autopilot(true); } catch (e) {} }, 300);
+    return 'moss-autopilot';
+  }
   // Honk Out 3D: the Mega Jam on Beach Boulevard (one big packed lot); the autopilot taps the cars out, the bays fill
   // and passengers hop in, stages roll on by themselves
   if (window.__honk && typeof window.__honk.start === 'function') {

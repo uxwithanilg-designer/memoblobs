@@ -96,6 +96,7 @@ const HuntApp = dynamic(() => import("@/hunt/ui/HuntApp"), { ssr: false });
 const TwinkleApp = dynamic(() => import("@/twinkle/ui/TwinkleApp"), { ssr: false });
 const SiegeApp = dynamic(() => import("@/siege/ui/SiegeApp"), { ssr: false });
 const WobbleApp = dynamic(() => import("@/wobble/ui/WobbleApp"), { ssr: false });
+const MossApp = dynamic(() => import("@/moss/ui/MossApp"), { ssr: false });
 const ArcadeHost = dynamic(() => import("@/arcade/ArcadeHost").then((m) => m.ArcadeHost), { ssr: false });
 
 /** each engine's code (the same chunks the players below load) */
@@ -185,6 +186,7 @@ const ENGINE_CODE: Record<string, () => Promise<unknown>> = {
   siege: () => import("@/siege/ui/SiegeApp"),
   wobble: () => import("@/wobble/ui/WobbleApp"),
   arcade: () => import("@/arcade/ArcadeHost"),
+  moss: () => import("@/moss/ui/MossApp"),
 };
 
 const warmed = new Set<string>();
@@ -302,6 +304,7 @@ export function GameView({ game: g, mode }: { game: Game; mode?: Difficulty }) {
     case "twinkle": return <TwinkleApp slug={slug} title={g.title} />;
     case "siege": return <SiegeApp slug={slug} title={g.title} />;
     case "wobble": return <WobbleApp slug={slug} title={g.title} />;
+    case "moss": return <MossApp slug={slug} title={g.title} />;
     default: return <Arcade g={g} />;
   }
 }

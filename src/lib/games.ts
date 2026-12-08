@@ -31,7 +31,7 @@ export interface Game {
   released?: string;
   /** "cover" = screenshot cover art, "character" = clay character on a colour card */
   art?: "cover" | "character";
-  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon" | "sink" | "burrow" | "reef" | "finley" | "sugar" | "honk" | "nights" | "cubecake";
+  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon" | "sink" | "burrow" | "reef" | "finley" | "sugar" | "honk" | "nights" | "cubecake" | "moss";
   host?: string;
 }
 
@@ -3995,6 +3995,50 @@ export const GAMES: Game[] = [
     released: "2026-12-03",
     art: "cover",
     engine: "cubecake",
+  },
+  {
+    slug: "mossblade",
+    title: "Mossblade",
+    short: "A 2D pixel action platformer: run, wall-jump and dash-slash through 20 enchanted forests and 1000 stages",
+    tagline: "Dash. Slash. Never touch the ground.",
+    description:
+      "Mossblade is a free online 2D pixel art action platformer. You are Pip, a little sprout knight in a leaf hood with a leaf-blade sword, and the forest is full of thorns, pits, crushers and monsters. Run, jump (hold to jump higher), slide down walls and kick off them, and dash-slash in eight directions. The trick is the dash: hit an enemy, a glowing spirit lamp, a bomb flower, a floating mine or a sprite cage in the air and your dash comes straight back and you bounce up — so you can chain across a whole sea of thorns without ever touching the ground. Every stage has its own goal and the next one starts by itself when you reach the glowing door: just reach the door, collect golden seeds, free caged sprites, beat the clock, finish without a single hit, land a big air combo, defeat enough enemies, outrun a wall of thorns, or find your way in the dark with only the lamps to light it. Halfway through and at the end of every forest a boss waits — a giant armoured knight that charges into walls, a beetle queen that rains bullets and dives, a mushroom king that shakes the ground and a burrowing wyrm — and each one is stunned by its own mistakes. Enemies include mushroom goblins, hopping frogs, beetle drones, spiked mines, thorn turrets, swooping bats, armoured knights and ghostly wisps. The adventure crosses 20 forests, each with its own trees, colours, weather and music: Mossy Woods, the Mushroom Grove, Firefly Marsh, Canopy Heights, the Root Caves, Autumn Falls, Frost Pines, Ember Hollow, the Crystal Mines, the Sunken Ruins, Storm Cliffs, Bamboo Valley, the Haunted Thicket, the Sky Temple, Cherry Blossom Hill, the Desert Oasis, the Clockwork Forest, the Toxic Bog, the Moonlit Woods and the Elder Tree Summit, drawn in deep parallax layers with light shafts, fog and drifting leaves, snow, fireflies or petals. A cinematic camera swoops in at the start of every stage, reveals each boss and slows down for big combos. Every stage plays its own song, the game remembers the stage you are on, and after 1000 stages the forest never ends: remix stages mix two forests.",
+    status: "live",
+    category: "adventure",
+    ages: "",
+    accent: "#8AFF6A",
+    accent2: "#FFE07A",
+    cover: "/games/mossblade/card.webp",
+    hero: "/games/mossblade/cover.webp",
+    character: "/games/mossblade/cover.webp",
+    shots: [],
+    modes: [
+      { id: "forest", label: "The enchanted forest", color: "#8AFF6A", desc: "1000 stages across 20 forests with 40 bosses, then an endless remix forest", coins: 0 },
+    ],
+    howTo: [
+      { title: "Move and jump", text: "Drag on the left side of the screen to move (or use the arrow keys). Tap JUMP to jump — hold it to jump higher. Jump against a wall to kick off it." },
+      { title: "Dash-slash", text: "Tap DASH to dash-slash in the direction you are holding (eight directions), or straight ahead. The dash cuts through enemies." },
+      { title: "Chain in the air", text: "Hitting an enemy, a glowing spirit lamp, a bomb flower, a mine or a cage in the air gives your dash back and bounces you up — chain them to cross big gaps and build combos." },
+      { title: "Reach the door", text: "Every stage shows its goal at the top. Meet it and walk into the glowing door; the next stage starts by itself. Thorns and pits send you back to the last flag." },
+      { title: "Beat the bosses", text: "Bosses wait halfway through and at the end of each forest. Dodge their attacks and slash them — they take double damage while stunned." },
+    ],
+    controls: [
+      { keys: "Drag left side / Arrows / WASD", action: "Move and aim" },
+      { keys: "JUMP / Space / Z", action: "Jump, wall-jump (hold to jump higher)" },
+      { keys: "DASH / X / Shift", action: "Dash-slash" },
+      { keys: "Esc", action: "Pause" },
+    ],
+    faq: [
+      { q: "Is Mossblade free?", a: "Yes. Mossblade is free to play in your browser with no sign-up and nothing to download." },
+      { q: "What kind of game is it?", a: "A 2D pixel art action platformer: run, wall-jump and dash-slash through forest stages full of thorns and monsters, with an air-combo dash that refreshes every time you hit something." },
+      { q: "How many stages are there?", a: "1000 stages across 20 forests, with a boss halfway through and at the end of each forest. After that the forest goes on forever with remix stages." },
+      { q: "What happens when I lose all my hearts?", a: "The same stage starts again right away. Your progress is saved, so you always come back to the stage you were on." },
+      { q: "Does it work on phones?", a: "Yes. It's made for phones first: drag on the left to move, with big JUMP and DASH buttons on the right. It also plays with a keyboard." },
+    ],
+    skills: ["Reflexes", "Timing", "Precision", "Planning ahead"],
+    released: "2026-12-08",
+    art: "cover",
+    engine: "moss",
   },
 ];
 
