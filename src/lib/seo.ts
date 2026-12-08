@@ -16,6 +16,11 @@ export interface GameSeo { title: string; description: string; keywords: string[
 const SEO_PASS = "2026-11-22";
 
 export const GAME_SEO: Record<string, GameSeo> = {
+  "starjewel-blocks": {
+    title: "Starjewel Blocks — Free Jewel Block Puzzle Online, 1000+ Stages",
+    description: "Drag jewel blocks onto the board, shatter rows and columns, and finish every goal — stars, colours, ice, stones and bombs — before your pieces run out. A free block puzzle with 1000+ stages.",
+    keywords: ["block puzzle", "jewel block puzzle", "block blast game", "block puzzle online", "free block puzzle", "8x8 block puzzle", "block puzzle with levels", "jewel puzzle game"],
+  },
   "honk-out": {
     title: "Honk Out 3D — Car Out Parking Jam Puzzle Online",
     description: "Tap the cars out of the parking jam, fill them with passengers of their colour and keep the pickup bays moving. A colourful 3D car out puzzle with 1000 stages, free online.",

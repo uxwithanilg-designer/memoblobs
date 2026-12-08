@@ -14,6 +14,9 @@ export type SfxName =
 
 /** arcade pack sound effects (file: /audio/arcade/sfx_<name>.mp3) */
 export type ArcadeSfx =
+  | "jewel_pick" | "jewel_place" | "jewel_back" | "jewel_clear1" | "jewel_clear2" | "jewel_clear3" | "jewel_combo" | "jewel_star"
+  | "jewel_ice" | "jewel_stone" | "jewel_tick" | "jewel_boom" | "jewel_defuse" | "jewel_goal" | "jewel_win" | "jewel_lose"
+  | "jewel_rush" | "jewel_open" | "jewel_hammer" | "jewel_shuffle" | "jewel_ding" | "jewel_deal"
   | "honk_tap" | "honk_honk" | "honk_honk_bus" | "honk_honk_tiny" | "honk_siren" | "honk_rev" | "honk_bump" | "honk_angry" | "honk_park" | "honk_board" | "honk_full" | "honk_leave" | "honk_coin" | "honk_unlock" | "honk_wake" | "honk_locked" | "honk_nobay" | "honk_jam" | "honk_crash" | "honk_tow" | "honk_heart" | "honk_lot" | "honk_clear" | "honk_next" | "honk_combo" | "honk_vip" | "honk_tick" | "honk_timeup" | "honk_whoosh" | "honk_start" | "honk_fail" | "honk_select" | "honk_restart" | "honk_amb_honk" | "honk_amb_birds" | "honk_amb_night" | "honk_amb_crowd" | "honk_amb_bell"
   | "reef_chomp" | "reef_chomp_big" | "reef_gulp" | "reef_levelup" | "reef_hurt" | "reef_die" | "reef_respawn" | "reef_pearl" | "reef_clam" | "reef_chest" | "reef_coin" | "reef_ring" | "reef_reset" | "reef_baby" | "reef_deliver" | "reef_wave" | "reef_dash" | "reef_puff" | "reef_ink" | "reef_zap" | "reef_lure" | "reef_shell" | "reef_sonar" | "reef_charge" | "reef_whirl" | "reef_golden" | "reef_freeze" | "reef_frenzy" | "reef_boss" | "reef_boss_aim" | "reef_boss_charge" | "reef_boss_stun" | "reef_boss_hit" | "reef_boss_down" | "reef_sting" | "reef_boom" | "reef_hook" | "reef_warn" | "reef_clear" | "reef_next" | "reef_select" | "reef_tap" | "reef_restart" | "reef_whoosh" | "reef_combo"
   | "burrow_eat" | "burrow_eat_big" | "burrow_gem" | "burrow_coin" | "burrow_elixir" | "burrow_dig" | "burrow_breach" | "burrow_breach_big" | "burrow_dive" | "burrow_snatch" | "burrow_kill" | "burrow_die" | "burrow_respawn" | "burrow_clear" | "burrow_next" | "burrow_boss" | "burrow_boss_hit" | "burrow_boss_down" | "burrow_chest" | "burrow_baby" | "burrow_deliver" | "burrow_beacon" | "burrow_reset" | "burrow_crown" | "burrow_warn" | "burrow_rumble" | "burrow_rockfall" | "burrow_tap" | "burrow_select" | "burrow_restart" | "burrow_whoosh" | "burrow_bonk" | "burrow_boost"
@@ -757,6 +760,28 @@ const MUSIC_META: Record<string, { loop: number; gain?: number }> = {
   "a:wobble_farm_action": { loop: 28.235294 },
   "a:wobble_volcano_action": { loop: 24.0 },
   "a:wobble_rainbow_action": { loop: 27.042254 },
+  // Starjewel Blocks (scripts/gen_jewel_audio.py)
+  "a:jewel_title_calm": { loop: 20.0 },
+  "a:jewel_starlight_action": { loop: 34.285714 },
+  "a:jewel_nebula_action": { loop: 36.923077 },
+  "a:jewel_comet_action": { loop: 30.967742 },
+  "a:jewel_aurora_action": { loop: 39.183673 },
+  "a:jewel_ruby_action": { loop: 30.0 },
+  "a:jewel_sapphire_action": { loop: 33.103448 },
+  "a:jewel_emerald_action": { loop: 32.0 },
+  "a:jewel_topaz_action": { loop: 29.090909 },
+  "a:jewel_amethyst_action": { loop: 38.4 },
+  "a:jewel_opal_action": { loop: 32.542373 },
+  "a:jewel_crystal_action": { loop: 30.47619 },
+  "a:jewel_solar_action": { loop: 27.826087 },
+  "a:jewel_lunar_action": { loop: 40.0 },
+  "a:jewel_meteor_action": { loop: 25.945946 },
+  "a:jewel_pulsar_action": { loop: 29.538462 },
+  "a:jewel_quasar_action": { loop: 31.47541 },
+  "a:jewel_twilight_action": { loop: 35.555556 },
+  "a:jewel_diamond_action": { loop: 33.684211 },
+  "a:jewel_supernova_action": { loop: 25.6 },
+  "a:jewel_crown_action": { loop: 30.47619 },
   // Bubble Siege (scripts/gen_siege_audio.py)
   "a:siege_title_calm": { loop: 19.2 },
   "a:siege_sunny_action": { loop: 30.967742 },

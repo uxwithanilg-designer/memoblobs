@@ -637,6 +637,17 @@ AUTO_JS = r"""(stage) => {
       window.__autoT = setInterval(() => { try { window.__twinkle.bot(true); } catch (e) {} }, 2000);
       return 'act:twinkle';
     }
+    // Starjewel Blocks: open a busy stage (stars, colours, ice) and let the game's bot place pieces; wins roll on
+    if (window.__jewel) {
+      try { window.__jewel.start(146); } catch (e) {}  // stars + ice on a crowded board: lots of line shatters
+      setTimeout(() => { try { window.__jewel.auto(true); } catch (e) {} }, 900);
+      window.__autoT = setInterval(() => { try {
+        const g = window.__jewel;
+        g.auto(true);
+        if (g.phase() === 'won' || g.phase() === 'lost') g.next();
+      } catch (e) {} }, 500);
+      return 'act:jewel';
+    }
     // Bubble Siege: open a stage, start it, and let the solver bot aim and fire; clears roll on to the next stage
     if (window.__siege) {
       try { window.__siege.start(stage + 13); } catch (e) {}  // stage 37: a long pop goal, a dense storm

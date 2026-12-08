@@ -31,7 +31,7 @@ export interface Game {
   released?: string;
   /** "cover" = screenshot cover art, "character" = clay character on a colour card */
   art?: "cover" | "character";
-  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon" | "sink" | "burrow" | "reef" | "finley" | "sugar" | "honk" | "nights" | "cubecake";
+  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon" | "sink" | "burrow" | "reef" | "finley" | "sugar" | "honk" | "nights" | "cubecake" | "jewel";
   host?: string;
 }
 
@@ -3995,6 +3995,49 @@ export const GAMES: Game[] = [
     released: "2026-12-03",
     art: "cover",
     engine: "cubecake",
+  },
+  {
+    slug: "starjewel-blocks",
+    title: "Starjewel Blocks: Jewel Block Puzzle",
+    short: "Drag jewel blocks onto the board, shatter full rows and columns, and finish every goal — stars, colours, ice, stones and bombs — before your pieces run out",
+    tagline: "Place, shatter, sparkle. A block puzzle with goals in every stage.",
+    description:
+      "Starjewel Blocks is a free online 2D block puzzle game with glossy, bevelled jewel blocks under a starry sky. Drag pieces from the tray onto the 8×8 board — they never rotate — and fill a whole row or column to shatter it in a burst of crystal shards. Unlike an endless block blast, every stage is a puzzle with goals and a fixed number of pieces: collect every gold star hidden in the jewels, collect a number of jewels in certain colours, crack all the ice (some blocks wear two layers), smash the stones (one clear per dot) and defuse the bombs before their countdown reaches zero. Each stage opens with a pattern of jewels already on the board — rings, hearts, diamonds, stripes, frames and mirrored pictures — and the pieces you don't need at the end burst into a Jewel Rush bonus. Combos, big multi-line clears and all-clears score extra, with shining praise, a camera punch and glassy sound effects. Boosters help when you're stuck: the hammer smashes any block, the shuffle deals a new tray, and +5 gives you five more pieces; a free hint shows a good move. It gets harder with every stage — busier boards, more goals at once, thicker ice, tougher stones, faster bombs, more jewel colours and fewer spare pieces — and every tenth stage is a big one with three goals and bombs. Stages never end and arrive one after another: 1000 designed stages across twenty galaxies — Starlight Bay, Nebula Garden, Comet Coast, Aurora Peaks, Ruby Moon, Sapphire Rings, Emerald Orbit, Topaz Dunes and more, up to the Crown Nebula — each with its own sky and music, then endless remixes. Every stage is played by a bot first to set its piece count, so every stage can be won.",
+    status: "live",
+    category: "puzzle",
+    ages: "",
+    accent: "#3D5CFF",
+    accent2: "#FFD23A",
+    cover: "/games/starjewel-blocks/card.webp",
+    hero: "/games/starjewel-blocks/cover.webp",
+    character: "/games/starjewel-blocks/cover.webp",
+    shots: [],
+    modes: [
+      { id: "stages", label: "Endless stages", color: "#3D5CFF", desc: "1000 designed jewel block stages with goals across twenty galaxies, then endless remixes", coins: 0 },
+    ],
+    howTo: [
+      { title: "Drag and drop", text: "Drag a piece from the tray onto the board. Pieces never rotate; a ghost shows where it lands." },
+      { title: "Shatter lines", text: "Fill a whole row or column and it shatters. Clear several at once, or keep clearing move after move, for combos." },
+      { title: "Finish the goals", text: "Collect the stars and the jewel colours asked for, crack the ice, smash the stones and defuse the bombs before your pieces run out." },
+      { title: "Use boosters", text: "The hammer smashes one block, the shuffle deals a new tray and +5 gives five more pieces. Leftover pieces become a Jewel Rush bonus." },
+    ],
+    controls: [
+      { keys: "Mouse drag", action: "Pick up a piece and drop it on the board" },
+      { keys: "Touch drag", action: "The piece floats above your finger so you can see where it goes" },
+      { keys: "Booster buttons", action: "Hammer, shuffle, +5 pieces and a hint" },
+    ],
+    faq: [
+      { q: "Is Starjewel Blocks free?", a: "Yes. Starjewel Blocks is free to play in your browser with no sign-up and nothing to download." },
+      { q: "How is it different from an endless block blast?", a: "Every stage has goals — stars, jewel colours, ice, stones and bombs — and a set number of pieces, so each one is a little puzzle with a plan, not just a high score." },
+      { q: "What do ice, stones and bombs do?", a: "Ice needs one clear per layer before its jewel can go. A stone needs one clear per dot. A bomb counts down every time you place a piece; clear its row or column before it reaches zero or the stage is lost." },
+      { q: "Does it get harder?", a: "Yes, every stage: busier starting boards, more goals at once, thicker ice, tougher stones, faster bombs, more jewel colours and fewer spare pieces. Every tenth stage is a big one." },
+      { q: "How many stages are there?", a: "1000 designed stages across twenty galaxies, and after that they keep coming forever as remixes. Every stage is played by a bot first, so each one can be won." },
+      { q: "Does it work on phones?", a: "Yes. It's built for touch — pieces float above your finger as you drag — fits portrait and landscape, and your progress is saved on the device." },
+    ],
+    skills: ["Planning", "Spatial reasoning", "Logic", "Focus"],
+    released: "2026-12-01",
+    art: "cover",
+    engine: "jewel",
   },
 ];
 
