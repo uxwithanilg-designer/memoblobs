@@ -19,12 +19,22 @@ export type EntKind = "start" | "door" | "flag" | "lamp" | "bomb" | "spring" | "
 export interface Ent { k: EntKind; x: number; y: number; a?: number; b?: number }
 export interface Level { w: number; h: number; t: Uint8Array; ents: Ent[]; startX: number; startY: number; doorX: number; doorY: number; arena: [number, number] | null }
 
-const GROUND_FOES: Foe[] = ["goblin", "frog", "knight", "turret"];
-const AIR_FOES: Foe[] = ["drone", "bat", "wisp", "mine"];
+const GROUND_FOES: Foe[] = ["goblin", "frog", "knight", "turret", "slime", "hedgehog", "archer", "gunner", "golem"];
+const AIR_FOES: Foe[] = ["drone", "bat", "wisp", "mine", "hornet"];
+/** when each enemy may start turning up (by difficulty) */
+const UNLOCK: Record<Foe, number> = { goblin: 0, frog: 0, drone: 0, bat: 0, slime: 0, mine: 0.02, turret: 0.03, hedgehog: 0.04, archer: 0.06, wisp: 0.06, knight: 0.08, hornet: 0.1, gunner: 0.16, golem: 0.24, minislime: 9 };
+/** this stage's cast: the district's own enemies plus a different mix of others every stage */
+function roster(land: Land, d: number, r: Rng): Foe[] {
+  const extra = r.shuffle((Object.keys(UNLOCK) as Foe[]).filter((f) => UNLOCK[f] <= d + 0.02 && !land.foes.includes(f)));
+  const set = [...land.foes, ...extra.slice(0, 2 + Math.round(d * 3))];
+  if (!set.some((f) => AIR_FOES.includes(f))) set.push(r.pick(["drone", "bat"] as Foe[]));
+  return set;
+}
 
 class G {
   t: Uint8Array; ents: Ent[] = []; air: [number, number][] = []; ground: [number, number][] = [];
-  constructor(public w: number, public r: Rng, public d: number, public land: Land) { this.t = new Uint8Array(w * ROWS); }
+  cast: Foe[];
+  constructor(public w: number, public r: Rng, public d: number, public land: Land) { this.t = new Uint8Array(w * ROWS); this.cast = roster(land, d, r); }
   set(x: number, y: number, v: number) { if (x >= 0 && y >= 0 && x < this.w && y < ROWS) this.t[y * this.w + x] = v; }
   get(x: number, y: number) { return x < 0 || y < 0 || x >= this.w || y >= ROWS ? SOLID : this.t[y * this.w + x]; }
   /** solid ground from row y down */
@@ -34,13 +44,13 @@ class G {
   pit(x0: number, x1: number, fy: number) { for (let x = x0; x < x1; x++) { this.col(x, Math.min(ROWS - 2, fy + 4)); this.set(x, Math.min(ROWS - 3, fy + 3), SPIKE_U); } }
   add(k: EntKind, x: number, y: number, a?: number, b?: number) { this.ents.push({ k, x, y, a, b }); }
   foe(ground: boolean, x: number, y: number) {
-    const pool = this.land.foes.filter((f) => (ground ? GROUND_FOES : AIR_FOES).includes(f));
+    const pool = this.cast.filter((f) => (ground ? GROUND_FOES : AIR_FOES).includes(f));
     if (!pool.length) return false;
     this.add(this.r.pick(pool), x, y);
     return true;
   }
   /** how many enemies a room of this size gets at this difficulty */
-  foes(base: number) { return Math.max(0, Math.round(base * (0.4 + this.d * 1.1) + this.r.range(-0.4, 0.4))); }
+  foes(base: number) { return Math.max(0, Math.round(base * (0.7 + this.d * 1.6) + this.r.range(-0.4, 0.4))); }
 }
 
 type Room = (g: G, x0: number, fy: number) => { w: number; fy: number };
@@ -55,10 +65,11 @@ const ROOMS: { id: string; from: number; weight: number; make: Room }[] = [
     return { w, fy };
   } },
   { id: "gap", from: 0, weight: 1.4, make: (g, x0, fy) => {
-    const gap = clamp(2 + Math.round(g.d * 2.2 + g.r.range(-0.6, 0.8)), 2, 5), w = gap + 6;
+    const gap = clamp(2 + Math.round(g.d * 4.5 + g.r.range(-0.6, 0.8)), 2, 7), w = gap + 6;
     g.floor(x0, x0 + 3, fy); g.pit(x0 + 3, x0 + 3 + gap, fy);
     const fy2 = clamp(fy + (gap >= 4 ? g.r.int(0, 1) : g.r.int(-1, 1)), minFy, maxFy); g.floor(x0 + 3 + gap, x0 + w, fy2);
-    if (gap >= 5) g.add("lamp", x0 + 3 + gap / 2, fy - 2.6);
+    if (gap >= 6) g.add("lamp", x0 + 3 + gap / 2, fy - 2.6);
+    if (g.d > 0.15 && g.r.chance(0.3 + g.d * 0.4)) g.foe(false, x0 + 3 + gap / 2, fy - 4);
     g.air.push([x0 + 3 + gap / 2, fy - 3]);
     return { w, fy: fy2 };
   } },
@@ -79,7 +90,7 @@ const ROOMS: { id: string; from: number; weight: number; make: Room }[] = [
     return { w, fy };
   } },
   { id: "lamps", from: 0.04, weight: 1.3, make: (g, x0, fy) => {
-    const n = clamp(1 + Math.round(g.d * 3 + g.r.range(-0.4, 0.4)), 1, 5), span = 2.4 + (n - 1) * 3.2 + 3, w = Math.ceil(span) + 6;
+    const n = clamp(1 + Math.round(g.d * 4.5 + g.r.range(-0.4, 0.4)), 1, 7), span = 2.4 + (n - 1) * 3.2 + 3, w = Math.ceil(span) + 6;
     g.floor(x0, x0 + 3, fy); g.pit(x0 + 3, x0 + 3 + Math.ceil(span), fy);
     for (let i = 0; i < n; i++) { const lx = x0 + 3 + 2.4 + i * 3.2, ly = fy - 2.6 - (i % 2) * 0.6; g.add("lamp", lx, ly); g.air.push([lx + 1.6, ly - 1]); }
     const fy2 = clamp(fy + g.r.int(0, 1), minFy, maxFy); g.floor(x0 + 3 + Math.ceil(span), x0 + w, fy2);
@@ -194,16 +205,19 @@ const ROOMS: { id: string; from: number; weight: number; make: Room }[] = [
 export function buildLevel(def: StageDef, land: Land, salt = 0): Level {
   const r = new Rng(def.seed + salt * 7919);
   const d = def.d;
-  const maxW = 40 + def.rooms * 28 + (def.boss ? 60 : 0);
+  const maxW = 60 + def.rooms * 32 + (def.boss ? 60 : 0);
   const g = new G(maxW, r, d, land);
   let x = 0, fy = 20;
   g.floor(0, 8, fy);
   g.add("start", 2.5, fy - 1);
   x = 8;
-  const pool = ROOMS.filter((q) => d >= q.from || def.n > 1000);
+  const pool = ROOMS.filter((q) => d + 0.12 >= q.from || def.n > 1000);
   let last = "";
   for (let i = 0; i < def.rooms; i++) {
-    if (i > 0 && i % 3 === 0) g.add("flag", x + 1, fy - 1);
+    if (i > 0 && i % 4 === 0) g.add("flag", x + 1, fy - 1);
+    g.d = Math.min(1.3, d + 0.22 * (i / def.rooms));
+    // most rooms also get a wandering enemy overhead once the forest wakes up
+    const patrol = def.n > 2 && r.chance(0.35 + d * 0.45);
     let q = pool[0];
     for (let k = 0; k < 6; k++) {
       const tot = pool.reduce((s, p) => s + p.weight, 0);
@@ -212,9 +226,10 @@ export function buildLevel(def: StageDef, land: Land, salt = 0): Level {
       if (q.id !== last) break;
     }
     // stages 1 and 2 stay gentle
-    if (def.n <= 2 && !["meadow", "gap", "stairs", "drop"].includes(q.id)) q = ROOMS[[0, 1, 2, 1][i % 4]];
+    if (def.n <= 2 && !["meadow", "gap", "stairs", "drop", "arena", "spring", "ledges", "spikefield"].includes(q.id)) q = ROOMS[[0, 1, 2, 1][i % 4]];
     last = q.id;
     const res = q.make(g, x, fy);
+    if (patrol) g.foe(false, x + res.w * r.range(0.3, 0.7), Math.min(fy, res.fy) - r.range(4, 6));
     x += res.w; fy = res.fy;
   }
   let arena: [number, number] | null = null;

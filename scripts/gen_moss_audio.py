@@ -1,5 +1,5 @@
 """Mossblade sound effects: original forest-adventure effects made from oscillators and filtered noise — jumps,
-wall kicks and landings, the dash swish and blade hits (rising in pitch with the combo), spirit-lamp chimes, bomb
+double jumps, wall kicks and landings, the seed blaster, the dash swish and blade hits (rising in pitch with the combo), spirit-lamp chimes, bomb
 flowers, springs, golden seeds, sprite cages, checkpoints, hurts, the door, crushers, crumbling blocks, the four bosses
 (roar, hits, stun, defeat, attacks), the gate, fanfares, the clock, UI taps and the forest around you (birds, wind,
 crickets, a stream). The music is composed live in the browser (src/moss/music.ts), so there are no music files.
@@ -130,6 +130,10 @@ def chime(ms, d=0.4, vol=0.6, gap=0.05, bright=5.0):
 def fx():
     S = {}
     S["jump"] = osc(sweep(260, 620, 0.12), 0.12, "tri") * env(0.12, decay=0.05) * 0.6
+    S["airjump"] = mix(osc(sweep(420, 1100, 0.14), 0.14, "tri") * env(0.14, decay=0.06) * 0.5, swish(0.14, 1200, 7000, 0.4))
+    S["gun"] = mix(osc(sweep(1400, 380, 0.07), 0.07, "square") * env(0.07, decay=0.02) * 0.35, lowpass(noise(0.05), 5000) * env(0.05, decay=0.012) * 0.5)
+    S["pop"] = mix(osc(sweep(900, 300, 0.05), 0.05) * env(0.05, decay=0.015) * 0.5, lowpass(noise(0.03), 3000) * env(0.03, decay=0.008) * 0.4)
+    S["heal"] = echo(chime([84, 88, 91, 96], 0.25, 0.5, 0.05), 0.08, 0.3)
     S["walljump"] = mix(osc(sweep(300, 760, 0.12), 0.12, "tri") * env(0.12, decay=0.05) * 0.5, lowpass(noise(0.04), 2500) * env(0.04, decay=0.01) * 0.4)
     S["land"] = mix(osc(sweep(120, 60, 0.09), 0.09) * env(0.09, decay=0.03), lowpass(noise(0.07), 900) * env(0.07, decay=0.02) * 0.5)
     S["dash"] = mix(swish(0.18, 900, 6000), osc(sweep(500, 1300, 0.1), 0.1, "tri") * env(0.1, decay=0.04) * 0.25)

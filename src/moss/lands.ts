@@ -4,7 +4,7 @@ export type Band = "citypop" | "lofi" | "funk" | "surf" | "jazz" | "bossa" | "sy
 export type Mode = "maj" | "min" | "dor" | "mix" | "lyd" | "phr" | "hmin" | "pent";
 export type Weather = "none" | "leaves" | "snow" | "rain" | "fireflies" | "petals" | "embers" | "spores" | "sparkles" | "sand" | "bubbles";
 export type TreeKind = "oak" | "pine" | "shroom" | "bamboo" | "palm" | "crystal" | "dead" | "blossom" | "gear" | "willow" | "birch" | "giant";
-export type Foe = "goblin" | "frog" | "drone" | "mine" | "turret" | "bat" | "knight" | "wisp";
+export type Foe = "goblin" | "frog" | "drone" | "mine" | "turret" | "bat" | "knight" | "wisp" | "slime" | "minislime" | "hedgehog" | "archer" | "gunner" | "hornet" | "golem";
 export type BossKind = "knight" | "queen" | "shroom" | "wyrm";
 
 export interface Land {

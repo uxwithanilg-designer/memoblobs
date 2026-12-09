@@ -10,11 +10,11 @@ import { LANDS } from "./lands";
 import { ROWS, TS } from "./level";
 import { MossMusic } from "./music";
 import { Fx, Renderer } from "./render";
-import { CLOAKS } from "./save";
+import { CLOAKS, useMoss } from "./save";
 import { GOAL_INFO, goalLine, stageDef, type StageDef } from "./stages";
 import { PH, World, type WEvent } from "./world";
 
-export const MOSS_SFX = ["jump", "walljump", "land", "dash", "hit", "kill", "lamp", "bomb", "spring", "seed", "cage", "flag", "hurt", "respawn", "door", "locked", "shoot", "slam", "crumble", "boss", "boss_hit", "boss_stun", "boss_down", "boss_attack", "gate", "combo", "clear", "next", "start", "fail", "select", "tap", "restart", "whoosh", "tick", "amb_birds", "amb_wind", "amb_night", "amb_water"] as const;
+export const MOSS_SFX = ["gun", "airjump", "pop", "heal", "jump", "walljump", "land", "dash", "hit", "kill", "lamp", "bomb", "spring", "seed", "cage", "flag", "hurt", "respawn", "door", "locked", "shoot", "slam", "crumble", "boss", "boss_hit", "boss_stun", "boss_down", "boss_attack", "gate", "combo", "clear", "next", "start", "fail", "select", "tap", "restart", "whoosh", "tick", "amb_birds", "amb_wind", "amb_night", "amb_water"] as const;
 export type MossSfx = (typeof MOSS_SFX)[number];
 export const mossSound = (k: MossSfx) => `a:moss_${k}` as Sound;
 
@@ -90,6 +90,8 @@ export class MossSession {
     this.music.play({ seed: hash(d.n, this.salt, 3), band: L.music.band, root: L.music.root, mode: L.music.mode, bpm: L.music.bpm, mood: title ? "title" : d.boss ? "boss" : "play" });
     this.cam.clearShots();
     const P = this.world.P;
+    // a long stage you left part-way: back at the last flag you touched
+    if (!title) { const sv = useMoss.getState(); if (sv.cpStage === n && sv.cp >= 0) this.world.restoreFlag(sv.cp); }
     if (title) { this.phase = "title"; this.cam.cut(P.x, P.y - 30, 1); this.setBanner(null); this.barsTo = 0; return; }
     // the swoop: from up ahead in the trees, down onto Pip
     this.cam.cut(P.x + 160, P.y - 110, 0.82);
@@ -115,11 +117,6 @@ export class MossSession {
     this.setBanner({ title: d.boss ? "BOSS STAGE!" : `STAGE ${n} STARTED`, sub2: this.label(d), sub: goalLine(d), color: d.boss ? "#ff6a7a" : "#8aff9a", kind: "start", dur: 3.4 });
     this.sfx("next", 0.8);
   }
-  private restartStage() {
-    this.load(this.def.n);
-    this.setBanner({ title: "STAGE RESTARTED", sub2: "Out of hearts - try again!", sub: goalLine(this.def), color: "#ffd84a", kind: "start", dur: 3 });
-    this.sfx("restart", 0.7);
-  }
   private setBanner(b: Omit<Banner, "id"> | null) {
     if (!b) { this.bannerDur = 0; this.o.onBanner?.(null); return; }
     this.bannerId++; this.bannerT = 0; this.bannerDur = b.dur;
@@ -129,9 +126,10 @@ export class MossSession {
   // ---------------------------------------------------------------- input
   /** the touch stick (−1..1) */
   setStick(x: number, y: number) { this.stick.x = x; this.stick.y = y; }
-  press(k: "jump" | "dash", down: boolean) {
+  press(k: "jump" | "dash" | "shoot", down: boolean) {
     const I = this.world.input;
     if (k === "jump") { if (down && !I.jump) I.jumpPress = true; I.jump = down; }
+    else if (k === "shoot") I.shoot = down;
     else if (down) I.dashPress = true;
   }
   private onKey = (e: KeyboardEvent) => {
@@ -141,12 +139,14 @@ export class MossSession {
     if (e.repeat) return;
     this.keys.add(k);
     if (k === " " || k === "z" || k === "j" || k === "w" || k === "arrowup") this.press("jump", true);
-    if (k === "x" || k === "k" || k === "shift" || k === "c") this.press("dash", true);
+    if (k === "x" || k === "k" || k === "shift") this.press("dash", true);
+    if (k === "c" || k === "l" || k === "f") this.press("shoot", true);
   };
   private onKeyUp = (e: KeyboardEvent) => {
     const k = e.key.toLowerCase();
     this.keys.delete(k);
-    if (k === " " || k === "z" || k === "j" || k === "w" || k === "arrowup") { if (!["  ", "z", "j", "w", "arrowup", " "].some((q) => this.keys.has(q))) this.press("jump", false); }
+    if (k === " " || k === "z" || k === "j" || k === "w" || k === "arrowup") { if (!["z", "j", "w", "arrowup", " "].some((q) => this.keys.has(q))) this.press("jump", false); }
+    if ((k === "c" || k === "l" || k === "f") && !["c", "l", "f"].some((q) => this.keys.has(q))) this.press("shoot", false);
   };
   pause(on: boolean) { this.paused = on; if (!on) this.last = performance.now(); }
 
@@ -166,7 +166,6 @@ export class MossSession {
     if (this.bannerDur > 0) { this.bannerT += realDt; if (this.bannerT > this.bannerDur) this.setBanner(null); }
     switch (this.phase) {
       case "intro": if (!this.cam.busy) { this.phase = "play"; this.barsTo = 0; w.active = true; } break;
-      case "dead": if (this.phaseT > 1.9) { this.restartStage(); return; } break;
       case "clear": if (this.phaseT > 2.8) { this.phase = "warp"; this.phaseT = 0; this.sfx("whoosh", 0.6); } break;
       case "warp": if (this.phaseT > 0.3) { this.nextStage(); return; } break;
     }
@@ -178,7 +177,7 @@ export class MossSession {
       if (this.keys.has("arrowleft") || this.keys.has("a")) x = -1; if (this.keys.has("arrowright") || this.keys.has("d")) x = 1;
       if (this.keys.has("arrowup") || this.keys.has("w")) y = -1; if (this.keys.has("arrowdown") || this.keys.has("s")) y = 1;
       I.x = this.phase === "play" ? x : 0; I.y = this.phase === "play" ? y : 0;
-      if (this.phase !== "play") { I.jumpPress = false; I.dashPress = false; }
+      if (this.phase !== "play") { I.jumpPress = false; I.dashPress = false; I.shoot = false; }
     }
     // the world: fixed steps, with a tiny hit-stop on big hits
     let dt = realDt * this.cam.slow;
@@ -234,10 +233,14 @@ export class MossSession {
       case "spring": this.sfx("spring", 0.5, e.x, e.y); break;
       case "seed": this.sfx("seed", 0.4, e.x, e.y, 1 + (w.seeds % 5) * 0.05); fx.burst(e.x, e.y, "#ffe07a", 8, 60, 2, 0); fx.text(e.x, e.y - 10, d.goal === "seeds" ? `${Math.min(w.seeds, d.target)}/${d.target}` : "+1", "#ffe07a"); break;
       case "cage": this.sfx("cage", 0.6, e.x, e.y); fx.burst(e.x, e.y, "#ff9ad8", 16, 90, 2, -40); fx.text(e.x, e.y - 12, d.goal === "rescue" ? `FREED ${Math.min(w.rescued, d.target)}/${d.target}` : "FREED!", "#ff9ad8"); break;
-      case "flag": this.sfx("flag", 0.5, e.x, e.y); fx.text(e.x, e.y - 18, "CHECKPOINT", L.accent); fx.burst(e.x, e.y - 8, L.accent, 10, 70, 2); break;
+      case "flag": if (!title) useMoss.getState().setCheckpoint(d.n, w.cp); this.sfx("flag", 0.5, e.x, e.y); fx.text(e.x, e.y - 18, "CHECKPOINT", L.accent); fx.burst(e.x, e.y - 8, L.accent, 10, 70, 2); break;
       case "hurt": this.sfx("hurt", 0.7, e.x, e.y); fx.burst(P.x, P.y - 8, "#ff5a6a", 12, 100, 2); if (!title) { cam.kick(0.6); this.hitStop = 0.08; } if (w.hearts > 0 && !title) fx.text(P.x, P.y - 22, w.hearts === 1 ? "LAST HEART!" : "-1", "#ff6a7a"); break;
       case "respawn": this.sfx("respawn", 0.5); fx.burst(P.x, P.y - 8, "#bff0a0", 12, 60, 2, -30); break;
-      case "dead": if (title) { this.load(this.def.n, true); return; } this.phase = "dead"; this.phaseT = 0; this.sfx("fail", 0.8); this.music.duck(2); this.setBanner({ title: "OUT OF HEARTS", sub: "The stage starts again", color: "#ff6a7a", kind: "info", dur: 1.8 }); break;
+      case "dead": if (title) return; this.sfx("fail", 0.8); this.music.duck(2); this.setBanner({ title: "OUT OF HEARTS", sub: "Back to the last flag with full hearts", color: "#ff6a7a", kind: "info", dur: 2.2 }); break;
+      case "airjump": this.sfx("airjump", 0.4, P.x, P.y); fx.burst(P.x, P.y, "#e8ffd8", 8, 60, 2, 0); break;
+      case "gun": this.sfx("gun", 0.28, e.x, e.y, 0.95 + Math.random() * 0.1); fx.burst(e.x, e.y, "#fff4a0", 2, 40, 1, 0); break;
+      case "pop": fx.burst(e.x, e.y, "#fff4a0", 3, 50, 1); break;
+      case "heal": this.sfx("heal", 0.5); fx.text(P.x, P.y - 30, "+1 HEART", "#ff9aaa"); break;
       case "door": this.clearStage(); break;
       case "locked": {
         this.sfx("locked", 0.6);

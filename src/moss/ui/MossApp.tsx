@@ -1,8 +1,9 @@
 "use client";
 // Mossblade — the app shell: a title screen over the live forest (Pip runs the stage by himself behind it) with your
 // cloak and PLAY / CONTINUE, and the in-game HUD made for phones: hearts, the stage, the goal and its progress, the
-// clock, the combo, the boss's health, letterbox bars for the cinematic moments, stage banners, a drag-anywhere stick
-// on the left and big JUMP and DASH buttons on the right. Keyboard: arrows/WASD, Space/Z to jump, X/Shift to dash.
+// combo, the boss's health, letterbox bars for the cinematic moments, stage banners, a stick that rests bottom-left
+// and follows the thumb, and big JUMP (tap again in the air to double jump), DASH and SHOOT (hold to fire) buttons on
+// the right. Keyboard: arrows/WASD, Space/Z jump, X/Shift dash, C/F shoot.
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Handjet, Tiny5 } from "next/font/google";
 import { ChevronLeft, ChevronRight, Lock, Play } from "lucide-react";
@@ -81,7 +82,7 @@ export default function MossApp(props: { slug: string; title: string }) {
   useEffect(() => {
     if (screen !== "game") { setMenu([]); return; }
     setMenu([
-      { id: "restart", label: "Restart stage", icon: "🔄", onSelect: () => { setPaused(false); const s = sess.current; if (s) s.start(s.def.n); } },
+      { id: "restart", label: "Restart stage", icon: "🔄", onSelect: () => { setPaused(false); const s = sess.current; if (s) { useMoss.getState().setCheckpoint(0, -1); s.start(s.def.n); } } },
       { id: "title", label: "Cloak & title", icon: "🌿", onSelect: () => { setPaused(false); toTitle(); } },
     ]);
   }, [screen, setMenu, setPaused, toTitle]);
@@ -115,7 +116,7 @@ export default function MossApp(props: { slug: string; title: string }) {
     stickId.current = null; sess.current?.setStick(0, 0);
     placeStick(null);
   };
-  const keyOf = (e: React.PointerEvent) => (e.currentTarget as HTMLElement).dataset.k as "jump" | "dash";
+  const keyOf = (e: React.PointerEvent) => (e.currentTarget as HTMLElement).dataset.k as "jump" | "dash" | "shoot";
   const onBtnDown = (e: React.PointerEvent) => { e.stopPropagation(); e.preventDefault(); sess.current?.press(keyOf(e), true); (e.currentTarget as HTMLElement).dataset.on = "1"; };
   const onBtnUp = (e: React.PointerEvent) => { e.stopPropagation(); sess.current?.press(keyOf(e), false); (e.currentTarget as HTMLElement).dataset.on = ""; };
 
@@ -195,11 +196,14 @@ export default function MossApp(props: { slug: string; title: string }) {
 
           {touch ? (
             <>
-              <div className="absolute flex items-end gap-3" style={{ right: "max(14px, env(safe-area-inset-right))", bottom: "max(22px, env(safe-area-inset-bottom))" }}>
-                <button type="button" aria-label="Dash" data-k="dash" onPointerDown={onBtnDown} onPointerUp={onBtnUp} onPointerCancel={onBtnUp} onPointerLeave={onBtnUp} className="mb-10 grid size-[74px] place-items-center rounded-full border-4 border-[#0a2a14] bg-[#ffe07a] text-[#3a2008] shadow-[0_5px_0_#0a2a14] data-[on='1']:translate-y-1 data-[on='1']:bg-[#fff0a0]" style={{ touchAction: "none" }}>
+              <div className="absolute" style={{ right: "max(12px, env(safe-area-inset-right))", bottom: "max(20px, env(safe-area-inset-bottom))", width: 184, height: 172 }}>
+                <button type="button" aria-label="Shoot" data-k="shoot" onPointerDown={onBtnDown} onPointerUp={onBtnUp} onPointerCancel={onBtnUp} onPointerLeave={onBtnUp} className="absolute right-[12px] top-0 grid size-[64px] place-items-center rounded-full border-4 border-[#2a0a0a] bg-[#ff8a5a] text-[#2a0a0a] shadow-[0_5px_0_#2a0a0a] data-[on='1']:translate-y-1 data-[on='1']:bg-[#ffb08a]" style={{ touchAction: "none" }}>
+                  <span className="text-[17px] font-extrabold leading-none" style={{ fontFamily: "var(--font-moss-display)" }}>SHOOT</span>
+                </button>
+                <button type="button" aria-label="Dash" data-k="dash" onPointerDown={onBtnDown} onPointerUp={onBtnUp} onPointerCancel={onBtnUp} onPointerLeave={onBtnUp} className="absolute left-0 top-[48px] grid size-[74px] place-items-center rounded-full border-4 border-[#0a2a14] bg-[#ffe07a] text-[#3a2008] shadow-[0_5px_0_#0a2a14] data-[on='1']:translate-y-1 data-[on='1']:bg-[#fff0a0]" style={{ touchAction: "none" }}>
                   <span className="text-[20px] font-extrabold leading-none" style={{ fontFamily: "var(--font-moss-display)" }}>DASH</span>
                 </button>
-                <button type="button" aria-label="Jump" data-k="jump" onPointerDown={onBtnDown} onPointerUp={onBtnUp} onPointerCancel={onBtnUp} onPointerLeave={onBtnUp} className="grid size-[86px] place-items-center rounded-full border-4 border-[#0a2a14] bg-[#8aff6a] text-[#0a2a14] shadow-[0_5px_0_#0a2a14] data-[on='1']:translate-y-1 data-[on='1']:bg-[#c8ffb0]" style={{ touchAction: "none" }}>
+                <button type="button" aria-label="Jump" data-k="jump" onPointerDown={onBtnDown} onPointerUp={onBtnUp} onPointerCancel={onBtnUp} onPointerLeave={onBtnUp} className="absolute bottom-0 right-0 grid size-[88px] place-items-center rounded-full border-4 border-[#0a2a14] bg-[#8aff6a] text-[#0a2a14] shadow-[0_5px_0_#0a2a14] data-[on='1']:translate-y-1 data-[on='1']:bg-[#c8ffb0]" style={{ touchAction: "none" }}>
                   <span className="text-[22px] font-extrabold leading-none" style={{ fontFamily: "var(--font-moss-display)" }}>JUMP</span>
                 </button>
               </div>
@@ -209,10 +213,10 @@ export default function MossApp(props: { slug: string; title: string }) {
                 {[0, 90, 180, 270].map((a) => <div key={a} className="absolute left-1/2 top-1/2 size-0 border-x-[6px] border-b-[8px] border-x-transparent border-b-white/55" style={{ transform: `rotate(${a}deg) translate(-50%, -46px)`, transformOrigin: "0 0" }} />)}
                 <div ref={knobEl} className="absolute size-12 rounded-full border-[3px] border-[#0a2a14] bg-[#8aff6a]/85 shadow-[0_3px_0_#0a2a14] group-data-[on='1']:bg-[#b8ff9a]" style={{ left: 31, top: 31 }} />
               </div>
-              {hud.n <= 2 && hud.phase === "play" && !tip && <p className="pointer-events-none absolute left-4 max-w-[52%] text-left text-[12px] leading-relaxed text-white/90" style={{ bottom: "max(150px, calc(env(safe-area-inset-bottom) + 140px))", textShadow: "0 1px 0 #000, 0 0 6px #000" }}>Drag the stick to move<br />Hold a direction + DASH to slash that way</p>}
+              {hud.n <= 2 && hud.phase === "play" && !tip && <p className="pointer-events-none absolute left-4 max-w-[52%] text-left text-[12px] leading-relaxed text-white/90" style={{ bottom: "max(150px, calc(env(safe-area-inset-bottom) + 140px))", textShadow: "0 1px 0 #000, 0 0 6px #000" }}>Drag the stick to move · tap JUMP twice to double jump<br />Hold SHOOT to fire · DASH to slash</p>}
             </>
           ) : (
-            hud.n <= 3 && hud.phase === "play" && !tip && <p className="pointer-events-none absolute inset-x-0 text-center text-[12px] text-white/85" style={{ bottom: 18, textShadow: "0 1px 0 #000" }}>Arrows / WASD move · Space or Z jump · X or Shift dash-slash (aim with the arrows)</p>
+            hud.n <= 3 && hud.phase === "play" && !tip && <p className="pointer-events-none absolute inset-x-0 text-center text-[12px] text-white/85" style={{ bottom: 18, textShadow: "0 1px 0 #000" }}>Arrows / WASD move · Space or Z jump (again in the air: double jump) · X or Shift dash-slash · hold C or F to shoot</p>
           )}
           {tip && (
             <div className="pointer-events-none absolute inset-x-0 flex justify-center px-6" style={{ top: "max(120px, calc(env(safe-area-inset-top) + 110px))" }}>

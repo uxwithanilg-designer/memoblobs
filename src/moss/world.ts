@@ -1,27 +1,32 @@
-// Mossblade — a stage in play. Pip runs, jumps (higher the longer you hold), slides down walls and kicks off them, and
-// dash-slashes in eight directions. Any hit in the air — an enemy, a spirit lamp, a bomb flower, a mine, a cage —
-// gives the dash back and bounces Pip up, so a skilled player chains across whole pits without landing (the combo).
-// Thorns, pits and crushers send you back to the last flag; enemies knock a heart off. Each enemy has its own habit;
-// the four kinds of boss each fight in their own way and are stunned by their own mistakes. Plain data: the renderer
-// and the session read it.
+// Mossblade — a stage in play. Pip runs, jumps (higher the longer you hold) and jumps again in mid-air, slides down
+// walls and kicks off them, dash-slashes in eight directions and shoots his seed blaster. Any slash in the air — an
+// enemy, a spirit lamp, a bomb flower, a mine, a cage — gives the dash and the double jump back and bounces Pip up, so
+// a skilled player chains across whole pits without landing (the combo). Thorns, pits and crushers send you back to
+// the last flag; enemies knock a heart off; out of hearts you start again from the last flag with full hearts. Each
+// of the fourteen enemies has its own habit; the four kinds of boss each fight in their own way and are stunned by
+// their own mistakes. Plain data: the renderer and the session read it.
 import { Rng, clamp, hash } from "./core";
 import { LANDS, type BossKind, type Foe, type Land } from "./lands";
 import { CRUMBLE, E, PLAT, SOLID, SPIKE_D, SPIKE_L, SPIKE_R, SPIKE_U, TS, buildLevel, type Level } from "./level";
 import type { StageDef } from "./stages";
 
 // physics, in pixels and seconds
-const RUN = 118, ACC = 1150, AIR_ACC = 850, FRICTION = 1400, GRAV = 760, JUMP = 268, MAXFALL = 380, WALL_FALL = 72;
+const RUN = 124, ACC = 1200, AIR_ACC = 900, FRICTION = 1400, GRAV = 760, JUMP = 292, AIR_JUMP = 272, MAXFALL = 390, WALL_FALL = 72;
+const GUN_CD = 0.17, GUN_V = 430, GUN_LIFE = 0.62;
 const DASH_V = 360, DASH_T = 0.155, COYOTE = 0.09, BUFFER = 0.13, WALLJ_X = 150, WALLJ_Y = 255, BOUNCE = 215;
 export const PW = 10, PH = 14;
 
-export interface Input { x: number; y: number; jump: boolean; jumpPress: boolean; dashPress: boolean }
+export interface Input { x: number; y: number; jump: boolean; jumpPress: boolean; dashPress: boolean; shoot: boolean }
 export interface Player {
   x: number; y: number; vx: number; vy: number; face: 1 | -1;
   ground: boolean; coyote: number; buf: number; jumpHeld: boolean;
   dashes: number; maxDash: number; dashT: number; dx: number; dy: number;
   wall: -1 | 0 | 1; wallLock: number; inv: number; alive: boolean; deadT: number;
   combo: number; best: number; anim: number; land: number; trail: { x: number; y: number; t: number }[];
+  /** jumps left in the air */
+  jumps: number; gunCd: number; shotT: number; sx: number; sy: number;
 }
+export interface Bullet { x: number; y: number; vx: number; vy: number; life: number }
 export interface FoeE { k: Foe; x: number; y: number; vx: number; vy: number; hp: number; max: number; t: number; cd: number; dir: number; state: number; alive: boolean; flash: number; hx: number; hy: number; w: number; h: number; respawn: number }
 export interface Shot { x: number; y: number; vx: number; vy: number; life: number; grav: number; big: boolean }
 export interface Thing { k: "lamp" | "bomb" | "spring" | "seed" | "cage" | "flag" | "door" | "crusher" | "mover"; x: number; y: number; x0: number; cd: number; on: boolean; a: number; b: number; t: number; px: number; py: number }
@@ -33,13 +38,15 @@ export type WEvent =
   | { t: "hurt"; x: number; y: number; spike: boolean } | { t: "respawn" } | { t: "dead" } | { t: "door" } | { t: "locked" }
   | { t: "shoot"; x: number; y: number } | { t: "slam"; x: number; y: number } | { t: "crumble"; x: number; y: number }
   | { t: "bossWake" } | { t: "bossHit"; x: number; y: number; hp: number } | { t: "bossStun"; x: number; y: number } | { t: "bossDown"; x: number; y: number } | { t: "bossAttack"; x: number; y: number; k: string }
-  | { t: "gate" } | { t: "timeUp" } | { t: "combo"; n: number };
+  | { t: "gate" } | { t: "timeUp" } | { t: "combo"; n: number } | { t: "airjump" } | { t: "gun"; x: number; y: number } | { t: "pop"; x: number; y: number } | { t: "heal" };
 
 export class World {
   def: StageDef; land: Land; sky: Land; L: Level; r: Rng;
   t: Uint8Array; w: number; h: number;
   P: Player;
-  foes: FoeE[] = []; shots: Shot[] = []; things: Thing[] = []; boss: Boss | null = null;
+  foes: FoeE[] = []; shots: Shot[] = []; things: Thing[] = []; boss: Boss | null = null; bullets: Bullet[] = [];
+  /** which flag the player last touched (−1: none yet) */
+  cp = -1; private revive = false;
   crumbles: { i: number; t: number; gone: number }[] = [];
   events: WEvent[] = [];
   hearts: number; maxHearts: number;
@@ -48,7 +55,7 @@ export class World {
   thorn = -9999; thornV = 0;
   done = false; active = true; immortal = false; auto = false;
   dirty = new Set<number>();
-  input: Input = { x: 0, y: 0, jump: false, jumpPress: false, dashPress: false };
+  input: Input = { x: 0, y: 0, jump: false, jumpPress: false, dashPress: false, shoot: false };
   private lockedT = 0; private bot = { stuck: 0, lastX: 0 };
   gateX = -1;
 
@@ -60,20 +67,25 @@ export class World {
     this.hearts = this.maxHearts = def.hearts;
     this.time = def.time;
     const sx = this.L.startX * TS, sy = (this.L.startY + 1) * TS;
-    this.P = { x: sx, y: sy, vx: 0, vy: 0, face: 1, ground: true, coyote: 0, buf: 0, jumpHeld: false, dashes: 1, maxDash: 1, dashT: 0, dx: 1, dy: 0, wall: 0, wallLock: 0, inv: 0, alive: true, deadT: 0, combo: 0, best: 0, anim: 0, land: 0, trail: [] };
+    this.P = { x: sx, y: sy, vx: 0, vy: 0, face: 1, ground: true, coyote: 0, buf: 0, jumpHeld: false, dashes: 1, maxDash: 1, dashT: 0, dx: 1, dy: 0, wall: 0, wallLock: 0, inv: 0, alive: true, deadT: 0, combo: 0, best: 0, anim: 0, land: 0, trail: [], jumps: 1, gunCd: 0, shotT: 0, sx: 1, sy: 0 };
     this.check = { x: sx, y: sy };
-    const size: Record<Foe, [number, number, number]> = { goblin: [12, 14, 1], frog: [12, 10, 1], drone: [12, 10, 1], mine: [12, 12, 1], turret: [12, 13, 1], bat: [12, 9, 1], knight: [14, 20, def.d > 0.6 ? 3 : 2], wisp: [11, 12, 1] };
+    const up = Math.floor(def.d * 2.5);
+    const size: Record<Foe, [number, number, number]> = {
+      goblin: [12, 14, 1 + Math.floor(def.d * 1.5)], frog: [12, 10, 1], drone: [12, 10, 1 + Math.floor(def.d * 1.2)], mine: [12, 12, 1], turret: [12, 13, 2 + Math.floor(def.d)], bat: [12, 9, 1], knight: [14, 20, 3 + up], wisp: [11, 12, 2],
+      slime: [14, 11, 2 + Math.floor(def.d * 2)], minislime: [9, 7, 1], hedgehog: [13, 11, 2 + Math.floor(def.d * 1.5)], archer: [12, 16, 2 + Math.floor(def.d * 1.5)], gunner: [16, 14, 3 + up], hornet: [12, 10, 1 + Math.floor(def.d * 1.2)], golem: [22, 26, 6 + up * 2],
+    };
+    const GROUND = new Set<Foe>(["goblin", "frog", "knight", "turret", "slime", "minislime", "hedgehog", "archer", "gunner", "golem"]);
     for (const e of this.L.ents) {
       const x = e.x * TS, y = e.y * TS;
       if (e.k in size) {
         const [w, h, hp] = size[e.k as Foe];
-        const ground = e.k === "goblin" || e.k === "frog" || e.k === "knight" || e.k === "turret";
+        const ground = GROUND.has(e.k as Foe);
         this.foes.push({ k: e.k as Foe, x, y: ground ? y + TS - h / 2 : y, vx: 0, vy: 0, hp, max: hp, t: this.r.next() * 3, cd: 1 + this.r.next() * 2, dir: this.r.chance(0.5) ? 1 : -1, state: 0, alive: true, flash: 0, hx: x, hy: ground ? y + TS - h / 2 : y, w, h, respawn: 0 });
       } else if (e.k === "boss") {
         const B = def.boss!, tier = e.a ?? 1;
         const dims: Record<BossKind, [number, number]> = { knight: [30, 40], queen: [40, 30], shroom: [40, 40], wyrm: [30, 30] };
         const [bw, bh] = dims[B.kind];
-        const hp = 10 + tier * 4 + Math.round(def.d * 8);
+        const hp = 16 + tier * 6 + Math.round(def.d * 20);
         this.boss = { kind: B.kind, name: B.name, x, y: y + TS - bh / 2, vx: 0, vy: 0, w: bw, h: bh, hp, max: hp, tier, state: "idle", t: 0, dir: -1, stun: 0, inv: 0, flash: 0, alive: true, awake: false, phase2: false, cycle: 0, tx: x, ground: true };
       } else if (e.k === "gate") this.gateX = Math.round(e.x);
       else if (e.k !== "start") this.things.push({ k: e.k as Thing["k"], x, y, x0: x, cd: 0, on: e.k === "door", a: e.a ?? 0, b: e.b ?? 0, t: 0, px: x, py: y });
@@ -105,12 +117,12 @@ export class World {
     this.elapsed += dt;
     if (this.auto) this.botInput();
     const P = this.P;
-    if (this.time > 0 && this.active && !this.done) { this.time -= dt; if (this.time <= 0) { this.events.push({ t: "timeUp" }); this.loseHeart(); this.time = 15; } }
     if (P.alive) this.movePlayer(dt);
     else { P.deadT -= dt; if (P.deadT <= 0) this.respawn(); }
     this.stepThings(dt);
     this.stepFoes(dt);
     this.stepShots(dt);
+    this.stepBullets(dt);
     if (this.boss) this.stepBoss(dt);
     this.stepCrumbles(dt);
     if (this.thornV && this.active && !this.done && this.elapsed > 2) {
@@ -158,14 +170,27 @@ export class World {
         else if (this.hitsSolid(P.x - PW / 2 - 2, P.y - PH + 2, P.x - PW / 2, P.y - 2)) P.wall = -1;
       }
       const sliding = P.wall !== 0 && P.vy > 0 && I.x * P.wall > 0.3;
-      P.vy = Math.min(sliding ? WALL_FALL : MAXFALL, P.vy + GRAV * dt * (P.vy < 0 && !I.jump ? 2.2 : 1));
+      P.vy = Math.min(sliding ? WALL_FALL : MAXFALL, P.vy + GRAV * dt * (P.vy < 0 && !I.jump ? 1.6 : 1));
       // jump: from the ground (or just off it), or off a wall
       if (P.buf > 0) {
         if (P.coyote > 0) { P.vy = -JUMP; P.ground = false; P.coyote = 0; P.buf = 0; this.events.push({ t: "jump" }); }
         else if (P.wall !== 0) { P.vy = -WALLJ_Y; P.vx = -P.wall * WALLJ_X; P.face = (-P.wall) as 1 | -1; P.wallLock = 0.14; P.buf = 0; this.events.push({ t: "walljump" }); }
+        else if (P.jumps > 0 && I.jumpPress) { P.vy = -AIR_JUMP; P.jumps--; P.buf = 0; this.events.push({ t: "airjump" }); }
       }
     }
     if (P.trail.length) { for (const q of P.trail) q.t -= dt; while (P.trail.length && P.trail[0].t <= 0) P.trail.shift(); }
+    P.gunCd -= dt; P.shotT = Math.max(0, P.shotT - dt);
+    if (I.shoot && P.gunCd <= 0) {
+      let ax = I.x, ay = I.y;
+      if (Math.abs(ax) < 0.3 && Math.abs(ay) < 0.3) { ax = P.face; ay = 0; }
+      const a = Math.round(Math.atan2(ay, ax) / (Math.PI / 4)) * (Math.PI / 4);
+      P.sx = Math.cos(a); P.sy = Math.sin(a);
+      if (Math.abs(P.sx) > 0.1) P.face = P.sx > 0 ? 1 : -1;
+      const bx = P.x + P.sx * 9, by = P.y - PH / 2 - 1 + P.sy * 7;
+      this.bullets.push({ x: bx, y: by, vx: P.sx * GUN_V, vy: P.sy * GUN_V, life: GUN_LIFE });
+      P.gunCd = GUN_CD; P.shotT = 0.12;
+      this.events.push({ t: "gun", x: bx, y: by });
+    }
     // move and collide, one axis at a time
     const wasGround = P.ground, vy0 = P.vy;
     P.x += P.vx * dt;
@@ -190,7 +215,7 @@ export class World {
     }
     if (P.ground) {
       if (!wasGround) { P.land = 1; this.events.push({ t: "land", v: vy0 }); }
-      P.dashes = P.maxDash;
+      P.dashes = P.maxDash; P.jumps = 1;
       if (P.combo >= 2) this.events.push({ t: "combo", n: P.combo });
       P.combo = 0;
       // crumbling ground
@@ -210,7 +235,7 @@ export class World {
   /** a successful slash: the dash comes back and Pip bounces */
   private refresh(x: number, y: number, bounce = true) {
     const P = this.P;
-    P.dashes = P.maxDash;
+    P.dashes = P.maxDash; P.jumps = 1;
     if (!P.ground) P.combo++;
     P.best = Math.max(P.best, P.combo);
     if (bounce) { P.dashT = 0; P.vy = -BOUNCE; P.vx = P.vx * 0.6; }
@@ -227,17 +252,17 @@ export class World {
     this.events.push({ t: "hurt", x, y, spike });
     this.loseHeart();
     P.combo = 0;
-    if (spike) { P.alive = false; P.deadT = 0.75; P.vx = 0; P.vy = 0; }
+    if (spike || this.hearts <= 0) { P.alive = false; P.deadT = this.hearts <= 0 ? 1.3 : 0.75; P.vx = 0; P.vy = 0; }
     else { P.inv = 1.3; P.vx = (P.x < x ? -1 : 1) * 160; P.vy = -200; P.dashT = 0; }
   }
   private loseHeart() {
     if (this.done) return;
     this.hearts--;
-    if (this.hearts <= 0) { this.active = false; this.events.push({ t: "dead" }); }
+    if (this.hearts <= 0) { this.revive = true; this.events.push({ t: "dead" }); }
   }
   private respawn() {
     const P = this.P;
-    if (this.hearts <= 0) return;
+    if (this.revive) { this.revive = false; this.hearts = this.maxHearts; }
     P.alive = true; P.x = this.check.x; P.y = this.check.y; P.vx = P.vy = 0; P.inv = 1.4; P.dashes = P.maxDash; P.trail.length = 0;
     if (this.thornV && this.thorn > P.x - 6 * TS) this.thorn = P.x - 7 * TS;
     this.events.push({ t: "respawn" });
@@ -255,6 +280,7 @@ export class World {
   private stepThings(dt: number) {
     const P = this.P, dash = this.dashing();
     for (const k of this.things) {
+      if (k.k !== "door" && Math.abs(k.x - P.x) > 440) continue;
       k.cd = Math.max(0, k.cd - dt); k.t += dt;
       switch (k.k) {
         case "lamp":
@@ -277,7 +303,11 @@ export class World {
           if (!k.on && P.alive && this.overlap(k.x, k.y, 14, 14, 2) && (dash || !P.ground)) { k.on = true; this.rescued++; this.refresh(k.x, k.y, dash); this.events.push({ t: "cage", x: k.x, y: k.y }); }
           break;
         case "flag":
-          if (!k.on && P.alive && this.overlap(k.x, k.y, 12, 30)) { k.on = true; this.check = { x: k.x, y: k.y + TS - 0.01 }; this.events.push({ t: "flag", x: k.x, y: k.y }); }
+          if (!k.on && P.alive && this.overlap(k.x, k.y, 12, 30)) {
+            k.on = true; this.check = { x: k.x, y: k.y + TS - 0.01 }; this.cp = this.things.filter((q) => q.k === "flag").indexOf(k);
+            this.events.push({ t: "flag", x: k.x, y: k.y });
+            if (this.hearts < this.maxHearts) { this.hearts++; this.events.push({ t: "heal" }); }
+          }
           break;
         case "door":
           if (P.alive && !this.done && this.overlap(k.x, k.y, 20, 30)) {
@@ -303,6 +333,16 @@ export class World {
         }
       }
     }
+  }
+  /** resume at flag i (the save remembers the last one touched) */
+  restoreFlag(i: number) {
+    const flags = this.things.filter((q) => q.k === "flag");
+    if (i < 0 || i >= flags.length) return;
+    for (let k = 0; k <= i; k++) flags[k].on = true;
+    const f = flags[i];
+    this.cp = i; this.check = { x: f.x, y: f.y + TS - 0.01 };
+    this.P.x = this.check.x; this.P.y = this.check.y; this.P.vx = this.P.vy = 0;
+    if (this.thornV) this.thorn = this.P.x - 9 * TS;
   }
   doorOpen() {
     const d = this.def;
@@ -337,7 +377,28 @@ export class World {
   // ---------------------------------------------------------------- enemies
   private damageFoe(f: FoeE, n = 1) {
     f.hp -= n; f.flash = 0.15;
-    if (f.hp <= 0) { f.alive = false; this.kills++; if (f.k === "mine") f.respawn = 3.5; }
+    if (f.hp <= 0) {
+      f.alive = false; this.kills++;
+      if (f.k === "mine") f.respawn = 3.5;
+      // a big slime splits in two
+      if (f.k === "slime") for (const dir of [-1, 1]) this.foes.push({ k: "minislime", x: f.x + dir * 4, y: f.y, vx: dir * 70, vy: -170, hp: 1, max: 1, t: 0, cd: 0.6, dir, state: 0, alive: true, flash: 0, hx: f.x, hy: f.y, w: 9, h: 7, respawn: 0 });
+    }
+  }
+  private shoot(x: number, y: number, vx: number, vy: number, grav = 0, big = false) { this.shots.push({ x, y, vx, vy, life: 3.5, grav, big }); this.events.push({ t: "shoot", x, y }); }
+  /** a hopping body that lands on the ground (frogs and slimes) */
+  private hopper(f: FoeE, dt: number, dx: number, jump: number, run: number, wait: number) {
+    f.vy = Math.min(MAXFALL, f.vy + GRAV * dt);
+    if (f.cd <= 0 && f.vy >= 0 && this.solidAt(f.x, f.y + f.h / 2 + 2)) { f.cd = wait + this.r.next() * 0.6; f.dir = Math.abs(dx) < 160 ? (dx > 0 ? 1 : -1) : -f.dir; f.vy = -jump; f.vx = f.dir * run; }
+    f.x += f.vx * dt; f.y += f.vy * dt;
+    if (this.solidAt(f.x + Math.sign(f.vx) * f.w / 2, f.y)) { f.x -= f.vx * dt; f.vx = -f.vx; }
+    if (this.solidAt(f.x, f.y + f.h / 2)) { f.y = Math.floor((f.y + f.h / 2) / TS) * TS - f.h / 2; f.vy = 0; f.vx *= 0.5; }
+    if (f.y > this.h * TS) f.alive = false;
+  }
+  /** walk along the ground, turning at edges and walls; returns false if it had to turn */
+  private walker(f: FoeE, dt: number, sp: number) {
+    const nx = f.x + f.dir * sp * dt, foot = f.y + f.h / 2 + 2, ahead = nx + f.dir * (f.w / 2 + 1);
+    if (!this.solidAt(ahead, foot) || this.solidAt(ahead, f.y)) { f.dir = -f.dir; return false; }
+    f.x = nx; return true;
   }
   private stepFoes(dt: number) {
     const P = this.P, dash = this.dashing(), d = this.def.d;
@@ -359,13 +420,39 @@ export class World {
           else f.x = nx;
           break;
         }
-        case "frog":
-          f.vy = Math.min(MAXFALL, f.vy + GRAV * dt);
-          if (f.cd <= 0 && f.vy >= 0 && this.solidAt(f.x, f.y + f.h / 2 + 2)) { f.cd = 1.3 + this.r.next(); f.dir = Math.abs(dx) < 140 ? (dx > 0 ? 1 : -1) : -f.dir; f.vy = -230; f.vx = f.dir * 70; }
-          f.x += f.vx * dt; f.y += f.vy * dt;
-          if (this.solidAt(f.x + Math.sign(f.vx) * f.w / 2, f.y)) { f.x -= f.vx * dt; f.vx = -f.vx; }
-          if (this.solidAt(f.x, f.y + f.h / 2)) { f.y = Math.floor((f.y + f.h / 2) / TS) * TS - f.h / 2; f.vy = 0; f.vx *= 0.5; }
-          if (f.y > this.h * TS) f.alive = false;
+        case "frog": this.hopper(f, dt, dx, 230 + d * 40, 70 + d * 30, 1.3 - d * 0.4); break;
+        case "slime": this.hopper(f, dt, dx, 260, 60 + d * 30, 1.1 - d * 0.3); break;
+        case "minislime": this.hopper(f, dt, dx, 200, 90, 0.5); break;
+        case "hedgehog":
+          // walks slowly; when Pip is level with it, curls up and rolls at him
+          if (f.state === 0) { this.walker(f, dt, 22); if (Math.abs(dx) < 130 && Math.abs(dy) < 24 && f.cd <= 0) { f.state = 1; f.t = 0; f.dir = dx > 0 ? 1 : -1; } }
+          else if (f.state === 1) { if (f.t > 0.35) { f.state = 2; f.t = 0; } }
+          else { if (!this.walker(f, dt, 190 + d * 60) || f.t > 1.3) { f.state = 0; f.cd = 1.4; } }
+          break;
+        case "archer":
+          // keeps its distance and shoots straight arrows
+          f.dir = dx > 0 ? 1 : -1;
+          if (Math.abs(dx) < 56 && Math.abs(dy) < 30) { f.dir = -f.dir; this.walker(f, dt, 40); f.dir = dx > 0 ? 1 : -1; }
+          if (f.cd <= 0 && Math.abs(dx) < 230 && Math.abs(dy) < 70) { f.cd = 2.3 - d * 0.9; this.shoot(f.x + f.dir * 8, f.y - 3, f.dir * (190 + d * 70), 0); }
+          break;
+        case "gunner":
+          // a beetle with a cannon: three-shot bursts
+          f.dir = dx > 0 ? 1 : -1;
+          if (f.state === 0 && f.cd <= 0 && dist < 210) { f.state = 3; f.t = 0; }
+          if (f.state > 0 && f.t > 0.14) { f.t = 0; f.state--; const v = 150 + d * 60; this.shoot(f.x + f.dir * 9, f.y - 2, (dx / dist) * v, (dy / dist) * v); if (f.state === 0) f.cd = 2.6 - d * 0.9; }
+          break;
+        case "hornet":
+          // hovers, winds up, then dives in a straight line
+          if (f.state === 0) { f.x = f.hx + Math.sin(f.t * 2.4) * 10; f.y = f.hy + Math.sin(f.t * 4) * 4; if (dist < 160 && f.cd <= 0) { f.state = 1; f.t = 0; } }
+          else if (f.state === 1) { if (f.t > 0.42 - d * 0.15) { f.state = 2; f.t = 0; f.vx = (dx / dist) * (250 + d * 80); f.vy = (dy / dist) * (250 + d * 80); } }
+          else if (f.state === 2) { f.x += f.vx * dt; f.y += f.vy * dt; if (f.t > 0.65 || this.solidAt(f.x, f.y)) { f.state = 3; } }
+          else { const hx = f.hx - f.x, hy = f.hy - f.y, l = Math.hypot(hx, hy); if (l < 4) { f.state = 0; f.cd = 1.2; } else { f.x += (hx / l) * 90 * dt; f.y += (hy / l) * 90 * dt; } }
+          f.dir = (f.state === 2 ? f.vx : dx) > 0 ? 1 : -1;
+          break;
+        case "golem":
+          // slow and heavy: stomps a shockwave along the ground when Pip is close
+          if (f.state === 0) { f.dir = dx > 0 ? 1 : -1; this.walker(f, dt, 18 + d * 10); if (Math.abs(dx) < 70 && Math.abs(dy) < 40 && f.cd <= 0) { f.state = 1; f.t = 0; } }
+          else if (f.t > 0.5) { f.state = 0; f.cd = 2.4 - d * 0.7; for (const dir of [-1, 1]) this.shots.push({ x: f.x + dir * 12, y: f.y + f.h / 2 - 5, vx: dir * (140 + d * 40), vy: 0, life: 1.6, grav: 0, big: true }); this.events.push({ t: "slam", x: f.x, y: f.y + f.h / 2 }); }
           break;
         case "turret":
           if (f.cd <= 0 && dist < 200) { f.cd = 2.4 - d * 0.6; const tt = 0.9; this.shots.push({ x: f.x, y: f.y - 6, vx: dx / tt, vy: dy / tt - GRAV * 0.5 * tt * 0.5, life: 3, grav: GRAV * 0.5, big: false }); this.events.push({ t: "shoot", x: f.x, y: f.y }); }
@@ -389,7 +476,7 @@ export class World {
       }
       // contact with Pip
       if (P.alive && this.overlap(f.x, f.y, f.w, f.h, dash ? 5 : 0)) {
-        if (dash || (P.vy > 60 && P.y < f.y - f.h / 4 && f.k !== "mine" && f.k !== "turret")) {
+        if (dash || (P.vy > 60 && P.y < f.y - f.h / 4 && f.k !== "mine" && f.k !== "turret" && f.k !== "hedgehog" && f.k !== "golem")) {
           const kill = f.hp <= 1;
           this.damageFoe(f);
           this.refresh(f.x, f.y);
@@ -399,6 +486,35 @@ export class World {
         else this.hurt(f.x, f.y, false);
       }
     }
+  }
+  /** Pip's seed-blaster shots */
+  private stepBullets(dt: number) {
+    const B = this.boss;
+    for (let i = this.bullets.length - 1; i >= 0; i--) {
+      const b = this.bullets[i];
+      b.life -= dt; b.x += b.vx * dt; b.y += b.vy * dt;
+      let gone = b.life <= 0;
+      if (!gone && this.solidAt(b.x, b.y)) { gone = true; this.events.push({ t: "pop", x: b.x, y: b.y }); }
+      if (!gone) for (const f of this.foes) {
+        if (!f.alive || Math.abs(f.x - b.x) > f.w / 2 + 3 || Math.abs(f.y - b.y) > f.h / 2 + 3) continue;
+        const kill = f.hp <= 1;
+        this.damageFoe(f);
+        f.x += Math.sign(b.vx) * 3;
+        this.events.push({ t: "hit", x: b.x, y: b.y, combo: 0, kill, foe: f.k });
+        gone = true; break;
+      }
+      if (!gone && B && B.alive && B.awake && !(B.kind === "wyrm" && B.state === "under") && Math.abs(B.x - b.x) < B.w / 2 + 2 && Math.abs(B.y - b.y) < B.h / 2 + 2) {
+        gone = true;
+        if (B.inv <= 0) { B.inv = 0.08; this.damageBoss(B.stun > 0 ? 2 : 1); }
+      }
+      if (gone) this.bullets.splice(i, 1);
+    }
+  }
+  private damageBoss(n: number) {
+    const B = this.boss!;
+    B.hp -= n; B.flash = 0.15;
+    if (B.hp <= 0) { B.alive = false; this.kills++; this.events.push({ t: "bossDown", x: B.x, y: B.y }); this.openGate(); }
+    else this.events.push({ t: "bossHit", x: B.x, y: B.y, hp: B.hp });
   }
   private stepShots(dt: number) {
     const P = this.P, dash = this.dashing();
@@ -469,11 +585,9 @@ export class World {
     if (P.alive && !hidden && this.overlap(B.x, B.y, B.w, B.h, 2)) {
       if (this.dashing() || (P.vy > 60 && P.y < B.y - B.h / 4)) {
         if (B.inv <= 0) {
-          const n = B.stun > 0 ? 2 : 1;
-          B.hp -= n; B.inv = 0.3; B.flash = 0.2;
+          B.inv = 0.3;
           this.refresh(B.x, B.y); P.vx = (P.x < B.x ? -1 : 1) * 170;
-          if (B.hp <= 0) { B.alive = false; this.kills++; this.events.push({ t: "bossDown", x: B.x, y: B.y }); this.openGate(); }
-          else this.events.push({ t: "bossHit", x: B.x, y: B.y, hp: B.hp });
+          this.damageBoss(B.stun > 0 ? 3 : 2);
         }
       } else if (B.stun <= 0) this.hurt(B.x, B.y, false);
     }
@@ -494,6 +608,8 @@ export class World {
     const wallAhead = this.solidAt(fx + 4, fy - 6) || this.solidAt(fx + 4, fy - 20);
     if (P.ground && (!groundAhead(22) || spikeAhead || wallAhead)) { I.jumpPress = true; I.jump = true; }
     if (!P.ground) I.jump = P.vy < 0;
+    if (!P.ground && P.vy > 40 && P.jumps > 0 && !groundAhead(14)) { I.jumpPress = true; I.jump = true; }
+    I.shoot = this.foes.some((f) => f.alive && f.x > P.x && f.x - P.x < 150 && Math.abs(f.y - (P.y - PH / 2)) < 18) || !!(this.boss && this.boss.awake && this.boss.alive);
     if (P.wall === 1) {
       // a wall with a way under it: let go and drop; otherwise climb it
       let under = false;
@@ -506,7 +622,7 @@ export class World {
     if (!tgt && !P.ground) for (const k of this.things) if ((k.k === "lamp" || k.k === "bomb") && k.cd <= 0 && k.x > P.x && k.x - P.x < 70 && Math.abs(k.y - P.y) < 64) { tgt = k; break; }
     if (this.boss && this.boss.awake && this.boss.alive && Math.abs(this.boss.x - P.x) < 90) tgt = this.boss;
     if (tgt && P.dashes > 0 && (!P.ground || Math.abs(tgt.y - P.y) < 24)) { I.x = tgt.x - P.x; I.y = (tgt.y - (P.y - PH / 2)) / 40; I.dashPress = true; }
-    else if (!P.ground && P.vy > 120 && P.dashes > 0 && !groundAhead(10)) { I.x = 1; I.y = -1; I.dashPress = true; }
+    else if (!P.ground && P.vy > 120 && P.dashes > 0 && P.jumps <= 0 && !groundAhead(10)) { I.x = 1; I.y = -1; I.dashPress = true; }
     // stuck: hop
     if (Math.abs(P.x - this.bot.lastX) < 0.5) { this.bot.stuck += 1 / 60; if (this.bot.stuck > 1.2) { I.jumpPress = true; this.bot.stuck = 0; if (this.immortal) this.safeAhead(); } } else this.bot.stuck = 0;
     this.bot.lastX = P.x;

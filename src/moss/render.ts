@@ -78,7 +78,7 @@ export class Renderer {
     const sk = { ...S, tree: L.tree, trunk: L.trunk, leaf: L.leaf };
     this.layers = [0, 1, 2, 3].map((d) => ({ c: forestLayer(sk, d, [512, 480, 448, 416][d], LH, r.int(0, 1e6)), k: [0.14, 0.3, 0.5, 0.72][d] }));
     this.pipF.clear(); this.foeF.clear();
-    const kinds: Foe[] = ["goblin", "frog", "drone", "mine", "turret", "bat", "knight", "wisp"];
+    const kinds: Foe[] = ["goblin", "frog", "drone", "mine", "turret", "bat", "knight", "wisp", "slime", "minislime", "hedgehog", "archer", "gunner", "hornet", "golem"];
     for (const k of kinds) for (const f of [0, 1]) this.foeF.set(`${k}${f}`, foeSprite(k, f, L));
     if (w.boss) { this.bossF = [0, 1, 2].map((f) => bossSprite(w.boss!.kind, f, L)); this.bossW = this.bossF.map((c) => whiten(c)); }
     this.things = {
@@ -176,6 +176,7 @@ export class Renderer {
     b.setTransform(z, 0, 0, z, -left * z, -top * z);
     const c0 = Math.max(0, Math.floor(left / (CH * TS))), c1 = Math.min(Math.ceil(w.w / CH), Math.floor((left + vw) / (CH * TS)) + 1);
     for (let ci = c0; ci < c1; ci++) b.drawImage(this.chunk(w, ci), ci * CH * TS, 0);
+    if (this.chunks.size > 10) for (const k of this.chunks.keys()) if (k < c0 - 2 || k > c1 + 2) this.chunks.delete(k);
     // crumbling blocks
     const tx0 = Math.max(0, Math.floor(left / TS)), tx1 = Math.min(w.w, Math.ceil((left + vw) / TS) + 1);
     for (let ty = Math.max(0, Math.floor(top / TS)); ty < Math.min(ROWS, Math.ceil((top + vh) / TS) + 1); ty++) for (let tx = tx0; tx < tx1; tx++) if (w.tile(tx, ty) === CRUMBLE) {
@@ -205,10 +206,14 @@ export class Renderer {
     // enemies and shots
     for (const f of w.foes) {
       if (!f.alive || !on(f.x, f.y)) continue;
-      const fr = this.foeF.get(`${f.k}${(f.k === "frog" ? f.vy !== 0 : Math.floor(f.t * (f.k === "bat" || f.k === "drone" ? 10 : 5)) % 2) ? 1 : 0}`)!;
+      const hop = f.k === "frog" || f.k === "slime" || f.k === "minislime";
+      const fr = this.foeF.get(`${f.k}${(hop ? f.vy !== 0 : f.k === "hedgehog" ? f.state > 0 : f.k === "gunner" ? f.state > 0 : Math.floor(f.t * (f.k === "bat" || f.k === "drone" || f.k === "hornet" ? 12 : 5)) % 2) ? 1 : 0}`)!;
+      if (f.k === "hornet" && f.state === 1) { b.fillStyle = "#ff3a3a"; b.fillRect(f.x - 1, f.y - 12, 2, 3); }
+      if (f.k === "golem" && f.state === 1) { b.fillStyle = "#ff7a3a"; b.fillRect(f.x - 1, f.y - 20, 2, 4); }
       if (f.k === "wisp") glow(b, f.x, f.y, 14, "#8af0ff", 0.25);
       if (f.k === "knight" && f.state === 1) { b.fillStyle = "#ff3a3a"; b.fillRect(f.x - 1, f.y - 16, 2, 4); }
-      draw(f.flash > 0 ? whiten(fr) : fr, f.x - fr.width / 2, f.y - fr.height / 2 + (f.k === "knight" || f.k === "goblin" ? 1 : 0), f.dir < 0 && f.k !== "mine");
+      draw(f.flash > 0 ? whiten(fr) : fr, f.x - fr.width / 2, f.y - fr.height / 2 + (f.k === "knight" || f.k === "goblin" || f.k === "archer" || f.k === "golem" ? 1 : 0), f.dir < 0 && f.k !== "mine" && !(f.k === "hedgehog" && f.state > 0));
+      if (f.max > 2 && f.hp < f.max) { b.fillStyle = "#1a0a10"; b.fillRect(f.x - 7, f.y - f.h / 2 - 5, 14, 2); b.fillStyle = "#ff4a5a"; b.fillRect(f.x - 7, f.y - f.h / 2 - 5, Math.round(14 * f.hp / f.max), 2); }
     }
     for (const s of w.shots) { if (!on(s.x, s.y)) continue; b.fillStyle = s.big ? "#ffb03a" : "#ff5a7a"; b.fillRect(Math.round(s.x) - (s.big ? 4 : 2), Math.round(s.y) - (s.big ? 4 : 2), s.big ? 8 : 4, s.big ? 8 : 4); b.fillStyle = "#ffffff"; b.fillRect(Math.round(s.x) - 1, Math.round(s.y) - 1, 2, 2); }
     // the boss
@@ -235,6 +240,12 @@ export class Renderer {
         b.drawImage(spr, -9 - sq * 4, -17 + sq * 17 * 0.3, 18 + sq * 8, 18 - sq * 5);
         b.restore();
       }
+    }
+    for (const q of w.bullets) { if (!on(q.x, q.y, 10)) continue; b.fillStyle = "#fff4a0"; b.fillRect(Math.round(q.x) - 2, Math.round(q.y) - 1, 4, 3); b.fillStyle = "#ffffff"; b.fillRect(Math.round(q.x) - 1, Math.round(q.y), 2, 1); b.globalAlpha = 0.5; b.fillStyle = "#bff0a0"; b.fillRect(Math.round(q.x - q.vx * 0.012) - 1, Math.round(q.y - q.vy * 0.012), 2, 2); b.globalAlpha = 1; }
+    if (P.alive && P.shotT > 0) {
+      const gx = Math.round(P.x + P.sx * 8), gy = Math.round(P.y - PH / 2 + P.sy * 6);
+      b.fillStyle = "#4a4a5a"; b.fillRect(gx - 2, gy - 1, 5, 3); b.fillStyle = "#8af06a"; b.fillRect(gx - 1, gy - 1, 2, 1);
+      if (P.shotT > 0.07) { b.fillStyle = "#fff4a0"; b.fillRect(Math.round(gx + P.sx * 4) - 1, Math.round(gy + P.sy * 4) - 1, 3, 3); }
     }
     // particles, slash arcs, floating text
     for (const p of fx.parts) { if (!on(p.x, p.y, 10)) continue; b.globalAlpha = clamp(p.life / p.max * 1.6, 0, 1); b.fillStyle = p.col; b.fillRect(Math.round(p.x), Math.round(p.y), p.s, p.s); }

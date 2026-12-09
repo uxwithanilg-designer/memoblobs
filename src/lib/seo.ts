@@ -18,8 +18,8 @@ const SEO_PASS = "2026-11-22";
 export const GAME_SEO: Record<string, GameSeo> = {
   "mossblade": {
     title: "Mossblade — Pixel Platformer Sword Dash Game, 1000 Stages",
-    description: "Run, wall-jump and dash-slash through 20 enchanted pixel forests. Chain air combos, beat 40 bosses and reach the glowing door in a free 2D action platformer with 1000 stages.",
-    keywords: ["pixel platformer", "platformer game", "2d platformer online", "sword platformer", "dash platformer", "pixel art game", "action platformer", "platformer games free"],
+    description: "Double jump, wall-jump, dash-slash and shoot through huge pixel forest stages full of monsters. Chain air combos, beat 40 bosses and survive 1000 tough stages in a free 2D action platformer.",
+    keywords: ["pixel platformer", "platformer game", "2d platformer online", "sword platformer", "dash platformer", "pixel art game", "action platformer", "platformer games free", "hard platformer", "run and gun platformer"],
   },
   "honk-out": {
     title: "Honk Out 3D — Car Out Parking Jam Puzzle Online",

@@ -116,6 +116,49 @@ export function foeSprite(k: Foe, f: number, land: Land): Px {
       r(2, 4, 8, 8, g); r(3, 2, 6, 2, g); r(4, 0, 2, 2, g); r(7, f ? 0 : 1, 2, 2, g); r(2, 12, 2, 2, g); r(6, 12, 2, 2, g);
       r(3, 5, 6, 5, "#ffffff"); p(4, 6, EYE); p(7, 6, EYE);
     }); break;
+    case "slime": case "minislime": {
+      const big = k === "slime", W = big ? 16 : 10, H = big ? 12 : 8, g = mix("#5ad0ff", acc, 0.3);
+      c = spr(W, H, (p, r) => {
+        const sq = f ? 1 : 0;
+        r(1, 2 + sq, W - 2, H - 2 - sq, g); r(2, 1 + sq, W - 4, 1, g); r(0, H - 3, W, 3, g);
+        r(2, 3 + sq, 3, 2, shade(g, 0.45)); p(3, 3 + sq, "#ffffff");
+        r(Math.floor(W / 2) - 2, H - 5, 1, 2, EYE); r(Math.floor(W / 2) + 1, H - 5, 1, 2, EYE);
+        r(0, H - 1, W, 1, shade(g, -0.3));
+      });
+      break;
+    }
+    case "hedgehog": c = spr(15, 12, (p, r) => {
+      const b = "#8a5a3a", sp = "#d8c8a8";
+      if (f) { r(2, 1, 11, 10, b); for (let i = 0; i < 6; i++) { p(1 + i * 2, 0, sp); p(0, 2 + i * 2 > 11 ? 11 : 2 + i * 2, sp); p(14, 2 + i, sp); } r(4, 4, 7, 4, shade(b, -0.25)); }
+      else { r(1, 3, 11, 8, b); for (let i = 0; i < 6; i++) { r(1 + i * 2, 1 + (i % 2), 1, 2, sp); } r(10, 6, 4, 4, "#e8c8a0"); p(12, 7, EYE); p(14, 8, "#3a2a2a"); r(3, 10, 2, 2, "#3a2a1a"); r(8, 10, 2, 2, "#3a2a1a"); }
+    }); break;
+    case "archer": c = spr(14, 17, (p, r) => {
+      const hood = mix("#3a7a3a", acc, 0.15);
+      r(3, 0, 8, 6, hood); r(2, 2, 2, 4, hood); r(5, 2, 5, 4, "#7ac84a"); p(8, 3, "#ffffff"); p(9, 3, EYE);
+      r(4, 6, 6, 6, "#8a6a3a"); r(4, 9, 6, 1, "#4a2a1a"); r(4 + (f ? 1 : 0), 12, 2, 4, "#3a2a1a"); r(8 - (f ? 1 : 0), 12, 2, 4, "#3a2a1a");
+      r(11, 2, 1, 12, "#a8743a"); p(12, 1, "#a8743a"); p(12, 14, "#a8743a"); r(10, 7, 3, 1, "#d8dce6");
+      r(0, 5, 2, 6, "#6a4a2a"); p(0, 4, "#ffffff"); p(1, 4, "#ffffff");
+    }); break;
+    case "gunner": c = spr(18, 15, (p, r) => {
+      const sh = mix("#8a3a2a", acc, 0.12);
+      r(2, 3, 11, 9, sh); r(3, 2, 9, 1, sh); r(4, 4, 3, 2, shade(sh, 0.4));
+      r(11, 5, 7, 3, "#5a5a6a"); r(16, 4, 2, 5, "#3a3a4a"); if (f) p(17, 6, "#ffe04a");
+      r(9, 4, 3, 3, "#ffe04a"); p(10, 5, EYE);
+      for (let i = 0; i < 3; i++) r(3 + i * 4, 12, 2, 3, "#2a1a1a");
+    }); break;
+    case "hornet": c = spr(15, 12, (p, r) => {
+      const y = "#ffc83a";
+      r(3, 4, 8, 6, y); r(4, 5, 1, 4, "#2a1a1a"); r(7, 5, 1, 4, "#2a1a1a"); r(10, 5, 3, 4, "#2a1a1a"); p(11, 6, "#ff3a3a");
+      r(0, 6, 3, 2, "#2a1a1a"); p(0, 7, "#c8ccd8");
+      const wy = f ? 0 : 2; r(4, wy, 4, 3, "rgba(230,245,255,0.9)"); r(8, wy, 3, 3, "rgba(210,235,255,0.9)");
+    }); break;
+    case "golem": c = spr(24, 28, (p, r) => {
+      const st = mix("#7a7a8a", acc, 0.08), d = shade(st, -0.3), l = shade(st, 0.25);
+      r(6, 0, 12, 9, st); r(6, 0, 12, 2, l); r(8, 4, 3, 2, "#ff7a3a"); r(13, 4, 3, 2, "#ff7a3a");
+      r(3, 9, 18, 11, st); r(3, 9, 18, 2, l); r(8, 12, 8, 5, d); for (const [x, y2] of [[5, 14], [17, 11], [11, 18]]) r(x, y2, 2, 1, "#5ad05a");
+      r(0, 10, 4, 10, d); r(20, 10, 4, 10, d); r(0, 19, 5, 3, st); r(19, 19, 5, 3, st);
+      r(5 + (f ? 1 : 0), 20, 5, 8, d); r(14 - (f ? 1 : 0), 20, 5, 8, d);
+    }); break;
   }
   return outline(pad(c));
 }

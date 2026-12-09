@@ -21,7 +21,7 @@ export const GOAL_INFO: Record<Goal, { icon: string; tip: string }> = {
   seeds: { icon: "🌰", tip: "Golden seeds glow along the way. Collect enough and the door opens." },
   rescue: { icon: "🧚", tip: "Little sprites are caged in the woods. Dash through a cage to set one free." },
   time: { icon: "⏱️", tip: "Beat the clock to the door. Dash chains are the fastest way through." },
-  nohit: { icon: "💎", tip: "One heart only. Don't get hit — the stage starts again if you do." },
+  nohit: { icon: "💎", tip: "One heart only. A single hit sends you back to the last flag." },
   combo: { icon: "🔥", tip: "Chain dash-hits in the air without landing. Reach the combo to open the door." },
   hunt: { icon: "⚔️", tip: "Defeat enough enemies to unseal the door." },
   chase: { icon: "🌵", tip: "A wall of thorns is coming! Keep moving and don't look back." },
@@ -40,8 +40,8 @@ const TITLES: Record<Goal, string[]> = {
   dark: ["Night Walk", "Lantern Path", "In the Dark", "Moonless", "Shadow Trail"],
   boss: ["Boss"],
 };
-const INTRO: Goal[] = ["reach", "reach", "seeds", "combo", "rescue", "time", "hunt", "reach", "chase", "dark", "nohit", "seeds"];
-const CYCLE: Goal[] = ["reach", "seeds", "combo", "rescue", "time", "hunt", "chase", "reach", "dark", "seeds", "nohit", "combo", "reach", "rescue"];
+const INTRO: Goal[] = ["reach", "reach", "seeds", "combo", "rescue", "hunt", "reach", "chase", "dark", "seeds", "nohit", "hunt"];
+const CYCLE: Goal[] = ["reach", "seeds", "combo", "rescue", "hunt", "chase", "reach", "dark", "seeds", "nohit", "combo", "reach", "rescue", "hunt"];
 
 export function difficulty(n: number): number {
   if (n > DESIGNED) return Math.min(1.25, 0.95 + (n - DESIGNED) / 4000);
@@ -63,18 +63,19 @@ export function stageDef(n: number): StageDef {
   else if (!remix && n <= INTRO.length) goal = INTRO[n - 1];
   else if (!remix) goal = CYCLE[(local + Math.floor((n - 1) / STAGES_PER_LAND) * 5) % CYCLE.length];
   else goal = r.pick(CYCLE);
-  const rooms = goal === "boss" ? 3 : n <= 2 ? 6 : clamp(Math.round(7 + d * 9 + r.range(-1, 1)), 6, 18);
+  // long stages: about a quarter of an hour of play, longer as you go (boss stages: a long road, then the arena)
+  const rooms = goal === "boss" ? Math.round(70 + d * 40) : Math.round(clamp(140 + d * 90 + r.range(-6, 6), 130, 240));
   let target = 1;
   switch (goal) {
-    case "seeds": target = 6 + Math.round(d * 8); break;
-    case "rescue": target = 3 + Math.round(d * 3); break;
-    case "combo": target = 3 + Math.round(d * 5); break;
-    case "hunt": target = 6 + Math.round(d * 10); break;
+    case "seeds": target = Math.round(rooms * (0.28 + d * 0.1)); break;
+    case "rescue": target = 6 + Math.round(d * 10); break;
+    case "combo": target = 4 + Math.round(d * 6); break;
+    case "hunt": target = Math.round(rooms * (0.55 + d * 0.35)); break;
   }
   return {
     n, land, sky, local, remix, goal, target, d, rooms,
-    time: goal === "time" ? Math.round(rooms * 9 + 25 - d * rooms * 2) : 0,
-    hearts: goal === "nohit" ? 1 : goal === "boss" ? 5 : 3,
+    time: 0,
+    hearts: goal === "nohit" ? 1 : goal === "boss" ? 6 : 5,
     boss, title: goal === "boss" ? boss!.name : r.pick(TITLES[goal]), seed: hash(n, 77),
   };
 }
