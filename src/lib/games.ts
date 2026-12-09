@@ -31,7 +31,7 @@ export interface Game {
   released?: string;
   /** "cover" = screenshot cover art, "character" = clay character on a colour card */
   art?: "cover" | "character";
-  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon" | "sink" | "burrow" | "reef" | "finley" | "sugar" | "honk" | "nights" | "cubecake" | "moss";
+  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon" | "sink" | "burrow" | "reef" | "finley" | "sugar" | "honk" | "nights" | "cubecake" | "moss" | "orbit";
   host?: string;
 }
 
@@ -4041,6 +4041,49 @@ export const GAMES: Game[] = [
     released: "2026-12-08",
     art: "cover",
     engine: "moss",
+  },
+  {
+    slug: "orbit-up",
+    title: "Orbit Up: Level Up Ball 3D",
+    short: "A glossy 3D level up ball runner in space: swallow smaller planets, dodge bigger ones, smash the Star Tower — 1000+ long stages",
+    tagline: "Roll. Swallow. Grow into a star.",
+    description:
+      "Orbit Up: Level Up Ball 3D is a free online rolling ball game set on a bright, glossy highway through space. You start as a tiny pebble with a level number over it. Drag left and right to steer as you roll: sweep up trails of stardust to grow, and swallow every planet with a green tag (a lower level than yours) to add its level to your own. Planets with a red tag are bigger than you — touch one and it knocks a big chunk of levels off. Grow and your planet evolves before your eyes: from a pebble to a moon, a rocky planet, an ocean world with clouds, a ringed planet, a stormy gas giant, a blazing star and finally a nova. The road is full of obstacles: spinning arms, swinging spiked rocks, sweeping bars, sliding blocks, barriers, solar flares that burst from vents, black holes that pull you in and drain your level, gates that add levels on one side and take them away on the other, warp pads, ramps that launch you over gaps, glass ice tunnels you smash through if you are big enough, colour gates that change which stardust helps you, gold comets, and magnet, shield and giant power-ups. Every stage is a long journey of 15 to 20 sectors with a checkpoint ring at the start of each one, a guardian planet waiting at the end of every fifth sector and a boss that throws meteors in the middle and at the end of every galaxy. At the end of the road the Star Tower waits: roll into its ten crystal walls and smash through as many as your level allows. There are 20 galaxies to cross, each with its own sky, road paint, floating islands and music: the Candy Nebula, Moonlit Rings, Solar Bloom, Aurora Drift, Comet Glacier, the Lava Belt, the Crystal Cluster, the Jelly Galaxy, the Coral Nebula, the Storm Giant, the Neon Grid, Bubble Cosmos, the Golden Orbit, Twin Suns, Frost Moon, the Starfruit Garden, Clockwork Orbit, the Eclipse Void, the Rainbow Quasar and The Core. A cinematic camera sweeps in at the start of every stage, orbits your planet in slow motion when it evolves and reveals each guardian before you meet it. The music is composed for every stage and changes song as you go, the next stage starts by itself, and the game remembers the stage and the checkpoint you reached. After 1000 stages the remix galaxies never end.",
+    status: "live",
+    category: "runner",
+    ages: "",
+    accent: "#7AD8FF",
+    accent2: "#FFD23F",
+    cover: "/games/orbit-up/card.webp",
+    hero: "/games/orbit-up/cover.webp",
+    character: "/games/orbit-up/cover.webp",
+    shots: [],
+    modes: [
+      { id: "galaxy", label: "The space highway", color: "#7AD8FF", desc: "1000 long stages across 20 galaxies with 40 bosses, then endless remix galaxies", coins: 0 },
+    ],
+    howTo: [
+      { title: "Steer", text: "Your planet rolls forward by itself. Drag anywhere on the screen, left and right, to steer it across the road (or use the arrow keys or A and D)." },
+      { title: "Green tags: swallow", text: "Every planet shows its level. A green tag means it is smaller than you: roll into it to swallow it and add its level to yours. Stardust adds levels too." },
+      { title: "Red tags: avoid", text: "A red tag means the planet is bigger than you. Bumping into it, or into a trap, knocks levels off. Falling off the road or into a black hole sends you back to the last checkpoint ring." },
+      { title: "Evolve and beat the guardians", text: "Grow and your planet evolves, from a pebble to a moon, planets, a star and a nova. Guardians wait at the end of some sectors: be bigger than their level to swallow them." },
+      { title: "Smash the Star Tower", text: "At the end of every stage you roll into the Star Tower. Each crystal wall has a level: smash through as many as you can. Then the next stage starts by itself." },
+    ],
+    controls: [
+      { keys: "Drag left / right", action: "Steer" },
+      { keys: "Arrows / A D", action: "Steer" },
+      { keys: "Esc", action: "Pause" },
+    ],
+    faq: [
+      { q: "Is Orbit Up free?", a: "Yes. Orbit Up: Level Up Ball 3D is free to play in your browser with no sign-up and nothing to download." },
+      { q: "What kind of game is it?", a: "A 3D level up ball runner: roll your planet down a space highway, swallow smaller planets to grow, dodge bigger ones and traps, and smash through the Star Tower at the end of every stage." },
+      { q: "How many stages are there?", a: "1000 long stages across 20 galaxies, each a journey of 15 to 20 sectors, with a boss in the middle and at the end of every galaxy. After stage 1000 the remix galaxies go on forever." },
+      { q: "What happens if I fall off?", a: "You go back to the last checkpoint ring with the level you had there. The game saves the stage and the checkpoint, so you come back to the same spot next time." },
+      { q: "Does it work on phones?", a: "Yes. It's made for phones first: just drag anywhere to steer. It also plays with a mouse or the keyboard." },
+    ],
+    skills: ["Reflexes", "Quick decisions", "Timing", "Spatial awareness"],
+    released: "2026-12-09",
+    art: "cover",
+    engine: "orbit",
   },
 ];
 

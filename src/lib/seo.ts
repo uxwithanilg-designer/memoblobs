@@ -21,6 +21,11 @@ export const GAME_SEO: Record<string, GameSeo> = {
     description: "Double jump, wall-jump, dash-slash and shoot through huge pixel forest stages full of monsters. Chain air combos, beat 40 bosses and survive 1000 tough stages in a free 2D action platformer.",
     keywords: ["pixel platformer", "platformer game", "2d platformer online", "sword platformer", "dash platformer", "pixel art game", "action platformer", "platformer games free", "hard platformer", "run and gun platformer"],
   },
+  "orbit-up": {
+    title: "Orbit Up: Level Up Ball 3D — Rolling Ball Space Runner",
+    description: "Roll your planet down a space highway, swallow smaller planets, dodge bigger ones and smash the Star Tower. A glossy 3D level up ball game with 1000+ stages, free online.",
+    keywords: ["level up ball", "rolling ball game", "ball run 3d", "ball games online", "grow ball game", "planet eat game", "rolling ball 3d", "runner games online", "level up runner"],
+  },
   "honk-out": {
     title: "Honk Out 3D — Car Out Parking Jam Puzzle Online",
     description: "Tap the cars out of the parking jam, fill them with passengers of their colour and keep the pickup bays moving. A colourful 3D car out puzzle with 1000 stages, free online.",

@@ -236,6 +236,13 @@ AUTO_JS = r"""(stage) => {
     window.__autoT = setInterval(() => { try { window.__moss.autopilot(true); } catch (e) {} }, 300);
     return 'moss-autopilot';
   }
+  // Orbit Up: a planet field in the Candy Nebula, ten sectors in (the planet is already a big ringed world); the
+  // autopilot steers, swallows the green-tag planets and dodges the red ones (it can't fall off in the clip)
+  if (window.__orbit && typeof window.__orbit.start === 'function') {
+    try { window.__orbit.autopilot(true); window.__orbit.start(stage, { stage, sector: 10, level: 0, gulps: 0, dust: 0, comets: 0, bumps: 0 }); } catch (e) {}
+    window.__autoT = setInterval(() => { try { window.__orbit.autopilot(true); } catch (e) {} }, 300);
+    return 'orbit-autopilot';
+  }
   // Honk Out 3D: the Mega Jam on Beach Boulevard (one big packed lot); the autopilot taps the cars out, the bays fill
   // and passengers hop in, stages roll on by themselves
   if (window.__honk && typeof window.__honk.start === 'function') {
