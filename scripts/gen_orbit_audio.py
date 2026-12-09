@@ -121,6 +121,23 @@ def fx():
     d = 2.6
     t = t_(d)
     S["amb_wind"] = lowpass(highpass(noise(d), 300), 1100) * (0.55 + 0.45 * np.sin(2 * np.pi * 0.7 * t)) * env(d, a=0.6, release=0.8) * 0.6
+    # hearts, hits, bumpers, speed, asteroids, wind, out of hearts
+    S["heart"] = echo(mix(*[at(0.7, bell(m, 0.45, 0.5), i * 0.07) for i, m in enumerate([84, 88, 91, 96])], osc(sweep(400, 900, 0.2), 0.2, "tri") * env(0.2, decay=0.08) * 0.3), 0.09, 0.3)
+    S["hurt"] = mix(osc(sweep(420, 140, 0.3), 0.3, "saw") * env(0.3, decay=0.1) * 0.35, lowpass(crunch(0.2, 1600, 180), 2000) * env(0.2, decay=0.05) * 0.6, at(0.5, (np.sin(2 * np.pi * 330 * t_(0.18)) + 0.4 * np.sin(2 * np.pi * 495 * t_(0.18))) * np.exp(-t_(0.18) / 0.05) * 0.4, 0.06))
+    d = 0.35
+    t = t_(d)
+    S["bumper"] = mix(np.sin(2 * np.pi * sweep(180, 620, d) * t * 0.0 + np.cumsum(sweep(180, 620, d)) * 2 * np.pi / SR) * env(d, decay=0.12) * 0.7, (np.sin(2 * np.pi * 1300 * t) * np.exp(-t / 0.03)) * 0.3)
+    d = 0.6
+    S["speedup"] = mix(lowpass(osc(sweep(140, 560, d), d, "saw"), 2600) * env(d, a=0.04, release=0.2) * 0.35, lowpass(highpass(noise(d), 600), 5000) * np.linspace(0.2, 1, int(SR * d)) * env(d, a=0.05, release=0.2) * 0.4, at(d, bell(91, 0.3, 0.35), 0.3))
+    d = 1.1
+    t = t_(d)
+    S["whistle"] = mix(np.sin(np.cumsum(sweep(2600, 700, d)) * 2 * np.pi / SR) * env(d, a=0.15, release=0.05) * 0.25, lowpass(highpass(noise(d), 1500), 6000) * np.linspace(0.1, 1, int(SR * d)) * 0.25)
+    d = 0.9
+    S["impact"] = mix(osc(sweep(120, 35, 0.5), 0.5) * env(0.5, decay=0.18), lowpass(noise(0.6), 900) * env(0.6, decay=0.16) * 0.9, at(d, lowpass(crunch(0.3, 900, 120), 1500) * env(0.3, decay=0.08) * 0.6, 0.03))
+    d = 0.8
+    S["gust"] = lowpass(highpass(noise(d), 250), 1800) * np.sin(np.linspace(0, np.pi, int(SR * d))) ** 1.5 * 0.9
+    d = 1.8
+    S["out"] = mix(trom(330, 320, 0.3) * 0.6, at(d, trom(294, 285, 0.3) * 0.6, 0.32), at(d, trom(262, 250, 0.3) * 0.6, 0.64), at(d, trom(196, 170, 0.9) * 0.6, 0.96), at(d, lowpass(noise(0.8), 500) * env(0.8, decay=0.3) * 0.4, 0.96))
     return S
 
 

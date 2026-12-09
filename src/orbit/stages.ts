@@ -2,19 +2,26 @@
 // bonus challenge and whether a boss waits at the end. Stages are long journeys (15 to 20 sectors of about a minute
 // each); every 5th sector ends at a guardian planet, stage 25 and 50 of each galaxy end at a boss. After stage 1000
 // the remix galaxy mixes two galaxies, chosen by the stage number, so it never runs out.
+// Difficulty climbs with every stage: fast over the first galaxies (full difficulty and top speed by stage 300), then
+// on, slower, to stage 1000 and through the remix. Inside a stage it climbs again sector by sector. The road speeds up
+// sector by sector until the stage's top speed; both the start and the top speed rise with the stage, up to MAX_SPEED.
 import { Rng, clamp, hash } from "./core";
 import { DESIGNED, GALAXIES, PER } from "./galaxies";
+
+/** the stage where difficulty and top speed reach full */
+const FULL = 300;
 
 export type Challenge = "gulp" | "dust" | "comets" | "level" | "careful" | "smash";
 export interface StageDef {
   n: number; seed: number;
   /** sky galaxy, road galaxy (the same unless remixed) */
   gal: number; gal2: number; remix: boolean;
-  /** 0 (stage 1) .. 1 (stage 1000) .. 1.3 (deep remix) */
+  /** 0.1 (stage 1) .. 1 (stage 300) .. 1.15 (stage 1000) .. 1.3 (deep remix) */
   d: number;
   sectors: number;
-  /** the road's base speed, m/s */
+  /** the road's speed at the start, m/s; it climbs sector by sector to `top` */
   speed: number;
+  top: number;
   title: string;
   challenge: Challenge; target: number;
   boss: { name: string; tier: 1 | 2 } | null;
@@ -42,6 +49,9 @@ const NAMES: Record<Challenge, string[]> = {
   smash: ["Tower Breaker", "Crystal Crash", "Star Smasher", "Top Floor", "Shatter Point", "Skyscraper"],
 };
 
+/** the fastest the road ever runs, m/s (about 122 km/h) */
+export const MAX_SPEED = 34;
+
 export function stageDef(n: number): StageDef {
   n = Math.max(1, Math.floor(n));
   const remix = n > DESIGNED;
@@ -49,19 +59,24 @@ export function stageDef(n: number): StageDef {
   let gal: number, gal2: number, d: number, local: number;
   if (!remix) {
     gal = Math.floor((n - 1) / PER); gal2 = gal; local = (n - 1) % PER;
-    // a gentle ramp across the galaxies, a little saw inside each one (its first stages ease you in)
-    d = clamp(gal * 0.047 + (local / PER) * 0.09 + (n <= 3 ? -0.03 : 0), 0, 1);
+    // climbs fast to 1 at stage 300 (about 0.27 at stage 10, 0.5 at 50, 0.65 at 100), then on to 1.15 at stage 1000;
+    // a little saw inside each galaxy
+    const k = (n - 1) / (FULL - 1);
+    const base = k <= 1 ? 0.12 + 0.88 * Math.pow(k, 0.47) : 1 + 0.15 * Math.min(1, (n - FULL) / (DESIGNED - FULL));
+    d = clamp(base + (local / PER - 0.5) * 0.05, 0.1, 1.15);
   } else {
     gal = r.int(0, GALAXIES.length - 1);
     gal2 = (gal + r.int(1, GALAXIES.length - 1)) % GALAXIES.length;
     local = (n - 1) % PER;
-    d = 1 + Math.min(0.3, (n - DESIGNED) / 3000);
+    d = 1.15 + Math.min(0.15, (n - DESIGNED) / 3000);
   }
   const G = GALAXIES[gal];
   const bossT = local === 24 ? 1 : local === PER - 1 ? 2 : 0;
   const boss = bossT ? { name: G.guardians[bossT - 1], tier: bossT as 1 | 2 } : null;
   const sectors = Math.round(15 + 5 * Math.min(1, d));
-  const speed = 10.5 + 4.5 * Math.min(1, d) + (remix ? 0.4 : 0);
+  const dd = Math.min(1, d);
+  const speed = 16 + 6 * dd + (remix ? 0.5 : 0);
+  const top = Math.min(MAX_SPEED, 24 + 9 * dd + (remix ? 1 : 0));
   const challenge = CYCLE[(n * 5 + gal) % CYCLE.length];
   const target =
     challenge === "gulp" ? Math.round(sectors * (7 + 5 * d)) :
@@ -72,7 +87,7 @@ export function stageDef(n: number): StageDef {
     Math.round(6 + 3 * Math.min(1, d));
   const title = bossT ? boss!.name : r.pick(NAMES[challenge]);
   return {
-    n, seed: hash(n, 0x5ee0, 3), gal, gal2, remix, d, sectors, speed, title, challenge, target, boss,
+    n, seed: hash(n, 0x5ee0, 3), gal, gal2, remix, d, sectors, speed, top, title, challenge, target, boss,
     eclipse: n > 8 && n % 9 === 0 && !bossT, lowGrav: n > 12 && n % 13 === 0,
   };
 }

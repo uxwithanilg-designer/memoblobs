@@ -5,7 +5,11 @@ import { useSyncExternalStore } from "react";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 
-export interface Checkpoint { stage: number; sector: number; level: number; gulps: number; dust: number; comets: number; bumps: number }
+export interface Checkpoint {
+  stage: number; sector: number; level: number; gulps: number; dust: number; comets: number; bumps: number;
+  /** hearts left at that ring, and the guardian gate you'd go back to when they run out */
+  hearts?: number; gate?: { sector: number; level: number };
+}
 interface OrbitSave { stage: number; best: number; cp: Checkpoint | null; tips: string[]; plays: number; planets: number; blocks: number; bosses: number; bestLevel: number }
 interface OrbitStore extends OrbitSave {
   cleared: (stage: number, planets: number, blocks: number, boss: boolean, level: number) => void;

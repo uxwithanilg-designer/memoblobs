@@ -2,8 +2,9 @@
 // Orbit Up — the app shell: a title screen over the live space road (a planet rolls on by itself behind it) with
 // PLAY / CONTINUE, and the in-game HUD made for phones: the stage and its galaxy, your level and what your planet has
 // evolved into, how far along the stage you are (sector by sector, no clock), the bonus challenge, the guardian
-// waiting at the end of this sector, the power-up you hold, the level number floating over your planet, stage banners
-// and first-time tips. Drag anywhere (left and right) to steer; arrow keys or A / D on a keyboard.
+// waiting at the end of this sector, the power-up you hold, your hearts, the speed meter (it climbs to MAX), the level
+// number floating over your planet, stage banners, a red flash when you're hit and first-time tips. Drag anywhere
+// (left and right) to steer; arrow keys or A / D on a keyboard.
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Play } from "lucide-react";
 import { usePlayer } from "@/components/player/PlayerContext";
@@ -34,6 +35,7 @@ export default function OrbitApp(props: { slug: string; title: string }) {
   const barTop = useRef<HTMLDivElement>(null), barBot = useRef<HTMLDivElement>(null);
   const host = useRef<HTMLDivElement>(null);
   const ballTag = useRef<HTMLDivElement>(null);
+  const flash = useRef<HTMLDivElement>(null);
   const sess = useRef<OrbitSession | null>(null);
   const drag = useRef<{ x: number; id: number } | null>(null);
   const screenRef = useRef(screen);
@@ -74,6 +76,12 @@ export default function OrbitApp(props: { slug: string; title: string }) {
         showTip(`ch:${def.challenge}`, { icon: CHALLENGE_INFO[def.challenge].icon, text: CHALLENGE_INFO[def.challenge].tip }, 4200);
       },
       onSector: (kind) => { const t = KIND_TIP[kind]; if (t && !sess.current?.isAuto) showTip(`k:${kind}`, t, 1900); },
+      onFlash: (kind) => {
+        const el = flash.current; if (!el) return;
+        el.style.boxShadow = `inset 0 0 ${kind === "out" ? 140 : 90}px ${kind === "heart" ? "rgba(255,110,170,0.75)" : "rgba(255,30,60,0.85)"}`;
+        el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: kind === "out" ? 1400 : 650, easing: "ease-out" });
+        if (kind === "hurt" && !sess.current?.isAuto) showTip("hearts", { icon: "❤️", text: "Every hit costs a heart. Run out and you go back to the last guardian gate. Grab the hearts on the road!" }, 500);
+      },
     });
     s.setBallTag(ballTag.current);
     sess.current = s;
@@ -146,6 +154,7 @@ export default function OrbitApp(props: { slug: string; title: string }) {
       <div className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(ellipse at center, rgba(255,255,255,0) 60%, rgba(16,10,44,0.3) 100%)" }} />
       {/* the level over your planet */}
       <div ref={ballTag} className="pointer-events-none absolute left-0 top-0 rounded-full border-2 border-white/80 bg-gradient-to-b from-[#4aa8ff] to-[#2a6ae0] px-2.5 py-0.5 text-[17px] font-bold leading-tight tabular-nums text-white shadow-[0_3px_0_#173a8a,0_6px_14px_rgba(0,0,0,0.3)]" style={{ opacity: 0, transition: "opacity 0.2s", willChange: "transform", display: screen === "game" ? "block" : "none" }} />
+      <div ref={flash} className="pointer-events-none absolute inset-0" style={{ opacity: 0 }} />
       <div ref={barTop} className="pointer-events-none absolute inset-x-0 top-0 bg-[#0a0618]" style={{ height: 0 }} />
       <div ref={barBot} className="pointer-events-none absolute inset-x-0 bottom-0 bg-[#0a0618]" style={{ height: 0 }} />
 
@@ -158,7 +167,7 @@ export default function OrbitApp(props: { slug: string; title: string }) {
               ORBIT<br /><span style={{ color: "#ffd23f", textShadow: outline("#c2410c") }}>UP!</span>
             </h1>
             <p className="mt-2 text-[15px] font-bold tracking-[0.18em] text-white" style={{ textShadow: "0 2px 4px rgba(0,0,0,0.6)" }}>LEVEL UP BALL 3D</p>
-            <p className="mt-3 max-w-xs text-[14px] font-medium leading-snug text-white" style={{ textShadow: "0 1px 3px rgba(0,0,0,0.7)" }}>Roll your planet down the space highway. Swallow smaller planets, dodge bigger ones, smash the Star Tower. 20 galaxies, 1000+ stages.</p>
+            <p className="mt-3 max-w-xs text-[14px] font-medium leading-snug text-white" style={{ textShadow: "0 1px 3px rgba(0,0,0,0.7)" }}>Roll your planet down the space highway, faster and faster. Swallow smaller planets, dodge bigger ones, keep your hearts, smash the Star Tower. 20 galaxies, 1000+ stages.</p>
           </div>
           <div className="flex w-full max-w-sm flex-col items-center gap-3">
             <div className={`w-full px-4 py-2.5 text-left ${PANEL}`}>
@@ -197,6 +206,13 @@ export default function OrbitApp(props: { slug: string; title: string }) {
               </div>
             </div>
             <div className="flex flex-wrap items-center gap-1.5 pr-11">
+              <div key={`h${hud.hearts}`} className={`flex items-center gap-0.5 px-2 py-1 text-[14px] leading-none ${PANEL}`} style={{ animation: "orbitPop 0.35s ease-out", borderColor: hud.hearts <= 1 ? "#ff6a7a" : undefined }}>
+                {Array.from({ length: hud.maxHearts }, (_, i) => <span key={i} style={{ opacity: i < hud.hearts ? 1 : 0.22, filter: i < hud.hearts ? "none" : "grayscale(1)" }}>❤️</span>)}
+              </div>
+              <div className={`flex items-center gap-1.5 px-2 py-1 text-[12px] font-bold tabular-nums ${PANEL}`} style={{ borderColor: hud.topSpeed ? "#ffd23f" : undefined, color: hud.topSpeed ? "#ffd23f" : "#ffffff" }}>
+                <span>⚡</span><span className="min-w-[52px]">{hud.topSpeed ? "MAX " : ""}{hud.kmh} km/h</span>
+                <span className="h-1.5 w-8 overflow-hidden rounded-full bg-white/15"><span className="block h-full rounded-full transition-[width] duration-300" style={{ width: `${Math.max(6, hud.speedK * 100)}%`, background: hud.topSpeed ? "#ffd23f" : "linear-gradient(90deg,#7ad8ff,#ff9a3a)" }} /></span>
+              </div>
               <div className={`flex items-center gap-1.5 px-2 py-1 text-[12px] font-semibold ${PANEL}`} style={{ borderColor: hud.chDone ? "#ffd23f" : hud.chBroken ? "#ff6a7a" : undefined }}>
                 <span>{hud.chIcon}</span>
                 <span className="tabular-nums">{hud.chTarget >= 10000 ? `${short(Math.min(hud.chNow, hud.chTarget))}/${short(hud.chTarget)}` : `${hud.chNow}/${hud.chTarget}`}</span>
@@ -234,6 +250,7 @@ export default function OrbitApp(props: { slug: string; title: string }) {
         </div>
       )}
       <style>{`@keyframes orbitBanner { 0% { opacity: 0; transform: translateY(-14px) scale(0.92); } 10% { opacity: 1; transform: translateY(0) scale(1.03); } 16% { transform: scale(1); } 86% { opacity: 1; } 100% { opacity: 0; transform: translateY(6px); } }
+@keyframes orbitPop { 0% { transform: scale(1.25); } 100% { transform: scale(1); } }
 @keyframes orbitSwipe { 0%, 100% { transform: translateX(-34px) rotate(-8deg); } 50% { transform: translateX(34px) rotate(8deg); } }`}</style>
     </div>
   );

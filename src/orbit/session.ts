@@ -3,7 +3,9 @@
 // naming the stage, its galaxy and its bonus challenge. Every sector starts at a checkpoint ring (saved: leave and come
 // back, you start there with the level you had). A guardian waiting at the end of a sector gets a slow reveal shot and
 // a warning; evolving gets a slow-motion orbit; big gulps punch in; jumps cut to a low side angle; the Star Tower gets
-// a wide shot as you smash its walls. Fall off or get crushed: back to the last ring. Clear the tower: STAGE CLEAR,
+// a wide shot as you smash its walls. Hits cost a heart; falling off costs a heart and puts you back at the last ring;
+// out of hearts, back to the last guardian gate. The road speeds up every sector (SPEED UP!) to its top speed; the
+// camera widens and speed streaks fly past as it does. Clear the tower: STAGE CLEAR,
 // then the next stage starts by itself with a "Stage N started" banner. No menus between stages. Every sound is
 // panned by where it happens on the road; the music changes song every few sectors and goes darker at bosses.
 import { audio, type Sound } from "@/lib/audio";
@@ -18,16 +20,17 @@ import { short } from "./planets";
 import { Orbit3D } from "./render3d";
 import type { Checkpoint } from "./save";
 import { CHALLENGE_INFO, stageDef, stageLabel, type StageDef } from "./stages";
-import { TIER_NAMES, World, type WEvent } from "./world";
+import { MAX_HEARTS, TIER_NAMES, World, type WEvent } from "./world";
 
-export const ORBIT_SFX = ["tap", "dust", "gulp", "gulp_big", "bump", "evolve", "ring", "gate_good", "gate_bad", "pad", "jump", "land", "smash", "crack", "comet", "power", "shield", "cgate", "drain", "pass", "fall", "fail", "guardian", "roar", "meteor", "tower", "block", "block_fail", "clear", "next", "whoosh", "start", "select", "restart", "respawn", "bonus", "amb_hum", "amb_chime", "amb_comet", "amb_wind"] as const;
+export const ORBIT_SFX = ["tap", "dust", "gulp", "gulp_big", "bump", "evolve", "ring", "gate_good", "gate_bad", "pad", "jump", "land", "smash", "crack", "comet", "power", "shield", "cgate", "drain", "pass", "fall", "fail", "guardian", "roar", "meteor", "tower", "block", "block_fail", "clear", "next", "whoosh", "start", "select", "restart", "respawn", "bonus", "amb_hum", "amb_chime", "amb_comet", "amb_wind", "heart", "hurt", "bumper", "speedup", "whistle", "impact", "gust", "out"] as const;
 export type OrbitSfx = (typeof ORBIT_SFX)[number];
 export const orbitSound = (k: OrbitSfx) => `a:orbit_${k}` as Sound;
 
 export const KIND_NAME: Record<SectorKind, string> = {
   highway: "Stardust Highway", field: "Planet Field", gates: "Gate Run", spinners: "Spinner Alley", bars: "Barrier Belt", warp: "Warp Lane",
   jumps: "Jump Gaps", pendulums: "Pendulum Pass", ice: "Ice Tunnels", narrow: "Narrow Orbit", rollers: "Rolling Moons", void: "Black Hole Belt",
-  moons: "Moon Swarm", flares: "Solar Flares", colors: "Colour Gates", guardian: "Guardian Gate", boss: "Boss Arena",
+  moons: "Moon Swarm", flares: "Solar Flares", colors: "Colour Gates", pits: "Pothole Run", split: "Split Road", wind: "Solar Wind",
+  bumpers: "Bumper Belt", asteroids: "Asteroid Rain", guardian: "Guardian Gate", boss: "Boss Arena",
 };
 export const KIND_TIP: Partial<Record<SectorKind, { icon: string; text: string }>> = {
   gates: { icon: "🚪", text: "Gates: roll through the side with the bigger number. Red ones take levels away." },
@@ -43,6 +46,11 @@ export const KIND_TIP: Partial<Record<SectorKind, { icon: string; text: string }
   moons: { icon: "🌙", text: "Moons orbit round a point. Swallow the small ones as they swing past." },
   flares: { icon: "🔥", text: "Solar flares burst from the vents. Cross while they are dark." },
   colors: { icon: "🎨", text: "Colour gates paint your planet. Only stardust of your colour helps you grow." },
+  pits: { icon: "🕳️", text: "Holes in the road! Steer round the dark pits or you drop into space." },
+  split: { icon: "🔀", text: "The road splits round a hole. Read the tags early and pick your lane." },
+  wind: { icon: "💨", text: "Solar wind! When the arrows light up, a gust shoves you sideways. Steer against it." },
+  bumpers: { icon: "🔴", text: "Bumpers bounce you sideways. Mind the edges: no rails here." },
+  asteroids: { icon: "☄️", text: "Asteroid rain! Rocks land on the red shadows. Get out of the way." },
   guardian: { icon: "👾", text: "A guardian waits at the end of this sector. Be bigger than its level to swallow it." },
   boss: { icon: "☄️", text: "Boss arena! The boss throws meteors at you. Swallow the small ones to grow." },
 };
@@ -62,6 +70,9 @@ export interface Hud {
   power: "magnet" | "shield" | "giant" | null; powerT: number;
   guard: { name: string; L: number; ok: boolean; boss: boolean } | null;
   phase: Phase; boss: boolean; auto: boolean;
+  hearts: number; maxHearts: number;
+  /** speed in km/h, how far from the stage's start speed to its top (0..1), at the top */
+  kmh: number; speedK: number; topSpeed: boolean;
 }
 export interface SessionOpts {
   stage: number; title: boolean;
@@ -72,6 +83,8 @@ export interface SessionOpts {
   onStageStart?: (def: StageDef) => void;
   onCheckpoint?: (cp: Checkpoint) => void;
   onSector?: (kind: SectorKind) => void;
+  /** a screen flash: hurt (red), heart (pink), out of hearts */
+  onFlash?: (kind: "hurt" | "heart" | "out") => void;
 }
 
 const _f: Frame = { x: 0, y: 0, z: 0, fx: 0, fz: -1, rx: 1, rz: 0, bank: 0, yaw: 0 };
@@ -101,6 +114,8 @@ export class OrbitSession {
   private songK = -1;
   private chDone = false;
   private jumps = 0;
+  private topShown = false;
+  private failOut = false;
   private tag: HTMLElement | null = null; private tagLevel = -1; private tagX = -1; private tagY = -1; private tagOn = false;
   private looker = { look: (ball: THREE.Vector3, yaw: number) => this.cam.update(this.realDt, ball, yaw, this.aim()) };
 
@@ -123,11 +138,12 @@ export class OrbitSession {
   /** the chase shot: behind and above your planet, far enough back to see the whole road */
   aim(): Aim {
     const w = this.world, r = w.r, a = this.r.aspect, portrait = a < 0.85;
-    const fov = (portrait ? 66 : 56) + (w.boost > 0 ? 9 : 0);
+    const fast = clamp((w.v - 16) / 18, 0, 1);
+    const fov = (portrait ? 66 : 56) + fast * 7 + (w.boost > 0 ? 7 : 0);
     const hh = Math.atan(Math.tan((fov * Math.PI) / 360) * a);
     const fit = (w.W / 2 + 1.4) / Math.tan(hh);
     let dist = Math.max(portrait ? 8.5 + r * 5.5 : 6.8 + r * 5.2, fit * (portrait ? 0.78 : 0.62));
-    let yaw = clamp(-w.u * 0.025, -0.14, 0.14), pitch = portrait ? 0.4 : 0.3, look = 9 + r * 4, lift = r * 0.55;
+    let yaw = clamp(-w.u * 0.025, -0.14, 0.14), pitch = (portrait ? 0.4 : 0.3) - fast * 0.04, look = 9 + r * 4 + fast * 5, lift = r * 0.55;
     if (this.phase === "title") { yaw = 0.55 + Math.sin(performance.now() / 5200) * 0.5; pitch = 0.3; dist *= 1.05; }
     if (this.phase === "tower" || this.phase === "clear" || this.phase === "warp") { yaw = 0.62; pitch = 0.26; dist *= 1.55; look = 7; lift = 2.4; }
     if (this.phase === "fail") { pitch = 0.7; dist *= 1.25; look = 2; }
@@ -146,12 +162,12 @@ export class OrbitSession {
     } else if (cp && cp.stage === n && cp.sector > 0) {
       // level 0: the level the stage expects at that ring (the preview clips start mid-stage)
       const sec = Math.min(cp.sector, w.L.sectors.length - 1);
-      w.restoreRing(sec, cp.level > 0 ? cp.level : Math.max(1, Math.round(w.L.sectors[sec].E0)), cp);
+      w.restoreRing(sec, cp.level > 0 ? cp.level : Math.max(1, Math.round(w.L.sectors[sec].E0)), cp, cp.hearts, cp.gate);
     }
     w.auto = title || this.autoAll; w.immortal = title || this.autoAll;
     if (w.auto) w.setSkill(title ? 0.85 : 1, d.n);
     this.r.setWorld(w);
-    this.announced.clear(); this.chDone = false; this.jumps = 0;
+    this.announced.clear(); this.chDone = false; this.jumps = 0; this.topShown = false; this.failOut = false;
     for (const S of w.L.sectors) if (S.i < w.sector) this.announced.add(S.i);
     this.songK = -1;
     this.song(title ? "title" : null);
@@ -254,8 +270,10 @@ export class OrbitSession {
         if (!this.cam.busy) { this.phase = "play"; this.barsTo = 0; w.active = true; }
         break;
       case "fail":
-        if (this.phaseT > 2.1) {
+        if (this.phaseT > (this.failOut ? 2.9 : 2.1)) {
+          const back = this.failOut;
           w.respawn(); w.active = true;
+          if (back) { this.songK = -1; this.setBanner({ title: `SECTOR ${w.sector + 1}`, sub2: "Back at the guardian gate", sub: `${"❤️".repeat(w.hearts)} Fresh hearts. You can do it!`, color: "#ffd84a", kind: "info", dur: 2.4 }); }
           this.phase = "play"; this.cam.clearShots(); this.barsTo = 0;
           for (const S of w.L.sectors) if (S.i >= w.sector) this.announced.delete(S.i);
           frameAt(w.L, w.s, _f); this.cam.snapHeading(_f.yaw);
@@ -350,9 +368,33 @@ export class OrbitSession {
       }
       case "bump":
         this.sfx(e.shield ? "shield" : "bump", 0.7, e.o?.u);
-        r.burst(ball, e.shield ? "#7affff" : "#ffffff", 10, 4, 0.1, 6);
-        if (!e.shield) { r.text(top(), `-${short(e.lost)}`, "#ff6a7a", true); if (!title) { cam.kick(0.5); this.buzz(40); } }
-        else r.text(top(), "BLOCKED!", "#7affff");
+        r.burst(ball, e.shield ? "#7affff" : "#ff4a6a", 12, 4, 0.1, 6);
+        if (!e.shield) {
+          this.sfx("hurt", 0.75, e.o?.u);
+          r.text(top(), `-1 ❤ · -${short(e.lost)}`, "#ff6a7a", true);
+          if (!title) { cam.kick(0.55); this.buzz(60); this.o.onFlash?.("hurt"); }
+        } else r.text(top(), "BLOCKED!", "#7affff");
+        break;
+      case "heart":
+        this.sfx("heart", 0.8, e.o.u);
+        r.burst(r.at(e.o.s, e.o.u, Math.max(0.6, e.o.a)), "#ff4a8a", 22, 5, 0.13, 3);
+        r.text(top(), e.full ? `+${short(e.bonus)}` : "+1 ❤", "#ff7ab0", true);
+        if (!title && !e.full) this.o.onFlash?.("heart");
+        break;
+      case "bumper": this.sfx("bumper", 0.7, e.o.u, 0.9 + Math.random() * 0.2); r.burst(r.at(e.o.s, e.o.u, 0.8), "#ff5ad0", 10, 4, 0.1, 4); if (!title) cam.kick(0.18); break;
+      case "whistle": this.sfx("whistle", 0.45, e.o.u); break;
+      case "impact":
+        this.sfx("impact", e.near ? 0.8 : 0.45, e.o.u);
+        r.burst(r.at(e.o.s, e.o.u, 0.4), "#ffb070", 16, 6, 0.14, 9); r.burst(r.at(e.o.s, e.o.u, 0.3), "#8a6a5a", 10, 4, 0.18, 12);
+        if (e.near && !title) cam.kick(0.3);
+        break;
+      case "gust": this.sfx("gust", 0.6, (e.o.c > 0 ? -1 : 1) * 4 + w.u); if (!title) r.text(top(), e.o.c > 0 ? "WIND ▶" : "◀ WIND", "#bfefff"); break;
+      case "speed":
+        if (title) break;
+        this.sfx("speedup", 0.6);
+        if (e.top && !this.topShown) { this.topShown = true; r.text(top(1.8), `TOP SPEED ${Math.round(e.v * 3.6)} km/h!`, "#ffd84a", true); }
+        else r.text(top(1.8), "SPEED UP!", "#ffd84a", true);
+        cam.kick(0.12);
         break;
       case "evolve": {
         this.sfx("evolve", 0.85);
@@ -373,9 +415,9 @@ export class OrbitSession {
         r.burst(top(0.5), G.dust, 14, 5, 0.1, 3);
         {
           const S = w.L.sectors[e.sector];
-          if (this.bannerDur <= 0 || this.bannerT > 1.2) this.setBanner({ title: `SECTOR ${e.sector + 1}/${w.L.sectors.length}`, sub2: KIND_NAME[S.kind], sub: "Checkpoint saved", color: "#bfefff", kind: "info", dur: 1.8 });
-          const s = w.ringSnap;
-          if (!this.autoAll) this.o.onCheckpoint?.({ stage: this.def.n, sector: e.sector, level: s.level, gulps: s.gulps, dust: s.dust, comets: s.comets, bumps: s.bumps });
+          if (this.bannerDur <= 0 || this.bannerT > 1.2) this.setBanner({ title: `SECTOR ${e.sector + 1}/${w.L.sectors.length}`, sub2: KIND_NAME[S.kind], sub: `${e.sector % 5 === 0 ? "Guardian gate" : "Checkpoint"} saved · ${Math.round(S.v * 3.6)} km/h`, color: "#bfefff", kind: "info", dur: 1.8 });
+          const s = w.ringSnap, g = w.gateSnap;
+          if (!this.autoAll) this.o.onCheckpoint?.({ stage: this.def.n, sector: e.sector, level: s.level, gulps: s.gulps, dust: s.dust, comets: s.comets, bumps: s.bumps, hearts: w.hearts, gate: { sector: g.sector, level: g.level } });
           this.o.onSector?.(S.kind);
         }
         break;
@@ -400,16 +442,22 @@ export class OrbitSession {
       case "fall": this.sfx("fall", 0.6); break;
       case "fail":
         if (title) break;
-        this.phase = "fail"; this.phaseT = 0; this.barsTo = 0.5;
-        this.sfx("fail", 0.85); cam.kick(0.4); this.music.duck(2.4); this.buzz(120);
-        this.setBanner({ title: "OOPS!", sub: e.why, sub2: "Back to the last checkpoint ring", color: "#ff6a7a", kind: "info", dur: 2.1 });
+        this.phase = "fail"; this.phaseT = 0; this.barsTo = 0.5; this.failOut = e.out;
+        this.sfx(e.out ? "out" : "fail", 0.85); cam.kick(0.4); this.music.duck(e.out ? 3.2 : 2.4); this.buzz(e.out ? 300 : 120);
+        if (e.out) {
+          this.o.onFlash?.("out");
+          this.setBanner({ title: "OUT OF HEARTS!", sub: e.why === "Out of hearts!" ? "Every hit costs a heart. Collect ❤ on the road!" : e.why, sub2: `Back to the guardian gate · sector ${w.gateSnap.sector + 1}`, color: "#ff6a7a", kind: "start", dur: 2.9 });
+        } else {
+          this.o.onFlash?.("hurt");
+          this.setBanner({ title: "OOPS! -1 ❤", sub: e.why, sub2: `${e.hearts} ${e.hearts === 1 ? "heart" : "hearts"} left · back to the last ring`, color: "#ff6a7a", kind: "info", dur: 2.1 });
+        }
         break;
       case "guardian":
         this.sfx("guardian", 0.9, e.o.u);
         r.burst(r.at(e.o.s, e.o.u, 1.5), "#ffd23f", 34, 8, 0.16, 6); r.burst(ball, "#ffffff", 20, 6, 0.12, 4);
         if (title) break;
         cam.punchIn(0.7); cam.kick(0.3); if (!cam.busy) cam.slowMo(0.4, 0.8);
-        this.setBanner({ title: e.o.k === "boss" ? "BOSS DEFEATED!" : "GUARDIAN DOWN!", sub: `You swallowed ${e.o.name}`, color: "#ffd84a", kind: "info", dur: 2.2 });
+        this.setBanner({ title: e.o.k === "boss" ? "BOSS DEFEATED!" : "GUARDIAN DOWN!", sub: `You swallowed ${e.o.name} · +1 ❤`, color: "#ffd84a", kind: "info", dur: 2.2 });
         break;
       case "meteor": this.sfx("meteor", 0.45, e.o.u); break;
       case "tower":
@@ -490,6 +538,8 @@ export class OrbitSession {
       power: w.giant > 0 ? "giant" : w.magnet > 0 ? "magnet" : w.shield > 0 ? "shield" : null, powerT: Math.ceil(w.giant > 0 ? w.giant : w.magnet),
       guard: g ? { name: g.name, L: g.L, ok: w.level >= g.L, boss: g.k === "boss" } : null,
       phase: this.phase, boss: !!d.boss, auto: this.autoAll,
+      hearts: w.hearts, maxHearts: MAX_HEARTS,
+      kmh: Math.round(w.v * 3.6 / 2) * 2, speedK: Math.round(clamp((w.v - w.v0) / Math.max(1, w.top - w.v0), 0, 1) * 20) / 20, topSpeed: w.v >= w.top - 0.3,
     };
   }
   /** the autopilot is driving (title screen, preview clips): no tips */

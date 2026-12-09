@@ -23,7 +23,7 @@ export const GAME_SEO: Record<string, GameSeo> = {
   },
   "orbit-up": {
     title: "Orbit Up: Level Up Ball 3D — Rolling Ball Space Runner",
-    description: "Roll your planet down a space highway, swallow smaller planets, dodge bigger ones and smash the Star Tower. A glossy 3D level up ball game with 1000+ stages, free online.",
+    description: "Roll your planet down a space highway that keeps speeding up: swallow smaller planets, dodge bigger ones, keep your hearts. A 3D level up ball game, 1000+ stages, free.",
     keywords: ["level up ball", "rolling ball game", "ball run 3d", "ball games online", "grow ball game", "planet eat game", "rolling ball 3d", "runner games online", "level up runner"],
   },
   "honk-out": {

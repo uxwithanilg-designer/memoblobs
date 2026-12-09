@@ -4,7 +4,9 @@
 // stars and giant planets on the horizon. On the road: your planet (its look changes as it evolves; an atmosphere
 // glow, rings, a corona; a painted trail behind it), the rival planets with their green or red level tags, stardust,
 // gold comets, power-ups, spinners, pendulums, sweepers, sliders, bars, flare vents, black holes, gates, warp pads,
-// ice tunnels, checkpoint rings, guardians with eyes and the Star Tower's numbered crystal walls.
+// ice tunnels, checkpoint rings, guardians with eyes and the Star Tower's numbered crystal walls. Also glossy hearts,
+// pits in the road (hazard-striped edges, a starry dark inside), solar wind arrows with fan pylons, pinball bumpers,
+// asteroids falling onto red target rings, and speed streaks flying past as the road speeds up.
 import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { FrameGovernor, antialiasFor, pixelRatioFor, type Quality } from "@/lib/perf";
@@ -12,8 +14,8 @@ import type { OrbitCam } from "./camera";
 import { Rng, clamp, hash, mix, shade } from "./core";
 import { GALAXIES, type Galaxy } from "./galaxies";
 import { R_OF, frameAt, type Frame, type Layout, type Obj } from "./level";
-import { PLAYER_LOOK, RIVAL_SURF, fontFamily, glowCanvas, padCanvas, paintSurface, roadCanvas, short, signCanvas, skyCanvas, swirlCanvas, tagCanvas, type Surface } from "./planets";
-import { PREP, ROW_GAP, sliderU, spinHub, sweepAng, ventOn, ventWarn, rivalPos, type World } from "./world";
+import { PLAYER_LOOK, RIVAL_SURF, fontFamily, glowCanvas, padCanvas, paintSurface, pitCanvas, roadCanvas, short, signCanvas, skyCanvas, stripeCanvas, swirlCanvas, tagCanvas, warnCanvas, windCanvas, type Surface } from "./planets";
+import { PREP, ROW_GAP, gustPhase, rockFall, sliderU, spinHub, sweepAng, ventOn, ventWarn, rivalPos, type World } from "./world";
 
 const CH = 64;
 const AHEAD = 430, BEHIND = 50;
@@ -73,7 +75,9 @@ class Merge {
 
 interface Part { x: number; y: number; z: number; vx: number; vy: number; vz: number; life: number; max: number; col: THREE.Color; s: number; on: boolean; g: number }
 interface Txt { s: THREE.Sprite; x: number; y: number; z: number; t: number; on: boolean; big: boolean; follow: boolean }
-interface OView { root: THREE.Object3D; parts: THREE.Object3D[]; tag?: THREE.Sprite; tagKey?: string; sign?: THREE.Mesh[]; signKey?: string; spin?: number }
+interface OView { root: THREE.Object3D; parts: THREE.Object3D[]; tag?: THREE.Sprite; tagKey?: string; sign?: THREE.Mesh[]; signKey?: string; spin?: number; mats?: THREE.Material[] }
+interface Streak { s: number; u: number; h: number; len: number }
+const LONG = 160;
 
 export class Orbit3D {
   readonly renderer: THREE.WebGLRenderer;
@@ -108,6 +112,7 @@ export class Orbit3D {
   private trail: THREE.Mesh; private trailPts: THREE.Vector3[] = []; private trailLat: THREE.Vector3[] = []; private trailT = 0;
   private parts: Part[] = []; private partMesh: THREE.InstancedMesh;
   private texts: Txt[] = [];
+  private streakMesh: THREE.InstancedMesh; private streaks: Streak[] = [];
   private time = 0;
   /** where the planet is on screen (for the level number over it) */
   readonly ballScreen = { x: 0, y: 0, r: 0, on: false };
@@ -155,6 +160,9 @@ export class Orbit3D {
     this.geo.halo = new THREE.TorusGeometry(1, 0.08, 6, 36);
     this.geo.gear = new THREE.TorusGeometry(1, 0.3, 6, 12);
     this.geo.bigArch = new THREE.TorusGeometry(1, 0.06, 8, 40, Math.PI);
+    // a heart (the classic two-bump curve, extruded and bevelled)
+    { const hs = new THREE.Shape(); hs.moveTo(5, 5); hs.bezierCurveTo(5, 5, 4, 0, 0, 0); hs.bezierCurveTo(-6, 0, -6, 7, -6, 7); hs.bezierCurveTo(-6, 11, -3, 15.4, 5, 19); hs.bezierCurveTo(12, 15.4, 16, 11, 16, 7); hs.bezierCurveTo(16, 7, 16, 0, 10, 0); hs.bezierCurveTo(7, 0, 5, 5, 5, 5);
+      const hg = new THREE.ExtrudeGeometry(hs, { depth: 4, bevelEnabled: true, bevelThickness: 2, bevelSize: 1.6, bevelSegments: 4, curveSegments: 12 }); hg.center(); hg.rotateZ(Math.PI); hg.scale(0.05, 0.05, 0.05); hg.computeVertexNormals(); this.geo.heart = hg; }
     // stardust
     this.dustMesh = new THREE.InstancedMesh(this.geo.dust, quality === "low" ? new THREE.MeshLambertMaterial({ color: "#ffffff", emissive: "#202020" }) : new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 0.25, metalness: 0.1, emissive: "#262626", envMapIntensity: 0.9 }), 1400);
     this.dustMesh.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(1400 * 3), 3);
@@ -187,6 +195,10 @@ export class Orbit3D {
     this.partMesh.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(320 * 3), 3);
     this.partMesh.frustumCulled = false; this.partMesh.count = 0; sc.add(this.partMesh);
     for (let i = 0; i < 320; i++) this.parts.push({ x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, life: 0, max: 1, col: new THREE.Color(), s: 0.1, on: false, g: 0 });
+    // speed streaks
+    this.streakMesh = new THREE.InstancedMesh(this.geo.box, new THREE.MeshBasicMaterial({ color: "#ffffff", transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }), 44);
+    this.streakMesh.frustumCulled = false; this.streakMesh.count = 0; sc.add(this.streakMesh);
+    for (let i = 0; i < 44; i++) this.streaks.push({ s: -1e9, u: 0, h: 0, len: 3 });
     for (let i = 0; i < 14; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ transparent: true, depthTest: false, fog: false })); s.visible = false; s.renderOrder = 20; sc.add(s); this.texts.push({ s, x: 0, y: 0, z: 0, t: 0, on: false, big: false, follow: false }); }
   }
 
@@ -275,6 +287,24 @@ export class Orbit3D {
     for (const p of v.parts) if (p.userData.world) this.kill(p);
     if (v.tag) { this.root.remove(v.tag); (v.tag.material as THREE.Material).dispose(); }
     for (const m of v.sign ?? []) (m.material as THREE.Material).dispose();
+    for (const m of v.mats ?? []) m.dispose();
+  }
+  /** a strip lying on the road from s0 for `len` metres, `w` wide round u (pits, solar wind) */
+  private ribbon(s0: number, len: number, u: number, w: number, h: number, mat: THREE.Material, uvLen: number): THREE.Mesh {
+    const L = this.L, pos: number[] = [], uv: number[] = [], idx: number[] = [];
+    const n = Math.max(1, Math.ceil(len));
+    for (let k = 0; k <= n; k++) {
+      const s = s0 + (len * k) / n, y = (L.ramp[clamp(Math.round(s), 0, L.len)] ?? 0) + h;
+      roadPoint(L, s, u - w / 2, y, _v); pos.push(_v.x, _v.y, _v.z);
+      roadPoint(L, s, u + w / 2, y, _v); pos.push(_v.x, _v.y, _v.z);
+      uv.push(0, (s - s0) / uvLen, 1, (s - s0) / uvLen);
+      if (k > 0) { const a = (k - 1) * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
+    g.setIndex(idx); g.computeVertexNormals(); g.computeBoundingSphere();
+    const m = new THREE.Mesh(g, mat); m.userData.own = true; m.userData.world = true;
+    return m;
   }
 
   // ---------------------------------------------------------------- road pieces
@@ -497,6 +527,55 @@ export class Orbit3D {
         g.scale.setScalar(2.2); add(g);
         break;
       }
+      case "heart": {
+        add(mesh(this.geo.heart, this.std("#ff2a5a", 0.18, 0.35), 0, 0, 0, 1.15, 1.15, 1.15)).userData.kind = "spin2";
+        const g = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.tex("glowh", () => glowCanvas("rgba(255,90,150,0.85)", "rgba(255,60,120,0)")), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+        g.scale.setScalar(2.4); add(g);
+        break;
+      }
+      case "pit": {
+        const pm = this.mat(`pit|${G.id}`, () => new THREE.MeshBasicMaterial({ map: this.tex(`pitt|${G.id}`, () => pitCanvas(G.neb[0]), true), polygonOffset: true, polygonOffsetFactor: -3 }));
+        const rb = this.ribbon(o.s0, o.a, o.u0, o.w, 0.025, pm, 2);
+        this.root.add(rb); parts.push(rb);
+        const st = this.mat("stripe", () => new THREE.MeshBasicMaterial({ map: this.tex("stripe", stripeCanvas), polygonOffset: true, polygonOffsetFactor: -4 }));
+        for (const ss of [o.s0, o.s0 + o.a - 0.35]) { const e = this.ribbon(ss, 0.35, o.u0, o.w, 0.03, st, 0.35); this.root.add(e); parts.push(e); }
+        break;
+      }
+      case "wind": {
+        const dir = o.c > 0 ? 1 : -1;
+        const wm = new THREE.MeshBasicMaterial({ map: this.tex(`wind|${dir}`, () => windCanvas(dir), true), color: "#bfefff", transparent: true, opacity: 0.35, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3 });
+        v.mats = [wm];
+        const rb = this.ribbon(o.s0, o.a, 0, W * 2 - 0.3, 0.03, wm, W * 2 - 0.3);
+        this.root.add(rb); parts.push(rb); rb.userData.kind = "windfx";
+        // fan pylons on the windward side
+        const fans: THREE.Object3D[] = [];
+        for (const ss of [o.s0 + 2, o.s0 + o.a * 0.5]) {
+          const g = new THREE.Group(); roadPoint(L, ss, -dir * (W + 1.0), 0, g.position); roadQuat(L, ss, g.quaternion);
+          g.add(mesh(this.geo.cyl, frame, 0, 1.0, 0, 0.16, 2.0, 0.16));
+          const hub = new THREE.Group(); hub.position.set(0, 2.0, 0); hub.rotation.z = dir > 0 ? -Math.PI / 2 : Math.PI / 2; g.add(hub);
+          hub.add(mesh(this.geo.cyl, this.std("#5ad0ff", 0.3, 0.4), 0, 0, 0, 0.32, 0.4, 0.32));
+          const rot = new THREE.Group(); rot.userData.kind = "fan"; hub.add(rot);
+          for (let k = 0; k < 3; k++) { const b = mesh(this.geo.box, white, 0, 0.25, 0, 1.1, 0.06, 0.24); b.position.set(Math.cos((k / 3) * Math.PI * 2) * 0.6, 0.25, Math.sin((k / 3) * Math.PI * 2) * 0.6); b.rotation.y = -(k / 3) * Math.PI * 2; rot.add(b); }
+          g.userData.world = true; this.root.add(g); parts.push(g); fans.push(rot);
+        }
+        v.root.userData.fans = fans;
+        break;
+      }
+      case "bumper": {
+        const col = "#ff4ad0";
+        add(mesh(this.geo.cyl, this.std(shade(col, -0.35), 0.35), 0, 0.18, 0, o.a * 1.05, 0.36, o.a * 1.05));
+        const top = add(mesh(this.geo.cyl, this.std(col, 0.2, 0.55), 0, 0.5, 0, o.a, 0.36, o.a)); top.userData.kind = "bump";
+        add(mesh(this.geo.halo, this.std("#ffffff", 0.2, 0.6), 0, 0.7, 0, o.a * 0.85, o.a * 0.85, o.a * 0.85)).rotation.x = Math.PI / 2;
+        break;
+      }
+      case "rock": {
+        const shadow = add(mesh(this.geo.disc, this.mat("warn", () => new THREE.MeshBasicMaterial({ map: this.tex("warn", warnCanvas), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4 })), 0, 0.05, 0, 1, 1, 1));
+        shadow.rotation.x = -Math.PI / 2; shadow.userData.kind = "shadow";
+        const rock = add(mesh(this.geo.rock, this.std(mix("#7a5a4a", G.land[1], 0.4), 0.85), 0, 0, 0, o.a, o.a * 0.85, o.a)); rock.userData.kind = "rockbody";
+        const fire = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.tex("glowf", () => glowCanvas("rgba(255,170,70,0.95)", "rgba(255,90,40,0)")), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+        fire.scale.setScalar(o.a * 3.4); fire.userData.kind = "fire"; add(fire);
+        break;
+      }
       case "power": {
         const col = ["#5aa8ff", "#5affff", "#ff8a3a"][o.style];
         add(mesh(this.geo.sphere, this.std(col, 0.15, 0.5), 0, 0, 0, 0.5, 0.5, 0.5));
@@ -667,11 +746,12 @@ export class Orbit3D {
     const lo = s - 24, hi = s + 260;
     const list = L.objs;
     let i0 = 0, i1 = list.length;
-    while (i0 < i1) { const m = (i0 + i1) >> 1; if (list[m].s0 < lo - 60) i0 = m + 1; else i1 = m; }
+    while (i0 < i1) { const m = (i0 + i1) >> 1; if (list[m].s0 < lo - LONG) i0 = m + 1; else i1 = m; }
     for (let i = i0; i < list.length; i++) {
       const o = list[i]; if (o.s0 > hi) break;
-      if (o.s0 + (o.k === "tunnel" ? o.a : o.k === "tower" ? 60 : 0) < lo) continue;
+      if (o.s0 + (o.k === "tunnel" || o.k === "pit" || o.k === "wind" ? o.a : o.k === "tower" ? 60 : 0) < lo) continue;
       if (!o.alive && o.k !== "tower" && o.k !== "tunnel") continue;
+      if (o.k === "rock" && !o.awake) continue;
       if (o.k === "rival" && o.move === 2 && o.awake && o.s < lo) continue;
       live.add(o.id);
       this.updateObj(o, w, t);
@@ -696,6 +776,28 @@ export class Orbit3D {
       n++;
     }
     this.dustMesh.count = n; this.dustMesh.instanceMatrix.needsUpdate = true; if (this.dustMesh.instanceColor) this.dustMesh.instanceColor.needsUpdate = true;
+    // speed streaks: thin lines beside and above the road, thicker as the road speeds up
+    const fast = clamp((w.v - 19) / 13, 0, 1) * (w.boost > 0 ? 1.4 : 1);
+    const sm = this.streakMesh.material as THREE.MeshBasicMaterial;
+    sm.opacity = 0.42 * Math.min(1, fast);
+    if (fast > 0.02 && !w.done) {
+      const want = Math.round(10 + 34 * Math.min(1, fast));
+      let k = 0;
+      for (let i = 0; i < this.streaks.length && k < want; i++) {
+        const q = this.streaks[i];
+        if (q.s < s - 6 || q.s > s + 140) {
+          const Wh = (L.wid[clamp(Math.round(s), 0, L.len)] ?? 6) / 2;
+          q.s = s + 20 + Math.random() * 100; q.len = 2 + Math.random() * 4;
+          if (Math.random() < 0.75) { q.u = (Math.random() < 0.5 ? -1 : 1) * (Wh + 0.8 + Math.random() * 6); q.h = -1 + Math.random() * 5; } else { q.u = (Math.random() - 0.5) * Wh * 2; q.h = 2.5 + Math.random() * 3; }
+        }
+        roadPoint(L, q.s, q.u, q.h, _v); roadQuat(L, q.s, _q);
+        _m.compose(_v, _q, _s.set(0.035, 0.035, q.len));
+        this.streakMesh.setMatrixAt(k++, _m);
+      }
+      this.streakMesh.count = k; this.streakMesh.instanceMatrix.needsUpdate = true;
+    } else this.streakMesh.count = 0;
+    // wind arrows scroll the way the wind blows
+    for (const d of [-1, 1]) { const tx = this.texs.get(`wind|${d}`); if (tx) tx.offset.x = -((t * 1.6) % 1) * d; }
     // camera
     want.look(this.ballPos, camYaw);
     cam.apply(this.camera);
@@ -742,9 +844,21 @@ export class Orbit3D {
     if (o.k === "rival") { rivalPos(o, w.t, _p); s = _p.s; u = _p.u; }
     if (o.k === "comet") h = Math.max(0.6, o.a);
     if (o.k === "power") h = 0.7 + Math.sin(t * 3) * 0.15;
+    if (o.k === "heart") h = Math.max(0.6, o.a) + Math.sin(t * 3 + o.id) * 0.12;
+    if (o.k === "rock") {
+      roadPoint(L, o.s0, o.u, L.ramp[Math.round(o.s0)] ?? 0, root.position); roadQuat(L, o.s0, root.quaternion);
+      const k = rockFall(o, w.t);
+      for (const p of v.parts) {
+        const kind = p.userData.kind as string;
+        if (kind === "shadow") { p.visible = k < 1; const sc = o.a * (0.8 + 1.0 * k); p.scale.set(sc * 1.4, sc * 1.4, 1); ((p as THREE.Mesh).material as THREE.MeshBasicMaterial).opacity = 0.55 + 0.45 * Math.abs(Math.sin(t * 14)); }
+        else if (kind === "rockbody") { p.position.y = k < 1 ? 30 * (1 - k) * (1 - k) + o.a * 0.5 : o.a * 0.5; p.rotation.x += k < 1 ? 0.12 : 0; p.rotation.z += k < 1 ? 0.07 : 0; }
+        else if (kind === "fire") { p.visible = k < 1; p.position.y = 30 * (1 - k) * (1 - k) + o.a * 0.9; }
+      }
+      return;
+    }
     const R = o.k === "rival" ? R_OF(o.L) : o.k === "guardian" || o.k === "boss" ? R_OF(o.L) * 1.6 : 1;
     if (o.k === "rival" || o.k === "guardian" || o.k === "boss") h = R;
-    if (o.k === "comet" || o.k === "power" || o.k === "rival" || o.k === "guardian" || o.k === "boss") {
+    if (o.k === "comet" || o.k === "power" || o.k === "heart" || o.k === "rival" || o.k === "guardian" || o.k === "boss") {
       roadPoint(L, s, u, h, root.position);
       roadQuat(L, s, root.quaternion);
       if (o.k === "rival" || o.k === "guardian" || o.k === "boss") {
@@ -767,11 +881,11 @@ export class Orbit3D {
         tag.scale.set(th * (img ? img.width / img.height : 2.5), th, 1);
         roadPoint(L, s, u, h + R + 0.35 + th * 0.5, tag.position);
       }
-      if (o.k === "comet") v.parts[0].rotation.y += 0.06;
+      if (o.k === "comet" || o.k === "heart") v.parts[0].rotation.y += o.k === "heart" ? 0.045 : 0.06;
       return;
     }
     // things fixed to the road
-    roadPoint(L, o.s0, o.k === "sweeper" ? o.u0 : o.k === "slider" || o.k === "spinner" || o.k === "pendulum" || o.k === "gate" || o.k === "tunnel" || o.k === "ring" || o.k === "tower" || o.k === "cgate" ? 0 : o.u0, L.ramp[Math.round(o.s0)] ?? 0, root.position);
+    roadPoint(L, o.s0, o.k === "sweeper" ? o.u0 : o.k === "slider" || o.k === "spinner" || o.k === "pendulum" || o.k === "gate" || o.k === "tunnel" || o.k === "ring" || o.k === "tower" || o.k === "cgate" || o.k === "wind" || o.k === "pit" ? 0 : o.u0, L.ramp[Math.round(o.s0)] ?? 0, root.position);
     roadQuat(L, o.s0, root.quaternion);
     for (const p of v.parts) {
       const k = p.userData.kind as string | undefined;
@@ -783,7 +897,10 @@ export class Orbit3D {
       else if (k === "flame") { const on = ventOn(o, w.t), warn = ventWarn(o, w.t); p.visible = on || warn; p.scale.y = on ? 3 * (0.9 + Math.random() * 0.2) : 0.5; p.position.y = on ? 1.5 : 0.25; }
       else if (k === "ventglow") ((p as THREE.Mesh).material as THREE.MeshStandardMaterial).emissiveIntensity = ventWarn(o, w.t) ? 1.2 : 0.3;
       else if (k === "twirl") p.rotation.z -= 0.05;
+      else if (k === "bump") { const a = o.awake ? clamp(1 - (w.t - o.awake) / 0.3, 0, 1) : 0; p.scale.set(o.a * (1 + a * 0.35), 0.36, o.a * (1 + a * 0.35)); }
+      else if (k === "windfx") { const g = gustPhase(o, w.t); ((p as THREE.Mesh).material as THREE.MeshBasicMaterial).opacity = g < 0.32 ? 0.75 : g > 0.75 ? 0.35 + 0.35 * Math.abs(Math.sin(t * 16)) : 0.22; }
     }
+    if (o.k === "wind") { const g = gustPhase(o, w.t), sp = g < 0.32 ? 0.9 : 0.15; for (const f of root.userData.fans as THREE.Object3D[]) f.rotation.y += sp * (o.c > 0 ? 1 : -1); }
     // signs: gate numbers (fitted to you as it comes into view), ice walls
     if (o.k === "gate" && v.sign) {
       const lt = o.op === "-" ? `-${o.L}%` : `+${short(o.L)}`, rt = o.op2 === "-" ? `-${o.L2}%` : `+${short(o.L2)}`;
@@ -818,6 +935,7 @@ export class Orbit3D {
     this.skyMesh.geometry.dispose(); (this.skyMesh.material as THREE.Material).dispose();
     this.stars.geometry.dispose(); (this.stars.material as THREE.Material).dispose();
     this.dustMesh.dispose(); this.partMesh.geometry.dispose(); (this.partMesh.material as THREE.Material).dispose();
+    (this.streakMesh.material as THREE.Material).dispose(); this.streakMesh.dispose();
     this.trail.geometry.dispose(); (this.trail.material as THREE.Material).dispose();
     this.pring.geometry.dispose();
     for (const x of this.texts) (x.s.material as THREE.SpriteMaterial).dispose();

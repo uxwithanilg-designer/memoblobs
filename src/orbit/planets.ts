@@ -133,6 +133,53 @@ export function padCanvas(col: string): HTMLCanvasElement {
   for (const y0 of [30, 110, 190]) { g.beginPath(); g.moveTo(14, y0 + 44); g.lineTo(64, y0); g.lineTo(114, y0 + 44); g.lineTo(114, y0 + 62); g.lineTo(64, y0 + 20); g.lineTo(14, y0 + 62); g.closePath(); g.fill(); }
   return c;
 }
+/** a hole in the road (tiles along it): hazard stripes down both sides, lit walls, a deep starry dark inside */
+export function pitCanvas(wall: string): HTMLCanvasElement {
+  const c = canvas(128, 64), g = c.getContext("2d")!;
+  const gr = g.createLinearGradient(12, 0, 116, 0);
+  gr.addColorStop(0, shade(wall, -0.1)); gr.addColorStop(0.2, "#0c0822"); gr.addColorStop(0.5, "#04030e"); gr.addColorStop(0.8, "#0c0822"); gr.addColorStop(1, shade(wall, -0.1));
+  g.fillStyle = gr; g.fillRect(0, 0, 128, 64);
+  const r = new Rng(5);
+  for (let i = 0; i < 9; i++) { g.fillStyle = `rgba(255,255,255,${r.range(0.3, 0.8)})`; g.fillRect(r.range(26, 100), r.range(0, 62), 2, 2); }
+  for (const x0 of [0, 114]) {
+    g.save(); g.beginPath(); g.rect(x0, 0, 14, 64); g.clip();
+    g.fillStyle = "#ffd23f"; g.fillRect(x0, 0, 14, 64);
+    g.strokeStyle = "#1a1430"; g.lineWidth = 6;
+    for (let y = -16; y <= 80; y += 16) { g.beginPath(); g.moveTo(x0 - 2, y + 14); g.lineTo(x0 + 16, y - 4); g.stroke(); }
+    g.restore();
+  }
+  return c;
+}
+/** hazard stripes across (a pit's front and back edge) */
+export function stripeCanvas(): HTMLCanvasElement {
+  const c = canvas(128, 16), g = c.getContext("2d")!;
+  g.fillStyle = "#ffd23f"; g.fillRect(0, 0, 128, 16);
+  g.strokeStyle = "#1a1430"; g.lineWidth = 6;
+  for (let x = -16; x <= 144; x += 16) { g.beginPath(); g.moveTo(x, 18); g.lineTo(x + 16, -2); g.stroke(); }
+  return c;
+}
+/** solar wind arrows (they scroll across the road the way it blows) */
+export function windCanvas(dir: number): HTMLCanvasElement {
+  const c = canvas(128, 128), g = c.getContext("2d")!;
+  g.clearRect(0, 0, 128, 128);
+  g.fillStyle = "rgba(255,255,255,0.9)";
+  for (const [x0, y0] of [[20, 14], [84, 46], [20, 78], [84, 110]]) {
+    g.save(); g.translate(x0 + 12, y0); if (dir < 0) g.scale(-1, 1);
+    g.beginPath(); g.moveTo(-14, -12); g.lineTo(2, 0); g.lineTo(-14, 12); g.lineTo(-6, 12); g.lineTo(10, 0); g.lineTo(-6, -12); g.closePath(); g.fill();
+    g.restore();
+  }
+  return c;
+}
+/** where an asteroid will land: a red target ring */
+export function warnCanvas(): HTMLCanvasElement {
+  const c = canvas(128, 128), g = c.getContext("2d")!;
+  const rg = g.createRadialGradient(64, 64, 8, 64, 64, 62);
+  rg.addColorStop(0, "rgba(255,40,70,0.55)"); rg.addColorStop(0.75, "rgba(255,40,70,0.25)"); rg.addColorStop(0.86, "rgba(255,60,90,0.95)"); rg.addColorStop(0.95, "rgba(255,60,90,0.95)"); rg.addColorStop(1, "rgba(255,60,90,0)");
+  g.fillStyle = rg; g.beginPath(); g.arc(64, 64, 63, 0, Math.PI * 2); g.fill();
+  g.strokeStyle = "rgba(255,255,255,0.8)"; g.lineWidth = 4;
+  for (let k = 0; k < 4; k++) { const a = (k / 4) * Math.PI * 2 + Math.PI / 4; g.beginPath(); g.moveTo(64 + Math.cos(a) * 30, 64 + Math.sin(a) * 30); g.lineTo(64 + Math.cos(a) * 48, 64 + Math.sin(a) * 48); g.stroke(); }
+  return c;
+}
 /** soft round glow */
 export function glowCanvas(inner = "rgba(255,255,255,1)", outer = "rgba(255,255,255,0)"): HTMLCanvasElement {
   const c = canvas(128, 128), g = c.getContext("2d")!;
