@@ -89,6 +89,12 @@ TITLES = {
         ornaments=[O("bar", -0.06, 0.4, 0.03, dict(type="neon", color="#1fb8ff", emit_str=4), len=7, z=0), O("bar", -0.1, 0.55, 0.022, dict(type="neon", color="#ff8a1a", emit_str=4), len=4, z=0),
                    O("bar", 1.06, 0.4, 0.03, dict(type="neon", color="#1fb8ff", emit_str=4), len=7, z=0)],
         cam=dict(tilt=12, yaw=12, lens=50), world=dict(env="sunset", env_str=0.7), glow=["#ff8a1a", 28, 0.4]),
+    "rustbowl-derby": dict(
+        lines=[L("RUSTBOWL", "BlackOpsOne-Regular.ttf", 1.0, dict(type="carpaint", grad=[[0, "#fff1d8"], [0.3, "#ffb04a"], [0.62, "#d8581a"], [1, "#7a2208"]], side="#3a1004", coat=0.7, rough=0.35), [P("#1a0c06", 0.05, 0.2, kind="gloss", metal=0.75), P("#ffd23a", 0.08, 0.08, kind="gloss", metal=0.9), P("#120804", 0.105, 0.06)], shear=0.14, track=0.03),
+               L("DERBY", "BlackOpsOne-Regular.ttf", 0.6, dict(type="chrome", grad=[[0, "#ffffff"], [0.45, "#ffe9a8"], [0.5, "#a86a10"], [0.72, "#ffd23a"], [1, "#fff4cc"]], side="#4a2a04"), [P("#140a02", 0.05, 0.16, kind="gloss", metal=0.6), P("#ff6a1a", 0.085, 0.07, kind="gloss", metal=0.8)], shear=0.14, track=0.36, dx=0.08)],
+        ornaments=[O("bar", -0.06, 0.42, 0.03, dict(type="gloss", color="#ffd23a", metal=0.9), len=7, z=0), O("bar", -0.1, 0.56, 0.022, dict(type="gloss", color="#ff6a1a", metal=0.8), len=4, z=0),
+                   O("bar", 1.06, 0.42, 0.03, dict(type="gloss", color="#ffd23a", metal=0.9), len=7, z=0)],
+        cam=dict(tilt=12, yaw=-10, lens=50), world=dict(env="sunset", env_str=0.8), glow=["#ff7a1a", 26, 0.35]),
     "momo-dash": dict(
         lines=[L("MOMO", "Knewave-Regular.ttf", 0.6, G(WHITE, "#d8f6ff", "#5a8aa0"), [], shear=0.1, rot=-4, bevel=0.0, depth=0.1),
                L("DASH!", "Knewave-Regular.ttf", 1.25, G("#fff04a", "#ffb000", "#b85a00", mid="#ffd21f"), [P(INK, 0.055, 0.2), P("#ff3d8a", 0.1, 0.1)], shear=0.12, rot=-4, track=0.02)],

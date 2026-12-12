@@ -21,6 +21,11 @@ export const GAME_SEO: Record<string, GameSeo> = {
     description: "Double jump, wall-jump, dash-slash and shoot through huge pixel forest stages full of monsters. Chain air combos, beat 40 bosses and survive 1000 tough stages in a free 2D action platformer.",
     keywords: ["pixel platformer", "platformer game", "2d platformer online", "sword platformer", "dash platformer", "pixel art game", "action platformer", "platformer games free", "hard platformer", "run and gun platformer"],
   },
+  "rustbowl-derby": {
+    title: "Rustbowl Derby — Demolition Derby Car Crash Game 3D Online",
+    description: "Ram, crumple and wreck rival cars in a 3D demolition derby: 20 arenas, crushers, wrecking balls, Juggernaut bosses. 1000+ stages, free online.",
+    keywords: ["demolition derby", "car crash game", "derby game online", "car destruction game", "crash cars 3d", "demolition derby 3d", "car smash game", "destruction derby online", "car games online"],
+  },
   "pulsewing-gp": {
     title: "Pulsewing GP — Anti-Gravity Hover Racing 3D Online",
     description: "Race hover-jets at 420+ km/h over lava, ice and neon: barrel-roll through spiral gates, boost through arches, ride the walls. 1000+ stages, free online.",

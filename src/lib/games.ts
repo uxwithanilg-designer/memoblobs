@@ -31,7 +31,7 @@ export interface Game {
   released?: string;
   /** "cover" = screenshot cover art, "character" = clay character on a colour card */
   art?: "cover" | "character";
-  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon" | "sink" | "burrow" | "reef" | "finley" | "sugar" | "honk" | "nights" | "cubecake" | "moss" | "orbit" | "codefall" | "pulsewing";
+  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon" | "sink" | "burrow" | "reef" | "finley" | "sugar" | "honk" | "nights" | "cubecake" | "moss" | "orbit" | "codefall" | "pulsewing" | "rustbowl";
   host?: string;
 }
 
@@ -4189,6 +4189,57 @@ export const GAMES: Game[] = [
     released: "2026-12-13",
     art: "cover",
     engine: "pulsewing",
+  },
+  {
+    slug: "rustbowl-derby",
+    title: "Rustbowl Derby: Demolition Car Crash 3D",
+    short: "A tough 3D demolition derby: ram, crumple and wreck rival cars in 20 arenas, from dust bowls and mud pits to rooftops and a volcano, 1000+ stages",
+    tagline: "Hit hard. Stay rolling.",
+    description:
+      "Rustbowl Derby: Demolition Car Crash 3D is a free online demolition derby game where you drive a beat-up derby car into an arena full of rivals and smash them until yours is the last car running. Every car crumples where it gets hit: bonnets fold, doors cave in, glass shatters, bumpers and panels fly off, and a car that's nearly done smokes and then burns. Your front bumper is your weapon and the toughest part of your car, so the trick is to ram rivals in their sides and back (a T-bone does the most damage) while keeping your own sides away from them. The rivals do the same to you: they hunt the weakest car, line up charges from across the arena and gang up on you in the later stages. There are 20 arenas — the Dust Bowl, the Mudslide Pit, Scrapyard Kings, the Frostbite Rink, Harbor Smash, a neon night arena, rooftops where you can push cars off the edge, a canyon quarry, the Volcano Forge with its lava moat, a farmyard, a speedway, the bayou, a ghost town, a factory floor, a beach, the Monster Dome and more — each with its own ground and grip (dirt, mud, sand, snow, ice, asphalt, steel), walls, stands full of a roaring crowd, weather and hazards: oil slicks, mud, fire vents, a crusher press, spike strips, conveyor belts, a swinging wrecking ball, falling rocks, explosive barrels and the ring of fire that closes in on the last cars. Every stage is one of eight events: Last Car Standing, Crash Race (a figure-of-eight where the track crosses itself), Wreck Hunt against the clock, King of the Ring, Survival against waves of cars, a one-on-one Grudge Match, Hot Bomb (ram someone to pass the bomb before it blows) and a Juggernaut boss — a school bus, a garbage truck, a bulldozer, a monster truck, a cement mixer or a snow plough — in the middle and at the end of every arena. Grab repair kits, nitro, armour and power-ram crates, hold NITRO to hit harder, and fly off the ramps to land on rivals for an air slam. Clear a stage and the next one starts by itself with a STAGE STARTED banner; the game saves the stage you reached. 1000 stages get tougher one by one — more rivals, smarter and tougher drivers, smaller arenas, more hazards and fewer repair kits — and after stage 1000 the remix arenas mix two arenas together and go on forever. Win scrap to buy ten derby cars in the garage, from the Rustbucket to an armoured truck. The music is a live rock band that changes with every arena and every stage, the engines growl round you in stereo and the camera catches the big hits in slow motion. Made for phones first, and it plays with a mouse or the keyboard too.",
+    status: "live",
+    category: "racing",
+    ages: "",
+    accent: "#FF8A1A",
+    accent2: "#FFD23A",
+    cover: "/games/rustbowl-derby/card.webp",
+    hero: "/games/rustbowl-derby/cover.webp",
+    character: "/games/rustbowl-derby/cover.webp",
+    shots: [],
+    modes: [
+      { id: "tour", label: "The Rustbowl tour", color: "#FF8A1A", desc: "1000 stages across 20 arenas with 40 Juggernaut bosses, then endless remix arenas", coins: 0 },
+    ],
+    howTo: [
+      { title: "Drive", text: "The gas is on by itself. Touch anywhere and drag left or right to steer — a stick appears under your thumb. Pull your thumb down, or hold the ⟲ button, to back up. On a keyboard use the arrow keys or W A S D." },
+      { title: "Ram with your front", text: "Your front bumper is the strongest part of your car. Hit rivals in their sides and back: a T-bone does the most damage, a head-on hurts you both. Keep your own sides and back away from them." },
+      { title: "NITRO", text: "Hold the NITRO button (or Shift / Space) for a burst of speed. The faster you hit, the harder it hurts. The tank refills slowly, and the blue crates fill it at once." },
+      { title: "Crates", text: "Green crates repair your car, blue ones fill your nitro, gold ones give you armour for a few seconds and red ones make every hit you land count double." },
+      { title: "Every stage is a different event", text: "Last Car Standing, Crash Race, Wreck Hunt, King of the Ring, Survival, Grudge Match, Hot Bomb and Juggernaut boss fights. The goal shows at the start of every stage and at the top of the screen." },
+      { title: "Hazards", text: "Oil slicks spin you out, mud slows you down, fire vents and the crusher flash before they go off, spike strips shred your tyres, the wrecking ball swings across the arena and a red ring shows where each falling rock will land. Shove rivals into them! On the rooftops and docks there are no walls: push cars over the edge." },
+      { title: "Juggernauts", text: "In the middle and at the end of every arena a huge Juggernaut waits. It lines you up and charges: dodge sideways so it hits the wall, then slam its glowing back while it's stunned." },
+      { title: "On to the next stage", text: "Clear a stage and the next one starts by itself. Get wrecked and the same stage restarts; after a few tries in a row the rivals ease off a little. Your stage, scrap and cars are saved." },
+    ],
+    controls: [
+      { keys: "Drag left / right", action: "Steer (the gas is automatic)" },
+      { keys: "Drag down / ⟲ button", action: "Reverse" },
+      { keys: "Hold NITRO", action: "Nitro boost" },
+      { keys: "Arrows / W A S D", action: "Drive and steer" },
+      { keys: "Shift / Space", action: "Nitro boost" },
+      { keys: "Esc", action: "Pause" },
+    ],
+    faq: [
+      { q: "Is Rustbowl Derby free?", a: "Yes. Rustbowl Derby: Demolition Car Crash 3D is free to play in your browser with no sign-up and nothing to download." },
+      { q: "What kind of game is it?", a: "A 3D demolition derby: drive a derby car into an arena, ram the rivals until they're wrecked and be the last car running. Cars crumple where they're hit, lose parts, smoke and burn." },
+      { q: "How many stages are there?", a: "1000 stages across 20 arenas, with a Juggernaut boss in the middle and at the end of every arena. After stage 1000 the remix arenas mix two arenas together and go on forever." },
+      { q: "What happens if my car is wrecked?", a: "The same stage restarts straight away. After a few tries in a row the rivals ease off a little. The game saves the stage you reached, so you come back to it next time." },
+      { q: "Does it get harder?", a: "Yes. Every stage is a little tougher: more rivals, tougher and smarter drivers who gang up on you, smaller arenas, more hazards, fewer repair kits and an earlier ring of fire." },
+      { q: "Can I get better cars?", a: "Yes. Win stages to earn scrap and buy ten derby cars in the garage, each with its own speed, weight and armour — from the Rustbucket and the Boxer to a police cruiser, a delivery van and an armoured truck." },
+      { q: "Does it work on phones?", a: "Yes. It's made for phones first: the gas is automatic, you drag to steer and hold the big buttons for nitro and reverse. It also plays with a mouse or the keyboard." },
+    ],
+    skills: ["Timing", "Aim", "Quick decisions", "Driving"],
+    released: "2026-12-14",
+    art: "cover",
+    engine: "rustbowl",
   },
 ];
 

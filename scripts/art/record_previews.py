@@ -45,7 +45,7 @@ STYLE = {"peak-rover": "side", "tumble-truck": "side", "rumble-rally": "side", "
 RACERS = {"nitro-rush", "drift-kings", "moto-rush", "highway-heat"}  # the racing engine: its AI drives (dev)
 STAGE = 24                                               # hook-driven games jump to this stage: a bigger, richer board
 
-START = (r"^\W*(play now|play|start(?: [a-z']+){0,2}|deploy squad|deploy|quick race|race|run|let'?s go|let'?s play|"
+START = (r"^\W*(play now|play|start(?: [a-z']+){0,2}|deploy squad|deploy|quick race|race|smash|run|let'?s go|let'?s play|"
          r"go|drive|ride|fly|take off|climb|jump in|begin|tap to play|new game|continue)\W*$")
 SKIP = r"^\W*(skip|skip intro|skip story|got it(\W+play)?|let'?s [a-z]+!?|ok(ay)?|close|start playing|play|tap to continue)\W*$"
 # after a round: carry on playing
@@ -235,6 +235,13 @@ AUTO_JS = r"""(stage) => {
     try { window.__moss.autopilot(true); window.__moss.start(4); } catch (e) {}
     window.__autoT = setInterval(() => { try { window.__moss.autopilot(true); } catch (e) {} }, 300);
     return 'moss-autopilot';
+  }
+  // Rustbowl Derby: a Last Car Standing in a dusty Ghost Town bowl (nine derby cars, tyre walls, the crowd); the autopilot rams,
+  // boosts and T-bones (it can't be wrecked in the clip), rivals are kept close so the big hits come early
+  if (window.__rustbowl && typeof window.__rustbowl.start === 'function') {
+    try { window.__rustbowl.autopilot(true); window.__rustbowl.start(612); } catch (e) {}
+    window.__autoT = setInterval(() => { try { const s = window.__rustbowl; s.autopilot(true); } catch (e) {} }, 300);
+    return 'rustbowl-autopilot';
   }
   // Pulsewing GP: a Grand Prix at the Volcano Rim (six hover-jets, lava, boost arches, a wall ride); the autopilot flies,
   // slipstreams, boosts and rolls (it can't crash out in the clip) with the pack kept close, stages roll on by themselves
