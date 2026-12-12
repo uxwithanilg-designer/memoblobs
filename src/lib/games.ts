@@ -31,7 +31,7 @@ export interface Game {
   released?: string;
   /** "cover" = screenshot cover art, "character" = clay character on a colour card */
   art?: "cover" | "character";
-  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon" | "sink" | "burrow" | "reef" | "finley" | "sugar" | "honk" | "nights" | "cubecake" | "moss" | "orbit" | "codefall";
+  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon" | "sink" | "burrow" | "reef" | "finley" | "sugar" | "honk" | "nights" | "cubecake" | "moss" | "orbit" | "codefall" | "pulsewing";
   host?: string;
 }
 
@@ -4137,6 +4137,58 @@ export const GAMES: Game[] = [
     released: "2026-12-12",
     art: "cover",
     engine: "codefall",
+  },
+  {
+    slug: "pulsewing-gp",
+    title: "Pulsewing GP: Anti-Gravity Racing 3D",
+    short: "A fast anti-gravity hover-jet racing game: 420 km/h and up, barrel rolls, boost arches, wall rides and lava jumps against a tough pack, 1000+ stages",
+    tagline: "Roll it. Boost it. Own the line.",
+    description:
+      "Pulsewing GP: Anti-Gravity Racing 3D is a free online racing game where you fly a hover-jet a few metres above a glowing circuit at more than 420 km/h from the very first stage (650 km/h at the top level, and faster again when you boost). The circuits are huge loops that bank through the corners, climb up the walls into wall rides, twist round corkscrews, curl into half-pipes, split round centre dividers, dive through tunnels and leap over rivers of lava on kicker ramps. Drag left and right to steer. Fly right behind a rival to catch their slipstream and fill your energy; every full energy cell is a BOOST. Green boost arches and yellow chevron pads give you bursts of speed, energy strips charge you up, and orbs along the racing line top up your cells. Flick sideways (or tap a roll button) to do a barrel roll: a quick side dash, and while you spin you pass straight through laser fences and mines. Roll through the pink spiral gates for a PERFECT ROLL and a big boost, or roll into a rival to knock them off their line. The pack is fast and it fights back: rivals slipstream you, boost past you and roll into you. Your ship has hull bars: every crash costs one, and when they are gone the stage restarts. Green repair rings fix your hull (up to five), and the bars you have left carry on to the next stage. Each world has its own hazards to avoid: lava geysers that bubble before they blow, falling rocks whose shadows grow before they land, crushers that slam down, laser fences that switch sides, mines, pylons, slippery patches and open edges with no rails. Every stage is a different kind of race: Grand Prix, Knockout where last place is out every lap, Checkpoint Rush against the clock, Duels against a named rival, Ring Runs for points, Meltdown where the track melts away behind you, Gauntlets packed with hazards, and Titan boss fights against giant mechanical serpents that fire lasers, drop mines and throw rocks until their core drops to the track and you boost straight through it. There are 20 worlds, each with its own sky, landscape, landmark, weather and music: Volcano Rim, Glacier Spires, Coral Tube, Desert Canyon, Neon Megacity, Storm Sky, Jungle Ruins, Asteroid Belt, Crystal Caves, Solar Station, Aurora Tundra, Sakura Peaks, Toxic Marsh, Moon Base, Ring Planet, Thunder Plains, Magma Core, Frozen Sea, Gold Temple and Rift Core. A cinematic camera opens every stage with a crane flyover of the grid, rolls with you round the corkscrews, cuts to slow motion for perfect rolls and for taking the lead, flies a drone angle over the lava jumps and swings round for the photo finish. The music is composed live for every stage, the next stage starts by itself, and the game remembers the stage you reached. Every stage is tougher than the last, and after 1000 stages the remix worlds never end.",
+    status: "live",
+    category: "racing",
+    ages: "",
+    accent: "#FF8A1A",
+    accent2: "#1FB8FF",
+    cover: "/games/pulsewing-gp/card.webp",
+    hero: "/games/pulsewing-gp/cover.webp",
+    character: "/games/pulsewing-gp/cover.webp",
+    shots: [],
+    modes: [
+      { id: "circuit", label: "The Pulsewing circuit", color: "#FF8A1A", desc: "1000 stages across 20 worlds with 40 Titan bosses, then endless remix worlds", coins: 0 },
+    ],
+    howTo: [
+      { title: "Steer", text: "Your hover-jet flies forward by itself. Drag anywhere on the screen, left and right, to steer (or use the arrow keys or A and D). Rails keep you on the track; where the edge glows red there is no rail." },
+      { title: "Energy and BOOST", text: "Your energy has three cells. Fly in a rival's slipstream, collect orbs, ride the energy strips and fly close past hazards to fill them. Tap BOOST (or flick up, or press Space) to spend a cell for a burst of speed." },
+      { title: "Boost arches and pads", text: "Fly through the green arches and over the yellow chevron pads for free bursts of speed. The rivals use them too, so take them first." },
+      { title: "Barrel roll", text: "Flick sideways or tap a roll button (Q and E on a keyboard) to barrel-roll: a quick dash to one side. While you spin you pass through laser fences and mines. Roll through the pink spiral gates for a PERFECT ROLL and a big boost, or roll into a rival to knock them away." },
+      { title: "Hull bars", text: "You start with 3 hull bars. Hitting a hazard, falling off the track or into the lava costs one; lose them all and the stage restarts. Fly through the green repair rings to fix your hull (up to 5). The bars you have left carry on to the next stage." },
+      { title: "Every stage is a different race", text: "Grand Prix, Knockout, Checkpoint Rush, Duel, Ring Run, Meltdown, Gauntlet and Titan boss fights. The goal shows at the start of every stage and in the top corner while you fly." },
+      { title: "Hazards", text: "Watch for lava geysers (they bubble before they blow), falling rocks (their shadows grow where they will land), crushers, laser fences that switch sides, mines, pylons and slippery patches. Hit the ramps at speed to jump the lava gaps." },
+      { title: "On to the next stage", text: "Clear a stage and the next one starts by itself. Miss the goal or lose your hull and the same stage restarts; after a few tries the rivals ease off a little and you start with a spare hull bar." },
+    ],
+    controls: [
+      { keys: "Drag left / right", action: "Steer" },
+      { keys: "Flick sideways / roll buttons", action: "Barrel roll" },
+      { keys: "Flick up / BOOST button", action: "Boost" },
+      { keys: "Arrows / A D", action: "Steer" },
+      { keys: "Q / E", action: "Barrel roll" },
+      { keys: "Space / W / ↑", action: "Boost" },
+      { keys: "Esc", action: "Pause" },
+    ],
+    faq: [
+      { q: "Is Pulsewing GP free?", a: "Yes. Pulsewing GP: Anti-Gravity Racing 3D is free to play in your browser with no sign-up and nothing to download." },
+      { q: "What kind of game is it?", a: "A 3D anti-gravity racing game: fly hover-jets round huge futuristic circuits, slipstream and boost past rivals, barrel-roll through gates and hazards, ride the walls and jump the lava." },
+      { q: "How many stages are there?", a: "1000 stages across 20 worlds, with a Titan boss in the middle and at the end of every world. After stage 1000 the remix worlds mix two worlds together and go on forever." },
+      { q: "What happens if I lose a race?", a: "The same stage restarts straight away with at least 3 hull bars. After a few tries in a row the rivals ease off a little and you get a spare hull bar. The game saves the stage you reached, so you come back to it next time." },
+      { q: "How fast are the ships?", a: "Over 420 km/h on the first stage and around 650 km/h at the top level, and faster again through boost arches, over pads and when you boost." },
+      { q: "Does it get harder?", a: "Yes. Every stage is faster and tougher than the last: quicker and more aggressive rivals, narrower circuits, tighter corners, fewer rails and more geysers, rocks, crushers, lasers and mines." },
+      { q: "Does it work on phones?", a: "Yes. It's made for phones first: drag anywhere to steer, flick to roll and tap the big button to boost. It also plays with a mouse or the keyboard." },
+    ],
+    skills: ["Reflexes", "Racing lines", "Timing", "Quick decisions"],
+    released: "2026-12-13",
+    art: "cover",
+    engine: "pulsewing",
   },
 ];
 

@@ -21,6 +21,11 @@ export const GAME_SEO: Record<string, GameSeo> = {
     description: "Double jump, wall-jump, dash-slash and shoot through huge pixel forest stages full of monsters. Chain air combos, beat 40 bosses and survive 1000 tough stages in a free 2D action platformer.",
     keywords: ["pixel platformer", "platformer game", "2d platformer online", "sword platformer", "dash platformer", "pixel art game", "action platformer", "platformer games free", "hard platformer", "run and gun platformer"],
   },
+  "pulsewing-gp": {
+    title: "Pulsewing GP — Anti-Gravity Hover Racing 3D Online",
+    description: "Race hover-jets at 420+ km/h over lava, ice and neon: barrel-roll through spiral gates, boost through arches, ride the walls. 1000+ stages, free online.",
+    keywords: ["anti gravity racing", "hover racing game", "futuristic racing 3d", "jet racing game", "spaceship racing online", "hover car racing", "sci fi racing game", "3d racing game", "racing games online"],
+  },
   "codefall-racer": {
     title: "Codefall Racer — Neon Light Bike Racing 3D Online",
     description: "Race neon light bikes at 300+ km/h on a road made of falling code: dodge mines, hit turbo rings, OVERCLOCK past tough rivals. 1000+ stages, free online.",

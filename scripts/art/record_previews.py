@@ -236,6 +236,15 @@ AUTO_JS = r"""(stage) => {
     window.__autoT = setInterval(() => { try { window.__moss.autopilot(true); } catch (e) {} }, 300);
     return 'moss-autopilot';
   }
+  // Pulsewing GP: a Grand Prix at the Volcano Rim (six hover-jets, lava, boost arches, a wall ride); the autopilot flies,
+  // slipstreams, boosts and rolls (it can't crash out in the clip) with the pack kept close, stages roll on by themselves
+  if (window.__pulsewing && typeof window.__pulsewing.start === 'function') {
+    try { window.__pulsewing.autopilot(true); window.__pulsewing.start(13); } catch (e) {}
+    // keep the pack around you for the clip: riders far behind drift up, riders far ahead ease back
+    window.__autoT = setInterval(() => { try { const s = window.__pulsewing; s.autopilot(true); const R = s.race, m = R.me;
+      if (s.phase === 'play') for (const r of R.riders) { if (r.me || r.out || r.done) continue; if (r.s < m.s - 18) r.s += 3.5; else if (r.s > m.s + 45) r.s -= 3; } } catch (e) {} }, 300);
+    return 'pulsewing-autopilot';
+  }
   // Codefall Racer: a Delete Run in the Codefall Rain (eight light bikes, falling code, boost pads); the autopilot
   // rides, drafts, boosts and OVERCLOCKs (it can't crash out in the clip), stages roll on by themselves
   if (window.__codefall && typeof window.__codefall.start === 'function') {

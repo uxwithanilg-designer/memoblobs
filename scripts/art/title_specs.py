@@ -83,6 +83,12 @@ TITLES = {
         ornaments=[O("bar", -0.05, 0.42, 0.03, dict(type="neon", color="#3dff7a", emit_str=4), len=7, z=0), O("bar", -0.09, 0.56, 0.022, dict(type="neon", color="#2ee6ff", emit_str=4), len=4, z=0),
                    O("bar", 1.05, 0.42, 0.03, dict(type="neon", color="#3dff7a", emit_str=4), len=7, z=0)],
         cam=dict(tilt=12, yaw=-12, lens=50), world=dict(env="night", env_str=0.5), glow=["#3dff7a", 30, 0.45]),
+    "pulsewing-gp": dict(
+        lines=[L("PULSEWING", "Audiowide-Regular.ttf", 1.0, dict(type="carpaint", grad=[[0, "#fff4d6"], [0.35, "#ffb23a"], [0.7, "#ff6a12"], [1, "#c23a06"]], side="#5a1a04", coat=1.0, rough=0.2), [P("#120806", 0.05, 0.2, kind="gloss", metal=0.7), P("#1fb8ff", 0.085, 0.08, kind="neon", emit_str=2.0), P("#05080e", 0.11, 0.06)], shear=0.2, track=0.02, depth=0.13, bevel=0.016),
+               L("GP", "Audiowide-Regular.ttf", 0.62, dict(type="chrome", grad=[[0, "#ffffff"], [0.45, "#bfe8ff"], [0.5, "#1f6fa8"], [0.7, "#8fd8ff"], [1, "#eaf8ff"]], side="#0a3a5a"), [P("#04101a", 0.05, 0.16, kind="gloss", metal=0.6), P("#ff8a1a", 0.085, 0.07, kind="neon", emit_str=2.0)], shear=0.2, track=0.3, dx=0.12)],
+        ornaments=[O("bar", -0.06, 0.4, 0.03, dict(type="neon", color="#1fb8ff", emit_str=4), len=7, z=0), O("bar", -0.1, 0.55, 0.022, dict(type="neon", color="#ff8a1a", emit_str=4), len=4, z=0),
+                   O("bar", 1.06, 0.4, 0.03, dict(type="neon", color="#1fb8ff", emit_str=4), len=7, z=0)],
+        cam=dict(tilt=12, yaw=12, lens=50), world=dict(env="sunset", env_str=0.7), glow=["#ff8a1a", 28, 0.4]),
     "momo-dash": dict(
         lines=[L("MOMO", "Knewave-Regular.ttf", 0.6, G(WHITE, "#d8f6ff", "#5a8aa0"), [], shear=0.1, rot=-4, bevel=0.0, depth=0.1),
                L("DASH!", "Knewave-Regular.ttf", 1.25, G("#fff04a", "#ffb000", "#b85a00", mid="#ffd21f"), [P(INK, 0.055, 0.2), P("#ff3d8a", 0.1, 0.1)], shear=0.12, rot=-4, track=0.02)],
