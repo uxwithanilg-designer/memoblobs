@@ -3,8 +3,8 @@ bit-crushing — boost pad zaps, the OVERCLOCK surge, data-shard pings, draft lo
 crashes and de-rez glitches, falling code blocks (warning, impact, smash), firewall lasers, UPLINK gate chimes, clock
 ticks, the delete sweep, overtakes, jumps and landings, ring tunnels, the collapse rumble, the Sentinel boss (roar,
 hits, shots, bounces, its fall), finish and win fanfares, system failure, stage-start stings (riser + braam),
-camera whooshes, near misses, UI taps and the city around you (data chatter, server hum, far glitches, digital
-wind). The music is composed live in the browser (src/codefall/music.ts), so there are no music files.
+camera whooshes, near misses, UI taps, the city around you (data chatter, server hum, far glitches, digital
+wind), hearts (pick-up chime, losing one, running out), the turbo ring surge, data-mine blasts and virus hits. The music is composed live in the browser (src/codefall/music.ts), so there are no music files.
 
 usage: python scripts/gen_codefall_audio.py [out=public/audio/arcade]   (needs numpy and ffmpeg)
   Files: sfx_codefall_<name>.mp3
@@ -173,6 +173,26 @@ def fx():
     S["amb_glitch"] = echo(mix(*[at(d * 0.6, crush(osc(float(rng.uniform(300, 1800)), 0.05, "saw") * env(0.05, decay=0.02), 3, 10) * 0.35, float(i * 0.06)) for i in range(6)]), 0.14, 0.4, 4)
     d = 2.6
     S["amb_wind"] = lowpass(highpass(noise(d), 500), 3200) * np.sin(np.linspace(0, np.pi, int(SR * d))) ** 1.5 * 0.7 + crush(highpass(noise(d), 6000), 3, 4) * np.sin(np.linspace(0, np.pi, int(SR * d))) ** 3 * 0.08
+    # a heart picked up: a warm rising two-note chime with a sparkle
+    S["heart"] = echo(mix(osc(mtof(84), 0.22) * env(0.22, a=0.005, decay=0.09) * 0.6, at(0.5, osc(mtof(91), 0.3) * env(0.3, a=0.005, decay=0.12) * 0.6, 0.09),
+                          at(0.5, osc(mtof(96), 0.25) * env(0.25, decay=0.08) * 0.3, 0.09), highpass(noise(0.3), 7000) * env(0.3, a=0.05, decay=0.1) * 0.12), 0.09, 0.3, 3)
+    # a heart lost: a falling buzzy two-note drop and a thud
+    S["hurt"] = mix(drive(square(sweep(mtof(76), mtof(64), 0.32), 0.32), 1.8) * env(0.32, a=0.005, decay=0.14) * 0.45, boom(0.35, 110, 45, 0.7),
+                    at(0.6, crush(osc(sweep(900, 200, 0.25), 0.25, "saw") * env(0.25, decay=0.1), 4, 8) * 0.25, 0.12))
+    # out of hearts: a long power-down with a low hit
+    d = 1.3
+    S["out"] = mix(osc(sweep(420, 40, d), d, "saw") * env(d, a=0.01, decay=0.6) * 0.4, boom(0.9, 90, 25, 1.0),
+                   crush(lowpass(noise(d), 1800) * env(d, decay=0.4), 3, 12) * 0.35, at(d, blip(64, 0.3, "square", 0.3), 0.35))
+    # the turbo ring: a bigger, brighter boost than a pad (a double zap, a rush and a shimmer)
+    d = 0.9
+    S["turbo"] = mix(zap(180, 3600, 0.4, 0.75), at(d, zap(300, 5200, 0.35, 0.5), 0.12), whoosh(0.8, 900, 10000, 0.7), boom(0.4, 130, 50, 0.6),
+                     at(d, echo(blip(100, 0.08, "sine", 0.35), 0.07, 0.35, 3), 0.3))
+    # a data mine going off: a sharp crack and a crushed blast
+    S["mine"] = mix(boom(0.6, 160, 35, 1.1), crush(highpass(noise(0.4), 1500) * env(0.4, decay=0.1), 3, 6) * 0.8, zap(2600, 300, 0.2, 0.4))
+    # a virus hit: a wobbling glitch smear
+    d = 0.6
+    S["virus"] = mix(crush(osc(sweep(700, 140, d), d, "saw") * (0.6 + 0.4 * np.sin(t_(d) * 2 * np.pi * 28)) * env(d, decay=0.25), 3, 9) * 0.6,
+                     lowpass(noise(d), 1200) * env(d, decay=0.2) * 0.4, boom(0.3, 100, 40, 0.5))
     return S
 
 

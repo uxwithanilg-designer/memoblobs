@@ -4,7 +4,8 @@
 // Each world has a Sentinel boss in its middle (stage 25) and at its end (stage 50).
 // Difficulty climbs with the stage number (gently at first: stage 1 is a tutorial ride), reaches its full design
 // level at stage 300 and keeps creeping up to stage 1000 and through the remix: rival pace, how tight the corners
-// are, how many hazards, how much of the road has rails, the finishing place you need and the top speed.
+// are, how many hazards, how much of the road has rails, the finishing place you need and the top speed. The bikes
+// are fast from the start (230 km/h) and reach 325 km/h at full level; the roads are long (9 km at stage 1, 17+ later).
 import { Rng, clamp, hash } from "./core";
 import { DESIGNED, PER_WORLD, WORLDS } from "./worlds";
 
@@ -118,8 +119,9 @@ export function stageDef(n: number): StageDef {
   const riders = type === "duel" ? 2 : type === "pursuit" ? 4 : type === "boss" ? 4 : type === "gates" ? 5 : type === "delete" ? 8 : 6 + Math.round(dk * 2);
   const goal = type !== "sprint" ? 1 : dk < 0.3 ? 3 : dk < 0.62 ? 2 : 1;
   const lenK = type === "delete" ? 1.12 : type === "boss" ? 1.22 : type === "collapse" || type === "duel" ? 0.9 : 1;
-  const length = Math.round((5000 + 3400 * dk + (d > 1 ? 600 : 0)) * lenK / 10) * 10;
-  const vTop = 46 + 14 * dk + Math.max(0, d - 1) * 26;
+  // long roads (about 2.5 min at stage 1, nearly 4 at the top) and fast bikes: 230 km/h at stage 1, 325 at d = 1
+  const length = Math.round((9000 + 8000 * dk + (d > 1 ? 2000 : 0)) * lenK / 10) * 10;
+  const vTop = 64 + 26 * dk + Math.max(0, d - 1) * 30;
   const name = `${r.pick(ADJ)} ${r.pick(NOUN)}`;
   const bw = remix ? w2 : w;
   const bossName = boss === 2 ? `${BOSSES[bw]} PRIME` : BOSSES[bw];

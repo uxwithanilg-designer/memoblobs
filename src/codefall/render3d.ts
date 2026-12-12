@@ -24,7 +24,21 @@ import { DS, TILE_DELAY, frameAt, type Frame, type Hole, type TObj, type Track }
 import { WORLDS, type World } from "./worlds";
 
 const CH = 40;
-const AHEAD = 600, BEHIND = 70, REVEAL = 330, HANG = 46;
+const AHEAD = 640, BEHIND = 70, REVEAL = 380, HANG = 46, HAZ_N = 260;
+/** a heart shape (for the heart pickups), about 1 m across, in the XY plane */
+function heartGeo(): THREE.BufferGeometry {
+  const sh = new THREE.Shape();
+  sh.moveTo(0, -0.5);
+  sh.bezierCurveTo(-0.15, -0.32, -0.55, -0.12, -0.55, 0.16);
+  sh.bezierCurveTo(-0.55, 0.42, -0.3, 0.52, -0.15, 0.48);
+  sh.bezierCurveTo(-0.05, 0.45, 0, 0.36, 0, 0.3);
+  sh.bezierCurveTo(0, 0.36, 0.05, 0.45, 0.15, 0.48);
+  sh.bezierCurveTo(0.3, 0.52, 0.55, 0.42, 0.55, 0.16);
+  sh.bezierCurveTo(0.55, -0.12, 0.15, -0.32, 0, -0.5);
+  const g = new THREE.ExtrudeGeometry(sh, { depth: 0.22, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.04, bevelSegments: 1, curveSegments: 8 });
+  g.translate(0, 0, -0.11);
+  return g;
+}
 const ZONE = 90, Z_AHEAD = 1500, Z_BEHIND = 260;
 const DANGER = "#ff2e4a";
 const _f: Frame = { x: 0, y: 0, z: 0, fx: 0, fz: -1, rx: 1, rz: 0, bank: 0, yaw: 0, W: 6, k: 0 };
@@ -238,6 +252,9 @@ export class CF3D {
   private blocks: THREE.InstancedMesh; private blockFrames: THREE.InstancedMesh; private targets: THREE.InstancedMesh;
   private pillars: THREE.InstancedMesh; private pillarCaps: THREE.InstancedMesh;
   private drones: THREE.InstancedMesh; private droneRings: THREE.InstancedMesh;
+  private mines: THREE.InstancedMesh; private mineRings: THREE.InstancedMesh;
+  private viruses: THREE.InstancedMesh; private virusShells: THREE.InstancedMesh;
+  private hearts: THREE.InstancedMesh; private turbos: THREE.InstancedMesh; private turboInner: THREE.InstancedMesh;
   private tiles: THREE.InstancedMesh; private tileList: Hole[] = [];
   private walls: WallV[] = []; private lasers: LaserV[] = [];
   private bikes: BikeView[] = [];
@@ -275,7 +292,7 @@ export class CF3D {
     const bg = new THREE.BufferGeometry(); bg.setAttribute("position", new THREE.BufferAttribute(this.bitGlowPos, 3)); bg.setAttribute("color", new THREE.BufferAttribute(this.bitGlowCol, 3));
     this.bitGlow = new THREE.Points(bg, new THREE.PointsMaterial({ map: glowTex(), size: 2.6, sizeAttenuation: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, vertexColors: true }));
     this.bitGlow.frustumCulled = false;
-    this.hazPos = new Float32Array(160 * 3); this.hazCol = new Float32Array(160 * 3);
+    this.hazPos = new Float32Array(HAZ_N * 3); this.hazCol = new Float32Array(HAZ_N * 3);
     const hg = new THREE.BufferGeometry(); hg.setAttribute("position", new THREE.BufferAttribute(this.hazPos, 3)); hg.setAttribute("color", new THREE.BufferAttribute(this.hazCol, 3));
     this.hazGlow = new THREE.Points(hg, new THREE.PointsMaterial({ map: glowTex(), size: 4.2, sizeAttenuation: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, vertexColors: true }));
     this.hazGlow.frustumCulled = false;
@@ -287,13 +304,24 @@ export class CF3D {
     this.pillarCaps = new THREE.InstancedMesh(new THREE.TorusGeometry(1, 0.07, 4, 6).rotateX(Math.PI / 2), new THREE.MeshBasicMaterial({ color: "#ffffff" }), 96); this.pillarCaps.count = 0; this.pillarCaps.frustumCulled = false;
     this.drones = new THREE.InstancedMesh(new THREE.OctahedronGeometry(0.6), new THREE.MeshBasicMaterial({ color: "#ff3a55" }), 32); this.drones.count = 0; this.drones.frustumCulled = false;
     this.droneRings = new THREE.InstancedMesh(new THREE.TorusGeometry(1.05, 0.1, 6, 24), new THREE.MeshBasicMaterial({ color: "#ffd0d8" }), 32); this.droneRings.count = 0; this.droneRings.frustumCulled = false;
+    // data mines: a hot red-orange core with spikes, and a warning ring on the road that pulses
+    this.mines = new THREE.InstancedMesh(new THREE.OctahedronGeometry(0.5, 0), new THREE.MeshBasicMaterial({ color: "#ff3d1f" }), 64); this.mines.count = 0; this.mines.frustumCulled = false;
+    this.mineRings = new THREE.InstancedMesh(new THREE.RingGeometry(0.78, 0.98, 20).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: "#ffffff", transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }), 64); this.mineRings.count = 0; this.mineRings.frustumCulled = false;
+    this.mineRings.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(64 * 3), 3);
+    // viruses: a violet core inside a spinning wire shell
+    this.viruses = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.62, 0), new THREE.MeshBasicMaterial({ color: "#b02cff" }), 24); this.viruses.count = 0; this.viruses.frustumCulled = false;
+    this.virusShells = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1.0, 1), new THREE.MeshBasicMaterial({ color: "#f2b0ff", wireframe: true }), 24); this.virusShells.count = 0; this.virusShells.frustumCulled = false;
+    // hearts to pick up, and turbo rings to fly through
+    this.hearts = new THREE.InstancedMesh(heartGeo(), new THREE.MeshBasicMaterial({ color: "#ff4f8b" }), 10); this.hearts.count = 0; this.hearts.frustumCulled = false;
+    this.turbos = new THREE.InstancedMesh(new THREE.TorusGeometry(2.25, 0.17, 8, 48), new THREE.MeshBasicMaterial({ color: "#ffe14a" }), 14); this.turbos.count = 0; this.turbos.frustumCulled = false;
+    this.turboInner = new THREE.InstancedMesh(new THREE.TorusGeometry(1.85, 0.07, 4, 8), new THREE.MeshBasicMaterial({ color: "#ffffff" }), 14); this.turboInner.count = 0; this.turboInner.frustumCulled = false;
     this.tiles = new THREE.InstancedMesh(box, new THREE.MeshBasicMaterial({ color: "#ffffff" }), 400); this.tiles.count = 0; this.tiles.frustumCulled = false;
     this.tiles.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(400 * 3), 3);
     const maxP = quality === "low" ? 320 : 640;
     this.partMesh = new THREE.InstancedMesh(box, new THREE.MeshBasicMaterial({ color: "#ffffff" }), maxP); this.partMesh.count = 0; this.partMesh.frustumCulled = false;
     this.partMesh.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(maxP * 3), 3);
     this.streaks = new THREE.InstancedMesh(new THREE.BoxGeometry(0.018, 0.018, 1), new THREE.MeshBasicMaterial({ color: "#ffffff", transparent: true, opacity: 0.4, blending: THREE.AdditiveBlending, depthWrite: false }), 40); this.streaks.count = 0; this.streaks.frustumCulled = false;
-    this.root.add(this.blds, this.bits, this.bitGlow, this.hazGlow, this.blocks, this.blockFrames, this.targets, this.pillars, this.pillarCaps, this.drones, this.droneRings, this.tiles, this.partMesh, this.streaks);
+    this.root.add(this.blds, this.bits, this.bitGlow, this.hazGlow, this.blocks, this.blockFrames, this.targets, this.pillars, this.pillarCaps, this.drones, this.droneRings, this.mines, this.mineRings, this.viruses, this.virusShells, this.hearts, this.turbos, this.turboInner, this.tiles, this.partMesh, this.streaks);
     // walls and lasers: small pools
     for (let i = 0; i < 8; i++) {
       const g = new THREE.Group(); g.visible = false;
@@ -847,7 +875,7 @@ export class CF3D {
   private updateObjects(race: Race, camS: number, t: number) {
     const T = this.T, R = this.R;
     const lo = camS - 12, hi = camS + REVEAL - 20;
-    let nb = 0, nbl = 0, nt = 0, np = 0, npc = 0, nd = 0;
+    let nb = 0, nbl = 0, nt = 0, np = 0, npc = 0, nd = 0, nm = 0, nv = 0, nh = 0, nr = 0;
     this.nHaz = 0;
     const bitCol = new THREE.Color(race.def.type === "heist" ? "#ffd23a" : R.accent), heistCol = new THREE.Color("#ffd23a");
     let wi = 0, li = 0;
@@ -905,6 +933,44 @@ export class CF3D {
           nd++;
           break;
         }
+        case "mine": {
+          if (nm >= 64) break;
+          roadPoint(T, o.s, o.u, 0.62 + Math.sin(t * 4 + o.id) * 0.08, _v); roadQuat(T, o.s, _q);
+          _q2.setFromAxisAngle(_up.set(0, 1, 0), t * 2.2 + o.id); _m.compose(_v, _q.clone().multiply(_q2), _s.set(pop, pop * 1.35, pop)); this.mines.setMatrixAt(nm, _m);
+          roadPoint(T, o.s, o.u, 0.05, _v2); _m.compose(_v2, _q, _s.setScalar(pop)); this.mineRings.setMatrixAt(nm, _m);
+          const k = 0.45 + 0.55 * Math.max(0, Math.sin(t * 7 + o.id * 1.7)); this.mineRings.instanceColor!.setXYZ(nm, k, k * 0.45, k * 0.12);
+          this.haz(_v, 1, 0.35, 0.1, 0.9);
+          nm++;
+          break;
+        }
+        case "virus": {
+          if (nv >= 24) break;
+          const u = droneU(o, t);
+          roadPoint(T, o.s, u, 1.25 + Math.sin(t * 3 + o.id) * 0.15, _v); roadQuat(T, o.s, _q);
+          const sc = o.w * pop * (1 + Math.sin(t * 9 + o.id) * 0.06);
+          _q2.setFromAxisAngle(_up.set(0.3, 1, 0.2).normalize(), t * 1.6 + o.id); _m.compose(_v, _q.clone().multiply(_q2), _s.setScalar(sc)); this.viruses.setMatrixAt(nv, _m);
+          _q2.setFromAxisAngle(_up.set(-0.4, 1, 0.1).normalize(), -t * 2.4); _m.compose(_v, _q.clone().multiply(_q2), _s.setScalar(sc * 1.08)); this.virusShells.setMatrixAt(nv, _m);
+          this.haz(_v, 0.75, 0.2, 1, 1.4);
+          nv++;
+          break;
+        }
+        case "heart": {
+          if (nh >= 10) break;
+          roadPoint(T, o.s, o.u, 1.3 + Math.sin(t * 3.2 + o.id) * 0.18, _v); roadQuat(T, o.s, _q);
+          _q2.setFromAxisAngle(_up.set(0, 1, 0), t * 2.6); _m.compose(_v, _q.clone().multiply(_q2), _s.setScalar(1.7 * pop)); this.hearts.setMatrixAt(nh, _m);
+          this.haz(_v, 1, 0.3, 0.55, 1.3);
+          nh++;
+          break;
+        }
+        case "boost": {
+          if (nr >= 14) break;
+          roadPoint(T, o.s, o.u, 2.3, _v); roadQuat(T, o.s, _q);
+          _m.compose(_v, _q, _s.setScalar(pop)); this.turbos.setMatrixAt(nr, _m);
+          _q2.setFromAxisAngle(_up.set(0, 0, 1), t * 3 + o.id); _m.compose(_v, _q.clone().multiply(_q2), _s.setScalar(pop * (1 + 0.06 * Math.sin(t * 10)))); this.turboInner.setMatrixAt(nr, _m);
+          for (let a = 0; a < 6.28; a += Math.PI / 3) this.haz(roadPoint(T, o.s, o.u + Math.cos(a) * 2.25, 2.3 + Math.sin(a) * 2.25, _v2), 1, 0.85, 0.25, 0.75);
+          nr++;
+          break;
+        }
         case "wall": if (wi < this.walls.length) this.showWall(this.walls[wi++], o, t, pop); break;
         case "laser": if (li < this.lasers.length) this.showLaser(this.lasers[li++], o, t, pop); break;
       }
@@ -918,6 +984,10 @@ export class CF3D {
     this.targets.count = nt; this.targets.instanceMatrix.needsUpdate = true; this.targets.instanceColor!.needsUpdate = true;
     this.pillars.count = np; this.pillars.instanceMatrix.needsUpdate = true; this.pillarCaps.count = npc; this.pillarCaps.instanceMatrix.needsUpdate = true;
     this.drones.count = nd; this.drones.instanceMatrix.needsUpdate = true; this.droneRings.count = nd; this.droneRings.instanceMatrix.needsUpdate = true;
+    this.mines.count = nm; this.mines.instanceMatrix.needsUpdate = true; this.mineRings.count = nm; this.mineRings.instanceMatrix.needsUpdate = true; this.mineRings.instanceColor!.needsUpdate = true;
+    this.viruses.count = nv; this.viruses.instanceMatrix.needsUpdate = true; this.virusShells.count = nv; this.virusShells.instanceMatrix.needsUpdate = true;
+    this.hearts.count = nh; this.hearts.instanceMatrix.needsUpdate = true;
+    this.turbos.count = nr; this.turbos.instanceMatrix.needsUpdate = true; this.turboInner.count = nr; this.turboInner.instanceMatrix.needsUpdate = true;
     // road tiles: flicker red when they start to go, then fall away
     let n = 0;
     const tileC = new THREE.Color(R.edge);
@@ -937,7 +1007,7 @@ export class CF3D {
   }
   /** a soft glow on a hazard (so it reads from far away on a phone) */
   private haz(p: THREE.Vector3, r: number, g: number, b: number, k: number) {
-    const i = this.nHaz; if (i >= 160) return;
+    const i = this.nHaz; if (i >= HAZ_N) return;
     this.hazPos[i * 3] = p.x; this.hazPos[i * 3 + 1] = p.y; this.hazPos[i * 3 + 2] = p.z;
     this.hazCol[i * 3] = r * 0.7 * k; this.hazCol[i * 3 + 1] = g * 0.7 * k; this.hazCol[i * 3 + 2] = b * 0.7 * k;
     this.nHaz++;

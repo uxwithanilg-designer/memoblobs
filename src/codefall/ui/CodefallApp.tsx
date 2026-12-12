@@ -23,6 +23,8 @@ const TIPS: Record<string, { icon: string; text: string }> = {
   draft: { icon: "〰️", text: "Drafting! Riding in a light trail makes you faster and charges OVERCLOCK." },
   oc: { icon: "⚡", text: "OVERCLOCK is ready: tap the button or swipe up. You smash through blocks and take down rivals." },
   boss: { icon: "👁️", text: "Sentinel: dodge the falling blocks and lasers. When its core glows gold, OVERCLOCK and ride into it." },
+  hurt: { icon: "💔", text: "Every crash costs a heart. Lose them all and the stage restarts. Grab the floating hearts to refill (up to 5)." },
+  turbo: { icon: "🟡", text: "Turbo ring! Fly through the gold rings for your biggest boost." },
 };
 
 /** a light bike drawn in its colours (garage and title) */
@@ -105,6 +107,8 @@ export default function CodefallApp(props: { slug: string; title: string }) {
       stage: st.stage, title: true,
       skin: () => SKINS.find((k) => k.id === useCodefall.getState().skin) ?? SKINS[0],
       assist: (n) => assistFor(n),
+      hearts: () => useCodefall.getState().hearts,
+      onHearts: (n) => { if (!sess.current?.isAuto) useCodefall.getState().setHearts(n); },
       onHud: (h) => setHud(h),
       onBanner: (b) => setBanner(b),
       onBars: (k) => { const h = `${Math.round(k * 7)}vh`; if (barTop.current) barTop.current.style.height = h; if (barBot.current) barBot.current.style.height = h; },
@@ -304,7 +308,10 @@ export default function CodefallApp(props: { slug: string; title: string }) {
                 <p className="mt-1 truncate text-[10px] text-white/70">{hud.world}{hud.remix ? " · REMIX" : ""}</p>
               </div>
             </div>
-            <ModeChip hud={hud} />
+            <div className="flex items-start gap-2">
+              <Hearts n={hud.hearts} max={hud.maxHearts} />
+              <ModeChip hud={hud} />
+            </div>
           </div>
           {/* speed and OVERCLOCK */}
           <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between px-3 transition-opacity duration-500" style={{ paddingBottom: "max(14px, calc(env(safe-area-inset-bottom) + 8px))", opacity: hud.phase === "intro" || hud.phase === "dive" ? 0 : 1 }}>
@@ -383,6 +390,23 @@ function MainChip({ hud, edge }: { hud: Hud; edge: string }) {
   );
 }
 /** the mode's own readout: the clock, the next delete, the wave behind you, the Sentinel's core, the duel gap */
+/** the hearts row: lose them all and the stage ends; the row shakes when you lose one and pops when you gain one */
+function Hearts({ n, max }: { n: number; max: number }) {
+  const last = useRef(n), [fx, setFx] = useState<{ k: "lose" | "gain"; id: number } | null>(null);
+  useEffect(() => {
+    if (n !== last.current) { setFx({ k: n < last.current ? "lose" : "gain", id: Date.now() }); last.current = n; }
+  }, [n]);
+  const low = n <= 1;
+  return (
+    <div key={fx?.id ?? 0} className={`flex items-center gap-[3px] self-start px-2 py-[5px] ${PANEL}`} style={{ borderColor: low ? "#ff4f8b" : "#ff4f8b44", animation: fx?.k === "lose" ? "cfShake 0.12s linear 3" : fx?.k === "gain" ? "cfPulse 0.35s ease-out 1" : low ? "cfPulse 0.8s ease-in-out infinite" : undefined }}>
+      {Array.from({ length: max }, (_, i) => (
+        <svg key={i} viewBox="0 0 24 22" width={i < n ? 17 : 13} height={i < n ? 16 : 12} aria-hidden="true" style={{ filter: i < n ? "drop-shadow(0 0 4px #ff4f8b)" : undefined, opacity: i < n ? 1 : 0.35 }}>
+          <path d="M12 21 C 9 18, 1 13.5, 1 7.2 C 1 3.6, 3.7 1, 7 1 C 9.2 1, 11 2.3, 12 4.1 C 13 2.3, 14.8 1, 17 1 C 20.3 1, 23 3.6, 23 7.2 C 23 13.5, 15 18, 12 21 Z" fill={i < n ? "#ff4f8b" : "none"} stroke={i < n ? "#ffd0e0" : "#ffffff"} strokeWidth={i < n ? 1.2 : 1.6} />
+        </svg>
+      ))}
+    </div>
+  );
+}
 function ModeChip({ hud }: { hud: Hud }) {
   const chip = (content: React.ReactNode, col = "#ffffff", warn = false) => (
     <div className={`flex items-center gap-1.5 self-start px-2.5 py-1 text-[12px] font-bold tabular-nums ${PANEL}`} style={{ borderColor: warn ? "#ff4a6a" : `${col}55`, color: col, animation: warn ? "cfPulse 0.5s ease-in-out infinite" : undefined }}>{content}</div>

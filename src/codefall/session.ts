@@ -15,7 +15,7 @@ import { CfCam, type Aim } from "./camera";
 import { Rng, clamp, hash } from "./core";
 import { CfEngine } from "./engine";
 import { CfMusic } from "./music";
-import { Race, type REvent, type Rider } from "./race";
+import { MAX_HEARTS, Race, type REvent, type Rider } from "./race";
 import { CF3D } from "./render3d";
 import { TYPE_ICON, TYPE_NAME, goalText, stageDef, worldLabel, type StageDef, type StageType } from "./stages";
 import { frameAt, type Frame } from "./track";
@@ -26,6 +26,7 @@ export const CF_SFX = [
   "block_warn", "block_land", "smash", "laser", "gate", "tick", "delete_warn", "delete", "overtake", "lose_place", "jump", "land",
   "ring", "wave", "boss_roar", "boss_hit", "boss_down", "boss_shot", "boss_bounce", "finish", "win", "fail", "next", "whoosh",
   "final", "glitch", "near", "tile", "start", "amb_data", "amb_hum", "amb_glitch", "amb_wind",
+  "heart", "hurt", "out", "turbo", "mine", "virus",
 ] as const;
 export type CfSfx = (typeof CF_SFX)[number];
 export const cfSound = (k: CfSfx) => `a:codefall_${k}` as Sound;
@@ -38,12 +39,16 @@ export interface Hud {
   place: number; field: number; dots: Dot[]; prog: number;
   kmh: number; speedK: number; meter: number; oc: number; ocReady: boolean; drafting: boolean;
   bits: number; target: number; clock: number; del: number; delMe: boolean; wave: number;
+  hearts: number; maxHearts: number;
   boss: { name: string; hp: number; max: number; vuln: boolean } | null;
   rival: { name: string; gap: number } | null;
   phase: Phase; auto: boolean; final: boolean; remix: boolean;
 }
 export interface SessionOpts {
   stage: number; title: boolean; skin: () => Skin; assist: (n: number) => number;
+  /** the hearts you carry into a stage, and where to keep them (saved when a stage is cleared or failed) */
+  hearts?: () => number;
+  onHearts?: (n: number) => void;
   onHud?: (h: Hud) => void;
   onBanner?: (b: Banner | null) => void;
   onBars?: (k: number) => void;
@@ -132,7 +137,7 @@ export class CfSession {
     this.def = stageDef(n);
     const d = this.def;
     this.skin = this.o.skin();
-    this.race = new Race(d, { skin: this.skin.col, assist: title || this.autoAll ? 0 : this.o.assist(n) });
+    this.race = new Race(d, { skin: this.skin.col, assist: title || this.autoAll ? 0 : this.o.assist(n), hearts: title || this.autoAll ? 3 : this.o.hearts?.() ?? 3 });
     const R = this.race;
     R.auto = title || this.autoAll; R.immortal = title || this.autoAll;
     this.r.setRace(R, this.skin, !title);
@@ -253,6 +258,8 @@ export class CfSession {
       case "fail":
         if (this.phaseT > 2.9) {
           this.o.onFail?.(this.def, R.me.bits, R.me.takedowns);
+          // a fresh try comes with at least 3 hearts
+          this.o.onHearts?.(Math.max(3, R.hearts));
           const n = this.def.n, a = this.o.assist(n);
           this.load(n);
           this.setBanner({ title: "REBOOTED", sub2: `Stage ${n} · ${this.label(this.def)}`, sub: a > 0 ? "The system eased off a little. You've got this!" : goalText(this.def, this.race.target), color: "#7affe0", kind: "start", dur: 3.2 });
@@ -371,12 +378,41 @@ export class CfSession {
         if (e.r.me) {
           if (title) break;
           this.sfx("derez", 0.85); cam.kick(0.6); this.buzz(120);
+          if (e.why === "Data mine!") this.sfx("mine", 0.8); else if (e.why === "Virus hit!") this.sfx("virus", 0.75);
           this.o.onFlash?.("hurt");
           r.text(this.r.at(m.s, m.u, m.h + 2.6), e.why.toUpperCase(), "#ff4a6a", true, false);
           cam.slowMo(0.45, 0.4);
         } else this.sfx("derez", 0.4, e.r.u, e.r.s);
         break;
       case "reroute": if (!title) { this.sfx("glitch", 0.6); r.text(this.bikeAt(e.r), "REROUTED", "#ff2e5a", false, false); } break;
+      case "hurt":
+        if (title) break;
+        this.sfx(e.left > 0 ? "hurt" : "out", 0.8);
+        if (e.left > 0) this.o.onTip?.("hurt");
+        if (e.left === 1) this.r.text(this.r.at(m.s, m.u, m.h + 4.4), "LAST HEART!", "#ff4f8b", true, false);
+        break;
+      case "heart":
+        this.sfx("heart", 0.8);
+        r.burst(r.at(e.o.s, e.o.u, 1.2), "#ff4f8b", 18, 6, 0.14, 4); r.burst(r.at(e.o.s, e.o.u, 1.2), "#ffffff", 8, 4, 0.1, 3);
+        r.text(this.bikeAt(m), e.full ? "HEARTS FULL · +OVERCLOCK" : "+1 HEART", "#ff7aa8", true);
+        if (!title) this.buzz(30);
+        break;
+      case "incoming":
+        // a rival in OVERCLOCK is coming through your lane from behind: steer out of the way
+        if (title) break;
+        this.sfx("delete_warn", 0.7, m.u + e.side * 3, undefined, 1.25);
+        r.text(this.bikeAt(m, 3.4), `⚠ ${e.r.name} ${e.side < 0 ? "◀" : "▶"} MOVE!`, "#ff5a6a", true, true, "incoming");
+        this.buzz(20);
+        break;
+      case "turbo":
+        if (e.r.me) {
+          this.sfx("turbo", 0.85);
+          r.burst(r.bikePos, "#ffe14a", 20, 7, 0.14, 3);
+          r.text(this.bikeAt(m), "TURBO!", "#ffe14a", true);
+          this.o.onTip?.("turbo");
+          if (!title) { cam.kick(0.2); cam.punchIn(0.6); this.o.onFlash?.("boost"); this.buzz(30); }
+        } else this.sfx("turbo", 0.35, e.r.u, e.r.s);
+        break;
       case "respawn": if (e.r.me && !title) { this.sfx("respawn", 0.55); r.burst(r.bikePos, "#ffffff", 14, 4, 0.1, 2); } break;
       case "blockFall": if (Math.abs(e.o.s - m.s) < 160) this.sfx("block_warn", 0.45, e.o.u, e.o.s); break;
       case "blockLand": {
@@ -523,6 +559,7 @@ export class CfSession {
     this.setBanner({ title: "STAGE CLEAR!", sub2: `${pl} · ${time}`, sub: `+${bits} bits${m.takedowns ? ` · ${m.takedowns} takedown${m.takedowns > 1 ? "s" : ""}` : ""}`, color: "#ffd23a", kind: "clear", dur: 3.4 });
     for (let i = 0; i < 5; i++) window.setTimeout(() => { if (!this.disposed && this.phase === "finish") this.r.burst(this.r.at(m.s + 6, (Math.random() - 0.5) * 8, 4), [WORLDS[d.w].edge, "#ffd23a", m.col, "#ffffff", WORLDS[d.w].code2][i], 30, 9, 0.16, 7); }, i * 260);
     this.o.onClear?.(d, bits, m.takedowns, R.place);
+    this.o.onHearts?.(R.hearts);
   }
 
   private sfx(k: CfSfx, gain: number, u?: number, s?: number, rate = 1) {
@@ -545,7 +582,8 @@ export class CfSession {
     return {
       n: d.n, title: d.title, world: worldLabel(d), type: d.type, typeName: TYPE_NAME[d.type], typeIcon: TYPE_ICON[d.type], goal: goalText(d, R.target),
       place: R.place || R.riders.length, field: R.riders.filter((q) => !q.out).length, dots, prog: Math.round(clamp(m.s / T.finish, 0, 1) * 200) / 200,
-      kmh: Math.round((m.v * 3.6) / 2) * 2, speedK: Math.round(clamp(m.v / (m.top * 1.38), 0, 1) * 20) / 20,
+      kmh: Math.round((m.v * 3.6) / 2) * 2, speedK: Math.round(clamp(m.v / (m.top * 1.5), 0, 1) * 20) / 20,
+      hearts: R.hearts, maxHearts: MAX_HEARTS,
       meter: Math.round(m.meter * 40) / 40, oc: Math.round(clamp(m.oc / 3, 0, 1) * 20) / 20, ocReady: m.meter >= 1 && m.oc <= 0, drafting: m.drafting,
       bits: m.bits, target: R.target, clock: d.type === "gates" ? Math.ceil(R.clock * 10) / 10 : -1,
       del: d.type === "delete" && R.riders.filter((q) => !q.out).length > 3 ? Math.max(0, Math.ceil(R.delNext - R.time)) : -1, delMe: !!last?.me,

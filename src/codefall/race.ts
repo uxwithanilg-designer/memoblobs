@@ -2,9 +2,11 @@
 // logic, no drawing, so the balance bot can run whole stages in node).
 // Every bike rides forward by itself and climbs to its top speed. Riding in another bike's light trail drafts you
 // (faster, and it charges OVERCLOCK); boost pads kick you forward; data shards and near misses charge OVERCLOCK too.
-// OVERCLOCK is 3 seconds of extra speed in which you smash through code blocks, pillars and drones and take down any
-// rider you hit. Without it, firewalls, lasers, blocks, pillars and drones derez you (a second and a bit, then you
-// come back slower); so do holes in the road and riding off an edge with no rail. Rails let you scrape along (it
+// OVERCLOCK is 3 seconds of extra speed in which you smash through code blocks, pillars, drones, data mines and
+// viruses and take down any rider you hit. Without it, touching any of those (or a firewall or a laser) derezzes you
+// and costs a heart (a second and a bit, then you come back slower); so do holes in the road, riding off an edge with
+// no rail and being taken down. Out of hearts ends the stage. Hearts float on the road to pick up (up to 5); turbo
+// rings give a bigger, longer boost than the pads. Rails let you scrape along (it
 // slows you). In corners the inside line is shorter and the bike drifts out. The rules of the eight race types live
 // here too: the clock of the uplink gates, the rider deleted every few seconds, the shards of a heist, the rogue you
 // chase, the deleting wave behind you, the duel and the Sentinel boss with its attacks and its glowing core.
@@ -15,7 +17,10 @@ import { BUCKET, TILE_DELAY, buildTrack, curveAt, holeAt, railAt, surfaceH, widt
 export const GRAV = 24;
 export const TRAIL_N = 46, TRAIL_STEP = 2.6;
 export const OC_TIME = 3.0;
-const CF = 0.011;
+const CF = 0.0072;
+export const MAX_HEARTS = 5;
+/** how fast a bike moves across the road (m/s) and how hard it steers towards its target line */
+const LAT = 20, LAT_K = 10;
 export const RIVAL_COLS = ["#ff3a4a", "#b45aff", "#b8ff2e", "#ff9a2a", "#ff5ad0", "#ffe23a", "#ffffff", "#3a7aff"];
 
 export interface Rider {
@@ -29,6 +34,9 @@ export interface Rider {
   trail: Float32Array; tn: number; th: number; lastT: number;
   // the AI
   skill: number; think: number; aggro: number; ocWait: number; noise: number; rogue: boolean;
+  /** a rival in OVERCLOCK going for the player: it locks onto the lane you were in (ramU) for ramT seconds;
+   * ramOk: whether this OVERCLOCK may go for the player at all (rolled once when it starts) */
+  ramT: number; ramU: number; ramOk: boolean;
   /** where to come back after a crash */
   backS: number; backU: number;
 }
@@ -44,6 +52,10 @@ export type REvent =
   | { t: "crash"; r: Rider; why: string }
   | { t: "respawn"; r: Rider }
   | { t: "reroute"; r: Rider }
+  | { t: "hurt"; left: number; why: string }
+  | { t: "heart"; left: number; full: boolean; o: TObj }
+  | { t: "turbo"; r: Rider; o: TObj }
+  | { t: "incoming"; r: Rider; side: number }
   | { t: "blockFall"; o: TObj }
   | { t: "blockLand"; o: TObj }
   | { t: "smash"; r: Rider; o: TObj }
@@ -100,8 +112,10 @@ export class Race {
   // boss
   boss: Boss | null = null;
   private ocReadySent = false;
+  /** the player's hearts (lives): every crash costs one, none left ends the stage */
+  hearts = 3;
 
-  constructor(def: StageDef, opts: { skin?: string; assist?: number } = {}) {
+  constructor(def: StageDef, opts: { skin?: string; assist?: number; hearts?: number } = {}) {
     this.def = def;
     this.T = buildTrack(def);
     this.r = new Rng(hash(def.seed, 0x7ace));
@@ -110,7 +124,11 @@ export class Race {
     const n = def.riders;
     const names = new Rng(hash(def.n, 0x4a3e)).shuffle([...RIVAL_NAMES]);
     const cols = new Rng(hash(def.n, 0xc01)).shuffle([...RIVAL_COLS]);
-    const base = lerp(0.89, 1.0, dk) + Math.max(0, d - 1) * 0.14 - 0.024 * Math.min(3, this.assist);
+    // the pack is fast: past the first stages the rivals' own pace beats yours, so you have to draft, boost and
+    // OVERCLOCK to win
+    // after the same stage has beaten you a few times, you start it with a spare heart
+    this.hearts = clamp(Math.round(opts.hearts ?? 3) + (this.assist >= 0.6 ? 1 : 0), 1, MAX_HEARTS);
+    const base = lerp(0.915, 0.975, Math.sqrt(dk)) + Math.max(0, d - 1) * 0.06 - 0.026 * Math.min(3, this.assist);
     // the grid: you start near the back (you have to come through the pack)
     const meSlot = def.type === "duel" ? 0 : def.type === "boss" ? 0 : def.type === "pursuit" ? 0 : Math.max(0, n - 1 - (dk < 0.2 ? 2 : 1));
     for (let i = 0; i < n; i++) {
@@ -124,7 +142,7 @@ export class Race {
         crash: 0, ghost: 0, out: false, done: false, place: 0, finishT: 0, bits: 0, takedowns: 0, crashes: 0,
         scrape: 0, lean: 0, fell: 0,
         trail: new Float32Array(TRAIL_N * 3), tn: 0, th: 0, lastT: -99,
-        skill: me ? 1 : lerp(0.72, 0.96, dk) * this.r.range(0.94, 1.04), think: this.r.next() * 0.1, aggro: lerp(0.1, 0.9, dk) * this.r.range(0.6, 1.2), ocWait: this.r.range(0.5, 4), noise: 0, rogue: false,
+        skill: me ? 1 : lerp(0.8, 0.98, dk) * this.r.range(0.95, 1.03), think: this.r.next() * 0.1, aggro: lerp(0.1, 0.9, dk) * this.r.range(0.6, 1.2), ocWait: this.r.range(0.5, 4), noise: 0, rogue: false, ramT: 0, ramU: 0, ramOk: false,
         backS: 0, backU: 0,
       };
       rider.uT = rider.u;
@@ -135,10 +153,10 @@ export class Race {
       this.riders.push(rider);
     }
     this.me = this.riders[0];
-    if (def.type === "duel") { const rv = this.riders[1]; rv.name = def.rival; rv.pace = lerp(0.95, 1.02, dk) + Math.max(0, d - 1) * 0.08 - 0.02 * Math.min(3, this.assist); rv.skill = lerp(0.85, 0.98, dk); }
+    if (def.type === "duel") { const rv = this.riders[1]; rv.name = def.rival; rv.pace = lerp(0.955, 1.0, Math.sqrt(dk)) + Math.max(0, d - 1) * 0.05 - 0.022 * Math.min(3, this.assist); rv.skill = lerp(0.88, 0.99, dk); }
     if (def.type === "pursuit") {
       const rv = this.riders[1]; rv.name = def.rival; rv.rogue = true; rv.s = 62 + lerp(80, 120, dk); rv.u = 0; rv.uT = 0;
-      rv.pace = lerp(0.9, 0.955, dk) + Math.max(0, d - 1) * 0.03 - 0.02 * Math.min(3, this.assist); rv.skill = 0.99; rv.col = "#ff2e5a";
+      rv.pace = lerp(0.93, 0.985, dk) + Math.max(0, d - 1) * 0.03 - 0.02 * Math.min(3, this.assist); rv.skill = 0.99; rv.col = "#ff2e5a";
       // the other two riders are traffic in this chase: they race, but don't hunt you
       for (const o of this.riders) if (!o.me && !o.rogue) o.aggro = Math.min(o.aggro, 0.2);
     }
@@ -146,7 +164,7 @@ export class Race {
     const est = (T.finish - 60) / (def.vTop * 0.93) + 6;
     if (def.type === "gates") { this.clock = (T.gates[0] - 60) / (def.vTop * lerp(0.74, 0.88, dk)) + 7; }
     if (def.type === "delete") { this.delEvery = (est * 0.86) / Math.max(1, n - 3); this.delNext = this.delEvery + 5; }
-    if (def.type === "heist") this.target = Math.max(10, Math.round(T.bits * lerp(0.4, 0.6, dk)));
+    if (def.type === "heist") this.target = Math.max(10, Math.round(T.bits * lerp(0.4, 0.56, dk)));
     if (def.type === "collapse") this.wave = -150;
     if (def.type === "boss") this.boss = { s: 300, u: 0, h: 30, hp: def.bossHp, max: def.bossHp, phase: "away", t: 0, gap: 60, atk: 2, flash: 0, dead: 0 };
   }
@@ -203,12 +221,16 @@ export class Race {
     const T = this.T;
     let lead = -1e9;
     for (const R of this.riders) if (!R.out && R.crash <= 0) lead = Math.max(lead, R.s);
-    const lo = Math.floor((this.me.s - 40) / BUCKET), hi = Math.floor((lead + 140) / BUCKET);
+    const lo = Math.floor((this.me.s - 40) / BUCKET), hi = Math.floor((lead + 300) / BUCKET);
+    // falling blocks and dropping tiles trigger a set time before a bike gets there, so a boosted bike sets them off
+    // from further away (the same warning at any speed)
+    const vTop = this.def.vTop;
+    const reach = (s: number, d: number) => { for (const R of this.riders) if (!R.out && R.crash <= 0 && R.s > s - d * Math.max(1, R.v / vTop)) return true; return false; };
     for (let b = Math.max(0, lo); b <= hi && b < T.buckets.length; b++) {
       for (const i of T.buckets[b]) {
         const o = T.objs[i];
         if (o.k !== "block" || !o.alive) continue;
-        if (o.t < 0) { if (lead > o.s - o.a) { o.t = 0; this.events.push({ t: "blockFall", o }); } }
+        if (o.t < 0) { if (reach(o.s, o.a)) { o.t = 0; this.events.push({ t: "blockFall", o }); } }
         else if (o.t < o.b) { o.t += dt; if (o.t >= o.b) this.events.push({ t: "blockLand", o }); }
       }
     }
@@ -216,7 +238,7 @@ export class Race {
       for (const i of T.hb[b]) {
         const h = T.holes[i];
         if (h.kind !== "tile") continue;
-        if (h.t < 0) { if (lead > h.s0 - h.trig) { h.t = 0; this.events.push({ t: "tile", s: (h.s0 + h.s1) / 2, u: (h.u0 + h.u1) / 2 }); } }
+        if (h.t < 0) { if (reach(h.s0, h.trig)) { h.t = 0; this.events.push({ t: "tile", s: (h.s0 + h.s1) / 2, u: (h.u0 + h.u1) / 2 }); } }
         else if (h.t < 5) h.t += dt;
       }
     }
@@ -231,6 +253,7 @@ export class Race {
       return;
     }
     if (R.ghost > 0) R.ghost -= dt;
+    if (R.ramT > 0) { R.ramT -= dt; if (R.oc <= 0) R.ramT = 0; }
     if (R.pad > 0) R.pad -= dt;
     if (R.oc > 0) R.oc -= dt;
     if (R.scrape > 0) R.scrape -= dt;
@@ -240,8 +263,9 @@ export class Race {
     let pace = R.me ? 1 : R.pace;
     if (!R.me && !R.rogue && def.type !== "duel") {
       const gap = R.s - this.me.s;
-      if (gap > 110) pace -= 0.035 * Math.min(1, (gap - 110) / 160);
-      else if (gap < -90) pace += 0.045 * Math.min(1, (-gap - 90) / 160);
+      // the pack stays close: a rider dropped far behind hunts you down, one far ahead only eases off a little
+      if (gap > 160) pace -= 0.03 * Math.min(1, (gap - 160) / 200);
+      else if (gap < -70) pace += 0.07 * Math.min(1, (-gap - 70) / 140);
     }
     if (R.rogue) {
       const gap = R.s - this.me.s;
@@ -255,7 +279,9 @@ export class Race {
       if (gap > 4 && gap < 30 && R.ocWait <= 0 && R.pad <= 0 && this.me.oc <= 0) { R.pad = 1.4; R.ocWait = lerp(13, 9.5, Math.min(1, def.d)); this.events.push({ t: "pad", r: R }); }
     }
     if (R.done) pace *= 0.82;
-    const boost = (R.pad > 0 ? 0.3 * Math.min(1, R.pad / 0.5) : 0) + (R.oc > 0 ? 0.38 : 0) + 0.075 * R.draft;
+    // a turbo ring sets pad above 1.3 s: a bigger kick while it lasts, then the usual pad boost fades out
+    // boosts stack, but only up to +50% (OVERCLOCK on a turbo ring is not twice as fast)
+    const boost = Math.min(0.5, (R.pad > 1.3 ? 0.46 : R.pad > 0 ? 0.3 * Math.min(1, R.pad / 0.5) : 0) + (R.oc > 0 ? 0.38 : 0) + 0.075 * R.draft);
     const vt = R.top * pace * (1 + boost);
     if (R.v < vt) R.v = Math.min(vt, R.v + (9 + (vt - R.v) * 0.55) * dt);
     else R.v = Math.max(vt, R.v - (R.v - vt) * 1.1 * dt);
@@ -264,9 +290,9 @@ export class Race {
     if (R.me && !this.auto && !R.done) R.uT -= k * R.v * R.v * CF * dt;
     const W = widthAt(T, R.s), lim = W - 0.42;
     R.uT = clamp(R.uT, -W - 1.5, W + 1.5);
-    const du = clamp((R.uT - R.u) * 9, -17, 17);
+    const du = clamp((R.uT - R.u) * LAT_K, -LAT, LAT);
     R.u += du * dt;
-    R.lean += (clamp(-du / 17, -1, 1) * 0.55 - R.lean) * Math.min(1, dt * 8);
+    R.lean += (clamp(-du / LAT, -1, 1) * 0.55 - R.lean) * Math.min(1, dt * 8);
     // along the road (the inside line is shorter)
     const pf = clamp(1 / (1 - k * R.u), 0.86, 1.16);
     const s0 = R.s;
@@ -285,7 +311,7 @@ export class Race {
       const prev = surfaceH(T, s0);
       if (prev.ramp && !sf.ramp) {
         // off the lip of a ramp
-        R.air = true; R.vh = R.v * (prev.ramp.h / (prev.ramp.s1 - prev.ramp.s0)) * 1.1; R.h = prev.h;
+        R.air = true; R.vh = Math.min(10.5, R.v * (prev.ramp.h / (prev.ramp.s1 - prev.ramp.s0)) * 1.1); R.h = prev.h;
         if (R.me || Math.abs(R.s - this.me.s) < 60) this.events.push({ t: "jump", r: R });
       } else R.h = sf.h;
       if (sf.ramp) R.v = Math.max(R.v, R.top * 0.93);
@@ -315,7 +341,7 @@ export class Race {
     if (df !== R.drafting) { R.drafting = df; if (R.me) this.events.push({ t: "draft", on: df }); }
     R.draft += ((df ? 1 : 0) - R.draft) * Math.min(1, dt * 3);
     if (df) R.meter = Math.min(1, R.meter + 0.085 * dt);
-    if (!R.me) R.meter = Math.min(1, R.meter + 0.02 * dt);
+    if (!R.me) R.meter = Math.min(1, R.meter + (0.025 + 0.025 * Math.min(1, this.def.d)) * dt);
     // the trail
     if (R.s - R.lastT >= TRAIL_STEP) {
       R.lastT = R.s;
@@ -335,20 +361,37 @@ export class Race {
         const o = T.objs[i];
         if (!o.alive) continue;
         // crossed this frame (or overlapping)
-        const near = R.s + 0.9 >= o.s - o.l && s0 - 0.9 <= o.s + o.l;
+        // thin barriers (firewalls, laser fences) only count on the frame you cross them: once through the gap you
+        // are through, even if you steer away at once
+        const near = o.k === "wall" || o.k === "laser" ? s0 < o.s && R.s >= o.s : R.s + 0.9 >= o.s - o.l && s0 - 0.9 <= o.s + o.l;
         if (!near) continue;
         switch (o.k) {
           case "bit":
             if (R.me && Math.abs(R.u - o.u) < 1.15 && R.h < 2.6) {
               o.alive = false; R.bits++; this.chain++; this.chainT = 1.2;
-              R.meter = Math.min(1, R.meter + (this.def.type === "boss" ? 0.07 : 0.035));
+              R.meter = Math.min(1, R.meter + (this.def.type === "boss" ? 0.07 : 0.011));
               this.events.push({ t: "bit", o, chain: this.chain });
             }
             break;
           case "pad":
             if (!R.air && Math.abs(R.u - o.u) < o.w + 0.3 && R.pad < 0.9) {
-              R.pad = 1.25; if (this.def.type === "boss" && R.me) R.meter = Math.min(1, R.meter + 0.34); else R.meter = Math.min(1, R.meter + 0.04);
+              R.pad = 1.25; if (this.def.type === "boss" && R.me) R.meter = Math.min(1, R.meter + 0.34); else R.meter = Math.min(1, R.meter + 0.03);
               if (R.me || Math.abs(R.s - this.me.s) < 40) this.events.push({ t: "pad", r: R });
+            }
+            break;
+          case "boost":
+            // a turbo ring: fly through it
+            if (Math.abs(R.u - o.u) < o.w && R.h < 3.6 && R.pad < 2) {
+              R.pad = 2.4; if (R.me) R.meter = Math.min(1, R.meter + 0.08);
+              if (R.me || Math.abs(R.s - this.me.s) < 50) this.events.push({ t: "turbo", r: R, o });
+            }
+            break;
+          case "heart":
+            if (R.me && Math.abs(R.u - o.u) < 1.3 && R.h < 2.8) {
+              o.alive = false;
+              const full = this.hearts >= MAX_HEARTS;
+              if (full) R.meter = Math.min(1, R.meter + 0.3); else this.hearts++;
+              this.events.push({ t: "heart", left: this.hearts, full, o });
             }
             break;
           case "ring": if (R.me && o.c % 3 === 0) { R.meter = Math.min(1, R.meter + 0.012); this.events.push({ t: "ring", o }); } break;
@@ -361,15 +404,15 @@ export class Race {
               this.events.push({ t: "gate", add, i: this.gateI });
             }
             break;
-          case "block": case "pillar": case "drone": case "wall": case "laser": {
+          case "block": case "pillar": case "drone": case "wall": case "laser": case "mine": case "virus": {
             if (ghost || R.done) break;
             if (!this.blocking(o, R, _hit)) {
               // a near miss charges OVERCLOCK
-              if (R.me && (o.k === "block" || o.k === "pillar" || o.k === "drone") && o.s <= R.s && o.s > s0 && Math.abs(R.u - _hit.u) < o.w + 1.4) { R.meter = Math.min(1, R.meter + 0.05); this.events.push({ t: "near", o }); }
+              if (R.me && o.k !== "wall" && o.k !== "laser" && o.s <= R.s && o.s > s0 && Math.abs(R.u - _hit.u) < o.w + 1.4) { R.meter = Math.min(1, R.meter + 0.04); this.events.push({ t: "near", o }); }
               break;
             }
-            if (smash && (o.k === "block" || o.k === "pillar" || o.k === "drone")) { o.alive = false; if (R.me || Math.abs(R.s - this.me.s) < 50) this.events.push({ t: "smash", r: R, o }); break; }
-            this.crash(R, o.k === "wall" ? "Firewall!" : o.k === "laser" ? "Laser fence!" : o.k === "block" ? "Code block!" : o.k === "drone" ? "Drone hit!" : "Data pillar!", false);
+            if (smash && o.k !== "wall" && o.k !== "laser") { o.alive = false; if (R.me || Math.abs(R.s - this.me.s) < 50) this.events.push({ t: "smash", r: R, o }); break; }
+            this.crash(R, o.k === "wall" ? "Firewall!" : o.k === "laser" ? "Laser fence!" : o.k === "block" ? "Code block!" : o.k === "drone" ? "Drone hit!" : o.k === "mine" ? "Data mine!" : o.k === "virus" ? "Virus hit!" : "Data pillar!", false);
             return;
           }
         }
@@ -387,6 +430,8 @@ export class Race {
       case "block": if (o.t < o.b - 0.12) return false; return Math.abs(ru - o.u) < o.w + 0.42 && rh < o.w * 2 + 0.2;
       case "pillar": return Math.abs(ru - o.u) < o.w + 0.4 && rh < 3;
       case "drone": { const u = droneU(o, t); out.u = u; return Math.abs(ru - u) < o.w + 0.4 && rh < 2.2; }
+      case "mine": return Math.abs(ru - o.u) < o.w + 0.38 && rh < 1.3;
+      case "virus": { const u = droneU(o, t); out.u = u; return Math.abs(ru - u) < o.w + 0.38 && rh < 2.4; }
       case "wall": { if (rh > 2.6) return false; for (const g of o.gaps!) { const c = gapC(g, t); if (Math.abs(ru - c) < g.hw - 0.3) return false; } return true; }
       case "laser": { if (rh > 1.6) return false; const side = laserSide(o, t); if (side === 2) return false; if (side === 0) return true; out.u = side * o.w * 0.5; return side < 0 ? ru < 0.15 : ru > -0.15; }
     }
@@ -405,6 +450,11 @@ export class Race {
     const spot = this.safeSpot(from);
     R.backS = spot.s; R.backU = spot.u;
     this.events.push({ t: "crash", r: R, why });
+    if (R.me && !this.over) {
+      this.hearts = Math.max(0, this.hearts - 1);
+      this.events.push({ t: "hurt", left: this.hearts, why });
+      if (this.hearts <= 0) this.fail(`Out of hearts! (${why.replace(/!$/, "")})`);
+    }
   }
   private respawn(R: Rider) {
     R.s = Math.max(R.s, R.backS); R.u = R.backU; R.uT = R.backU; R.h = 0; R.air = false;
@@ -435,7 +485,8 @@ export class Race {
       for (let b = Math.max(0, b0); b <= b1 && b < T.buckets.length; b++) for (const i of T.buckets[b]) {
         const o = T.objs[i];
         if (!o.alive || o.s < s - 6 || o.s > s + 26) continue;
-        if ((o.k === "block" || o.k === "pillar") && Math.abs(o.u - u) < o.w + 1.2) c += 40;
+        if ((o.k === "block" || o.k === "pillar" || o.k === "mine") && Math.abs(o.u - u) < o.w + 1.2) c += 40;
+        if (o.k === "virus") c += 6;
         if (o.k === "drone" || o.k === "laser" || o.k === "wall") c += 3;
       }
       if (c < bestC) { bestC = c; best = u; }
@@ -456,7 +507,9 @@ export class Race {
         const ram = (A.rogue && B.me && B.oc > 0) || (B.rogue && A.me && A.oc > 0);
         if (Math.abs(A.s - B.s) > (ram ? 2.6 : 1.8) || Math.abs(A.u - B.u) > (ram ? 1.6 : 0.95) || Math.abs(A.h - B.h) > 1.4) continue;
         const aOc = A.oc > 0, bOc = B.oc > 0;
-        if (aOc !== bOc) {
+        // a rival only takes the player down with a warned, locked-on ram; any other OVERCLOCK contact is a bump
+        const fair = !((aOc && B.me && !A.me && A.ramT <= 0) || (bOc && A.me && !B.me && B.ramT <= 0));
+        if (aOc !== bOc && fair) {
           const by = aOc ? A : B, v = aOc ? B : A;
           if (v.me && this.immortal) continue;
           by.takedowns++; by.meter = Math.min(1, by.meter + 0.25);
@@ -635,8 +688,20 @@ export class Race {
       } else if (this.def.d < 0.3 && Math.abs(m.s - R.s) < 30) go = false;
       if (go) {
         R.oc = OC_TIME; R.meter = 0; R.ocWait = this.r.range(1, 5);
+        R.ramOk = !R.me && this.r.next() < R.aggro * 0.6;
         if (R.me) { this.ocReadySent = false; this.events.push({ t: "oc", r: R }); }
         else if (Math.abs(R.s - m.s) < 80) this.events.push({ t: "oc", r: R });
+      }
+    }
+    // a rival in OVERCLOCK can go for you: it locks onto the lane you are in now and comes through it (you get a
+    // warning and can steer out of the way); one at a time, and not in the first stages
+    if (!R.me && R.oc > 0.8 && R.ramOk && R.ramT <= 0 && !m.out && m.crash <= 0 && m.ghost <= 0 && !this.immortal && this.def.d >= 0.3 && R.aggro > 0.35 && m.oc <= 0) {
+      const g = m.s - R.s;
+      // far enough back that you get at least half a second of warning
+      if (g > Math.max(14, (R.v - m.v) * 0.55 + 6) && g < 44 && Math.abs(m.u - R.u) < 4 && !this.riders.some((q) => q.ramT > 0)) {
+        R.ramOk = false;
+        R.ramT = Math.min(R.oc, 1.4); R.ramU = m.u;
+        this.events.push({ t: "incoming", r: R, side: Math.sign(R.u - m.u) || 1 });
       }
     }
     if (R.think > 0) return;
@@ -662,10 +727,16 @@ export class Race {
         const g = O.s - R.s;
         if (g > 3 && g < 40) { const tu = this.trailU(O, R.s + 2); if (tu === tu && Math.abs(tu - cu) < 0.6) c -= 4; }
         if (g > -2 && g < 14 && Math.abs(O.u - cu) < 1.3) {
-          if (R.oc > 0 && (O.me ? R.aggro > 0.35 && this.def.d >= 0.3 && !this.immortal : true) && O.oc <= 0) c -= 8 * (R.me ? 1 : R.aggro);
+          // in OVERCLOCK, ride into other rivals (not the player: that's the locked ram below)
+          if (R.oc > 0 && !O.me && O.oc <= 0) c -= 8 * (R.me ? 1 : R.aggro);
           else if (O.oc > 0 && !R.rogue) c += 30; else c += 5;
         }
+        // a rival in OVERCLOCK (not locked on) steers round the player instead of ploughing through
+        if (!R.me && O.me && R.oc > 0 && R.ramT <= 0 && g > -2 && g < 26 && Math.abs(O.u - cu) < 1.6) c += 28;
+        // the player's bot: keep out of the lane of an OVERCLOCK rival coming up behind (locked on or not)
+        if (R.me && O.oc > 0 && g < 0 && g > -40 && Math.abs((O.ramT > 0 ? O.ramU : O.u) - cu) < 1.5) c += O.ramT > 0 ? 45 : 20;
       }
+      if (!R.me && R.ramT > 0 && Math.abs(R.ramU - cu) < 1.3) c -= 10 * R.aggro;
       // the Sentinel's core when it glows
       if (bo && R.me && bo.phase === "vuln" && R.oc > 0) c -= Math.max(0, 30 - Math.abs(cu - bo.u) * 12);
       // the rogue: in OVERCLOCK, ram it
@@ -685,7 +756,7 @@ export class Race {
     const W = widthAt(T, R.s);
     const v = Math.max(10, R.v);
     /** where the bike will be across the road after ta seconds of steering towards cu */
-    const at = (ta: number) => { const tm = ta - hold; if (tm <= 0) return R.u; const du = cu - R.u, cap = 17 * tm; return R.u + clamp(du * (1 - Math.exp(-9 * tm)), -cap, cap); };
+    const at = (ta: number) => { const tm = ta - hold; if (tm <= 0) return R.u; const du = cu - R.u, cap = LAT * tm; return R.u + clamp(du * (1 - Math.exp(-LAT_K * tm)), -cap, cap); };
     /** what is close in time matters most (the next think will re-plan what is further away) */
     const wt = (ta: number) => (ta < 0.45 ? 1 : Math.exp(-(ta - 0.45) / 0.45));
     // holes, and the open edges
@@ -697,8 +768,10 @@ export class Race {
         const h = T.holes[i];
         if (q < h.s0 - 1 || q > h.s1 + 1 || ue < h.u0 - 0.6 || ue > h.u1 + 0.6) continue;
         if (h.kind === "gap") continue;
-        if (h.kind === "tile" && h.t < 0 && R.s < h.s0 - h.trig - 30) continue;
-        c += 120 * wt((q - s0) / v);
+        if (h.kind === "tile" && h.t < 0 && R.s < h.s0 - h.trig - 30 && !R.me) continue;
+        // holes: the next 0.3 s count fully, later ones fade fast (a lane can zig-zag through dropping tiles)
+        const th = (q - s0) / v;
+        c += 120 * (th < 0.3 ? 1 : Math.exp(-(th - 0.3) / 0.22));
       }
     }
     if (Math.abs(cu) > W - 1.0 && !railAt(T, R.s + 10, Math.sign(cu))) c += 25;
@@ -712,6 +785,10 @@ export class Race {
         const ue = at(ta);
         switch (o.k) {
           case "pad": if (Math.abs(cu - o.u) < o.w) c -= 7; break;
+          case "boost": if (Math.abs(cu - o.u) < o.w - 0.3) c -= 11; break;
+          case "heart": if (R.me && Math.abs(cu - o.u) < 1.1) c -= this.hearts < 3 ? 12 : 5; break;
+          case "mine": if (Math.abs(ue - o.u) < o.w + 0.9) c += (R.oc > ta ? -2 : 140) * near; break;
+          case "virus": { const u = droneU(o, t); if (Math.abs(ue - u) < o.w + 1.0) c += (R.oc > ta ? -2 : 140) * near; break; }
           case "bit": if (R.me && Math.abs(cu - o.u) < 1) c -= this.def.type === "heist" ? 4 : 1.2; break;
           case "block": {
             const falls = o.t >= 0 || (o.a < 9000 && ta > 0.4);
@@ -721,7 +798,13 @@ export class Race {
           case "pillar": if (Math.abs(ue - o.u) < o.w + 0.95) c += (R.oc > ta ? -2 : 140) * near; break;
           case "drone": { const u = droneU(o, t); if (Math.abs(ue - u) < o.w + 1.0) c += (R.oc > ta ? -2 : 140) * near; break; }
           case "wall": { let ok = false; for (const g of o.gaps!) if (Math.abs(ue - gapC(g, t)) < g.hw - 0.6) ok = true; if (!ok) c += 160 * near; break; }
-          case "laser": { const sd = laserSide(o, t); const hot = sd === 0 || (sd === -1 && ue < 0.6) || (sd === 1 && ue > -0.6); const warn = sd !== 0 && laserSide(o, t + 0.25) !== sd; if (hot || warn) c += 150 * near; break; }
+          case "laser": {
+            // hot at the moment you get there, or a moment either side of it
+            let hot = false;
+            for (const dtL of [-0.08, 0, 0.1, 0.2]) { const sd = laserSide(o, t + dtL); if (sd === 0 || (sd === -1 && ue < 0.6) || (sd === 1 && ue > -0.6)) hot = true; }
+            if (hot) c += 150 * near;
+            break;
+          }
         }
       }
     }

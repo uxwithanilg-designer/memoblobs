@@ -1,6 +1,7 @@
 // Codefall Racer — progress on this device: the stage you are on (you come back to it next time), the best stage
 // reached, the bits you've banked for the garage, which bikes you own and ride, the tips you've seen, a few totals,
-// and how many times in a row the current stage beat you (after a few, the race gets a small assist).
+// and how many times in a row the current stage beat you (after a few, the race gets a small assist), and the hearts
+// you carry into the next stage.
 import { useSyncExternalStore } from "react";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
@@ -8,6 +9,7 @@ import { createJSONStorage, persist } from "zustand/middleware";
 interface CfSave {
   stage: number; best: number; bits: number; owned: string[]; skin: string; tips: string[];
   plays: number; wins: number; takedowns: number; bosses: number; fails: number; failStage: number; music: boolean;
+  hearts: number;
 }
 interface CfStore extends CfSave {
   cleared: (stage: number, bits: number, takedowns: number, boss: boolean) => void;
@@ -16,8 +18,9 @@ interface CfStore extends CfSave {
   ride: (id: string) => void;
   sawTip: (t: string) => void;
   started: () => void;
+  setHearts: (n: number) => void;
 }
-const FRESH: CfSave = { stage: 1, best: 1, bits: 0, owned: ["arrow-cyan"], skin: "arrow-cyan", tips: [], plays: 0, wins: 0, takedowns: 0, bosses: 0, fails: 0, failStage: 0, music: true };
+const FRESH: CfSave = { stage: 1, best: 1, bits: 0, owned: ["arrow-cyan"], skin: "arrow-cyan", tips: [], plays: 0, wins: 0, takedowns: 0, bosses: 0, fails: 0, failStage: 0, music: true, hearts: 3 };
 
 export const useCodefall = create<CfStore>()(
   persist(
@@ -40,6 +43,7 @@ export const useCodefall = create<CfStore>()(
       ride: (id) => set((s) => (s.owned.includes(id) ? { skin: id } : s)),
       sawTip: (t) => set((s) => (s.tips.includes(t) ? s : { tips: [...s.tips, t].slice(-40) })),
       started: () => set((s) => ({ plays: s.plays + 1 })),
+      setHearts: (n) => set({ hearts: Math.max(1, Math.min(5, Math.round(n))) }),
     }),
     { name: "momoblobs-codefall", version: 1, storage: createJSONStorage(() => localStorage), migrate: (old) => ({ ...FRESH, ...(old as Partial<CfSave>) }) as CfStore },
   ),

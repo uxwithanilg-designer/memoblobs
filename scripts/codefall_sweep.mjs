@@ -24,16 +24,25 @@ for (let n = from; n <= to; n += step) {
     const race = new Race(def, { assist: k });
     race.auto = true; race.autoSkill = skill; race.active = true;
     let steps = 0;
-    const why = {};
+    const why = {}, m0 = race.me;
     while (!race.over && steps < 60 * 60 * 12) {
       race.step(1 / 60); steps++;
-      for (const e of race.events) if (e.t === "crash" && e.r.me) why[e.why] = (why[e.why] || 0) + 1;
+      for (const e of race.events) if (e.t === "crash" && e.r.me) {
+        // WHERE=1: also say which piece of road (set) each crash was in
+        const pc = process.env.WHERE ? race.T.pieces.find((p) => m0.s >= p.s0 && m0.s < p.s1) : null;
+        const key = pc ? `${e.why}@${pc.set}` : e.why;
+        why[key] = (why[key] || 0) + 1;
+      }
       race.events.length = 0;
     }
     const m = race.me;
     res = race.over ?? "timeout";
     const extra = def.type === "gates" ? ` clock=${race.clock.toFixed(1)}s gates=${race.gateI}/${race.T.gates.length}` : def.type === "heist" ? ` shards=${m.bits}/${race.target} of ${race.T.bits}` : def.type === "boss" ? ` bossHp=${race.boss.hp}/${race.boss.max}` : def.type === "collapse" ? ` wave=${Math.round(m.s - race.wave)}m` : "";
-    line = `stage ${n} ${def.type.padEnd(8)} d=${def.d.toFixed(2)} ${Math.round(def.vTop * 3.6)}km/h len=${(race.T.len / 1000).toFixed(1)}km riders=${def.riders} goal=${def.goal}  ${res.toUpperCase()}${race.failWhy ? ` (${race.failWhy})` : ""} place=${race.place} t=${(race.time / 60).toFixed(2)}min crashes=${m.crashes} ${JSON.stringify(why)} takedowns=${m.takedowns}${extra} try=${k + 1} (${Date.now() - t0}ms)`;
+    // how close the race was: the nearest rival's gap (m) when you finished, + = behind you
+    const riv = race.riders.filter((q) => !q.me && !q.out);
+    const gap = riv.length ? Math.round(m.s - Math.max(...riv.map((q) => q.s))) : 0;
+    const hl = ` hearts=${race.hearts} gap=${gap}m`;
+    line = `stage ${n} ${def.type.padEnd(8)} d=${def.d.toFixed(2)} ${Math.round(def.vTop * 3.6)}km/h len=${(race.T.len / 1000).toFixed(1)}km riders=${def.riders} goal=${def.goal}  ${res.toUpperCase()}${race.failWhy ? ` (${race.failWhy})` : ""} place=${race.place} t=${(race.time / 60).toFixed(2)}min crashes=${m.crashes} ${JSON.stringify(why)} takedowns=${m.takedowns}${hl}${extra} try=${k + 1} (${Date.now() - t0}ms)`;
     if (res === "win") break;
   }
   total++; if (res === "win") wins++;

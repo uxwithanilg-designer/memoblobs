@@ -1,6 +1,7 @@
 // Codefall Racer — the track designer. Every stage's road is drawn from its seed: a point-to-point data highway of
 // straights, long sweepers, corners, S-bends, chicanes, hairpins, hills and dips, with its heading kept inside a
-// wide fan so it never crosses itself. Pieces of road carry "sets": shards to grab, boost pads, code blocks that fall
+// wide fan so it never crosses itself. Pieces of road carry "sets": shards to grab, boost pads and booster strips,
+// turbo rings, hearts, fields of data mines, sweeping viruses, code blocks that fall
 // from the sky as riders come near (a red shadow shows where), firewalls with a gap (moving at higher stages), data
 // pillars to slalom, laser fences that switch sides, sweeping drones, ramps over glitch gaps, split roads round a
 // hole, edges that have been deleted, narrow bridges with no rails, road tiles that drop away as you come, ring
@@ -10,7 +11,7 @@ import { Rng, clamp, lerp, smooth } from "./core";
 import type { StageDef } from "./stages";
 
 export const DS = 2;
-export type OKind = "pad" | "bit" | "block" | "wall" | "laser" | "pillar" | "drone" | "gate" | "ring";
+export type OKind = "pad" | "bit" | "block" | "wall" | "laser" | "pillar" | "drone" | "gate" | "ring" | "mine" | "virus" | "heart" | "boost";
 export interface Gap { c: number; hw: number; amp: number; f: number; ph: number }
 export interface TObj {
   id: number; k: OKind; s: number; u: number;
@@ -76,12 +77,15 @@ export function holeAt(T: Track, s: number, u: number, margin = 0): Hole | null 
   return null;
 }
 
-type Set = "bits" | "pads" | "blocks" | "pillars" | "jump" | "tunnel" | "walls" | "split" | "edges" | "lasers" | "bridge" | "drones" | "tiles" | "norail" | "combo" | "hairpin";
-const MIN_D: Record<Set, number> = { bits: 0, pads: 0, tunnel: 0, blocks: 0.1, pillars: 0.18, jump: 0.16, walls: 0.28, split: 0.34, edges: 0.4, lasers: 0.42, bridge: 0.48, hairpin: 0.45, drones: 0.5, tiles: 0.55, norail: 0.6, combo: 0.74 };
+type Set = "bits" | "pads" | "mines" | "viruses" | "blocks" | "pillars" | "jump" | "tunnel" | "walls" | "split" | "edges" | "lasers" | "bridge" | "drones" | "tiles" | "norail" | "combo" | "hairpin";
+const MIN_D: Record<Set, number> = { bits: 0, pads: 0, mines: 0.06, viruses: 0.3, tunnel: 0, blocks: 0.1, pillars: 0.18, jump: 0.16, walls: 0.28, split: 0.34, edges: 0.4, lasers: 0.42, bridge: 0.48, hairpin: 0.45, drones: 0.5, tiles: 0.55, norail: 0.6, combo: 0.74 };
 
 export function buildTrack(def: StageDef): Track {
   const r = new Rng(def.seed);
   const d = Math.min(1.3, def.d), dk = Math.min(1, d);
+  // the bikes are faster on later stages: spacing grows a little with speed (sp), so the time between hazards still
+  // shrinks as the stages climb; things timed in seconds (falling blocks, tiles) scale fully (spF)
+  const spF = def.vTop / 64, sp = Math.sqrt(spF);
   const W0 = def.riders <= 2 ? 5.0 : def.riders <= 5 ? 5.8 : 6.4;
   const cap = Math.ceil((def.length + 1600) / DS) + 64;
   const X = new Float32Array(cap), Y = new Float32Array(cap), Z = new Float32Array(cap), YAW = new Float32Array(cap), K = new Float32Array(cap), WA = new Float32Array(cap);
@@ -131,6 +135,9 @@ export function buildTrack(def: StageDef): Track {
     }
   };
   const pad = (s: number, u: number) => obj("pad", s, u, 1.35, 4);
+  /** a turbo ring hovering over a lane: fly through it for a big, long boost */
+  const ring = (s: number, u: number) => obj("boost", s, u, 2.0, 1.0);
+  const heart = (s: number, u: number) => obj("heart", s, u, 0.7, 0.9);
 
   // ---------------------------------------------------------------- geometry kinds
   const geo = {
@@ -158,8 +165,49 @@ export function buildTrack(def: StageDef): Track {
     switch (set) {
       case "bits": bits(s0 + 10, s1 - 10, r.pick(["line", "snake", "zig", "inside"] as const), r.range(-2.5, 2.5), def.type === "heist"); break;
       case "pads": {
-        const c = 1 + (span > 160 ? 1 : 0);
-        for (let i = 0; i < c; i++) { const s = s0 + 30 + i * (span - 60) / Math.max(1, c), u = r.range(-lanes(s) + 0.6, lanes(s) - 0.6); bits(s - 40, s - 6, "line", u); pad(s, u); }
+        // a booster strip down the middle of the road (three or four pads in a row), and a turbo ring after it
+        const u = r.range(-1.6, 1.6), s = s0 + 26, cnt = r.int(3, 4), gapP = 20 * sp;
+        bits(s - 40, s - 6, "line", u);
+        for (let i = 0; i < cnt; i++) pad(s + i * gapP, u);
+        const sr = s + cnt * gapP + 30 * sp;
+        if (sr < s1 - 10) ring(sr, clamp(u + r.range(-2.5, 2.5), -lanes(sr) + 1.2, lanes(sr) - 1.2));
+        if (span > 200 && r.chance(0.6)) { const s2 = s0 + span * 0.78, u2 = r.range(-lanes(s2) + 0.6, lanes(s2) - 0.6); pad(s2, u2); bits(s2 - 34, s2 - 6, "line", u2); }
+        break;
+      }
+      case "mines": {
+        // rows of data mines; the free lane snakes across the road (wide at first, narrower and with more mines later)
+        const gapM = lerp(46, 30, dk) * sp, free = lerp(4.6, 3.0, dk);
+        let cu = r.range(-1, 1), dir = r.chance(0.5) ? 1 : -1, i = 0;
+        for (let s = s0 + 22; s < s1 - 12; s += gapM * r.range(0.85, 1.15), i++) {
+          const lim = lanes(s);
+          cu += dir * r.range(0.8, 2.2) * (0.6 + dk * 0.5);
+          if (Math.abs(cu) > lim - free / 2) { cu = clamp(cu, -lim + free / 2, lim - free / 2); dir = -dir; }
+          // mines either side of the free lane, 2.1 m apart (a bike can't fit between two of them)
+          const per = dk < 0.25 ? 1 : dk < 0.55 ? 2 : 3;
+          let placed = 0;
+          for (let k = 0; k < 6 && placed < per; k++) {
+            const side = (k % 2 ? 1 : -1) * (r.chance(0.5) ? 1 : -1);
+            const um = cu + side * (free / 2 + 0.75 + Math.floor(k / 2) * 2.1);
+            if (Math.abs(um) > lim + 0.6) continue;
+            obj("mine", s + r.range(-1.5, 1.5), um, 0.62, 0.62, { ph: r.next() });
+            placed++;
+          }
+          if (i % 2 === 0) obj("bit", s, cu, 0.5, 0.6, { a: def.type === "heist" ? 1 : 0 });
+          // a heart in the middle of a mine field: worth the risk
+          if (i === 3 && r.chance(lerp(0.25, 0.12, dk))) heart(s + gapM * 0.5, cu);
+        }
+        break;
+      }
+      case "viruses": {
+        // big glitch viruses sweeping across the road; later on two at a time, crossing each other
+        const cnt = Math.max(2, Math.floor(span / (56 * sp)));
+        for (let i = 0; i < cnt; i++) {
+          const s = s0 + 25 + (i * (span - 40)) / Math.max(1, cnt - 1);
+          const lim = lanes(s), f = r.range(0.28, 0.5) * (0.85 + dk * 0.4), ph = r.range(0, Math.PI * 2);
+          obj("virus", s, 0, r.range(0.85, 1.05), 0.9, { a: lim - 0.5, b: f, ph });
+          if (dk > 0.6 && r.chance(0.5)) obj("virus", s + 4, 0, 0.85, 0.9, { a: (lim - 0.5) * 0.7, b: f, ph: ph + Math.PI });
+        }
+        bits(s0 + 15, s1 - 10, "snake", 0);
         break;
       }
       case "tunnel": {
@@ -170,16 +218,16 @@ export function buildTrack(def: StageDef): Track {
         break;
       }
       case "blocks": {
-        const gap = lerp(58, 34, dk);
+        const gap = lerp(60, 38, dk) * sp;
         for (let s = s0 + 20; s < s1 - 10; s += gap * r.range(0.85, 1.15)) {
           const lim = lanes(s), two = dk > 0.38 && r.chance(0.25 + dk * 0.4) && lim > 4;
           const u1 = r.range(-lim + 0.6, lim - 0.6), sz = r.range(0.85, 1.25);
-          obj("block", s, u1, sz, sz, { a: r.range(95, 125), b: 0.95, ph: r.next() });
+          obj("block", s, u1, sz, sz, { a: r.range(95, 125) * spF, b: 0.95, ph: r.next() });
           if (two) {
             // the second block leaves a free lane of at least 3 m somewhere
             let u2 = u1 > 0 ? u1 - r.range(3.6, 5.5) : u1 + r.range(3.6, 5.5);
             u2 = clamp(u2, -lim + 0.6, lim - 0.6);
-            if (Math.abs(u2 - u1) > 3.4) obj("block", s + r.range(-3, 3), u2, sz, sz, { a: r.range(95, 125), b: 0.95, ph: r.next() });
+            if (Math.abs(u2 - u1) > 3.4) obj("block", s + r.range(-3, 3), u2, sz, sz, { a: r.range(95, 125) * spF, b: 0.95, ph: r.next() });
           }
           if (def.type === "heist" && r.chance(0.5)) obj("bit", s, clamp(u1 + (u1 > 0 ? -2.6 : 2.6), -lim, lim), 0.5, 0.6, { a: 1 });
         }
@@ -187,7 +235,7 @@ export function buildTrack(def: StageDef): Track {
       }
       case "pillars": {
         let side = r.chance(0.5) ? 1 : -1;
-        for (let s = s0 + 20; s < s1 - 10; s += r.range(26, 40) * (1.1 - dk * 0.2)) {
+        for (let s = s0 + 20; s < s1 - 10; s += r.range(26, 40) * (1.1 - dk * 0.2) * sp) {
           const lim = lanes(s);
           obj("pillar", s, side * r.range(0.25, 0.6) * lim, r.range(0.6, 0.85), 0.7);
           side = -side;
@@ -196,13 +244,14 @@ export function buildTrack(def: StageDef): Track {
         break;
       }
       case "walls": {
-        const cnt = Math.max(2, Math.floor(span / lerp(75, 50, dk)));
-        const hw = lerp(2.7, 1.55, dk), mv = dk > 0.55 ? lerp(0, 2.2, (dk - 0.55) / 0.45) : 0;
+        const cnt = Math.max(2, Math.floor(span / (lerp(80, 58, dk) * sp)));
+        const hw = lerp(2.8, 1.8, dk), mv = dk > 0.55 ? lerp(0, 1.6, (dk - 0.55) / 0.45) : 0;
         let c = 0;
         for (let i = 0; i < cnt; i++) {
           const s = s0 + 25 + (i * (span - 40)) / Math.max(1, cnt - 1 || 1);
           const lim = lanes(s) + 1.0 - hw - 0.4 - mv;
-          c = clamp(i === 0 ? r.range(-lim, lim) : -Math.sign(c || 1) * r.range(0.3, 1) * lim, -lim, lim);
+          // the next gap is a few metres over from the last one (a swerve you can make at this speed)
+          c = clamp(i === 0 ? r.range(-lim, lim) : c - Math.sign(c || (r.chance(0.5) ? 1 : -1)) * r.range(2.5, 5.0), -lim, lim);
           const amp = mv * r.range(0.5, 1);
           obj("wall", s, 0, lanes(s) + 1.2, 0.5, { gaps: [{ c, hw, amp, f: r.range(0.22, 0.42), ph: r.range(0, Math.PI * 2) }] });
           if (def.type === "heist" || r.chance(0.4)) obj("bit", s, c, 0.5, 0.6, { a: def.type === "heist" ? 1 : 0 });
@@ -210,16 +259,16 @@ export function buildTrack(def: StageDef): Track {
         break;
       }
       case "lasers": {
-        const cnt = Math.max(2, Math.floor(span / lerp(80, 55, dk)));
+        const cnt = Math.max(2, Math.floor(span / (lerp(85, 60, dk) * sp)));
         const switching = dk > 0.5;
         for (let i = 0; i < cnt; i++) {
           const s = s0 + 25 + (i * (span - 40)) / Math.max(1, cnt - 1);
-          obj("laser", s, 0, lanes(s) + 1.0, 0.25, { a: lerp(3.0, 2.2, dk), b: switching ? 1 : 0, c: r.chance(0.5) ? 1 : -1, ph: r.next() });
+          obj("laser", s, 0, lanes(s) + 1.0, 0.25, { a: lerp(3.2, 2.5, dk), b: switching ? 1 : 0, c: r.chance(0.5) ? 1 : -1, ph: r.next() });
         }
         break;
       }
       case "drones": {
-        const cnt = Math.max(2, Math.floor(span / 48));
+        const cnt = Math.max(2, Math.floor(span / (48 * sp)));
         for (let i = 0; i < cnt; i++) {
           const s = s0 + 25 + (i * (span - 40)) / Math.max(1, cnt - 1);
           obj("drone", s, 0, 0.75, 0.75, { a: lanes(s) - 0.4, b: r.range(0.28, 0.5) * (0.8 + dk * 0.3), ph: r.range(0, Math.PI * 2) });
@@ -239,10 +288,10 @@ export function buildTrack(def: StageDef): Track {
       case "edges": {
         let side = r.chance(0.5) ? 1 : -1;
         for (let s = s0 + 20; s < s1 - 30;) {
-          const len = r.range(28, 46), W = lanes(s) + 1.0, depth = W * 2 * r.range(0.28, 0.36 + dk * 0.06);
+          const len = r.range(28, 46) * sp, W = lanes(s) + 1.0, depth = W * 2 * r.range(0.26, 0.33 + dk * 0.05);
           holes.push(side < 0 ? { s0: s, s1: s + len, u0: -W - 1, u1: -W + depth, kind: "edge", trig: 0, t: 99 } : { s0: s, s1: s + len, u0: W - depth, u1: W + 1, kind: "edge", trig: 0, t: 99 });
           for (let q = Math.round(s / DS); q <= Math.round((s + len) / DS) && q < n; q++) { if (side < 0) RL[q] = 0; else RR[q] = 0; }
-          s += len + r.range(8, 22) * (1.2 - dk * 0.4);
+          s += len + r.range(12, 24) * (1.2 - dk * 0.3) * sp;
           side = -side;
         }
         break;
@@ -250,18 +299,18 @@ export function buildTrack(def: StageDef): Track {
       case "tiles": {
         // three tiles across every 12 m; the safe column holds for a few rows, and before it moves over the next
         // column is safe too for two rows, so there is always time to change lanes
-        const rows = Math.floor((span - 30) / 12), dist = lerp(75, 48, dk);
+        const rowL = 12 * spF, rows = Math.floor((span - 30) / rowL), dist = lerp(90, 66, dk) * spF;
         let safe = r.int(0, 2), run = r.int(3, 5), next = safe;
         for (let i = 0; i < rows; i++) {
-          const s = s0 + 15 + i * 12, W = lanes(s) + 1.0, cw = (W * 2) / 3;
-          if (run === 2) next = safe === 0 ? 1 : safe === 2 ? 1 : r.chance(0.5) ? 0 : 2;
+          const s = s0 + 15 + i * rowL, W = lanes(s) + 1.0, cw = (W * 2) / 3;
+          if (run === 3) next = safe === 0 ? 1 : safe === 2 ? 1 : r.chance(0.5) ? 0 : 2;
           for (let c = 0; c < 3; c++) {
-            if (c === safe || (run <= 2 && c === next) || (dk < 0.75 && r.chance(0.3))) continue;
-            holes.push({ s0: s, s1: s + 11.4, u0: -W + c * cw, u1: -W + (c + 1) * cw, kind: "tile", trig: dist + r.range(-6, 6), t: -1 });
+            if (c === safe || (run <= 3 && c === next) || (dk < 0.75 && r.chance(0.3))) continue;
+            holes.push({ s0: s, s1: s + rowL - 0.6, u0: -W + c * cw, u1: -W + (c + 1) * cw, kind: "tile", trig: dist + r.range(-6, 6), t: -1 });
           }
-          if (i % 2 === 0) obj("bit", s + 6, -W + (safe + 0.5) * cw, 0.5, 0.6, { a: def.type === "heist" ? 1 : 0 });
+          if (i % 2 === 0) obj("bit", s + rowL / 2, -W + (safe + 0.5) * cw, 0.5, 0.6, { a: def.type === "heist" ? 1 : 0 });
           run--;
-          if (run <= 0) { safe = next; run = r.int(3, 5); }
+          if (run <= 0) { safe = next; run = r.int(4, 6); }
         }
         break;
       }
@@ -269,20 +318,24 @@ export function buildTrack(def: StageDef): Track {
       case "norail": bits(s0 + 10, s1 - 10, "inside", 0); break;
       case "hairpin": bits(s0 + 10, s1 - 10, "inside", 0); break;
       case "combo": {
-        const kind = r.pick(["wb", "dp", "lb"] as const);
-        const gap = lerp(70, 52, dk);
+        const kind = r.pick(["wb", "dp", "lb", "mv"] as const);
+        const gap = lerp(70, 52, dk) * sp;
         let side = 1, c = 0;
         for (let s = s0 + 20, i = 0; s < s1 - 15; s += gap, i++) {
           const lim = lanes(s);
           if (kind === "wb") {
             if (i % 2 === 0) { const hw = lerp(2.4, 1.7, dk); c = clamp(-Math.sign(c || 1) * r.range(0.3, 1) * (lim - hw), -lim + hw, lim - hw); obj("wall", s, 0, lim + 1.2, 0.5, { gaps: [{ c, hw, amp: 0, f: 0, ph: 0 }] }); }
-            else obj("block", s, clamp(c + side * r.range(2.6, 3.6), -lim + 0.6, lim - 0.6), 1, 1, { a: 100, b: 0.95 });
+            else obj("block", s, clamp(c + side * r.range(2.6, 3.6), -lim + 0.6, lim - 0.6), 1, 1, { a: 100 * spF, b: 0.95 });
           } else if (kind === "dp") {
             if (i % 2 === 0) obj("drone", s, 0, 0.75, 0.75, { a: lim - 0.4, b: r.range(0.3, 0.45), ph: r.range(0, 6.28) });
             else obj("pillar", s, side * lim * 0.5, 0.75, 0.7);
-          } else {
+          } else if (kind === "lb") {
             if (i % 2 === 0) obj("laser", s, 0, lim + 1, 0.25, { a: 2.6, b: dk > 0.5 ? 1 : 0, c: side, ph: r.next() });
-            else obj("block", s, -side * lim * r.range(0.2, 0.6), 1, 1, { a: 100, b: 0.95 });
+            else obj("block", s, -side * lim * r.range(0.2, 0.6), 1, 1, { a: 100 * spF, b: 0.95 });
+          } else {
+            // a virus sweeping over a pair of mines (the mines leave a 3.4 m lane on one side)
+            if (i % 2 === 0) obj("virus", s, 0, 0.9, 0.9, { a: lim - 0.5, b: r.range(0.3, 0.45), ph: r.range(0, 6.28) });
+            else { const cu = side * lim * 0.45; obj("mine", s, -cu, 0.62, 0.62); obj("mine", s + 1, -cu + side * 2.1, 0.62, 0.62); }
           }
           side = -side;
         }
@@ -300,7 +353,7 @@ export function buildTrack(def: StageDef): Track {
   let last: Set | null = null;
   const weights = (): [Set, number][] => {
     const w: [Set, number][] = [
-      ["bits", 1.2 - dk * 0.6], ["pads", 1.0 - dk * 0.4], ["tunnel", 0.8], ["blocks", 1.4], ["pillars", 1.0], ["jump", 0.9], ["walls", 1.3], ["split", 0.9],
+      ["bits", 1.0 - dk * 0.5], ["pads", 1.2 - dk * 0.3], ["mines", 1.3], ["viruses", 1.0], ["tunnel", 0.8], ["blocks", 1.4], ["pillars", 1.0], ["jump", 0.9], ["walls", 1.3], ["split", 0.9],
       ["edges", 0.9], ["lasers", 1.1], ["bridge", 0.8], ["hairpin", 0.6], ["drones", 1.0], ["tiles", 1.0], ["norail", 0.7], ["combo", 1.4 * dk],
     ];
     return w.filter(([s, v]) => v > 0 && MIN_D[s] <= d + 0.001 && s !== last && !(boss && (s === "combo" || s === "walls" || s === "tiles" || s === "lasers")) && !(def.type === "heist" && s === "norail"))
@@ -314,16 +367,20 @@ export function buildTrack(def: StageDef): Track {
   };
   while (sNow() < L - 420) {
     // a breather first (shorter as the stages climb)
-    const br = lerp(170, 70, dk) * r.range(0.8, 1.2);
+    const br = lerp(170, 70, dk) * sp * r.range(0.8, 1.2);
     const b0 = sNow();
     const bg = anyGeo(br, W0, true, ["straight", "sweep", "sweep", "hill"]);
-    if (r.chance(0.55)) place(r.chance(0.6) ? "bits" : "pads", b0, sNow());
+    const b1 = sNow();
+    if (r.chance(0.6)) place(r.chance(0.5) ? "bits" : "pads", b0, b1);
+    else if (r.chance(0.45)) { const sm = (b0 + b1) / 2; ring(sm, r.range(-lanes(sm) + 1.2, lanes(sm) - 1.2)); }
+    // hearts to pick up (rarer as the stages climb)
+    if (r.chance(lerp(0.24, 0.11, dk))) { const sh = b0 + (b1 - b0) * r.range(0.3, 0.7); heart(sh, r.range(-lanes(sh) + 0.8, lanes(sh) - 0.8)); }
     pieces.push({ s0: b0, s1: sNow(), kind: bg, set: "breather" });
     if (sNow() >= L - 420) break;
     const set = pickSet();
     last = set;
     const s0 = sNow();
-    const len = clamp((set === "jump" ? 0 : r.range(150, 240) * (0.85 + dk * 0.35)), 0, Math.max(120, L - 300 - s0));
+    const len = clamp((set === "jump" ? 0 : r.range(150, 240) * (0.85 + dk * 0.35) * sp), 0, Math.max(120, L - 300 - s0));
     let kind: string = "straight";
     switch (set) {
       case "jump": {

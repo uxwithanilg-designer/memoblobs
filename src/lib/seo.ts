@@ -23,7 +23,7 @@ export const GAME_SEO: Record<string, GameSeo> = {
   },
   "codefall-racer": {
     title: "Codefall Racer — Neon Light Bike Racing 3D Online",
-    description: "Race neon light bikes down a road made of falling code: draft, boost, OVERCLOCK and knock rivals out. 20 cyber worlds, Sentinel bosses and 1000+ stages, free online.",
+    description: "Race neon light bikes at 300+ km/h on a road made of falling code: dodge mines, hit turbo rings, OVERCLOCK past tough rivals. 1000+ stages, free online.",
     keywords: ["light bike game", "neon racing game", "cyber racing 3d", "bike racing games online", "tron style racing", "light cycle game", "synthwave racing", "3d racing game", "motorbike racing online"],
   },
   "orbit-up": {
