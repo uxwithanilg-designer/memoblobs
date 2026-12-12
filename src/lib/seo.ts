@@ -21,6 +21,11 @@ export const GAME_SEO: Record<string, GameSeo> = {
     description: "Double jump, wall-jump, dash-slash and shoot through huge pixel forest stages full of monsters. Chain air combos, beat 40 bosses and survive 1000 tough stages in a free 2D action platformer.",
     keywords: ["pixel platformer", "platformer game", "2d platformer online", "sword platformer", "dash platformer", "pixel art game", "action platformer", "platformer games free", "hard platformer", "run and gun platformer"],
   },
+  "codefall-racer": {
+    title: "Codefall Racer — Neon Light Bike Racing 3D Online",
+    description: "Race neon light bikes down a road made of falling code: draft, boost, OVERCLOCK and knock rivals out. 20 cyber worlds, Sentinel bosses and 1000+ stages, free online.",
+    keywords: ["light bike game", "neon racing game", "cyber racing 3d", "bike racing games online", "tron style racing", "light cycle game", "synthwave racing", "3d racing game", "motorbike racing online"],
+  },
   "orbit-up": {
     title: "Orbit Up: Level Up Ball 3D — Rolling Ball Space Runner",
     description: "Roll your planet down a space highway that keeps speeding up: swallow smaller planets, dodge bigger ones, keep your hearts. A 3D level up ball game, 1000+ stages, free.",

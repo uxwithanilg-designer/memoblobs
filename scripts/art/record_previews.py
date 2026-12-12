@@ -236,6 +236,13 @@ AUTO_JS = r"""(stage) => {
     window.__autoT = setInterval(() => { try { window.__moss.autopilot(true); } catch (e) {} }, 300);
     return 'moss-autopilot';
   }
+  // Codefall Racer: a Delete Run in the Codefall Rain (eight light bikes, falling code, boost pads); the autopilot
+  // rides, drafts, boosts and OVERCLOCKs (it can't crash out in the clip), stages roll on by themselves
+  if (window.__codefall && typeof window.__codefall.start === 'function') {
+    try { window.__codefall.autopilot(true); window.__codefall.start(26); } catch (e) {}
+    window.__autoT = setInterval(() => { try { window.__codefall.autopilot(true); } catch (e) {} }, 300);
+    return 'codefall-autopilot';
+  }
   // Orbit Up: a planet field in the Candy Nebula, ten sectors in (the planet is already a big ringed world); the
   // autopilot steers, swallows the green-tag planets and dodges the red ones (it can't fall off in the clip)
   if (window.__orbit && typeof window.__orbit.start === 'function') {

@@ -31,7 +31,7 @@ export interface Game {
   released?: string;
   /** "cover" = screenshot cover art, "character" = clay character on a colour card */
   art?: "cover" | "character";
-  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon" | "sink" | "burrow" | "reef" | "finley" | "sugar" | "honk" | "nights" | "cubecake" | "moss" | "orbit";
+  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon" | "sink" | "burrow" | "reef" | "finley" | "sugar" | "honk" | "nights" | "cubecake" | "moss" | "orbit" | "codefall";
   host?: string;
 }
 
@@ -4086,6 +4086,53 @@ export const GAMES: Game[] = [
     released: "2026-12-09",
     art: "cover",
     engine: "orbit",
+  },
+  {
+    slug: "codefall-racer",
+    title: "Codefall Racer: Neon Bike Racing 3D",
+    short: "A neon light bike racing game on a road that rains down out of falling code — draft in light trails, OVERCLOCK through rivals, 1000+ stages",
+    tagline: "The road writes itself. Ride it.",
+    description:
+      "Codefall Racer: Neon Bike Racing 3D is a free online racing game set in a black data world full of falling code. You ride a glowing light bike on a road that rains down out of the code and falls into place just ahead of you: a dark grid track with big neon rails, lane lines and a light trail streaming from every bike. Drag left and right to steer. Ride in a rival's light trail to draft: you speed up and charge the OVERCLOCK meter. Swipe up (or tap the big button) to OVERCLOCK: for three seconds you are much faster, you smash straight through code blocks, drones and data pillars, and you take down any rival you ram. Every stage is a different kind of race: Sprints where you must finish in the top places, Delete Runs where the rider in last place is deleted every few seconds, Uplink Gates against the clock, Data Heists where you collect shards, Pursuits where you hunt a rogue program before it reaches the exit, Duels against one named rival, Collapse runs where the road falls apart behind you and a wall of red code chases you down, and Sentinel boss fights where a giant eye drops code blocks and fires laser fences until its core glows and you ram it in OVERCLOCK. The road is full of hazards: deleted holes, missing edges with no rails, ramps over glitch gaps, firewalls with a moving gap, laser fences that switch sides, falling code blocks with red target squares, drones, data pillars, ring tunnels and road tiles that flicker red and fall away. There are 20 worlds, each with its own colour, kind of code, skyline, landmark and music: Codefall Rain, Cyan Grid City, Synthwave Sunset, Amber Terminal, Data Glacier, Crimson Firewall, Violet Quantum, Gold Circuit, Packet Ocean, Neon Jungle, Hex Desert, Holo Arcade, Void Kernel, Spectrum Rainbow, Storm Server, Sakura Cache, Toxic Overflow, Mirror Mainframe, Solar Core and Root Access. A cinematic camera opens every stage with a crane shot as the road rains down, cuts to slow motion when you take the lead, orbits your takedowns, flies alongside your jumps and swings round for the photo finish. The music is composed live for every stage, the next stage starts by itself, and the game remembers the stage you reached. Every stage is tougher than the last, and after 1000 stages the remix worlds never end.",
+    status: "live",
+    category: "racing",
+    ages: "",
+    accent: "#3DFF7A",
+    accent2: "#2EE6FF",
+    cover: "/games/codefall-racer/card.webp",
+    hero: "/games/codefall-racer/cover.webp",
+    character: "/games/codefall-racer/cover.webp",
+    shots: [],
+    modes: [
+      { id: "grid", label: "The codefall grid", color: "#3DFF7A", desc: "1000 stages across 20 worlds with 40 Sentinel bosses, then endless remix worlds", coins: 0 },
+    ],
+    howTo: [
+      { title: "Steer", text: "Your bike rides forward by itself. Drag anywhere on the screen, left and right, to steer (or use the arrow keys or A and D). Rails keep you on the road; where the edge glows red there is no rail." },
+      { title: "Draft in light trails", text: "Every bike leaves a glowing light trail. Ride right behind a rival, in their trail, to draft: you go faster and your OVERCLOCK meter fills. Data shards, boost pads and close calls fill it too." },
+      { title: "OVERCLOCK", text: "When the meter is full, swipe up or tap the big button (Space, W or the up arrow on a keyboard). For three seconds you are much faster, you smash through blocks, drones and pillars, and you take down any rival you ram." },
+      { title: "Every stage is a different race", text: "Sprint, Delete Run, Uplink Gates, Data Heist, Pursuit, Duel, Collapse and Sentinel boss fights. The goal shows at the start of every stage and in the top corner while you ride." },
+      { title: "Hazards", text: "Steer round deleted holes, falling code blocks (watch the red squares), firewalls, laser fences, drones and pillars. Tiles that flicker red are about to fall. Hit a ramp to jump the gaps." },
+      { title: "On to the next stage", text: "Clear a stage and the next one starts by itself. Miss the goal and the system reboots the same stage; after a few tries the rivals ease off a little." },
+    ],
+    controls: [
+      { keys: "Drag left / right", action: "Steer" },
+      { keys: "Swipe up / button", action: "OVERCLOCK" },
+      { keys: "Arrows / A D", action: "Steer" },
+      { keys: "Space / W / ↑", action: "OVERCLOCK" },
+      { keys: "Esc", action: "Pause" },
+    ],
+    faq: [
+      { q: "Is Codefall Racer free?", a: "Yes. Codefall Racer: Neon Bike Racing 3D is free to play in your browser with no sign-up and nothing to download." },
+      { q: "What kind of game is it?", a: "A 3D neon light bike racing game: race rival bikes on a track made of falling code, draft in their light trails, OVERCLOCK to smash through obstacles and take rivals down." },
+      { q: "How many stages are there?", a: "1000 stages across 20 worlds, with a Sentinel boss in the middle and at the end of every world. After stage 1000 the remix worlds mix two worlds together and go on forever." },
+      { q: "What happens if I lose a race?", a: "The system reboots the same stage straight away. After a few tries in a row the rivals ease off a little. The game saves the stage you reached, so you come back to it next time." },
+      { q: "Does it get harder?", a: "Yes. Every stage is faster and tougher than the last: quicker rivals, narrower roads, fewer rails, and more holes, firewalls, lasers and falling blocks." },
+      { q: "Does it work on phones?", a: "Yes. It's made for phones first: drag anywhere to steer and swipe up to OVERCLOCK. It also plays with a mouse or the keyboard." },
+    ],
+    skills: ["Reflexes", "Quick decisions", "Racing lines", "Timing"],
+    released: "2026-12-12",
+    art: "cover",
+    engine: "codefall",
   },
 ];
 

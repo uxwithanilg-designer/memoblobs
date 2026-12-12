@@ -77,6 +77,12 @@ TITLES = {
                L("ESCAPE", "BlackOpsOne-Regular.ttf", 1.0, dict(type="gloss", color="#ffd21f", side="#7a5a00", tex="stripes", tex_col="#1a1a1a", tex_scale=4), [P("#141822", 0.05, 0.2, kind="gloss", metal=0.7), P("#ff2b5c", 0.085, 0.08, kind="neon", emit_str=2)], shear=0.08)],
         ornaments=[O("bar", 0.5, 1.08, 0.025, dict(type="neon", color="#ff2b5c", emit_str=4), len=40, z=0.2)],
         cam=dict(tilt=14, yaw=10, lens=50), world=dict(env="night", env_str=0.6), glow=["#ff2b5c", 26, 0.35]),
+    "codefall-racer": dict(
+        lines=[L("CODEFALL", "Orbitron-Black.ttf", 1.0, dict(type="neon", grad=[[0, "#f2fff4"], [0.45, "#7dffa8"], [1, "#16d860"]], side="#0a5a2a", emit_str=0.9), [P("#04140c", 0.045, 0.2, kind="gloss", metal=0.6), P("#3dff7a", 0.075, 0.08, kind="neon", emit_str=2.2), P("#020806", 0.1, 0.06)], shear=0.18, track=0.04, depth=0.12, bevel=0.012),
+               L("RACER", "Orbitron-Black.ttf", 0.58, dict(type="neon", grad=[[0, "#eaffff"], [1, "#2ee6ff"]], side="#0a4a5a", emit_str=1.1), [P("#03101a", 0.05, 0.16, kind="gloss", metal=0.6), P("#2ee6ff", 0.085, 0.07, kind="neon", emit_str=2.2)], shear=0.18, track=0.42, dx=0.06)],
+        ornaments=[O("bar", -0.05, 0.42, 0.03, dict(type="neon", color="#3dff7a", emit_str=4), len=7, z=0), O("bar", -0.09, 0.56, 0.022, dict(type="neon", color="#2ee6ff", emit_str=4), len=4, z=0),
+                   O("bar", 1.05, 0.42, 0.03, dict(type="neon", color="#3dff7a", emit_str=4), len=7, z=0)],
+        cam=dict(tilt=12, yaw=-12, lens=50), world=dict(env="night", env_str=0.5), glow=["#3dff7a", 30, 0.45]),
     "momo-dash": dict(
         lines=[L("MOMO", "Knewave-Regular.ttf", 0.6, G(WHITE, "#d8f6ff", "#5a8aa0"), [], shear=0.1, rot=-4, bevel=0.0, depth=0.1),
                L("DASH!", "Knewave-Regular.ttf", 1.25, G("#fff04a", "#ffb000", "#b85a00", mid="#ffd21f"), [P(INK, 0.055, 0.2), P("#ff3d8a", 0.1, 0.1)], shear=0.12, rot=-4, track=0.02)],
