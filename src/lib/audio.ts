@@ -315,6 +315,13 @@ export type ArcadeSfx =
   | "siren_shock" | "siren_flame" | "siren_beep" | "siren_jet" | "siren_whistle" | "siren_boom" | "siren_boom_big" | "siren_cluster" | "siren_takedown" | "siren_wrecked" | "siren_respawn" | "siren_checkpoint"
   | "siren_pickup" | "siren_deliver" | "siren_defused" | "siren_tick" | "siren_alarm" | "siren_warn" | "siren_radio" | "siren_chopper" | "siren_boss" | "siren_cannon" | "siren_slam" | "siren_thunder"
   | "siren_phase" | "siren_phase_clear" | "siren_stage_clear" | "siren_fail" | "siren_combo" | "siren_whoosh"
+  // Featherbolt Wars (scripts/gen_bolt_audio.py)
+  | "bolt_tap" | "bolt_open" | "bolt_buy" | "bolt_equip" | "bolt_upgrade" | "bolt_start" | "bolt_stretch" | "bolt_launch" | "bolt_whoosh" | "bolt_cry" | "bolt_cry2"
+  | "bolt_wood_hit" | "bolt_wood_break" | "bolt_glass_break" | "bolt_ice_break" | "bolt_stone_hit" | "bolt_stone_break" | "bolt_metal_hit" | "bolt_metal_break" | "bolt_thud" | "bolt_boom" | "bolt_boom_big"
+  | "bolt_fuse" | "bolt_fire" | "bolt_freeze" | "bolt_zap" | "bolt_drill" | "bolt_dash" | "bolt_split" | "bolt_boomerang" | "bolt_drop" | "bolt_grow" | "bolt_foe_hurt"
+  | "bolt_foe_ko" | "bolt_laugh" | "bolt_taunt" | "bolt_splash" | "bolt_coin" | "bolt_coins" | "bolt_heart" | "bolt_power" | "bolt_crate" | "bolt_pop" | "bolt_egg_free"
+  | "bolt_crown" | "bolt_cannon" | "bolt_shell" | "bolt_shield" | "bolt_boss" | "bolt_boss_hit" | "bolt_boss_down" | "bolt_fort_start" | "bolt_fort_clear" | "bolt_fail" | "bolt_stage_clear"
+  | "bolt_new_bird" | "bolt_travel" | "bolt_star" | "bolt_tick" | "bolt_bonus"
   // Stormblade Royale (scripts/gen_blade_audio.py)
   | "blade_swing" | "blade_swing_heavy" | "blade_swing_fast" | "blade_hit" | "blade_hit_heavy" | "blade_crit" | "blade_clang" | "blade_charge" | "blade_dash" | "blade_block"
   | "blade_shot" | "blade_bolt" | "blade_blunder" | "blade_magic" | "blade_fireball" | "blade_cannon" | "blade_arc" | "blade_nova" | "blade_blink" | "blade_slam"

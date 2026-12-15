@@ -31,7 +31,7 @@ export interface Game {
   released?: string;
   /** "cover" = screenshot cover art, "character" = clay character on a colour card */
   art?: "cover" | "character";
-  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon" | "sink" | "burrow" | "reef" | "finley" | "sugar" | "honk" | "nights" | "cubecake" | "moss" | "orbit" | "codefall" | "pulsewing" | "rustbowl" | "wish" | "siren" | "skydart" | "gloam";
+  engine?: "momo" | "bolt" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon" | "sink" | "burrow" | "reef" | "finley" | "sugar" | "honk" | "nights" | "cubecake" | "moss" | "orbit" | "codefall" | "pulsewing" | "rustbowl" | "wish" | "siren" | "skydart" | "gloam";
   host?: string;
 }
 
@@ -3573,6 +3573,52 @@ export const GAMES: Game[] = [
     released: "2026-12-15",
     art: "cover",
     engine: "wish",
+  },
+  {
+    slug: "featherbolt-wars",
+    title: "Featherbolt Wars",
+    short: "A 3D bird slingshot war: launch a flock of trick birds into physics forts, topple towers, free the Sky Eggs and wreck boss machines across twelve lands",
+    tagline: "Launch the flock. Win back the Sky Eggs.",
+    description:
+      "Featherbolt Wars is a free 3D bird slingshot game you play in your browser. The Snatchers — a gang of sneaky weasels in caps, goggles and horned helmets — have stolen the Sky Eggs and hidden them in forts across twelve lands, and your flock is going to get them back. Drag anywhere to pull the launcher back, aim with the dotted line, let go, and watch your bird fly into a fort built from real physics blocks: wood splinters, glass and ice shatter, stone cracks, metal dents and clangs, TNT goes off, towers wobble and come crashing down, and Snatchers get knocked out by hits and falls. Tap while a bird flies for its trick. Ten birds join the flock as you go: Pip the robin, Zing the hummingbird who dashes, the Triplets who split into three, Boomba the puffin who explodes, Frostie the snowy owl who freezes a whole tower, Drillo the kingfisher who drills through stone, Rang the cockatoo who flies back like a boomerang, Gulp the pelican who drops an egg bomb, Volt the swift with chain lightning and Titan the eagle who grows huge and slams down. Every stage is a march along one valley, fort after fort, and every fort has its own mission: Siege, Tower Topple (bring the golden crown down), Egg Rescue (break the cages), Cannon Duel (the gunners shoot back at your nest and scare your birds away), Airship Raid (pop the balloons and drop the airships), Treasure Vault (smash the gold bars or knock them out of the vault), Bridge Breaker (send the Snatchers into the gorge) and a Boss Fort at the end of every stage, where you aim for the glowing weak spot of the Mole Digger 3000, the Dune Crawler, the Tiki Totem Tank, the Yeti Mech, the Kraken Sub, the Magma Forge, the Scarecrow Stomper, the Croc Dredger, the Paper Dragon Kite, the Crystal Golem Rig, the Sky Zeppelin and General Snatchwhisker himself. Ten launchers change how you fight — from the Twig Sling and Twin-Band Sling to the Crossbow Perch, Bamboo Cannon, Triple Fan, Rocket Sling, Storm Sling, Comet Catapult, Gatling Nest and Thunder Ballista — and eight bombs fly in place of a bird: the Egg Bomb, Pepper Bomb, Frost Bomb, Thunder Egg, Cluster Nut, Gust Bomb, Mega Melon and Starburst. Power-ups give you Eagle Eye aiming, Triple Shot, Giant Bird, Fire Feathers, Slow Motion, a Nest Shield, a Coin Magnet and Double Coins. Everything you break drops coins; pop coin balloons, heart balloons and power crates, and birds left over when you win a fort give a bonus. There are 1,200 stages across twelve lands — Clover Meadows, Sunbaked Canyon, Mistwood Jungle, Frostpeak Pass, Tidecrest Cove, Ember Crater, Autumn Hollow, Moonlit Bogtown, Blossom Terraces, Crystal Caverns, Cloudspire Heights and the Snatcher Citadel — each with its own deep 3D scenery, landmarks, weather, music and boss, and after that remix stages with new layouts, night skies and mixed lands never end. The camera sweeps over every fort, chases each bird, slows time for the final blow and swoops down the valley to the next fort, which starts by itself with no pages in between, and every fort plays its own fresh music. Coins buy launchers, bombs, power-ups and six upgrades in the Shop, and your progress is saved at every fort, so you come back right where you left off.",
+    status: "live",
+    category: "shoot",
+    ages: "",
+    accent: "#FF7A3A",
+    accent2: "#3AB8D8",
+    cover: "/games/featherbolt-wars/card.webp",
+    hero: "/games/featherbolt-wars/cover.webp",
+    character: "/games/featherbolt-wars/cover.webp",
+    shots: [],
+    modes: [
+      { id: "stages", label: "Campaign", color: "#FF7A3A", desc: "1200 stages across 12 lands, then endless remix stages", coins: 0 },
+    ],
+    howTo: [
+      { title: "Pull, aim, let go", text: "Drag anywhere on the screen to pull the launcher back: left and down aims right and up, and a longer drag pulls harder. The dotted line shows where the bird starts to fly. Let go to launch." },
+      { title: "Tap for the trick", text: "While a bird flies, tap (or click, or press Space) for its trick: dash, split, explode, freeze, drill, boomerang, egg drop, chain lightning or the giant slam. Glass and ice break easily, stone and metal are tough: pick the right bird for the job." },
+      { title: "Missions, bombs and power-ups", text: "Each fort has a mission shown at the top. BOMB loads a bomb instead of a bird, POWER opens your power-ups, and VIEW shows the whole fort. Run out of birds and you lose a heart and try the fort again." },
+      { title: "Forts and bosses", text: "Win a fort and the flock flies on to the next one by itself; the last fort of every stage is a boss machine — hit its glowing weak spot. You're saved at every fort." },
+    ],
+    controls: [
+      { keys: "Drag anywhere / drag the mouse", action: "Pull back and aim; let go to launch" },
+      { keys: "Tap / click / Space", action: "The flying bird's trick" },
+      { keys: "BOMB / B", action: "Load a bomb instead of a bird" },
+      { keys: "POWER", action: "Use a power-up" },
+      { keys: "VIEW / V", action: "See the whole fort" },
+      { keys: "Esc", action: "Pause" },
+    ],
+    faq: [
+      { q: "Is Featherbolt Wars free?", a: "Yes. Featherbolt Wars is free to play in your browser with no sign-up and nothing to download." },
+      { q: "What kind of game is it?", a: "A 3D bird slingshot game with real physics: you launch birds with special tricks into forts of wood, glass, ice, stone and metal to knock out the Snatchers, topple towers, free the Sky Eggs and wreck giant boss machines." },
+      { q: "How many levels are there?", a: "1,200 stages across twelve lands, each with several forts, its own scenery, weather, music and a boss. After that, remix stages never end." },
+      { q: "What happens if I run out of birds?", a: "You lose a heart and try the same fort again. Run out of hearts and the stage starts over from its first fort with your hearts refilled — you never lose your stage." },
+      { q: "Does the game save my progress?", a: "Yes. You're saved at the start of every fort, so you can leave any time and come back to the same fort." },
+      { q: "Does it work on phones?", a: "Yes. It's made for phones first, in portrait or landscape: drag anywhere to aim and tap anywhere for the trick, with big BOMB, POWER and VIEW buttons. On a computer you play with the mouse and keys." },
+    ],
+    skills: ["Aiming", "Timing", "Physics", "Strategy"],
+    released: "2026-12-15",
+    art: "cover",
+    engine: "bolt",
   },
   {
     slug: "stormblade-royale",

@@ -322,6 +322,12 @@ export const GAME_SEO: Record<string, GameSeo> = {
     keywords: ["police chase game", "police car game", "cop chase game 3d", "police driving game online", "car chase shooter", "police pursuit game", "open city car game", "free police games online"],
     updated: "2026-12-15",
   },
+  "featherbolt-wars": {
+    title: "Featherbolt Wars — 3D Bird Slingshot Game: Topple Forts & Free the Sky Eggs",
+    description: "Launch trick birds from a slingshot into 3D physics forts, topple towers, free the Sky Eggs and wreck boss machines. A free bird slingshot game: 1,200 stages.",
+    keywords: ["bird slingshot game", "slingshot game online", "3d slingshot game", "physics destruction game", "knock down tower game", "catapult game", "free bird games online"],
+    updated: "2026-12-15",
+  },
   "wishwater-isles": {
     title: "Wishwater Isles — 3D Island Adventure: Blast Raiders, Fish, Build & Bring Back the Colour",
     description: "Blast a raccoon gang, rescue islanders, fish, cook, dig, build and race sky obbies across 12 tropical islands in a free 3D island adventure with 1,200 stages.",
