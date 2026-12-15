@@ -236,6 +236,13 @@ AUTO_JS = r"""(stage) => {
     window.__autoT = setInterval(() => { try { window.__moss.autopilot(true); } catch (e) {} }, 300);
     return 'moss-autopilot';
   }
+  // Skydart: a Sky Race through Redrock Canyon (rival paper planes, wind streams, rings, rock pillars); the autopilot
+  // flies the safe line and boosts (it can't crumple in the clip), stages roll on by themselves
+  if (window.__skydart && typeof window.__skydart.start === 'function') {
+    try { window.__skydart.autopilot(true); window.__skydart.start(56); } catch (e) {}
+    window.__autoT = setInterval(() => { try { window.__skydart.autopilot(true); } catch (e) {} }, 300);
+    return 'skydart-autopilot';
+  }
   // Rustbowl Derby: a Last Car Standing in a dusty Ghost Town bowl (nine derby cars, tyre walls, the crowd); the autopilot rams,
   // boosts and T-bones (it can't be wrecked in the clip), rivals are kept close so the big hits come early
   if (window.__rustbowl && typeof window.__rustbowl.start === 'function') {

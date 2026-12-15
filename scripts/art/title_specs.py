@@ -95,6 +95,12 @@ TITLES = {
         ornaments=[O("bar", -0.06, 0.42, 0.03, dict(type="gloss", color="#ffd23a", metal=0.9), len=7, z=0), O("bar", -0.1, 0.56, 0.022, dict(type="gloss", color="#ff6a1a", metal=0.8), len=4, z=0),
                    O("bar", 1.06, 0.42, 0.03, dict(type="gloss", color="#ffd23a", metal=0.9), len=7, z=0)],
         cam=dict(tilt=12, yaw=-10, lens=50), world=dict(env="sunset", env_str=0.8), glow=["#ff7a1a", 26, 0.35]),
+    "skydart-flight": dict(
+        lines=[L("SKYDART", "LuckiestGuy-Regular.ttf", 1.0, dict(type="gloss", grad=[[0, "#ffffff"], [0.4, "#e4f6ff"], [0.75, "#6ac8ff"], [1, "#1f7ae0"]], side="#0e4aa0"), [P("#0a2a5a", 0.05, 0.2, kind="gloss"), P("#ffffff", 0.085, 0.1, kind="gloss"), P("#0a2a5a", 0.11, 0.06)], shear=0.12, rot=-3, track=0.03, depth=0.14, bevel=0.02),
+               L("PAPER PLANE FLIGHT", "LuckiestGuy-Regular.ttf", 0.34, dict(type="gloss", grad=[[0, "#fff6c8"], [1, "#ffb02e"]], side="#8a4a04"), [P("#2a1402", 0.05, 0.14, kind="gloss")], shear=0.12, rot=-3, track=0.12, dx=0.04)],
+        ornaments=[O("star", 1.05, 0.08, 0.1, dict(type="gloss", color="#ffe07a"), rot=12), O("sparkle", -0.04, 0.12, 0.09, dict(type="gloss", color="#ffffff")),
+                   O("sphere", 1.02, 0.72, 0.05, dict(type="gloss", color="#ff7ab8")), O("sphere", -0.03, 0.78, 0.04, dict(type="gloss", color="#7affc8"))],
+        cam=dict(tilt=10, yaw=-10, lens=55), world=dict(env="sunrise", env_str=0.8), glow=["#6ac8ff", 26, 0.35]),
     "momo-dash": dict(
         lines=[L("MOMO", "Knewave-Regular.ttf", 0.6, G(WHITE, "#d8f6ff", "#5a8aa0"), [], shear=0.1, rot=-4, bevel=0.0, depth=0.1),
                L("DASH!", "Knewave-Regular.ttf", 1.25, G("#fff04a", "#ffb000", "#b85a00", mid="#ffd21f"), [P(INK, 0.055, 0.2), P("#ff3d8a", 0.1, 0.1)], shear=0.12, rot=-4, track=0.02)],

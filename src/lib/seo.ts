@@ -21,6 +21,11 @@ export const GAME_SEO: Record<string, GameSeo> = {
     description: "Double jump, wall-jump, dash-slash and shoot through huge pixel forest stages full of monsters. Chain air combos, beat 40 bosses and survive 1000 tough stages in a free 2D action platformer.",
     keywords: ["pixel platformer", "platformer game", "2d platformer online", "sword platformer", "dash platformer", "pixel art game", "action platformer", "platformer games free", "hard platformer", "run and gun platformer"],
   },
+  "skydart-flight": {
+    title: "Skydart — Paper Plane Flying Game 3D Online",
+    description: "Glide, dive and thread a paper plane through canyons, ice caves, seas and dragon skies. Ride the wind, dodge hazards, 1000+ stages, free online.",
+    keywords: ["paper plane game", "paper airplane game", "flying game online", "plane games 3d", "glider game", "paper plane flight", "airplane games free", "flight game browser", "3d flying game"],
+  },
   "rustbowl-derby": {
     title: "Rustbowl Derby — Demolition Derby Car Crash Game 3D Online",
     description: "Ram, crumple and wreck rival cars in a 3D demolition derby: 20 arenas, crushers, wrecking balls, Juggernaut bosses. 1000+ stages, free online.",

@@ -31,7 +31,7 @@ export interface Game {
   released?: string;
   /** "cover" = screenshot cover art, "character" = clay character on a colour card */
   art?: "cover" | "character";
-  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon" | "sink" | "burrow" | "reef" | "finley" | "sugar" | "honk" | "nights" | "cubecake" | "moss" | "orbit" | "codefall" | "pulsewing" | "rustbowl" | "wish" | "siren";
+  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon" | "sink" | "burrow" | "reef" | "finley" | "sugar" | "honk" | "nights" | "cubecake" | "moss" | "orbit" | "codefall" | "pulsewing" | "rustbowl" | "wish" | "siren" | "skydart";
   host?: string;
 }
 
@@ -4335,6 +4335,57 @@ export const GAMES: Game[] = [
     released: "2026-12-14",
     art: "cover",
     engine: "rustbowl",
+  },
+  {
+    slug: "skydart-flight",
+    title: "Skydart: Paper Plane Flight 3D",
+    short: "A tough 3D paper plane flight game: glide, dive and thread the gaps through 20 worlds of canyons, ice caves, seas, rooftops and dragon skies, 1000+ stages",
+    tagline: "Fold it. Throw it. Fly it.",
+    description:
+      "Skydart: Paper Plane Flight 3D is a free online flying game where you guide a folded paper plane down long 3D courses through 20 worlds. Gravity is your engine: dive to pick up speed, climb to slow down, and if you get too slow the nose drops into a stall. Drag your thumb to fly — up climbs, down dives, left and right turn — and hold BOOST to burn the gust you collect. Wind streams (swirling ribbons in the air) carry you fast and fill your boost, updrafts lift you, golden rings fling you forward and close calls past an obstacle earn you more gust. The courses wind through Breezy Meadows, Redrock Canyon, the Palm Isles with their sea stacks, Bamboo Mist, the Frostbite Caves with their icicles, Amber Woods, Lantern Night, Ember Peak, the Cloud Kingdom, Neon Rooftops, the Glowshroom Grove, the Crystal Depths, Coral Lagoon, Thunder Coast, Sakura Hills, the Aurora Tundra, Rapids Gorge, Origami Town, the Moonlit Craters and the Golden Spires — each with its own sky and light (noon, sunset, dawn mist, starry and aurora nights, thunderstorms), its own land, props, weather and hazards: rock pillars and trees, stone walls with a single hole to thread, logs and bridges across the canyon, windmills and spinning fans, sliding pillars, falling rocks, geysers, lava jets, spore clouds, lightning strikes with a warning ring, flocks of birds, balloons and drones. Every stage is one of eight flights: Glide Run against the clock, Ring Chase, Glint Rush, Sky Race against rival paper planes, Storm Escape with a storm, a sandstorm, an avalanche or a meteor shower right behind you, Gate Slalom, Needle Run through the tightest gaps, and an Origami Dragon boss in the middle and at the end of every world — fly through the glowing runes it drops to tear its paper, and dodge its fireballs. You have three hearts: hitting anything crumples your plane and costs one, and pink hearts on the course give one back. Clear a stage and the camera climbs into the clouds and the next one starts by itself with a STAGE STARTED banner; the game saves the stage you reached. 1000 stages get tougher one by one — faster flight, longer courses, narrower canyons, smaller holes, more and quicker obstacles, fewer clocks and hearts, smarter rivals and a faster storm — and after stage 1000 the remix stages mix two worlds together and go on forever. Collect glints to buy ten paper planes in the hangar, from the Classic Dart to the Phoenix, each with its own speed, glide, turn and boost. The music is composed live and changes with every world and every stage, rival planes whoosh past you in stereo and the camera catches the close calls in slow motion. Made for phones first, and it plays with a mouse or the keyboard too.",
+    status: "live",
+    category: "racing",
+    ages: "",
+    accent: "#3AB8FF",
+    accent2: "#FFE07A",
+    cover: "/games/skydart-flight/card.webp",
+    hero: "/games/skydart-flight/cover.webp",
+    character: "/games/skydart-flight/cover.webp",
+    shots: [],
+    modes: [
+      { id: "tour", label: "The Skydart tour", color: "#3AB8FF", desc: "1000 stages across 20 worlds with 40 Origami Dragon bosses, then endless remix stages", coins: 0 },
+    ],
+    howTo: [
+      { title: "Fly", text: "Touch anywhere and drag to fly — a stick appears under your thumb. Drag up to climb, down to dive, left and right to turn. On a keyboard use the arrow keys or W A S D." },
+      { title: "Speed comes from diving", text: "Your paper plane has no engine: diving speeds you up and climbing slows you down. Too slow and it stalls — dive to pick up speed again. Scraping the walls or the ground slows you too." },
+      { title: "BOOST and the wind", text: "Hold BOOST (or Shift / Space) for a burst of speed. Gust orbs, wind streams and close calls fill your boost meter. Ride the swirling wind streams to fly fast, and use the updrafts to climb for free." },
+      { title: "Hearts", text: "You have three hearts. Hitting a tree, a rock, a wall or a hazard crumples your plane and costs one; you carry on from the safe line. Pink hearts on the course give one back (up to five)." },
+      { title: "Every stage is a different flight", text: "Glide Run, Ring Chase, Glint Rush, Sky Race, Storm Escape, Gate Slalom, Needle Run and Origami Dragon boss fights. The goal shows at the start of every stage and at the top of the screen." },
+      { title: "Hazards", text: "Thread the hole in stone walls, duck under logs and bridges, time the spinning windmills, and watch for falling rocks, geysers, lava jets and lightning — a red ring on the ground shows where it will strike." },
+      { title: "Origami Dragons", text: "In the middle and at the end of every world an Origami Dragon flies ahead of you. Fly through the glowing runes it drops from its tail to tear its paper, and slide sideways to dodge its fireballs." },
+      { title: "On to the next stage", text: "Clear a stage and the next one starts by itself. Crumple your last heart and the same stage restarts; after a few tries in a row the course opens up a little. Your stage, glints and planes are saved." },
+    ],
+    controls: [
+      { keys: "Drag up / down", action: "Climb / dive" },
+      { keys: "Drag left / right", action: "Turn" },
+      { keys: "Hold BOOST", action: "Boost" },
+      { keys: "Arrows / W A S D", action: "Fly" },
+      { keys: "Shift / Space", action: "Boost" },
+      { keys: "Esc", action: "Pause" },
+    ],
+    faq: [
+      { q: "Is Skydart free?", a: "Yes. Skydart: Paper Plane Flight 3D is free to play in your browser with no sign-up and nothing to download." },
+      { q: "What kind of game is it?", a: "A 3D paper plane flying game: guide a folded paper plane down long courses through canyons, caves, seas and cities, dive for speed, thread the gaps and reach the finish without crumpling your plane." },
+      { q: "How many stages are there?", a: "1000 stages across 20 worlds, with an Origami Dragon boss in the middle and at the end of every world. After stage 1000 the remix stages mix two worlds together and go on forever." },
+      { q: "What happens if my plane crumples?", a: "You lose a heart and carry on. Lose all your hearts and the same stage restarts straight away; after a few tries in a row the course opens up a little. The game saves the stage you reached, so you come back to it next time." },
+      { q: "Does it get harder?", a: "Yes. Every stage is a little tougher: faster flight, longer courses, narrower canyons, smaller holes to thread, more and quicker obstacles, fewer clocks and hearts, tougher goals, faster rivals and a faster storm." },
+      { q: "Can I get better planes?", a: "Yes. Collect glints to buy ten paper planes in the hangar, each folded differently with its own speed, glide, turn and boost — from the Classic Dart and the Long Glider to the Manta, the Swallow and the Phoenix." },
+      { q: "Does it work on phones?", a: "Yes. It's made for phones first: drag anywhere to fly and hold the big BOOST button. It also plays with a mouse or the keyboard." },
+    ],
+    skills: ["Timing", "Precision", "Quick decisions", "Flying"],
+    released: "2026-12-15",
+    art: "cover",
+    engine: "skydart",
   },
 ];
 
