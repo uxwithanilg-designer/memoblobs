@@ -297,6 +297,14 @@ export type ArcadeSfx =
   | "sink_nova" | "sink_eat_rival" | "sink_eaten" | "sink_respawn" | "sink_shield" | "sink_turbo" | "sink_warn" | "sink_stomp" | "sink_roar" | "sink_laser" | "sink_siren" | "sink_train"
   | "sink_drop" | "sink_land" | "sink_phase" | "sink_phase_clear" | "sink_stage_clear" | "sink_fail" | "sink_start" | "sink_boss" | "sink_tap" | "sink_open" | "sink_buy" | "sink_upgrade"
   | "sink_equip" | "sink_whoosh"
+  // Wishwater Isles (scripts/gen_wish_audio.py)
+  | "wish_tap" | "wish_open" | "wish_buy" | "wish_equip" | "wish_upgrade" | "wish_start" | "wish_coin" | "wish_coins" | "wish_gem" | "wish_heart" | "wish_power" | "wish_star"
+  | "wish_pearl" | "wish_item" | "wish_serve" | "wish_bell" | "wish_build" | "wish_built" | "wish_chest" | "wish_dig" | "wish_cage" | "wish_cheer" | "wish_jump" | "wish_jump2"
+  | "wish_land" | "wish_splash" | "wish_hurt" | "wish_ko" | "wish_respawn" | "wish_whoosh" | "wish_bounce" | "wish_pop" | "wish_bubble" | "wish_seed" | "wish_scatter" | "wish_cannon"
+  | "wish_rocket" | "wish_zap" | "wish_beam" | "wish_mortar" | "wish_comet" | "wish_hit" | "wish_splat" | "wish_clank" | "wish_shield" | "wish_throw" | "wish_boom" | "wish_boom_big"
+  | "wish_jelly" | "wish_freeze" | "wish_thunder" | "wish_nova" | "wish_chitter" | "wish_squeak" | "wish_sling" | "wish_fuse" | "wish_kart" | "wish_tank" | "wish_glide" | "wish_burrow"
+  | "wish_laugh" | "wish_cast" | "wish_bite" | "wish_reel" | "wish_catch" | "wish_snap" | "wish_phase" | "wish_phase_clear" | "wish_stage_clear" | "wish_wave" | "wish_fail" | "wish_warn"
+  | "wish_boss" | "wish_boss_hit" | "wish_boss_down" | "wish_slam" | "wish_laser" | "wish_crash" | "wish_tick"
   // Stormblade Royale (scripts/gen_blade_audio.py)
   | "blade_swing" | "blade_swing_heavy" | "blade_swing_fast" | "blade_hit" | "blade_hit_heavy" | "blade_crit" | "blade_clang" | "blade_charge" | "blade_dash" | "blade_block"
   | "blade_shot" | "blade_bolt" | "blade_blunder" | "blade_magic" | "blade_fireball" | "blade_cannon" | "blade_arc" | "blade_nova" | "blade_blink" | "blade_slam"

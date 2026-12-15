@@ -31,7 +31,7 @@ export interface Game {
   released?: string;
   /** "cover" = screenshot cover art, "character" = clay character on a colour card */
   art?: "cover" | "character";
-  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon" | "sink" | "burrow" | "reef" | "finley" | "sugar" | "honk" | "nights" | "cubecake" | "moss" | "orbit" | "codefall" | "pulsewing" | "rustbowl";
+  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon" | "sink" | "burrow" | "reef" | "finley" | "sugar" | "honk" | "nights" | "cubecake" | "moss" | "orbit" | "codefall" | "pulsewing" | "rustbowl" | "wish";
   host?: string;
 }
 
@@ -3478,6 +3478,52 @@ export const GAMES: Game[] = [
     released: "2026-12-02",
     art: "cover",
     engine: "sink",
+  },
+  {
+    slug: "wishwater-isles",
+    title: "Wishwater Isles",
+    short: "A 3D island adventure: blast the raccoon gang, rescue islanders, fish, cook, dig, build and race sky obbies to bring the colour back to twelve islands",
+    tagline: "Blast the gang. Bring back the colour.",
+    description:
+      "Wishwater Isles is a free 3D island adventure game you play in your browser. The Rummage Gang — a crew of junk-loving raccoons in patched overalls — has drained the colour from twelve tropical islands, and you are the islander who brings it back. Every stage is one island seen in full 3D, from its sandy beach and pier to its village, farm, grove, ruins, cove and the Wish Tree on the hill, and it starts grey. Win a phase and a wave of colour floods back over that part of the island; win every phase and the Wish Tree blooms. Phases change all the time: Raider Rumble (blast the raiders), Junk Camp (smash their watchtowers), Cage Rescue (free the caged islanders), Sky Obby (jump across spinning bars, crumbling pads and spring pads high over the sea), Fishing Frenzy (cast from the pier, hook on a bite and reel without snapping the line), Snack Shack (carry mangoes, coconuts, berries, pineapples, fish and ice pops to the islanders who order them), Treasure Dig, Spy Hunt (find the raccoons hiding among the villagers), Rebuild (carry logs and stones to rebuild houses), Wish Tree Defence, Thief Chase (win back the stolen Wish Pearls one thief at a time) and a giant boss at the end of every stage: the Clatterclaw Digger, the Petal Shredder, the Bongo Totem, the Sub-Rummage, the Scarecrow Thresher, the Plow Yeti, the Magma Wagon, the Gumball Crusher, the Wheel of Woe, the Zeppelin Rummage, the Geode Golem and Baron Rummage's Mega Mech. The gang fights back with scamps, sling-shooters, shielded bruisers, bomb throwers, go-karts, gliders, burrowing diggers, coin thieves, junk tanks and balloon bombers, and red rings on the ground warn you where an attack will land. You have ten blasters — from the Splash Popper and Twin Bubbler to the Seed Gatling, Starfish Scatter, Coconut Cannon, homing Firework Launcher, chaining Zap Conch, piercing Rainbow Beam, Pineapple Mortar and the Comet Caster — and six bombs, from the Coconut Bomb to the Jelly, Firework Cluster, Frost and Thunder bombs and the Wish Nova. Grab coins, gems, hearts, bomb crates and power-ups: sprint sneakers, a bubble shield, a coin magnet, rapid fire, giant mode, spring boots, double coins and a seagull buddy that fights at your side. There are 1,200 stages across twelve islands — Sunpetal Shore, Blossom Bay, Mango Jungle, Coral Lagoon, Harvest Hollow, Frostfloe Isle, Ember Peak, Candy Cay, Neon Pier, Cloud Atoll, Crystal Grotto and Rummage Keep — each with its own houses, plants, villagers, weather, music and boss, and after that remix stages never end. Stages are long, half an hour to an hour and more; the sun crosses the sky as you play, from dawn and day to sunset and night. The camera flies over each island as a stage starts, floats with you in a wish bubble between phases, looks up at every boss and circles you when you win, and the next phase and the next stage start by themselves. Coins buy blasters, bombs, skins, outfits, hats and eight upgrades in the Shop, and your progress is saved at the start of every phase, so you come back right where you left off.",
+    status: "live",
+    category: "adventure",
+    ages: "",
+    accent: "#2EC7C0",
+    accent2: "#FF7A4A",
+    cover: "/games/wishwater-isles/card.webp",
+    hero: "/games/wishwater-isles/cover.webp",
+    character: "/games/wishwater-isles/cover.webp",
+    shots: [],
+    modes: [
+      { id: "stages", label: "Campaign", color: "#2EC7C0", desc: "1200 stages across 12 islands, then endless remix stages", coins: 0 },
+    ],
+    howTo: [
+      { title: "Run and jump", text: "On a phone, slide a thumb on the left to run and tap JUMP (tap again in the air for a double jump). On a computer, W A S D or the arrows and Space." },
+      { title: "Blast the Rummage Gang", text: "Hold FIRE (or the mouse) to blast the nearest raccoon, tower or cage — AUTO does it for you. BOMB clears a crowd. Red rings on the ground mean an attack is coming: move! Stay out of trouble for a few seconds and your health comes back." },
+      { title: "Fish, serve, dig and build", text: "Walk to the end of the pier to CAST, HOOK on a bite and hold REEL — let go when the line turns red. Snacks, materials and treasure you walk over and carry where the rings show." },
+      { title: "Phases and bosses", text: "Each phase you win brings the colour back to part of the island. Clear them all, beat the boss, and the next stage starts by itself." },
+    ],
+    controls: [
+      { keys: "Left thumb / W A S D / arrows", action: "Run" },
+      { keys: "JUMP / Space", action: "Jump and double jump" },
+      { keys: "FIRE / hold the mouse / J", action: "Blast (auto-fire can do it)" },
+      { keys: "BOMB / Q / Right-click", action: "Throw a bomb" },
+      { keys: "CAST / E", action: "Cast, hook and reel when fishing" },
+      { keys: "Esc", action: "Pause" },
+    ],
+    faq: [
+      { q: "Is Wishwater Isles free?", a: "Yes. Wishwater Isles is free to play in your browser with no sign-up and nothing to download." },
+      { q: "What kind of game is it?", a: "A 3D island adventure with lots of action: you blast a gang of raccoons, rescue islanders, fish, run a snack shack, dig for treasure, rebuild houses, race sky obbies and beat giant bosses to bring the colour back to each island." },
+      { q: "How long is a stage?", a: "Long: each stage is ten to fourteen phases around one island plus a boss — half an hour to an hour and more. The next phase and stage start by themselves, and you're saved at the start of every phase." },
+      { q: "How many levels are there?", a: "1,200 stages across twelve islands, each with its own look, villagers, weather, music and boss. After that, remix stages never end." },
+      { q: "What happens if I get knocked out?", a: "You lose a heart and jump straight back in at the start of the phase area. Run out of hearts and the phase starts again with fresh hearts — you never lose the stage." },
+      { q: "Does it work on phones?", a: "Yes. It's made for phones first, in portrait or landscape, with a thumb joystick, big FIRE, JUMP and BOMB buttons, auto-fire and a fishing button, and plays with the keys and mouse on a computer." },
+    ],
+    skills: ["Reflexes", "Timing", "Strategy", "Planning"],
+    released: "2026-12-15",
+    art: "cover",
+    engine: "wish",
   },
   {
     slug: "stormblade-royale",

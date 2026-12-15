@@ -306,6 +306,12 @@ export const GAME_SEO: Record<string, GameSeo> = {
     keywords: ["ninja game", "pixel ninja game", "shadow ninja game", "2d ninja platformer", "samurai game online", "shuriken game", "ninja fighting game", "free ninja games online"],
     updated: "2026-12-02",
   },
+  "wishwater-isles": {
+    title: "Wishwater Isles — 3D Island Adventure: Blast Raiders, Fish, Build & Bring Back the Colour",
+    description: "Blast a raccoon gang, rescue islanders, fish, cook, dig, build and race sky obbies across 12 tropical islands in a free 3D island adventure with 1,200 stages.",
+    keywords: ["island adventure game", "3d island game", "island game online", "tropical island game", "adventure shooter game", "fishing and building game", "obby adventure game", "free 3d adventure games"],
+    updated: "2026-12-15",
+  },
   "sinkhole-havoc": {
     title: "Sinkhole Havoc — Free 3D Hole Game: Swallow the City & Battle Rival Holes",
     description: "Grow a hungry sinkhole by swallowing people, cars, trains and skyscrapers, battle rival holes with guns and bombs, and beat titan bosses in 1200 stages.",
