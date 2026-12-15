@@ -95,6 +95,12 @@ TITLES = {
         ornaments=[O("bar", -0.06, 0.42, 0.03, dict(type="gloss", color="#ffd23a", metal=0.9), len=7, z=0), O("bar", -0.1, 0.56, 0.022, dict(type="gloss", color="#ff6a1a", metal=0.8), len=4, z=0),
                    O("bar", 1.06, 0.42, 0.03, dict(type="gloss", color="#ffd23a", metal=0.9), len=7, z=0)],
         cam=dict(tilt=12, yaw=-10, lens=50), world=dict(env="sunset", env_str=0.8), glow=["#ff7a1a", 26, 0.35]),
+    "gloamwick-manor": dict(
+        lines=[L("GLOAMWICK", "AlfaSlabOne-Regular.ttf", 1.0, dict(type="gold", grad=[[0, "#fff6dc"], [0.32, "#ffd890"], [0.6, "#d0782a"], [0.8, "#ffc070"], [1, "#6a2a0c"]], side="#2a0c04", rough=0.25, metal=0.9), [P("#0e0604", 0.05, 0.2, kind="gloss", metal=0.6), P("#ff4a2a", 0.08, 0.08, kind="neon", emit_str=1.6), P("#080404", 0.105, 0.06)], track=0.04, depth=0.14, bevel=0.018),
+               L("MANOR", "Creepster-Regular.ttf", 0.58, dict(type="gloss", grad=[[0, "#f4ece0"], [0.6, "#c8b8a0"], [1, "#7a6a58"]], side="#2a2018"), [P("#0a0606", 0.05, 0.14, kind="gloss"), P("#8a1a1a", 0.08, 0.07, kind="gloss")], track=0.32, dx=0.0)],
+        ornaments=[O("sphere", -0.05, 0.3, 0.045, dict(type="gloss", color="#ffcf7a", emit="#ffb050", emit_str=3.0)), O("sphere", 1.05, 0.3, 0.045, dict(type="gloss", color="#ffcf7a", emit="#ffb050", emit_str=3.0)),
+                   O("bar", -0.04, 0.62, 0.022, dict(type="gloss", color="#c8a060", metal=0.9), len=5, z=0), O("bar", 1.04, 0.62, 0.022, dict(type="gloss", color="#c8a060", metal=0.9), len=5, z=0)],
+        cam=dict(tilt=10, yaw=8, lens=55), world=dict(env="night", env_str=0.9), lights=dict(key=1200, fill=150, rim=2600, rim_col="#ff7a3a"), glow=["#ff8a3a", 24, 0.35]),
     "skydart-flight": dict(
         lines=[L("SKYDART", "LuckiestGuy-Regular.ttf", 1.0, dict(type="gloss", grad=[[0, "#ffffff"], [0.4, "#e4f6ff"], [0.75, "#6ac8ff"], [1, "#1f7ae0"]], side="#0e4aa0"), [P("#0a2a5a", 0.05, 0.2, kind="gloss"), P("#ffffff", 0.085, 0.1, kind="gloss"), P("#0a2a5a", 0.11, 0.06)], shear=0.12, rot=-3, track=0.03, depth=0.14, bevel=0.02),
                L("PAPER PLANE FLIGHT", "LuckiestGuy-Regular.ttf", 0.34, dict(type="gloss", grad=[[0, "#fff6c8"], [1, "#ffb02e"]], side="#8a4a04"), [P("#2a1402", 0.05, 0.14, kind="gloss")], shear=0.12, rot=-3, track=0.12, dx=0.04)],

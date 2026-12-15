@@ -21,6 +21,11 @@ export const GAME_SEO: Record<string, GameSeo> = {
     description: "Double jump, wall-jump, dash-slash and shoot through huge pixel forest stages full of monsters. Chain air combos, beat 40 bosses and survive 1000 tough stages in a free 2D action platformer.",
     keywords: ["pixel platformer", "platformer game", "2d platformer online", "sword platformer", "dash platformer", "pixel art game", "action platformer", "platformer games free", "hard platformer", "run and gun platformer"],
   },
+  "gloamwick-manor": {
+    title: "Gloamwick Manor — Horror Escape Game 3D Online",
+    description: "Sneak through a dark old house at night: find keys, crack codes, hide in wardrobes and escape the things that hunt you. 1000+ stages, free online.",
+    keywords: ["horror escape game", "horror games online", "hide and seek horror", "escape the house", "first person horror", "scary games free", "3d horror game", "haunted house game", "stealth escape game"],
+  },
   "skydart-flight": {
     title: "Skydart — Paper Plane Flying Game 3D Online",
     description: "Glide, dive and thread a paper plane through canyons, ice caves, seas and dragon skies. Ride the wind, dodge hazards, 1000+ stages, free online.",

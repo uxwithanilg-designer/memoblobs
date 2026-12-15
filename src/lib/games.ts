@@ -31,7 +31,7 @@ export interface Game {
   released?: string;
   /** "cover" = screenshot cover art, "character" = clay character on a colour card */
   art?: "cover" | "character";
-  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon" | "sink" | "burrow" | "reef" | "finley" | "sugar" | "honk" | "nights" | "cubecake" | "moss" | "orbit" | "codefall" | "pulsewing" | "rustbowl" | "wish" | "siren" | "skydart";
+  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon" | "sink" | "burrow" | "reef" | "finley" | "sugar" | "honk" | "nights" | "cubecake" | "moss" | "orbit" | "codefall" | "pulsewing" | "rustbowl" | "wish" | "siren" | "skydart" | "gloam";
   host?: string;
 }
 
@@ -4386,6 +4386,60 @@ export const GAMES: Game[] = [
     released: "2026-12-15",
     art: "cover",
     engine: "skydart",
+  },
+  {
+    slug: "gloamwick-manor",
+    title: "Gloamwick Manor: Night Escape 3D",
+    short: "A first-person 3D horror escape game: sneak through a dark old house, find keys, crack codes and hide from the things that hunt you, 20 haunted wings, 1000+ stages",
+    tagline: "Hide. Seek. Escape.",
+    description:
+      "Gloamwick Manor: Night Escape 3D is a free online horror escape game played in first person. You wake up somewhere inside a huge old house at night with nothing but a lantern, and something is walking the halls. Every stage is a new floor of the house: find what opens the way out, reach the door with the golden sign and step out into the moonlit garden before it catches you. Thumb the left side to walk (push far to run, a little to sneak), drag the right side to look around and tap the big button to do what's in front of you: hide in a wardrobe, under a bed or inside a coffin, search a drawer, shut a door behind you, or open the cipher lock. The house plays fair but it listens: running, slamming doors and a wrong code are loud, and a light in the dark can be seen. Three things hunt you. The Gloam is a tall figure in a pale mask that patrols, hears you, searches the rooms where it lost you and chases you when it sees you; the porcelain Dolls only move when nobody is looking at them (stare one down, walk right up to it and it slips back into the dark); and the Crawler is blind and hunts by sound alone. Break its line of sight, shut doors to slow it down and hide until its steps fade. Every stage is one of nine nights: Key Hunt, Cipher Lock (read the code notes, each a symbol and a number), Fuse Run to bring the power back, Candle Rite to light every candelabra, Wait for Dawn, The Chase, the Masque altar, the Music Box you follow by ear, and a Masquerade boss night at the end of every wing. The house has 20 wings — the Grand Foyer, the Long Gallery, the Library, the Nursery, the Conservatory, the Chapel, the Wine Cellar, the Clock Tower, the Doll Workshop, the Flooded Baths, the Ballroom, the Attic and more — each with its own wallpaper, floors, furniture, lamps, weather at the windows, music and creatures. The Whisper shows what you need and what hunts you through the walls for a moment, and the map remembers every room you have seen. You have three hearts: get caught and you lose one; pink hearts lie around the house. Escape and the next floor starts by itself with a STAGE STARTED banner; the game saves the stage you reached and your hearts. 1000 stages get tougher one by one — bigger floors, more locks and notes, faster and sharper hunters, fewer hiding places, darker rooms and shorter batteries — and after stage 1000 the remix stages mix two wings together and go on forever. Collect moon shards to buy eight lanterns that shine further, wider and longer. The music is composed live and changes with every wing and every stage, swelling when something closes in; every step, door and breath is placed around you in surround, muffled behind the walls, and the camera snaps to the face of whatever catches you. Made for phones first, and it plays with a mouse and keyboard too.",
+    status: "live",
+    category: "adventure",
+    ages: "",
+    accent: "#FFB060",
+    accent2: "#FF4A3A",
+    cover: "/games/gloamwick-manor/card.webp",
+    hero: "/games/gloamwick-manor/cover.webp",
+    character: "/games/gloamwick-manor/cover.webp",
+    shots: [],
+    modes: [
+      { id: "night", label: "The long night", color: "#FFB060", desc: "1000 stages across 20 haunted wings with 20 Masquerade boss nights, then endless remix stages", coins: 0 },
+    ],
+    howTo: [
+      { title: "Walk and look", text: "Thumb the left side of the screen to walk: push far to run, a little to sneak. Drag the right side to look around. On a computer use W A S D or the arrows, Shift to run, C to sneak, and drag the mouse to look." },
+      { title: "Find the way out", text: "Every floor asks for something before the way out opens: keys, a code, fuses, candles, masks, the music box, or just surviving until dawn. The goal shows at the start and at the top of the screen. Then reach the door with the golden sign." },
+      { title: "Hide", text: "Wardrobes, beds and coffins are hiding places: tap HIDE in front of one. It can't find you there unless it saw you get in. Wait until its steps fade, then tap LEAVE." },
+      { title: "Stay quiet", text: "Running, slamming doors and a wrong code are loud. Sneak past the blind Crawler, keep your eyes on the Dolls (they only move when nobody looks) and break the Gloam's line of sight when it chases you." },
+      { title: "Your light, the Whisper and the map", text: "Your lantern runs on a battery — switch it off in lit rooms and pick up batteries. The 👁 Whisper shows what you need (gold) and what hunts you (red) through the walls for a moment. The 🗺 map shows every room you've seen." },
+      { title: "Cipher locks", text: "Code notes show a symbol and a number. At the cipher lock by the way out, enter the number for each symbol in order. A wrong code is loud — it will hear." },
+      { title: "Hearts", text: "You have three hearts. Get caught and you lose one and wake up nearby; pink hearts in the house give one back (up to five). Lose them all and the same stage restarts — after a few tries in a row the house goes a little easier." },
+      { title: "On to the next floor", text: "Escape and the next stage starts by itself. Your stage, hearts, moon shards and lanterns are saved." },
+    ],
+    controls: [
+      { keys: "Left thumb", action: "Walk (far = run, little = sneak)" },
+      { keys: "Drag right side", action: "Look around" },
+      { keys: "Action button", action: "Hide / search / door / lock" },
+      { keys: "W A S D / arrows", action: "Walk" },
+      { keys: "Mouse drag", action: "Look" },
+      { keys: "Shift / C", action: "Run / sneak" },
+      { keys: "E / Space", action: "Action" },
+      { keys: "L or Q / R / Tab", action: "Light / Whisper / map" },
+      { keys: "Esc", action: "Pause" },
+    ],
+    faq: [
+      { q: "Is Gloamwick Manor free?", a: "Yes. Gloamwick Manor: Night Escape 3D is free to play in your browser with no sign-up and nothing to download." },
+      { q: "What kind of game is it?", a: "A first-person 3D horror escape game: explore a dark old house, find keys, codes and fuses, hide from the things that hunt you and get out through the way out before they catch you." },
+      { q: "How many stages are there?", a: "1000 stages across 20 haunted wings, with a Masquerade boss night at the end of every wing. After stage 1000 the remix stages mix two wings together and go on forever." },
+      { q: "Is it very scary?", a: "It's tense rather than gory: dark rooms, footsteps, masks, dolls and chases, with no blood. You can always hide, and the house goes a little easier after a few tries." },
+      { q: "Does it get harder?", a: "Yes. Every stage is a little tougher: bigger floors, more keys, notes and fuses, faster and sharper hunters, fewer hiding places, darker rooms and shorter batteries." },
+      { q: "What happens when I'm caught?", a: "You lose a heart and wake up nearby. Lose all your hearts and the same stage restarts. The game saves the stage you reached, so you come back to it next time." },
+      { q: "Does it work on phones?", a: "Yes. It's made for phones first: thumb the left side to walk, drag the right side to look, and tap the big button to hide, search and open doors. It also plays with a mouse and keyboard." },
+    ],
+    skills: ["Stealth", "Memory", "Exploring", "Keeping calm"],
+    released: "2026-12-16",
+    art: "cover",
+    engine: "gloam",
   },
 ];
 

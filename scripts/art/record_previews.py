@@ -236,6 +236,13 @@ AUTO_JS = r"""(stage) => {
     window.__autoT = setInterval(() => { try { window.__moss.autopilot(true); } catch (e) {} }, 300);
     return 'moss-autopilot';
   }
+  // Gloamwick Manor: The Chase in the Grand Foyer; the Gloam comes out of the dark and the autopilot runs for the
+  // way out in first person, slamming doors behind it (it can't be caught in the clip), stages roll on by themselves
+  if (window.__gloam && typeof window.__gloam.start === 'function') {
+    try { window.__gloam.autopilot(true); window.__gloam.start(10); window.__gloam.autopilot(true); } catch (e) {}
+    window.__autoT = setInterval(() => { try { window.__gloam.autopilot(true); } catch (e) {} }, 300);
+    return 'gloam-autopilot';
+  }
   // Skydart: a Sky Race through Redrock Canyon (rival paper planes, wind streams, rings, rock pillars); the autopilot
   // flies the safe line and boosts (it can't crumple in the clip), stages roll on by themselves
   if (window.__skydart && typeof window.__skydart.start === 'function') {
