@@ -4,6 +4,8 @@
 // to read the course and sloppier (closer to a person); tries > 1 retries a lost stage with the game's own assist (as
 // after failing it in the game).
 //   node scripts/skydart_sweep.mjs [from=1] [to=from] [step=1] [skill=1] [tries=1]     (TYPE=race: only that stage type; PLANE=3: that plane)
+// BOT=touch flies with the game's own touch steering like a person: it reads the line late, drags towards it at a
+// thumb's speed with some error, and lets go when it's close (the guide flies it then). BOT=idle never touches.
 import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -24,10 +26,27 @@ for (let n = from; n <= to; n += step) {
   let line = "", won = false;
   for (let k = 0; k < tries && !won; k++) {
     const f = new Flight(def, { assist: k * 0.34, plane: Number(process.env.PLANE ?? 0) });
-    f.auto = true; f.autoSkill = skill; f.active = true;
+    const bot = process.env.BOT;
+    f.auto = !bot; f.autoSkill = skill; f.active = true;
     const why = {};
-    let steps = 0;
+    let steps = 0, nu = 0, nh = 0;
+    const at = (a, x) => { const q = Math.min(Math.max(x / 2, 0), a.length - 1.001), i = Math.floor(q), t = q - i; return a[i] + (a[i + 1] - a[i]) * t; };
     while (!f.over && steps < 60 * 400) {
+      if (bot === "touch") {
+        const me = f.me, v = Math.max(10, me.v), dt = 1 / 60;
+        // a person's view of where to go: the line a little ahead, read late, with a wandering error
+        nu += ((Math.random() - 0.5) * 2 - nu * 0.02) * dt * 6; nh += ((Math.random() - 0.5) * 2 - nh * 0.02) * dt * 6;
+        const err = 1 - skill;
+        const late = 0.35 + err * 0.4;
+        const tu = at(f.c.su, me.s + v * (0.75 - late)) + nu * err * 1.6, th = at(f.c.sh, me.s + v * (0.75 - late)) + nh * err * 1.2;
+        const du = tu - f.aimU, dh = th - f.aimH;
+        if (Math.hypot(du, dh) > 0.9 + err) {
+          f.steering = true;
+          const sp = (16 - err * 6) * dt, d = Math.hypot(du, dh), k = Math.min(1, sp / d);
+          f.aimU += du * k; f.aimH += dh * k;
+        } else f.steering = false;
+        me.boostOn = me.gust > 0.6 && (def.timed || def.type === "race" || def.type === "storm" || def.type === "boss");
+      } else if (bot === "idle") f.steering = false;
       f.step(1 / 60); steps++;
       for (const e of f.events) if (e.t === "crash") why[e.k || "?"] = (why[e.k || "?"] ?? 0) + 1;
       f.events.length = 0;

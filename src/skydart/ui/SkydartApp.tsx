@@ -3,7 +3,7 @@
 // behind it) with FLY / CONTINUE and the hangar, then the flight HUD: the big number for this stage (the clock, rings,
 // glints, your place in a race, the dragon's runes), the course progress bar, your hearts, the storm closing in or the
 // dragon's paper tearing, your speed, and a big BOOST button ringed by your gust meter. Touch anywhere and drag to fly
-// (a stick appears under your thumb: left / right to turn, up to climb, down to dive). Keys: WASD / arrows, Shift or
+// (your plane follows your thumb: drag left / right / up / down; let go and it glides on). Keys: WASD / arrows, Shift or
 // Space to boost. Banners name each stage as it starts by itself; little pop-ups for rings, close calls and hits; screen
 // effects for crashes, wind streams, lightning and the climb into the clouds between stages.
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -23,7 +23,7 @@ const PANEL = "rounded-[14px] border border-white/20 bg-[#0a1424]/55 backdrop-bl
 const glow = (c: string, k = 1) => `0 0 ${6 * k}px ${c}, 0 0 ${16 * k}px ${c}`;
 const SKY = "#3ab8ff";
 const TIPS: Record<string, { icon: string; text: string }> = {
-  stick: { icon: "🕹️", text: "Drag up to climb, down to dive, left and right to turn. Diving speeds you up — climbing slows you down." },
+  stick: { icon: "👆", text: "Your plane follows your thumb. Let go and it glides on by itself. Diving speeds you up, climbing slows you down." },
   boost: { icon: "💨", text: "Gust orbs fill your BOOST meter. Hold BOOST for a burst of speed." },
   ring: { icon: "⭕", text: "Every ring flings you forward. Chain them for a streak!" },
   crash: { icon: "❤️", text: "Hitting something crumples your plane and costs a heart. Pink hearts on the course give one back." },
@@ -82,7 +82,7 @@ export default function SkydartApp(props: { slug: string; title: string }) {
   const white = useRef<HTMLDivElement>(null);
   const sky = useRef<HTMLDivElement>(null);
   const sess = useRef<SdSession | null>(null);
-  const drag = useRef<{ x0: number; y0: number; id: number } | null>(null);
+  const drag = useRef<{ x0: number; y0: number; lx: number; ly: number; id: number } | null>(null);
   const screenRef = useRef(screen);
   useEffect(() => { screenRef.current = screen; }, [screen]);
 
@@ -178,21 +178,22 @@ export default function SkydartApp(props: { slug: string; title: string }) {
     if (screenRef.current !== "game") return;
     if (e.pointerType === "mouse" && e.button !== 0) return;
     if (drag.current) return;
-    drag.current = { x0: e.clientX, y0: e.clientY, id: e.pointerId };
+    drag.current = { x0: e.clientX, y0: e.clientY, lx: e.clientX, ly: e.clientY, id: e.pointerId };
     setStick({ x: e.clientX, y: e.clientY, dx: 0, dy: 0 });
+    sess.current?.touch();
     try { (e.target as HTMLElement).setPointerCapture(e.pointerId); } catch { /* ok */ }
   };
   const onMove = (e: React.PointerEvent) => {
     const d = drag.current, s = sess.current;
     if (!d || !s || d.id !== e.pointerId) return;
+    // the plane follows the thumb: every move shifts the spot it flies to by the same amount
+    s.drag(e.clientX - d.lx, e.clientY - d.ly);
+    d.lx = e.clientX; d.ly = e.clientY;
+    // the ring under the thumb follows a thumb that slides away
     let dx = e.clientX - d.x0, dy = e.clientY - d.y0;
-    // the stick follows a thumb that slides too far
     const l = Math.hypot(dx, dy);
-    if (l > R * 1.5) { const k = (l - R * 1.5) / l; d.x0 += dx * k; d.y0 += dy * k; dx = e.clientX - d.x0; dy = e.clientY - d.y0; }
-    const sx = Math.max(-1, Math.min(1, dx / R)), sy = Math.max(-1, Math.min(1, -dy / R));
-    const curve = (v: number) => Math.sign(v) * Math.pow(Math.abs(v), 1.2);
-    s.stick(curve(sx), curve(sy));
-    setStick({ x: d.x0, y: d.y0, dx: Math.max(-R, Math.min(R, dx)), dy: Math.max(-R, Math.min(R, dy)) });
+    if (l > R) { const k = (l - R) / l; d.x0 += dx * k; d.y0 += dy * k; dx = e.clientX - d.x0; dy = e.clientY - d.y0; }
+    setStick({ x: d.x0, y: d.y0, dx, dy });
     if (hint && l > 30) setHint(false);
   };
   const onUp = (e: React.PointerEvent) => { if (drag.current?.id === e.pointerId) { drag.current = null; sess.current?.release(); setStick(null); } };
@@ -367,15 +368,13 @@ export default function SkydartApp(props: { slug: string; title: string }) {
           {stick && hud.phase === "play" && (
             <div className="pointer-events-none absolute" style={{ left: stick.x - R, top: stick.y - R, width: R * 2, height: R * 2 }}>
               <div className="absolute inset-0 rounded-full border-2 border-white/35 bg-white/10" />
-              <div className="absolute left-1/2 top-[6%] -translate-x-1/2 text-[9px] font-black tracking-wider text-white/55">▲ CLIMB</div>
-              <div className="absolute bottom-[6%] left-1/2 -translate-x-1/2 text-[9px] font-black tracking-wider text-white/55">DIVE ▼</div>
               <div className="absolute size-[44px] rounded-full bg-white/80" style={{ left: R - 22 + stick.dx, top: R - 22 + stick.dy, boxShadow: "0 0 10px rgba(255,255,255,0.6)" }} />
             </div>
           )}
           {hint && hud.phase === "play" && !tip && !hud.auto && (
             <div className="pointer-events-none absolute inset-x-0 flex flex-col items-center px-8 text-center" style={{ bottom: "max(150px, calc(env(safe-area-inset-bottom) + 142px))" }}>
               <div className="text-3xl" style={{ animation: "sdSwipe 2s ease-in-out infinite" }}>👆</div>
-              <p className="mt-1 text-[13px] font-bold leading-relaxed text-white" style={{ textShadow: "0 1px 3px #000" }}>Touch and drag to fly: up climbs, down dives<br />Dive for speed · hold 💨 to boost</p>
+              <p className="mt-1 text-[13px] font-bold leading-relaxed text-white" style={{ textShadow: "0 1px 3px #000" }}>Touch and drag: your plane follows your thumb<br />Let go and it glides on · hold 💨 to boost</p>
             </div>
           )}
           {tip && !hud.auto && (

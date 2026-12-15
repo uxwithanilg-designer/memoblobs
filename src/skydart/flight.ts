@@ -8,6 +8,9 @@
 // through them to tear it) and breathes fireballs back at you.
 // The match only reports events and sets `over` ("win" / "fail") with `failWhy`; the session turns it all into
 // pictures, sounds and banners. With `auto` on, the autopilot flies your plane along the safe line.
+// Your controls set a spot to fly to (`aimU`, `aimH`, off the course line): the plane flies there and holds it, so a
+// drag moves it just as far as your thumb goes. While you're not steering, the guide drifts that spot back towards the
+// safe line (strongly on the first stages, gently later), so letting go never flies you into a wall.
 import { Rng, angDiff, clamp, lerp } from "./core";
 import { DS, buildCourse, sampleAt, type Course, type Gate, type Obs, type Pick, type Ring } from "./course";
 import { PLANES, RIVAL_PAINTS, type PlaneModel } from "./planes";
@@ -45,6 +48,10 @@ export class Flight {
   failWhy = "";
   active = false;
   auto = false; autoSkill = 1; immortal = false;
+  /** where your plane is steering to (across, up — off the course line), and whether you're holding the controls */
+  aimU = 0; aimH = 0; steering = false;
+  /** how fast the aim drifts back to the safe line while you're not steering (1/s) */
+  readonly guide: number;
   time = 0;
   /** the clock left (timed stages) */
   clock = 0;
@@ -87,6 +94,8 @@ export class Flight {
     if (def.type === "storm") this.storm = { s: -130, v: 0 };
     if (def.type === "boss") this.dragon = { s: 90, u: 0, h: 4, ahead: 90, hp: def.goal, max: def.goal, t: 0, nextRune: 3, nextFire: 4.5, down: false, downT: 0, hurtT: 0 };
     this.ringGoal = def.type === "rings" ? Math.min(def.goal, this.c.rings.length) : 0;
+    // a helping hand on the first stages (and after a few fails); from the mid fifties on, your hands alone
+    this.guide = clamp(lerp(0.9, 0, clamp(def.d / 0.5, 0, 1)) + this.assist * 0.9, 0, 2);
   }
 
   private addPlane(m: PlaneModel, me: boolean, name: string, col: string, col2: string, trail: string, u: number, s: number): Plane {
@@ -129,7 +138,7 @@ export class Flight {
     if (!this.active || this.over) return;
     this.time += dt;
     const me = this.me;
-    if (this.auto) this.autopilot(me);
+    if (this.auto) this.autopilot(me); else this.steer(me, dt);
     this.fly(me, dt);
     for (const p of this.planes) if (!p.me) this.flyRival(p, dt);
     if (this.storm) this.stepStorm(dt);
@@ -239,6 +248,7 @@ export class Flight {
     p.v = Math.max(this.vc * 0.62, p.v * 0.6);
     // back onto the safe line, nose level
     p.u = sampleAt(this.c.su, p.s); p.h = sampleAt(this.c.sh, p.s); p.dl = 0;
+    if (p.me) { this.aimU = p.u; this.aimH = p.h; }
     p.th = Math.atan((sampleAt(this.c.y, p.s + 1) - sampleAt(this.c.y, p.s - 1)) / 2);
     if (this.immortal) return;
     p.hearts--;
@@ -487,6 +497,24 @@ export class Flight {
   }
 
   // ---------------------------------------------------------------- the autopilot (preview, sweep, title demo)
+  /** fly your plane to the aim spot (your controls move it; off the controls the guide brings it back to the line) */
+  private steer(p: Plane, dt: number) {
+    const c = this.c, v = Math.max(10, p.v);
+    if (!this.steering) {
+      const lead = p.s + v * 0.7, k = Math.min(1, dt * this.guide);
+      this.aimU += (sampleAt(c.su, lead) - this.aimU) * k;
+      this.aimH += (sampleAt(c.sh, lead) - this.aimH) * k;
+    }
+    const ahead = p.s + v * 0.4;
+    const W = Math.min(sampleAt(c.W, p.s), sampleAt(c.W, ahead)) - 1.2;
+    const lo = -Math.min(sampleAt(c.F, p.s), sampleAt(c.F, ahead)) + 1.3, hi = Math.max(lo + 0.2, Math.min(sampleAt(c.C, p.s), sampleAt(c.C, ahead), 60) - 1.3);
+    this.aimU = clamp(this.aimU, -W, W);
+    this.aimH = clamp(this.aimH, lo, hi);
+    const tau = 0.38;
+    p.inX = clamp((this.aimU - p.u) / (v * tau), -0.62, 0.62) / 0.62;
+    p.inY = clamp(clamp((this.aimH - p.h) / (v * tau), -0.45, 0.45) / 0.52, -1, 1);
+  }
+
   private autopilot(p: Plane) {
     const c = this.c, sk = this.autoSkill, v = Math.max(10, p.v);
     // read the line a moment ahead (the plane answers the stick with a lag); a sloppier pilot reads it later

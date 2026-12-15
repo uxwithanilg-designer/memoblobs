@@ -111,11 +111,13 @@ export function buildCourse(def: StageDef, assist = 0): Course {
   })();
   const pickPat = (): Pat => { let t = 0; for (const p of pats) t += p[1]; let x2 = r.next() * t; for (const p of pats) { x2 -= p[1]; if (x2 <= 0) return p[0]; } return "cols"; };
   const sparse = def.type === "boss" ? 0.55 : def.type === "race" || def.type === "storm" ? 0.82 : def.type === "needle" ? 1.25 : 1;
-  let s = 170, su = 0, sh = 0, lastWind = -400, lastClock = 0, lastGust = 0;
-  const ringEvery = def.type === "rings" ? (finish - 260) / def.total : 0;
-  let nextRing = def.type === "rings" ? 220 : 1e9;
+  // the countdown ends near s = 160: a few seconds of open sky after "FLY!" before the first obstacles
+  const start = 160 + def.v0 * (4.2 + assist * 1.5);
+  let s = start, su = 0, sh = 0, lastWind = -400, lastClock = 0, lastGust = 0;
+  const ringEvery = def.type === "rings" ? (finish - start - 90) / def.total : 0;
+  let nextRing = def.type === "rings" ? start + 50 : 1e9;
   const gateEvery = lerp(120, 95, dk);
-  let nextGate = def.type === "slalom" ? 230 : 1e9;
+  let nextGate = def.type === "slalom" ? start + 60 : 1e9;
   while (s < finish - 90) {
     const i = at(s), w = W[i] - 2.5, fl = -F[i] + 2.6, ceil = C[i] - 2.6;
     const gap = (lerp(115, 70, dk) - over * 8) / sparse * r.range(0.88, 1.15) + assist * 18;

@@ -14,7 +14,7 @@ import { FrameGovernor, antialiasFor, pixelRatioFor, type Quality } from "@/lib/
 import { checkerTex, disposeArt, flagTex, glowTex, iconTex, paperTex, puffTex, ringTex, runeTex, scaleTex, shadowTex, streakTex, tagTex } from "./art";
 import type { Aim, SdCam } from "./camera";
 import { clamp, hash, mix, shade } from "./core";
-import { DS, type Obs } from "./course";
+import { DS, sampleAt, type Obs } from "./course";
 import type { Flight, Plane } from "./flight";
 import { barGeo, birdGeo, colGeo, dragonGeo, floatGeo, planeGeo, postGeo, rockGeo, spinGeo } from "./models";
 import { buildLand, frameAt, worldAt, type Frame, type Land } from "./scenery";
@@ -130,6 +130,9 @@ export class SD3D {
   /** what the camera follows: your plane, the dragon, or a point */
   focus: "me" | "dragon" = "me";
   readonly shipPos = new THREE.Vector3();
+  /** where the chase camera hangs: it follows your plane across and up a moment behind, so a turn
+   * shows as the plane sliding across the screen instead of the whole world swinging round it */
+  private camU = 0; private camH = 0; private camSet = false;
   readonly shipT = new THREE.Vector3(0, 0, 1);
 
   constructor(host: HTMLElement, quality: Quality) {
@@ -219,7 +222,7 @@ export class SD3D {
   // ---------------------------------------------------------------- a new stage
   setFlight(f: Flight, myPaint: [string, string, string] | null) {
     this.clearStage();
-    this.f = f;
+    this.f = f; this.camSet = false;
     const d = f.def;
     this.W = WORLDS[d.remix ? d.w2 : d.w]; this.P = WORLDS[d.w];
     const W = this.W, P = this.P, c = f.c;
@@ -503,7 +506,19 @@ export class SD3D {
     // the camera
     const me = this.planes[0];
     if (this.focus === "dragon" && this.dragon && f.dragon) { this.shipPos.copy(this.dragon.head.position); this.shipT.copy(me.fwd); }
-    else { this.shipPos.copy(me.pos); this.shipT.copy(me.fwd); }
+    else {
+      const p = f.me, c = f.c;
+      if (!this.camSet) { this.camU = p.u; this.camH = p.h; this.camSet = true; }
+      // a moment behind, but never so far that the plane leaves a narrow phone screen
+      const k = Math.min(1, dt * 4);
+      this.camU = clamp(this.camU + (p.u - this.camU) * k, p.u - 0.9, p.u + 0.9);
+      this.camH = clamp(this.camH + (p.h - this.camH) * k, p.h - 0.8, p.h + 0.8);
+      worldAt(c, p.s, this.camU, this.camH, this.shipPos);
+      // the course's heading (a little of the plane's): the view doesn't swing with every turn of the nose
+      frameAt(c, p.s, fr);
+      const a = Math.atan((sampleAt(c.y, p.s + 1) - sampleAt(c.y, p.s - 1)) / 2);
+      this.shipT.set(Math.sin(fr.yaw) * Math.cos(a), Math.sin(a), Math.cos(fr.yaw) * Math.cos(a)).lerp(me.fwd, 0.2).normalize();
+    }
     _U.set(0, 1, 0);
     _F.copy(this.shipT); _F.y *= 0.45; _F.normalize();
     cam.update(dt, this.shipPos, _F, _U, want);

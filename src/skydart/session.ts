@@ -93,10 +93,10 @@ export class SdSession {
   private burstOn = new Map<number, boolean>();
   private heard = new Set<number>();
   private finalPush = false;
-  // input: the stick (x turns, y climbs), the boost
-  private inX = 0; private inY = 0; private keyX = 0; private keyY = 0;
+  // input: a drag moves the spot your plane flies to (it follows your thumb), keys slide it; the boost
+  private touching = false; private keyX = 0; private keyY = 0;
   private boostHeld = false; private keyBoost = false;
-  private firstIn = true;
+  private firstIn = true; private dragged = 0;
 
   constructor(host: HTMLElement, o: SessionOpts) {
     this.host = host; this.o = o;
@@ -149,7 +149,7 @@ export class SdSession {
     this.song = -1;
     this.watchDragon(0);
     this.cam.clearShots(); this.cam.snap();
-    this.inX = 0; this.inY = 0; this.boostHeld = false;
+    this.touching = false; this.boostHeld = false; f.aimU = f.me.u; f.aimH = f.me.h;
     this.playSong(title ? "title" : d.type === "boss" ? "boss" : "play");
     if (title) { this.phase = "title"; f.active = true; this.cam.cut({ ...this.aim() }); this.setBanner(null); this.barsTo = 0; return; }
     // the crane shot: high in front of your plane, sweeping back and down to a low angle at its side, then in behind
@@ -223,12 +223,21 @@ export class SdSession {
   }
 
   // ---------------------------------------------------------------- input
-  /** the touch stick: x turns left/right, y up climbs and down dives (-1..1) */
-  stick(x: number, y: number) {
-    this.inX = clamp(x, -1, 1); this.inY = clamp(y, -1, 1);
-    if (this.firstIn && Math.hypot(x, y) > 0.3) { this.firstIn = false; this.o.onTip?.("stick"); }
+  /** a finger (or the mouse) goes down: from now on it steers */
+  touch() { this.touching = true; }
+  /** the finger moved by (dx, dy) screen pixels since the last move: the plane's spot moves with it (right and up) */
+  drag(dx: number, dy: number) {
+    if (!this.touching || this.phase !== "play" || this.f.auto) return;
+    const f = this.f;
+    // about 24 m of sky across a phone's width: a short swipe crosses the course
+    const k = clamp(24 / Math.max(320, Math.min(window.innerWidth, 900)), 0.026, 0.075);
+    f.aimU += dx * k; f.aimH -= dy * k * 0.85;
+    this.dragged += Math.hypot(dx, dy);
+    if (this.firstIn && this.dragged > 40) { this.firstIn = false; this.o.onTip?.("stick"); }
   }
-  release() { this.inX = 0; this.inY = 0; }
+  release() { this.touching = false; }
+  /** the old stick (-1..1): kept for tools; it nudges the spot the way a drag would */
+  stick(x: number, y: number) { this.touching = true; this.f.aimU = this.f.me.u + clamp(x, -1, 1) * 5; this.f.aimH = this.f.me.h + clamp(y, -1, 1) * 4; }
   /** keys: x -1/0/1, y -1/0/1 (up = climb) */
   keys(x: number, y: number) { this.keyX = x; this.keyY = y; }
   /** hold the BOOST button / Shift / Space */
@@ -236,12 +245,14 @@ export class SdSession {
   keyBoostOn(on: boolean) { this.keyBoost = on; }
   pause(on: boolean) { this.paused = on; this.music.pause(on); this.engine.pause(on); if (!on) this.last = performance.now(); }
 
-  private controls() {
-    const me = this.f.me;
-    if (this.f.auto) return;
-    if (this.phase !== "play") { me.inX = 0; me.inY = 0; me.boostOn = false; return; }
-    me.inX = this.keyX || this.inX;
-    me.inY = this.keyY || this.inY;
+  private controls(dt: number) {
+    const f = this.f, me = f.me;
+    if (f.auto) return;
+    if (this.phase !== "play") { me.inX = 0; me.inY = 0; me.boostOn = false; f.steering = false; return; }
+    const keyed = this.keyX !== 0 || this.keyY !== 0;
+    // keys slide the spot at a steady rate
+    if (keyed) { f.aimU = clamp(f.aimU, me.u - 6, me.u + 6) + this.keyX * 11 * dt; f.aimH = clamp(f.aimH, me.h - 5, me.h + 5) + this.keyY * 8 * dt; }
+    f.steering = this.touching || keyed;
     me.boostOn = this.boostHeld || this.keyBoost;
   }
 
@@ -308,7 +319,7 @@ export class SdSession {
     }
     if (this.paused) return;
     if (this.phase === "title" && (f.over || f.me.s > f.c.finish - 5)) { this.load(this.def.n + 1, true); return; }
-    this.controls();
+    this.controls(dt);
     if (this.phase !== "climb") {
       this.acc += dt;
       let steps = 0;
