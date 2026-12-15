@@ -305,6 +305,14 @@ export type ArcadeSfx =
   | "wish_jelly" | "wish_freeze" | "wish_thunder" | "wish_nova" | "wish_chitter" | "wish_squeak" | "wish_sling" | "wish_fuse" | "wish_kart" | "wish_tank" | "wish_glide" | "wish_burrow"
   | "wish_laugh" | "wish_cast" | "wish_bite" | "wish_reel" | "wish_catch" | "wish_snap" | "wish_phase" | "wish_phase_clear" | "wish_stage_clear" | "wish_wave" | "wish_fail" | "wish_warn"
   | "wish_boss" | "wish_boss_hit" | "wish_boss_down" | "wish_slam" | "wish_laser" | "wish_crash" | "wish_tick"
+  // Siren Strike (scripts/gen_siren_audio.py)
+  | "siren_tap" | "siren_open" | "siren_buy" | "siren_equip" | "siren_upgrade" | "siren_start" | "siren_coin" | "siren_cash" | "siren_heart" | "siren_repair" | "siren_power" | "siren_shield"
+  | "siren_nitro" | "siren_crate" | "siren_evidence" | "siren_skid" | "siren_crash" | "siren_crash_big" | "siren_scrape" | "siren_horn" | "siren_glass" | "siren_jump" | "siren_land" | "siren_siren"
+  | "siren_whoop" | "siren_rev" | "siren_twin" | "siren_hammer" | "siren_scatter" | "siren_rocket" | "siren_rail" | "siren_tesla" | "siren_flak" | "siren_plasma" | "siren_gatling" | "siren_laser"
+  | "siren_barrage" | "siren_enemy_shot" | "siren_enemy_mg" | "siren_enemy_rocket" | "siren_ricochet" | "siren_hit" | "siren_hit_armor" | "siren_throw" | "siren_drop" | "siren_spikes" | "siren_pop" | "siren_emp"
+  | "siren_shock" | "siren_flame" | "siren_beep" | "siren_jet" | "siren_whistle" | "siren_boom" | "siren_boom_big" | "siren_cluster" | "siren_takedown" | "siren_wrecked" | "siren_respawn" | "siren_checkpoint"
+  | "siren_pickup" | "siren_deliver" | "siren_defused" | "siren_tick" | "siren_alarm" | "siren_warn" | "siren_radio" | "siren_chopper" | "siren_boss" | "siren_cannon" | "siren_slam" | "siren_thunder"
+  | "siren_phase" | "siren_phase_clear" | "siren_stage_clear" | "siren_fail" | "siren_combo" | "siren_whoosh"
   // Stormblade Royale (scripts/gen_blade_audio.py)
   | "blade_swing" | "blade_swing_heavy" | "blade_swing_fast" | "blade_hit" | "blade_hit_heavy" | "blade_crit" | "blade_clang" | "blade_charge" | "blade_dash" | "blade_block"
   | "blade_shot" | "blade_bolt" | "blade_blunder" | "blade_magic" | "blade_fireball" | "blade_cannon" | "blade_arc" | "blade_nova" | "blade_blink" | "blade_slam"

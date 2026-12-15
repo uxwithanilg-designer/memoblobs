@@ -31,7 +31,7 @@ export interface Game {
   released?: string;
   /** "cover" = screenshot cover art, "character" = clay character on a colour card */
   art?: "cover" | "character";
-  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon" | "sink" | "burrow" | "reef" | "finley" | "sugar" | "honk" | "nights" | "cubecake" | "moss" | "orbit" | "codefall" | "pulsewing" | "rustbowl" | "wish";
+  engine?: "momo" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon" | "sink" | "burrow" | "reef" | "finley" | "sugar" | "honk" | "nights" | "cubecake" | "moss" | "orbit" | "codefall" | "pulsewing" | "rustbowl" | "wish" | "siren";
   host?: string;
 }
 
@@ -3478,6 +3478,55 @@ export const GAMES: Game[] = [
     released: "2026-12-02",
     art: "cover",
     engine: "sink",
+  },
+  {
+    slug: "siren-strike",
+    title: "Siren Strike: Police Chase 3D",
+    short: "A 3D police chase game: drive an armed pursuit car through twelve open cities, wreck gang cars, shoot down choppers and smash boss war machines — 1,200 long stages",
+    tagline: "Lights on. Gas down. Take back the streets.",
+    description:
+      "Siren Strike: Police Chase 3D is a free 3D police car chase game you play in your browser. You are the city's elite pursuit cop in a car with a roof-mounted gun, a bomb rack and a nitro tank, and twelve gangs have taken over twelve cities. Every stage is a full operation in one open city of blocks, avenues, plazas, parks, ramps and rooftops seen in 3D, with traffic on the roads, people on the pavements, and lamps, benches, hydrants and barriers to smash through. An operation is a run of long missions across the city's districts, and they change all the time: Gang Sweep (wreck the gang cars roaming a district), Hot Pursuit (run down a getaway car before it escapes), Armored Convoy (stop every cash truck and its gunners), Hostage Run (pick up hostages and drive them to the safe zone), Code Three (race through call-out rings against the clock), Hold the Line (keep the gang off the bank vault), Hideout Raid (blow up shacks, gun turrets and radio masts), Evidence Sweep, Bomb Squad (park on each bomb to defuse it), Air Raid (shoot choppers and drones out of the sky) — and a Showdown with a giant boss: armored juggernauts, gunships, ironclad tanks and monster rigs such as Mako's Juggernaut, the Viper Queen's Gunship, the Dust King's Ironclad and Overlord Zero's Sky Titan. Gang racers, muscle cars, gunner cars that shoot back, rammers, monster trucks and armored lieutenants hunt you down, and red rings on the road warn you where rockets and shells will land. Your roof gun aims at the nearest gang car, chopper, drone, hideout or boss and fires by itself, or you fire it yourself; there are ten guns — the Twin Repeater, Hammer MG, Scatter Cannon, homing Rocket Pods, piercing Rail Lance, chaining Tesla Coil, anti-air Flak Burst, Plasma Caster, Storm Gatling and the Sunbeam Laser — and eight bombs you carry and swap between: Spike Strips, Sticky Bombs, EMP Pulses, Cluster Bombs, Proximity Mines, Shockwaves, Flame Traps and Air Strikes. Grab coins, cash bags, hearts, repair kits, bomb crates and power-ups: a shield, a coin magnet, double damage, rapid fire, endless nitro and the Thunder Barrage. Hit nitro to ram gang cars off the road, fly off ramps into slow-motion jumps and drift around corners. Eight pursuit cars wait in the Garage — the Patrol Cruiser, Hawk Interceptor, Rhino SUV, Thunder Muscle, Phantom Super, Bulwark Armored, Striker GT and Nova Hypercar — with eight upgrades for armor, engine, nitro, firepower, fire rate, bomb belt, magnet and luck. There are 1,200 stages across twelve cities — Harborview, Neon Row, Palm Coast, Red Mesa, Frostgate, Old Quarter, Rustwater Docks, Skyline Heights, Blossom Bay, Jungle Port, Storm Bay and Future Core — each with its own buildings, trees, skyline, weather, times of day, gang, music and boss, and after that remix operations never end. Stages are long, half an hour to an hour and more. The camera cranes over the city as a stage starts, swoops in on every mission, slows down for big takedowns and jumps, looks up at every boss and circles you when you win, and the next mission and the next stage start by themselves. Your progress is saved at the start of every mission, so you come back right where you left off.",
+    status: "live",
+    category: "racing",
+    ages: "",
+    accent: "#FF2D4A",
+    accent2: "#2A7BFF",
+    cover: "/games/siren-strike/card.webp",
+    hero: "/games/siren-strike/cover.webp",
+    character: "/games/siren-strike/cover.webp",
+    shots: [],
+    modes: [
+      { id: "stages", label: "Operations", color: "#FF2D4A", desc: "1200 stages across 12 cities, then endless remix operations", coins: 0 },
+    ],
+    howTo: [
+      { title: "Drive", text: "On a phone the gas is on by itself: slide a thumb on the left to steer and pull down to reverse; BRAKE stops you, and braking while you steer at speed starts a drift. On a computer, W A S D or the arrows, Space to brake and drift." },
+      { title: "Shoot and bomb", text: "Your roof gun aims at the nearest gang car, chopper, drone, hideout or boss and fires by itself (turn AUTO off to fire with FIRE, J or the mouse). BOMB (Q or right-click) uses your bomb and the swap chip (X) changes the kind." },
+      { title: "Nitro, ramps and rams", text: "Hold NITRO (Shift) for a burst of speed — a nitro ram wrecks gang cars. Fly off ramps, smash through street props, and watch for red rings on the road: a rocket or shell is about to land." },
+      { title: "Missions and bosses", text: "Follow the green arrow and the radar. Stop in green rings to pick up hostages or defuse bombs. Clear every mission, beat the boss, and the next stage starts by itself." },
+    ],
+    controls: [
+      { keys: "Left thumb / W A S D / arrows", action: "Steer, gas and reverse" },
+      { keys: "BRAKE / Space", action: "Brake and drift" },
+      { keys: "NITRO / Shift", action: "Nitro boost and ram" },
+      { keys: "FIRE / J / left mouse", action: "Fire the roof gun (auto-fire can do it)" },
+      { keys: "BOMB / Q / right-click", action: "Use a bomb" },
+      { keys: "Swap chip / X", action: "Change the bomb kind" },
+      { keys: "Eye button / C", action: "Look back" },
+      { keys: "R", action: "Back on the road" },
+      { keys: "Esc", action: "Pause" },
+    ],
+    faq: [
+      { q: "Is Siren Strike free?", a: "Yes. Siren Strike: Police Chase 3D is free to play in your browser with no sign-up and nothing to download." },
+      { q: "What kind of game is it?", a: "A 3D police chase game with lots of action: you drive an armed pursuit car through open cities, wreck gang cars, chase getaway drivers, stop convoys, rescue hostages, defuse bombs, shoot down choppers and destroy giant boss vehicles." },
+      { q: "How long is a stage?", a: "Long: each stage is an operation of seven to fourteen missions around one city plus a boss — half an hour to an hour and more. The next mission and stage start by themselves, and you're saved at the start of every mission." },
+      { q: "How many levels are there?", a: "1,200 stages across twelve cities, each with its own look, weather, gang, music and boss. After that, remix operations never end." },
+      { q: "What happens if my car is wrecked?", a: "You lose a heart and drive straight back in near where you were. Run out of hearts and the mission starts again with fresh hearts — you never lose the stage." },
+      { q: "Does it work on phones?", a: "Yes. It's made for phones first, in portrait or landscape, with a thumb steering stick, the gas on by itself, big NITRO, BOMB and BRAKE buttons and auto-fire, and plays with the keys and mouse on a computer." },
+    ],
+    skills: ["Reflexes", "Driving", "Strategy", "Aim"],
+    released: "2026-12-15",
+    art: "cover",
+    engine: "siren",
   },
   {
     slug: "wishwater-isles",

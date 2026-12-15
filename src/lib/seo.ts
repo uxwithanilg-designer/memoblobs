@@ -306,6 +306,12 @@ export const GAME_SEO: Record<string, GameSeo> = {
     keywords: ["ninja game", "pixel ninja game", "shadow ninja game", "2d ninja platformer", "samurai game online", "shuriken game", "ninja fighting game", "free ninja games online"],
     updated: "2026-12-02",
   },
+  "siren-strike": {
+    title: "Siren Strike — Police Chase 3D: Drive, Shoot & Bust Gangs in Open Cities",
+    description: "Drive an armed police car through 12 open 3D cities: chase getaway cars, wreck gangs, stop convoys, defuse bombs and destroy bosses in 1,200 long stages.",
+    keywords: ["police chase game", "police car game", "cop chase game 3d", "police driving game online", "car chase shooter", "police pursuit game", "open city car game", "free police games online"],
+    updated: "2026-12-15",
+  },
   "wishwater-isles": {
     title: "Wishwater Isles — 3D Island Adventure: Blast Raiders, Fish, Build & Bring Back the Colour",
     description: "Blast a raccoon gang, rescue islanders, fish, cook, dig, build and race sky obbies across 12 tropical islands in a free 3D island adventure with 1,200 stages.",

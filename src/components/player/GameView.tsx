@@ -86,6 +86,7 @@ const FinleyApp = dynamic(() => import("@/finley/ui/ReefApp"), { ssr: false });
 const SugarApp = dynamic(() => import("@/sugar/ui/SugarApp"), { ssr: false });
 const SinkApp = dynamic(() => import("@/sink/ui/SinkApp"), { ssr: false });
 const WishApp = dynamic(() => import("@/wish/ui/WishApp"), { ssr: false });
+const SirenApp = dynamic(() => import("@/siren/ui/SirenApp"), { ssr: false });
 const BurrowApp = dynamic(() => import("@/burrow/ui/BurrowApp"), { ssr: false });
 const ReefApp = dynamic(() => import("@/reef/ui/ReefApp"), { ssr: false });
 const HonkApp = dynamic(() => import("@/honk/ui/HonkApp"), { ssr: false });
@@ -180,6 +181,7 @@ const ENGINE_CODE: Record<string, () => Promise<unknown>> = {
   sugar: () => import("@/sugar/ui/SugarApp"),
   sink: () => import("@/sink/ui/SinkApp"),
   wish: () => import("@/wish/ui/WishApp"),
+  siren: () => import("@/siren/ui/SirenApp"),
   burrow: () => import("@/burrow/ui/BurrowApp"),
   reef: () => import("@/reef/ui/ReefApp"),
   honk: () => import("@/honk/ui/HonkApp"),
@@ -304,6 +306,7 @@ export function GameView({ game: g, mode }: { game: Game; mode?: Difficulty }) {
     case "sugar": return <SugarApp slug={slug} title={g.title} />;
     case "sink": return <SinkApp slug={slug} title={g.title} />;
     case "wish": return <WishApp slug={slug} title={g.title} />;
+    case "siren": return <SirenApp slug={slug} title={g.title} />;
     case "burrow": return <BurrowApp slug={slug} title={g.title} />;
     case "reef": return <ReefApp slug={slug} title={g.title} />;
     case "honk": return <HonkApp slug={slug} title={g.title} />;
