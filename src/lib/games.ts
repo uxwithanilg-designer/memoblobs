@@ -31,7 +31,7 @@ export interface Game {
   released?: string;
   /** "cover" = screenshot cover art, "character" = clay character on a colour card */
   art?: "cover" | "character";
-  engine?: "momo" | "bolt" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon" | "sink" | "burrow" | "reef" | "finley" | "sugar" | "honk" | "nights" | "cubecake" | "moss" | "orbit" | "codefall" | "pulsewing" | "rustbowl" | "wish" | "siren" | "skydart" | "gloam" | "valet" | "tankjack";
+  engine?: "momo" | "coach" | "bolt" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon" | "sink" | "burrow" | "reef" | "finley" | "sugar" | "honk" | "nights" | "cubecake" | "moss" | "orbit" | "codefall" | "pulsewing" | "rustbowl" | "wish" | "siren" | "skydart" | "gloam" | "valet" | "tankjack";
   host?: string;
 }
 
@@ -4586,6 +4586,54 @@ export const GAMES: Game[] = [
     released: "2026-12-16",
     art: "cover",
     engine: "gloam",
+  },
+  {
+    slug: "cliffhanger-coach",
+    title: "Cliffhanger Coach: Open Bus Driving 3D",
+    short: "A 3D open-top bus driving game: steer a coach full of riders along cliff roads, stop at every stop, keep them on board and fight off the Road Rascals, 1,200 long stages",
+    tagline: "Mind the bends. Keep them on board.",
+    description:
+      "Cliffhanger Coach: Open Bus Driving 3D is a free 3D bus driving game you play in your browser. You drive an open-top coach with no roof and no windows, and your riders sit right out on the deck: take a bend too fast, slam on the brakes, hit a bump or crash into a car and they wobble, stand up, grab the rails and fly overboard. Every stage is a long route of legs through one of twelve hand-built regions seen in full 3D, from sea cliffs, lighthouses and sea stacks to snowy pine passes, red canyons, autumn valleys, cherry-blossom hills, jungle waterfalls, glacier fjords, a neon city, lava peaks, lavender fields, floating cloud islands and a desert starport. Drive the winding road, stop in the glowing bay at each numbered stop, and riders hop off, pay their fare and new riders climb aboard; smooth rides earn three stars and bigger tips. Legs change all the time: Morning Run, Hairpin Pass, Coin Rally, Rascal Ambush, Storm Pass with gusts of wind, Night Shuttle, Bridge Run over deep gorges, Rockslide Road with falling boulders, Rush Hour against the clock, Party Bus — and a Boss Chase at the end of every stage against the Rascal Rig, the Gyro Rascal, the Boulder Dozer, the Mega Muncher, the Sky Pirate Blimp or the Stomper Walker before the Grand Terminal opens. The Road Rascals want your riders: hook buggies pull alongside to snatch them, claw drones swoop down from above, ram bikes shove you and goo vans spill slippery goo, while oncoming traffic, slow trucks, cows, sheep and deer crossing the road keep you busy. Your roof turret aims and fires by itself, or you fire it yourself; there are eight turrets — the Pop Blaster, Bubble Burst, Pie Lobber, Paint Gatling, homing Rocket Pod, chaining Zap Coil, Snow Cannon and the Star Laser — and six bombs you carry and swap between: Banana Peels, Boom Crates, Glue Puddles, the Firework Rack, the Thunder Drum and Air Drops. Sweep up coin lines, crates, hearts and power-ups: seatbelts, a coin magnet, a bumper bubble, slow motion, double fares and turret overdrive. Eight coaches wait in the Garage — the Sunny Deck, Safari Rover, Lagoon Trolley, Alpine Cruiser, Party Float, Thunder Tour, Sky Liner and the Nova Hover — with eight upgrades for handrails, soft springs, engine, brakes, bumpers, turret power, coin magnet and luck. There are 1,200 stages across the twelve regions, each with its own trees, houses, landmarks, weather, times of day, riders, music and boss, and after that remix routes never end. Stages are long, with many legs and stops each. The camera cranes over the road as a stage starts, swings round at every stop, slows down when a rider flies overboard, looks up at every boss and circles the coach at the terminal, and the next leg and the next stage start by themselves. Your progress is saved at the start of every leg, so you come back right where you left off.",
+    status: "live",
+    category: "racing",
+    ages: "",
+    accent: "#FF6B4A",
+    accent2: "#38C8FF",
+    cover: "/games/cliffhanger-coach/card.webp",
+    hero: "/games/cliffhanger-coach/cover.webp",
+    character: "/games/cliffhanger-coach/cover.webp",
+    shots: [],
+    modes: [
+      { id: "stages", label: "Routes", color: "#FF6B4A", desc: "1200 stages across 12 regions, then endless remix routes", coins: 0 },
+    ],
+    howTo: [
+      { title: "Drive", text: "On a phone, turn the steering wheel on the left and hold GAS and BRAKE on the right (or switch on AUTO GAS). On a computer, W A S D or the arrows, Space to brake. Hold brake when stopped to reverse." },
+      { title: "Keep your riders on board", text: "Riders sit on the open deck: sharp bends, hard braking, bumps, jumps and crashes throw them about. Brake before a bend, not in it, and watch the comfort meter. Three riders overboard cost a heart." },
+      { title: "Stops and fares", text: "Stop in the glowing green bay at each numbered stop: riders with a green badge hop off and pay, new riders climb on. Smooth rides tip more. Stop next to a rider lying on the road and they climb back aboard." },
+      { title: "Rascals and bosses", text: "Your roof turret shoots Road Rascals by itself (turn AUTO FIRE off to fire with FIRE or F). BOMB (Q) drops a bomb behind you and the swap chip (X) changes the kind. HORN (H) moves slow cars aside. Beat the boss and the next stage starts by itself." },
+    ],
+    controls: [
+      { keys: "Steering wheel / A D / arrows", action: "Steer" },
+      { keys: "GAS / W / up", action: "Speed up" },
+      { keys: "BRAKE / S / down / Space", action: "Brake, hold to reverse" },
+      { keys: "HORN / H", action: "Honk: slow cars pull over, animals run" },
+      { keys: "BOMB / Q / E", action: "Drop a bomb" },
+      { keys: "Swap chip / X / Tab", action: "Change the bomb kind" },
+      { keys: "FIRE / F / J", action: "Fire the roof turret (auto-fire can do it)" },
+      { keys: "Esc", action: "Pause" },
+    ],
+    faq: [
+      { q: "Is Cliffhanger Coach free?", a: "Yes. Cliffhanger Coach: Open Bus Driving 3D is free to play in your browser with no sign-up and nothing to download." },
+      { q: "What kind of game is it?", a: "A 3D bus driving game with a twist: your coach has an open deck, so you have to drive smoothly to keep your riders from flying off, stop at every stop to pick riders up and drop them off, and fight off the Road Rascals with a roof turret and bombs." },
+      { q: "How long is a stage?", a: "Long: each stage is a route of several legs with many stops, ending in a boss chase and the Grand Terminal. The next leg and stage start by themselves, and you're saved at the start of every leg." },
+      { q: "How many levels are there?", a: "1,200 stages across twelve regions, each with its own scenery, weather, riders, music and boss. After that, remix routes never end." },
+      { q: "What happens when riders fall off?", a: "Every rider overboard fills a drop pip; three cost a heart. Stop near a rider lying on the road and they climb back on. Run out of hearts and the leg starts again with fresh hearts — you never lose the stage." },
+      { q: "Does it work on phones?", a: "Yes. It's made for phones first, in portrait or landscape, with a steering wheel for your thumb, big GAS and BRAKE pedals, auto-fire and auto-gas, and plays with the keyboard on a computer." },
+    ],
+    skills: ["Driving", "Timing", "Reflexes", "Planning"],
+    released: "2026-12-16",
+    art: "cover",
+    engine: "coach",
   },
 ];
 

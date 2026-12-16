@@ -26,6 +26,11 @@ export const GAME_SEO: Record<string, GameSeo> = {
     description: "Sneak through a dark old house at night: find keys, crack codes, hide in wardrobes and escape the things that hunt you. 1000+ stages, free online.",
     keywords: ["horror escape game", "horror games online", "hide and seek horror", "escape the house", "first person horror", "scary games free", "3d horror game", "haunted house game", "stealth escape game"],
   },
+  "cliffhanger-coach": {
+    title: "Cliffhanger Coach — Open Bus Driving Game 3D Online",
+    description: "Drive an open-top bus on cliff roads, stop at every stop and don't let riders fly off! Turrets, bombs, bosses, 12 regions, 1200 stages, free online.",
+    keywords: ["bus driving game", "bus game online", "open top bus game", "bus simulator 3d", "passenger bus game", "driving game 3d", "bus games free", "coach driving game", "bus stop game", "cliff road driving"],
+  },
   "skydart-flight": {
     title: "Skydart — Paper Plane Flying Game 3D Online",
     description: "Glide, dive and thread a paper plane through canyons, ice caves, seas and dragon skies. Ride the wind, dodge hazards, 1000+ stages, free online.",

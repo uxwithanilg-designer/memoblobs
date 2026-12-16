@@ -99,6 +99,7 @@ const PulsewingApp = dynamic(() => import("@/pulsewing/ui/PulsewingApp"), { ssr:
 const RustbowlApp = dynamic(() => import("@/rustbowl/ui/RustbowlApp"), { ssr: false });
 const SkydartApp = dynamic(() => import("@/skydart/ui/SkydartApp"), { ssr: false });
 const GloamApp = dynamic(() => import("@/gloam/ui/GloamApp"), { ssr: false });
+const CoachApp = dynamic(() => import("@/coach/ui/CoachApp"), { ssr: false });
 const CubecakeApp = dynamic(() => import("@/cubecake/ui/CubecakeApp"), { ssr: false });
 const BladeApp = dynamic(() => import("@/blade/ui/BladeApp"), { ssr: false });
 const HordeApp = dynamic(() => import("@/horde/ui/HordeApp"), { ssr: false });
@@ -199,6 +200,7 @@ const ENGINE_CODE: Record<string, () => Promise<unknown>> = {
   rustbowl: () => import("@/rustbowl/ui/RustbowlApp"),
   skydart: () => import("@/skydart/ui/SkydartApp"),
   gloam: () => import("@/gloam/ui/GloamApp"),
+  coach: () => import("@/coach/ui/CoachApp"),
   cubecake: () => import("@/cubecake/ui/CubecakeApp"),
   blade: () => import("@/blade/ui/BladeApp"),
   horde: () => import("@/horde/ui/HordeApp"),
@@ -329,6 +331,7 @@ export function GameView({ game: g, mode }: { game: Game; mode?: Difficulty }) {
     case "rustbowl": return <RustbowlApp slug={slug} title={g.title} />;
     case "skydart": return <SkydartApp slug={slug} title={g.title} />;
     case "gloam": return <GloamApp slug={slug} title={g.title} />;
+    case "coach": return <CoachApp slug={slug} title={g.title} />;
     case "cubecake": return <CubecakeApp slug={slug} title={g.title} />;
     case "blade": return <BladeApp slug={slug} title={g.title} />;
     case "horde": return <HordeApp slug={slug} title={g.title} />;

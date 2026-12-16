@@ -340,6 +340,14 @@ export type ArcadeSfx =
   | "valet_crate" | "valet_can" | "valet_alarm" | "valet_spotted" | "valet_whistle" | "valet_gang_horn" | "valet_taunt" | "valet_wreck" | "valet_ouch" | "valet_boss" | "valet_boss_hit"
   | "valet_boss_down" | "valet_flame" | "valet_mortar" | "valet_swing" | "valet_job" | "valet_job_clear" | "valet_fail" | "valet_busted" | "valet_stage_clear" | "valet_new_car" | "valet_star"
   | "valet_tick" | "valet_bonus" | "valet_heart_lost" | "valet_travel"
+  // Cliffhanger Coach (scripts/gen_coach_audio.py)
+  | "coach_tap" | "coach_open" | "coach_buy" | "coach_equip" | "coach_upgrade" | "coach_start" | "coach_whoosh" | "coach_coin" | "coach_cash" | "coach_heart" | "coach_power" | "coach_belt"
+  | "coach_shield" | "coach_magnet" | "coach_slowmo" | "coach_crate" | "coach_horn" | "coach_horn_car" | "coach_brake" | "coach_skid" | "coach_bump" | "coach_thud" | "coach_rumble" | "coach_crash"
+  | "coach_crash_big" | "coach_scrape" | "coach_rail" | "coach_jump" | "coach_land" | "coach_hiss" | "coach_bell" | "coach_whoa" | "coach_yelp" | "coach_wee" | "coach_cheer" | "coach_grumble"
+  | "coach_hop" | "coach_splash" | "coach_bonk" | "coach_yay" | "coach_stop_near" | "coach_boarded" | "coach_fare" | "coach_star" | "coach_missed" | "coach_pop" | "coach_bubble" | "coach_pie"
+  | "coach_paint" | "coach_rocket" | "coach_zap" | "coach_snow" | "coach_laser" | "coach_hit" | "coach_splat" | "coach_boom" | "coach_boom_big" | "coach_raider" | "coach_rascal" | "coach_hook"
+  | "coach_goo" | "coach_takedown" | "coach_banana" | "coach_glue" | "coach_drop" | "coach_firework" | "coach_drum" | "coach_plane" | "coach_whistle" | "coach_rocks" | "coach_warn" | "coach_gust"
+  | "coach_storm" | "coach_moo" | "coach_baa" | "coach_leg" | "coach_leg_clear" | "coach_stage_clear" | "coach_boss" | "coach_slam" | "coach_fail" | "coach_tick" | "coach_combo" | "coach_region"
   // Stormblade Royale (scripts/gen_blade_audio.py)
   | "blade_swing" | "blade_swing_heavy" | "blade_swing_fast" | "blade_hit" | "blade_hit_heavy" | "blade_crit" | "blade_clang" | "blade_charge" | "blade_dash" | "blade_block"
   | "blade_shot" | "blade_bolt" | "blade_blunder" | "blade_magic" | "blade_fireball" | "blade_cannon" | "blade_arc" | "blade_nova" | "blade_blink" | "blade_slam"
