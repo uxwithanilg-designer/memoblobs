@@ -95,6 +95,12 @@ TITLES = {
         ornaments=[O("bar", -0.06, 0.42, 0.03, dict(type="gloss", color="#ffd23a", metal=0.9), len=7, z=0), O("bar", -0.1, 0.56, 0.022, dict(type="gloss", color="#ff6a1a", metal=0.8), len=4, z=0),
                    O("bar", 1.06, 0.42, 0.03, dict(type="gloss", color="#ffd23a", metal=0.9), len=7, z=0)],
         cam=dict(tilt=12, yaw=-10, lens=50), world=dict(env="sunset", env_str=0.8), glow=["#ff7a1a", 26, 0.35]),
+    "hollowmere-grand": dict(
+        lines=[L("HOLLOWMERE", "Ultra-Regular.ttf", 1.0, dict(type="gold", grad=[[0, "#fff8e0"], [0.3, "#ffe2a0"], [0.6, "#d8963a"], [0.82, "#ffd27a"], [1, "#6a3a0c"]], side="#2a1404", rough=0.32, metal=0.84), [P("#0c0604", 0.05, 0.2, kind="gloss", metal=0.6), P("#ff3a4a", 0.08, 0.08, kind="neon", emit_str=1.5), P("#060304", 0.105, 0.06)], track=0.06, depth=0.14, bevel=0.018),
+               L("GRAND", "Michroma-Regular.ttf", 0.5, dict(type="gloss", grad=[[0, "#ffe4e4"], [0.5, "#e8505a"], [1, "#7a0e1a"]], side="#3a060c"), [P("#0a0406", 0.05, 0.14, kind="gloss"), P("#ffcf7a", 0.08, 0.06, kind="gloss", metal=0.8)], track=0.5, dx=0.0, gap=1.3)],
+        ornaments=[O("sphere", -0.045, 0.3, 0.045, dict(type="gloss", color="#ffe6b0", emit="#ffc060", emit_str=3.2)), O("sphere", 1.045, 0.3, 0.045, dict(type="gloss", color="#ffe6b0", emit="#ffc060", emit_str=3.2)),
+                   O("bar", -0.04, 0.66, 0.022, dict(type="gloss", color="#d8b070", metal=0.9), len=5, z=0), O("bar", 1.04, 0.66, 0.022, dict(type="gloss", color="#d8b070", metal=0.9), len=5, z=0)],
+        cam=dict(tilt=10, yaw=5, lens=55), world=dict(env="night", env_str=0.85), lights=dict(key=850, fill=220, rim=2400, rim_col="#ff3a4a"), glow=["#ffb050", 24, 0.35]),
     "lanternlost": dict(
         lines=[L("LANTERNLOST", "BlackHanSans-Regular.ttf", 1.0, dict(type="gold", grad=[[0, "#fffbe4"], [0.3, "#ffe68a"], [0.62, "#e8a22e"], [0.82, "#ffd26a"], [1, "#6a3c08"]], side="#2a1a04", rough=0.3, metal=0.85), [P("#0c0a04", 0.05, 0.2, kind="gloss", metal=0.5), P("#ffd23a", 0.08, 0.08, kind="neon", emit_str=1.5), P("#060502", 0.105, 0.06)], track=0.03, depth=0.14, bevel=0.018),
                L("LIMINAL HALLS ESCAPE", "Silkscreen-Bold.ttf", 0.3, dict(type="gloss", grad=[[0, "#fffbe8"], [0.6, "#f2e6b0"], [1, "#b8a468"]], side="#3a3010"), [P("#0a0904", 0.05, 0.14, kind="gloss"), P("#e8c03a", 0.08, 0.06, kind="neon", emit_str=1.0)], track=0.14, dx=0.0, gap=1.1)],

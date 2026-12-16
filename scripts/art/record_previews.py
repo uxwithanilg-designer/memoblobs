@@ -238,6 +238,14 @@ AUTO_JS = r"""(stage) => {
   }
   // Lanternlost: The Chase in the Yellow Halls; the Hummer comes out of the dark and the autopilot runs the arrows to
   // the lift with it right behind (it can't be caught in the clip), stages roll on by themselves
+  if (window.__hollow && typeof window.__hollow.start === 'function') {
+    // into the game screen first (its ENTER would start the saved floor), then jump to a chase floor
+    const enter = [...document.querySelectorAll('button')].find((x) => /ENTER|CONTINUE/.test(x.textContent || ''));
+    if (enter) enter.click();
+    setTimeout(() => { try { window.__hollow.autopilot(true); window.__hollow.start(10); window.__hollow.autopilot(true); } catch (e) {} }, 500);
+    window.__autoT = setInterval(() => { try { window.__hollow.autopilot(true); } catch (e) {} }, 300);
+    return 'hollow-autopilot';
+  }
   if (window.__lantern && typeof window.__lantern.start === 'function') {
     try { window.__lantern.viewZoom = 1.75; window.__lantern.autopilot(true); window.__lantern.start(16); window.__lantern.autopilot(true); } catch (e) {}
     window.__autoT = setInterval(() => { try { window.__lantern.autopilot(true); } catch (e) {} }, 300);

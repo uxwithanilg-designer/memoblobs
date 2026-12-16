@@ -31,7 +31,7 @@ export interface Game {
   released?: string;
   /** "cover" = screenshot cover art, "character" = clay character on a colour card */
   art?: "cover" | "character";
-  engine?: "momo" | "coach" | "bolt" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon" | "sink" | "burrow" | "reef" | "finley" | "sugar" | "honk" | "nights" | "cubecake" | "moss" | "orbit" | "codefall" | "pulsewing" | "rustbowl" | "wish" | "siren" | "skydart" | "gloam" | "valet" | "tankjack" | "lantern";
+  engine?: "hollow" | "momo" | "coach" | "bolt" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon" | "sink" | "burrow" | "reef" | "finley" | "sugar" | "honk" | "nights" | "cubecake" | "moss" | "orbit" | "codefall" | "pulsewing" | "rustbowl" | "wish" | "siren" | "skydart" | "gloam" | "valet" | "tankjack" | "lantern";
   host?: string;
 }
 
@@ -4687,6 +4687,60 @@ export const GAMES: Game[] = [
     released: "2026-12-16",
     art: "cover",
     engine: "lantern",
+  },
+  {
+    slug: "hollowmere-grand",
+    title: "Hollowmere Grand: Haunted Hotel 3D",
+    short: "A third-person 3D horror escape game: guide Ivy through a haunted hotel at night, flash the ghosts with her camera, find keys and codes, hide and ride the lift up, 20 haunted wings, 1000+ floors",
+    tagline: "Flash. Hide. Check out.",
+    description:
+      "Hollowmere Grand: Haunted Hotel 3D is a free online horror escape game played in third person. Ivy, a night photographer, has checked into a grand old hotel that keeps building new floors in the dark, and something walks its corridors. Every stage is a new floor: find what wakes the lift, reach the brass doors with the golden light and ride up before the haunts catch her. The camera works like a horror film: in the big rooms it watches from a high corner like a security camera and cuts to a new angle as Ivy walks in; in the corridors it follows close behind her; drag the right side of the screen to swing it round. Thumb the left side to walk (push far to run, a little to sneak) and tap the big button to do what's in front of you: hide in a wardrobe, under a bed or in a laundry cart, search a dresser or a trunk, shut a door behind you, or key the lift panel. Ivy's camera is her only weapon: its FLASH blinds whatever stands in front of her for a few seconds, freezes the mannequins for longer and photographs the ghostly anomalies some floors ask for — but it needs time to recharge and it is loud. Three haunts walk the hotel. The Concierge, tall and thin in a tailcoat and white gloves, patrols, hears your steps and doors, searches where it lost you and chases you when it sees you; the tailor's Mannequins only move while Ivy isn't facing them; and the Drowned guest is blind and hunts by sound alone. Every floor is one of nine nights: Master Keys, Spirit Code (find the torn guest-book pages, each a symbol and a number), Blackout to bring the power back, Ghost Photos, Checkout at Dawn, The Chase, Lost Luggage for the front desk, the Last Waltz you follow by ear to an old gramophone, and a Haunting boss floor in the middle and at the end of every wing. The hotel has 20 wings — the Grand Lobby, the Guest Floors, the Velvet Ballroom, the Hotel Kitchens, the Laundry Basement, the Tailor's Boutique, the Spa and Pools, the Reading Lounge, the Boiler Rooms, the Grand Casino, the Royal Theatre, the Winter Garden, the Hotel Chapel, the Frozen Suites, the Clock Tower, the Servants' Tunnels, the Starlight Observatory, the Flooded Floors, the Rooftop Gardens and the Thirteenth Floor — each with its own wallpaper, carpets, furniture, lamps, weather at the windows, music and haunts. The Spirit Lens shows what you need and what hunts you through the walls for a moment, and the map remembers every room you have seen. You have three hearts: get caught and you lose one; heart lockets lie around the hotel. Clear a floor and the next one starts by itself with a STAGE STARTED banner; the game saves the floor you reached and your hearts. 1000 floors get tougher one by one — bigger floors, more locks and pages, faster and sharper haunts, fewer hiding places, darker rooms and a slower flash — and after floor 1000 the remix floors mix two wings together and go on forever. Collect silver to buy eight cameras with more flashes, faster recharges and a longer reach. The music is composed live and changes with every wing and every floor — late-night jazz in the lobby, swing in the casino, a music box in the tailor's, a theremin under the observatory dome, an organ in the chapel — and swells when something closes in; every step, door and breath is placed around you in surround, and the camera snaps over Ivy's shoulder to the face of whatever catches her. Made for phones first, and it plays with a mouse and keyboard too.",
+    status: "live",
+    category: "adventure",
+    ages: "",
+    accent: "#FFCF7A",
+    accent2: "#C82A3A",
+    cover: "/games/hollowmere-grand/card.webp",
+    hero: "/games/hollowmere-grand/cover.webp",
+    character: "/games/hollowmere-grand/cover.webp",
+    shots: [],
+    modes: [
+      { id: "night", label: "The endless night", color: "#FFCF7A", desc: "1000 floors across 20 haunted wings with 40 Haunting boss floors, then endless remix floors", coins: 0 },
+    ],
+    howTo: [
+      { title: "Walk and swing the camera", text: "Thumb the left side of the screen to walk Ivy: push far to run, a little to sneak. The stick follows the camera, and it keeps its direction while you hold it, so a camera cut never turns you round. Drag the right side to swing the camera. On a computer use W A S D or the arrows, Shift to run, C to sneak, and drag the mouse." },
+      { title: "Wake the lift", text: "Every floor asks for something before the lift wakes: master keys, the guest-book code, fuses, photos of the anomalies, luggage tags, the gramophone, or just surviving until dawn. The goal shows at the start and at the top of the screen. Then reach the brass doors with the golden light." },
+      { title: "FLASH", text: "Tap 📸 FLASH to fire Ivy's camera. It turns her to the nearest haunt in front of her and blinds it for a few seconds; it freezes the mannequins for longer and photographs glowing anomalies. It recharges by itself, but it's loud." },
+      { title: "Hide", text: "Wardrobes, beds and laundry carts are hiding places: tap HIDE in front of one. Nothing can find you there unless it saw you get in. Wait until its steps fade, then tap LEAVE." },
+      { title: "Stay quiet", text: "Running, slamming doors, the flash and a wrong code are loud. Sneak past the blind Drowned, keep Ivy facing the Mannequins (they only move when she looks away) and break the Concierge's line of sight when it chases you." },
+      { title: "Spirit Lens and map", text: "The 👁 Spirit Lens shows what you need (gold) and what hunts you (red) through the walls for a moment. The 🗺 map shows every room you've seen." },
+      { title: "Hearts", text: "You have three hearts. Get caught and you lose one and wake up nearby; heart lockets give one back (up to five). Lose them all and the same floor restarts — after a few tries in a row the hotel goes a little easier." },
+      { title: "On to the next floor", text: "Ride the lift and the next floor starts by itself. Your floor, hearts, silver and cameras are saved." },
+    ],
+    controls: [
+      { keys: "Left thumb", action: "Walk (far = run, little = sneak)" },
+      { keys: "Drag right side", action: "Swing the camera" },
+      { keys: "📸 FLASH", action: "Blind the haunts / take a photo" },
+      { keys: "Action button", action: "Hide / search / door / lift panel" },
+      { keys: "W A S D / arrows", action: "Walk" },
+      { keys: "Shift / C", action: "Run / sneak" },
+      { keys: "E / Space", action: "Action" },
+      { keys: "Q or L / R / Tab", action: "Flash / Spirit Lens / map" },
+      { keys: "Esc", action: "Pause" },
+    ],
+    faq: [
+      { q: "Is Hollowmere Grand free?", a: "Yes. Hollowmere Grand: Haunted Hotel 3D is free to play in your browser with no sign-up and nothing to download." },
+      { q: "What kind of game is it?", a: "A third-person 3D horror escape game with cinematic camera angles: guide Ivy through a haunted hotel, find keys, codes and fuses, flash the haunts with her camera, hide, and ride the lift to the next floor." },
+      { q: "How many floors are there?", a: "1000 floors across 20 haunted wings, with a Haunting boss floor in the middle and at the end of every wing. After floor 1000 the remix floors mix two wings together and go on forever." },
+      { q: "Is it very scary?", a: "It's tense rather than gory: dark corridors, footsteps, mannequins and chases, with no blood. You can always hide or use the flash, and the hotel goes a little easier after a few tries." },
+      { q: "Does it get harder?", a: "Yes. Every floor is a little tougher: bigger floors, more keys, pages and fuses, faster and sharper haunts, fewer hiding places, darker rooms and a slower flash." },
+      { q: "What happens when I'm caught?", a: "You lose a heart and wake up nearby. Lose all your hearts and the same floor restarts. The game saves the floor you reached, so you come back to it next time." },
+      { q: "Does it work on phones?", a: "Yes. It's made for phones first: thumb the left side to walk, drag the right side to swing the camera, and tap FLASH and the big action button. It also plays with a mouse and keyboard." },
+    ],
+    skills: ["Stealth", "Timing", "Exploring", "Keeping calm"],
+    released: "2026-12-16",
+    art: "cover",
+    engine: "hollow",
   },
 ];
 
