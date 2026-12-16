@@ -307,6 +307,15 @@ export type ArcadeSfx =
   | "wish_jelly" | "wish_freeze" | "wish_thunder" | "wish_nova" | "wish_chitter" | "wish_squeak" | "wish_sling" | "wish_fuse" | "wish_kart" | "wish_tank" | "wish_glide" | "wish_burrow"
   | "wish_laugh" | "wish_cast" | "wish_bite" | "wish_reel" | "wish_catch" | "wish_snap" | "wish_phase" | "wish_phase_clear" | "wish_stage_clear" | "wish_wave" | "wish_fail" | "wish_warn"
   | "wish_boss" | "wish_boss_hit" | "wish_boss_down" | "wish_slam" | "wish_laser" | "wish_crash" | "wish_tick"
+  // Tankjack City (scripts/gen_tj_audio.py)
+  | "tj_tap" | "tj_open" | "tj_buy" | "tj_equip" | "tj_upgrade" | "tj_start" | "tj_coin" | "tj_cash" | "tj_heart" | "tj_repair" | "tj_power" | "tj_shield"
+  | "tj_nitro" | "tj_crate" | "tj_step" | "tj_hop" | "tj_land_foot" | "tj_door" | "tj_jack" | "tj_ignite" | "tj_hurt" | "tj_wasted" | "tj_paint" | "tj_scream"
+  | "tj_wanted" | "tj_cleared" | "tj_track" | "tj_skid" | "tj_crash" | "tj_crash_big" | "tj_scrape" | "tj_horn" | "tj_glass" | "tj_jump" | "tj_land" | "tj_siren"
+  | "tj_whoop" | "tj_rev" | "tj_pistol" | "tj_smg" | "tj_shotgun" | "tj_rifle" | "tj_rocket" | "tj_rail" | "tj_tesla" | "tj_burst" | "tj_minigun" | "tj_laser"
+  | "tj_barrage" | "tj_enemy_shot" | "tj_enemy_mg" | "tj_enemy_rocket" | "tj_ricochet" | "tj_hit" | "tj_hit_armor" | "tj_throw" | "tj_drop" | "tj_pop" | "tj_emp" | "tj_shock"
+  | "tj_flame" | "tj_beep" | "tj_jet" | "tj_whistle" | "tj_boom" | "tj_boom_big" | "tj_cluster" | "tj_takedown" | "tj_wrecked" | "tj_respawn" | "tj_checkpoint" | "tj_pickup"
+  | "tj_deliver" | "tj_tick" | "tj_alarm" | "tj_warn" | "tj_radio" | "tj_chopper" | "tj_boss" | "tj_cannon" | "tj_slam" | "tj_thunder" | "tj_train" | "tj_train_horn"
+  | "tj_phase" | "tj_phase_clear" | "tj_stage_clear" | "tj_fail" | "tj_combo" | "tj_whoosh"
   // Siren Strike (scripts/gen_siren_audio.py)
   | "siren_tap" | "siren_open" | "siren_buy" | "siren_equip" | "siren_upgrade" | "siren_start" | "siren_coin" | "siren_cash" | "siren_heart" | "siren_repair" | "siren_power" | "siren_shield"
   | "siren_nitro" | "siren_crate" | "siren_evidence" | "siren_skid" | "siren_crash" | "siren_crash_big" | "siren_scrape" | "siren_horn" | "siren_glass" | "siren_jump" | "siren_land" | "siren_siren"

@@ -31,7 +31,7 @@ export interface Game {
   released?: string;
   /** "cover" = screenshot cover art, "character" = clay character on a colour card */
   art?: "cover" | "character";
-  engine?: "momo" | "bolt" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon" | "sink" | "burrow" | "reef" | "finley" | "sugar" | "honk" | "nights" | "cubecake" | "moss" | "orbit" | "codefall" | "pulsewing" | "rustbowl" | "wish" | "siren" | "skydart" | "gloam" | "valet";
+  engine?: "momo" | "bolt" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon" | "sink" | "burrow" | "reef" | "finley" | "sugar" | "honk" | "nights" | "cubecake" | "moss" | "orbit" | "codefall" | "pulsewing" | "rustbowl" | "wish" | "siren" | "skydart" | "gloam" | "valet" | "tankjack";
   host?: string;
 }
 
@@ -3478,6 +3478,57 @@ export const GAMES: Game[] = [
     released: "2026-12-02",
     art: "cover",
     engine: "sink",
+  },
+  {
+    slug: "tankjack-city",
+    title: "Tankjack City: Car Thief & Tank 3D",
+    short: "A 3D car thief game: steal any car, truck or bus, hijack army tanks, crush traffic, outrun five-star police and take down twelve rival crews — 1,200 long stages",
+    tagline: "Steal any ride. Hijack a tank. Own the city.",
+    description:
+      "Tankjack City: Car Thief & Tank 3D is a free 3D car thief and tank game you play in your browser. You start every job on foot in an open city, run up to any car on the street — a hatchback, taxi, sports car, ice-cream van, city bus, box truck, monster truck or a police cruiser — throw the driver out and drive off in it. Better still, sneak into the army depot and hijack a Battle Tank or a Heavy Tank: tanks crush cars flat, fire a huge cannon and shrug off bullets. Twelve rival crews run twelve cities, and every stage is a full heist in one of them, seen in 3D from cinematic camera angles: blocks of shops and towers, avenues and plazas, parks and ramps, an elevated railway with an armored train, people on the pavements who scream and run, and traffic everywhere. A heist is a run of long jobs that change all the time: Hot Wheels (steal the marked cars and drive them to the chop shop), Street War, Payback Chase, Armored Convoy, Joyride rings against the clock, Hold the Garage, Tank Raid (steal a tank and flatten the hideouts), Cash Grab, Chopper Hunt, Heat Wave (survive the whole city), Rail Heist (blow up the armored train's wagons) and Wrecking Spree — and a Showdown with a giant boss war machine such as Goldie's Juggernaut, Wolfram's Mega Tank, Lady Aces' Gunship, Snake's Monster Rig, the Regent's Sky Fortress and Zero's Plasma Titan Tank. Cause chaos and the police come after you with one to five wanted stars: patrol cars, SWAT trucks, army jeeps, choppers and finally police tanks. Lose them by staying out of sight, or drive through the paint shop ring for a new colour. Your gun aims at the nearest threat and fires by itself on foot and in any car, or you fire it yourself; there are ten guns — the Street Pistol, Buzz SMG, Boomstick, Striker Rifle, homing Rocket Launcher, Rail Gun, Tesla Arc, Burst Cannon, Minigun and Laser Beam — and eight bombs to carry and swap between: Grenades, Sticky Bombs, EMP Pulses, Cluster Bombs, Land Mines, Shockwaves, Fire Bombs and Air Strikes. Grab coins, cash bags, hearts, repair kits, bomb crates and power-ups: a shield, a coin magnet, double damage, rapid fire, endless nitro and the Golden Barrage. Eight outfits in the Wardrobe — the Street Jacket, Racer Suit, Night Ops, Desert Camo, Gold Rush, Neon Rider, Tank Commander and City Legend — give you more health, with eight upgrades for armor, engine, nitro, firepower, fire rate, bomb bag, magnet and luck. There are 1,200 stages across twelve cities — Sunvale Bay, Fort Ironside, Neon Mirage, Dustbowl Junction, Glacier Point, Copperline Docks, Sakura Terrace, Monsoon Market, Crown Central, Thunderhead Port, Maple Hollow and Nova Prime — each with its own buildings, trees, skyline, weather, times of day, crew, music and boss, and after that remix heists never end. Stages are long, half an hour to an hour and more. The camera swoops over the city as a stage starts, circles you as you steal a ride, slows down for big wrecks and jumps, looks up at every boss and celebrates every win, and the next job and the next stage start by themselves. Your progress is saved at the start of every job, so you come back right where you left off.",
+    status: "live",
+    category: "shoot",
+    ages: "",
+    accent: "#FF5A1F",
+    accent2: "#9DFF3A",
+    cover: "/games/tankjack-city/card.webp",
+    hero: "/games/tankjack-city/cover.webp",
+    character: "/games/tankjack-city/cover.webp",
+    shots: [],
+    modes: [
+      { id: "stages", label: "Heists", color: "#FF5A1F", desc: "1200 stages across 12 cities, then endless remix heists", coins: 0 },
+    ],
+    howTo: [
+      { title: "Run and steal", text: "You start on foot: slide a thumb on the left (or W A S D) to run, SPRINT (Shift) to go faster and JUMP (Space) to hop. Walk up to any car, truck, bus or tank and tap HOP IN (E) — the driver bails and the ride is yours." },
+      { title: "Drive and crush", text: "In a ride the gas is on by itself on a phone: steer with the left thumb, BRAKE (Space) to stop and drift, NITRO (Shift) for a burst. Hijack a tank at the army depot to crush cars and fire the big cannon. HOP OUT (E) to leave." },
+      { title: "Shoot, bomb and lose the heat", text: "Your gun aims and fires by itself (turn AUTO off to fire with FIRE, J or the mouse). BOMB (Q) uses your bomb and the swap chip (X) changes the kind. Chaos brings wanted stars: hide, or drive through the paint shop ring." },
+      { title: "Jobs and bosses", text: "Follow the green arrow and the radar for every job, watch for red rings where shells will land, beat the boss, and the next stage starts by itself." },
+    ],
+    controls: [
+      { keys: "Left thumb / W A S D / arrows", action: "Run on foot, steer in a ride" },
+      { keys: "HOP IN / HOP OUT / E", action: "Steal a ride or get out" },
+      { keys: "JUMP or BRAKE / Space", action: "Jump on foot, brake and drift in a ride" },
+      { keys: "SPRINT or NITRO / Shift", action: "Sprint on foot, nitro in a car" },
+      { keys: "FIRE / J / left mouse", action: "Fire (auto-fire can do it)" },
+      { keys: "BOMB / Q / right-click", action: "Use a bomb" },
+      { keys: "Swap chip / X", action: "Change the bomb kind" },
+      { keys: "Eye button / C", action: "Look back" },
+      { keys: "R", action: "Back on the road (in a ride)" },
+      { keys: "Esc", action: "Pause" },
+    ],
+    faq: [
+      { q: "Is Tankjack City free?", a: "Yes. Tankjack City: Car Thief & Tank 3D is free to play in your browser with no sign-up and nothing to download." },
+      { q: "What kind of game is it?", a: "A 3D open-city car thief game with lots of action: you steal any car on the street, hijack army tanks, crush traffic, outrun the police, rob convoys and armored trains, and destroy giant boss war machines." },
+      { q: "Can I really drive a tank?", a: "Yes. Every city has an army depot with Battle Tanks and Heavy Tanks parked in it. Walk up, hop in and you can crush cars flat and fire the tank cannon. Some jobs, like Tank Raid and the boss Showdowns, put a tank right in front of you." },
+      { q: "How do I lose the police?", a: "Stay out of their sight until the wanted stars drain one by one, or drive through the paint shop ring on the radar to lose them all at once." },
+      { q: "How long is a stage?", a: "Long: each stage is a heist of seven to fourteen jobs around one city plus a boss — half an hour to an hour and more. The next job and stage start by themselves, and you're saved at the start of every job." },
+      { q: "How many levels are there?", a: "1,200 stages across twelve cities, each with its own look, weather, crew, music and boss. After that, remix heists never end." },
+      { q: "Does it work on phones?", a: "Yes. It's made for phones first, in portrait or landscape, with a thumb stick, big HOP IN, JUMP, SPRINT, NITRO, BOMB and BRAKE buttons and auto-fire, and plays with the keys and mouse on a computer." },
+    ],
+    skills: ["Reflexes", "Driving", "Strategy", "Aim"],
+    released: "2026-12-16",
+    art: "cover",
+    engine: "tankjack",
   },
   {
     slug: "siren-strike",

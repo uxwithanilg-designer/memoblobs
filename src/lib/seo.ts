@@ -316,6 +316,12 @@ export const GAME_SEO: Record<string, GameSeo> = {
     keywords: ["ninja game", "pixel ninja game", "shadow ninja game", "2d ninja platformer", "samurai game online", "shuriken game", "ninja fighting game", "free ninja games online"],
     updated: "2026-12-02",
   },
+  "tankjack-city": {
+    title: "Tankjack City — Free 3D Car Thief & Tank Game: Steal Cars, Hijack Tanks",
+    description: "Steal any car, hijack army tanks, crush traffic and outrun 5-star police in 12 open 3D cities. Rob trains, beat rival crews and bosses in 1,200 long stages.",
+    keywords: ["car thief game", "steal cars game", "tank game 3d", "car stealing game online", "hijack tank game", "open city car game", "police chase escape game", "free car thief games"],
+    updated: "2026-12-16",
+  },
   "siren-strike": {
     title: "Siren Strike — Police Chase 3D: Drive, Shoot & Bust Gangs in Open Cities",
     description: "Drive an armed police car through 12 open 3D cities: chase getaway cars, wreck gangs, stop convoys, defuse bombs and destroy bosses in 1,200 long stages.",
