@@ -95,6 +95,12 @@ TITLES = {
         ornaments=[O("bar", -0.06, 0.42, 0.03, dict(type="gloss", color="#ffd23a", metal=0.9), len=7, z=0), O("bar", -0.1, 0.56, 0.022, dict(type="gloss", color="#ff6a1a", metal=0.8), len=4, z=0),
                    O("bar", 1.06, 0.42, 0.03, dict(type="gloss", color="#ffd23a", metal=0.9), len=7, z=0)],
         cam=dict(tilt=12, yaw=-10, lens=50), world=dict(env="sunset", env_str=0.8), glow=["#ff7a1a", 26, 0.35]),
+    "afterhum": dict(
+        lines=[L("AFTERHUM", "RubikMonoOne-Regular.ttf", 1.0, dict(type="gloss", grad=[[0, "#fffbe0"], [0.35, "#fff09a"], [0.65, "#e8c83a"], [1, "#7a6408"]], side="#3a3004", rough=0.3), [P("#0c0a02", 0.05, 0.2, kind="gloss", metal=0.4), P("#3aff8a", 0.08, 0.07, kind="neon", emit_str=1.6), P("#060502", 0.105, 0.06)], track=0.04, depth=0.14, bevel=0.016),
+               L("BACKROOMS ESCAPE", "Silkscreen-Bold.ttf", 0.3, dict(type="gloss", grad=[[0, "#ffffff"], [0.6, "#eaf0e4"], [1, "#a8b4a0"]], side="#2a3024"), [P("#080a06", 0.05, 0.14, kind="gloss"), P("#2a9a5a", 0.08, 0.06, kind="neon", emit_str=1.0)], track=0.16, dx=0.0, gap=1.15)],
+        ornaments=[O("bar", -0.05, 0.3, 0.028, dict(type="neon", color="#fff6c8", emit_str=4.5), len=6, z=0), O("bar", 1.05, 0.3, 0.028, dict(type="neon", color="#fff6c8", emit_str=4.5), len=6, z=0),
+                   O("bar", -0.04, 0.64, 0.022, dict(type="gloss", color="#c8c0a0", metal=0.6), len=5, z=0), O("bar", 1.04, 0.64, 0.022, dict(type="gloss", color="#c8c0a0", metal=0.6), len=5, z=0)],
+        cam=dict(tilt=10, yaw=-6, lens=55), world=dict(env="interior", env_str=0.75), lights=dict(key=1100, fill=200, rim=2200, rim_col="#3aff8a"), glow=["#ffe27a", 24, 0.35]),
     "hollowmere-grand": dict(
         lines=[L("HOLLOWMERE", "Ultra-Regular.ttf", 1.0, dict(type="gold", grad=[[0, "#fff8e0"], [0.3, "#ffe2a0"], [0.6, "#d8963a"], [0.82, "#ffd27a"], [1, "#6a3a0c"]], side="#2a1404", rough=0.32, metal=0.84), [P("#0c0604", 0.05, 0.2, kind="gloss", metal=0.6), P("#ff3a4a", 0.08, 0.08, kind="neon", emit_str=1.5), P("#060304", 0.105, 0.06)], track=0.06, depth=0.14, bevel=0.018),
                L("GRAND", "Michroma-Regular.ttf", 0.5, dict(type="gloss", grad=[[0, "#ffe4e4"], [0.5, "#e8505a"], [1, "#7a0e1a"]], side="#3a060c"), [P("#0a0406", 0.05, 0.14, kind="gloss"), P("#ffcf7a", 0.08, 0.06, kind="gloss", metal=0.8)], track=0.5, dx=0.0, gap=1.3)],

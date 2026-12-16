@@ -31,7 +31,7 @@ export interface Game {
   released?: string;
   /** "cover" = screenshot cover art, "character" = clay character on a colour card */
   art?: "cover" | "character";
-  engine?: "hollow" | "momo" | "coach" | "bolt" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon" | "sink" | "burrow" | "reef" | "finley" | "sugar" | "honk" | "nights" | "cubecake" | "moss" | "orbit" | "codefall" | "pulsewing" | "rustbowl" | "wish" | "siren" | "skydart" | "gloam" | "valet" | "tankjack" | "lantern";
+  engine?: "hum" | "hollow" | "momo" | "coach" | "bolt" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon" | "sink" | "burrow" | "reef" | "finley" | "sugar" | "honk" | "nights" | "cubecake" | "moss" | "orbit" | "codefall" | "pulsewing" | "rustbowl" | "wish" | "siren" | "skydart" | "gloam" | "valet" | "tankjack" | "lantern";
   host?: string;
 }
 
@@ -4741,6 +4741,60 @@ export const GAMES: Game[] = [
     released: "2026-12-16",
     art: "cover",
     engine: "hollow",
+  },
+  {
+    slug: "afterhum",
+    title: "Afterhum: Backrooms Escape 3D",
+    short: "A first-person 3D backrooms horror escape game: walk the endless yellow halls under humming lights, find keycards, codes and your lost memories, hide from the things that hunt you and find the way out, 20 levels, 1000+ stages",
+    tagline: "Follow the hum. Find the exit.",
+    description:
+      "Afterhum: Backrooms Escape 3D is a free online first-person horror escape game set in the backrooms — endless, empty halls of yellow wallpaper, damp carpet and fluorescent lights that never stop humming. You were filming at Linden Park at dusk when the camcorder glitched and you slipped out of the world into the halls. Every stage is a new stretch of them, built fresh: find what opens the green EXIT door and get through before something finds you. Thumb the left side to walk (push far to run, a little to sneak), drag the right side to look around, and tap the big button to do what's in front of you: hide in a steel locker, under a motel bed or in a shipping crate, search filing cabinets and cardboard boxes, shut a door behind you, or punch in a keypad code. Three things walk the halls. The Faceless — tall and thin in a stained office shirt, arms down to its knees, two pinpoint eyes and no face — patrols, hears your steps and the doors, searches where it lost you and chases you when it sees you; the Statics, hunched shapes with an old television for a head, only move while nobody is looking at them; and the Skitter is blind and hunts by sound alone. Every stage is one of nine kinds: Keycards, Door Code (find the sticky notes, each a symbol and a number), Blackout to bring the power back at the breaker box, Lights On (switch on every floor lamp), Until 6 AM, The Chase, Lost Tapes to play on an old TV cart, Lost Signal (follow a radio's static by ear) and a Lights Out boss stage in the middle and at the end of every level. There are 20 levels — the Yellow Halls, Damp Carpet, the Cubicle Maze, Pipe Works, the Poolrooms, the Parking Levels, Mall After Hours, School Halls, the Clinic Wing, the Server Farm, Motel Corridors, the Arcade Zone, the Warehouse, the Red Halls, the Endless Archive, the Flooded Basement, Backstage, the Sunset Rooms, the Blackout Grid and the Last Level — each with its own walls, carpets, tiles, furniture, tube light, music and creatures. Your flashlight runs on batteries; SENSE shows what you need and what hunts you through the walls for a moment, and the map remembers every room you have seen. You have three hearts: get caught and you lose one; first-aid kits give one back. Clear a stage and the next one starts by itself with a STAGE STARTED banner; the game saves the stage you reached and your hearts. 1000 stages get tougher one by one — bigger floors, more keycards and notes, more dead lights, faster and sharper creatures, fewer hiding places and a hungrier flashlight — and after stage 1000 the remix stages mix two levels together and go on forever. Pick up memory photos to buy eight flashlights that reach further, shine wider or last longer. The music is composed live and changes with every level and every stage — a mains hum that sings in the yellow halls, a warped cassette in the damp rooms, detuned elevator muzak in the offices and the mall, a cold synth in the car park and the arcade, glass in the poolrooms — and swells when something closes in; every step, door and breath is placed around you in surround, scanlines and grain roll over the picture like old camcorder footage, and the camera cuts to whatever catches you. Made for phones first, and it plays with a mouse and keyboard too.",
+    status: "live",
+    category: "adventure",
+    ages: "",
+    accent: "#FFE27A",
+    accent2: "#2A9A5A",
+    cover: "/games/afterhum/card.webp",
+    hero: "/games/afterhum/cover.webp",
+    character: "/games/afterhum/cover.webp",
+    shots: [],
+    modes: [
+      { id: "halls", label: "The endless halls", color: "#FFE27A", desc: "1000 stages across 20 levels with 40 Lights Out boss stages, then endless remix stages", coins: 0 },
+    ],
+    howTo: [
+      { title: "Walk and look", text: "Thumb the left side of the screen to walk: push far to run, a little to sneak. Drag the right side to look around. On a computer use W A S D or the arrows, Shift to run, C to sneak, and drag the mouse to look." },
+      { title: "Find the way out", text: "Every stage asks for something before the green EXIT door opens: keycards, the door code, fuses for the breaker box, floor lamps to switch on, tapes for the TV, the lost radio, or just surviving until 6 AM. The goal shows at the start and at the top of the screen." },
+      { title: "Hide", text: "Lockers, beds, gurneys and big crates are hiding places: tap HIDE in front of one. Nothing can find you there unless it saw you get in. Wait until its steps fade, then tap LEAVE." },
+      { title: "Search", text: "Filing cabinets, cardboard boxes and desks can hide what you need: tap SEARCH in front of one. SENSE shows where it is." },
+      { title: "Stay quiet", text: "Running, slamming doors and a wrong code are loud. Sneak past the blind Skitter, keep your eyes on the Statics (they only move when you look away) and break the Faceless one's line of sight when it chases you." },
+      { title: "Flashlight, SENSE and map", text: "🔦 switches your flashlight — it runs on batteries, so turn it off under working lights. 👁 SENSE shows what you need (gold) and what hunts you (red) through the walls for a moment. 🗺 shows every room you've seen." },
+      { title: "Hearts", text: "You have three hearts. Get caught and you lose one and wake up nearby; first-aid kits give one back (up to five). Lose them all and the same stage restarts — after a few tries in a row the halls go a little easier." },
+      { title: "On to the next stage", text: "Go through the EXIT door and the next stage starts by itself. Your stage, hearts, memories and flashlights are saved." },
+    ],
+    controls: [
+      { keys: "Left thumb", action: "Walk (far = run, little = sneak)" },
+      { keys: "Drag right side", action: "Look around" },
+      { keys: "Action button", action: "Hide / search / door / keypad" },
+      { keys: "🔦 / 👁 / 🗺", action: "Flashlight / SENSE / map" },
+      { keys: "W A S D / arrows", action: "Walk" },
+      { keys: "Shift / C", action: "Run / sneak" },
+      { keys: "E / Space", action: "Action" },
+      { keys: "Q or L / R / Tab", action: "Flashlight / SENSE / map" },
+      { keys: "Esc", action: "Pause" },
+    ],
+    faq: [
+      { q: "Is Afterhum free?", a: "Yes. Afterhum: Backrooms Escape 3D is free to play in your browser with no sign-up and nothing to download." },
+      { q: "What kind of game is it?", a: "A first-person 3D backrooms horror escape game: walk endless liminal halls, find keycards, codes and fuses, hide from the creatures that hunt you, and find the EXIT door to the next stage." },
+      { q: "How many stages are there?", a: "1000 stages across 20 levels, with a Lights Out boss stage in the middle and at the end of every level. After stage 1000 the remix stages mix two levels together and go on forever." },
+      { q: "Is it very scary?", a: "It's tense rather than gory: humming lights, empty halls, footsteps and chases, with no blood. You can always hide, and the halls go a little easier after a few tries." },
+      { q: "Does it get harder?", a: "Yes. Every stage is a little tougher: bigger floors, more keycards, notes and fuses, more dead lights, faster and sharper creatures, fewer hiding places and a hungrier flashlight." },
+      { q: "What happens when I'm caught?", a: "You lose a heart and wake up nearby. Lose all your hearts and the same stage restarts. The game saves the stage you reached, so you come back to it next time." },
+      { q: "Does it work on phones?", a: "Yes. It's made for phones first: thumb the left side to walk, drag the right side to look, and tap the big action button. It also plays with a mouse and keyboard." },
+    ],
+    skills: ["Stealth", "Exploring", "Memory", "Keeping calm"],
+    released: "2026-12-16",
+    art: "cover",
+    engine: "hum",
   },
 ];
 

@@ -26,6 +26,11 @@ export const GAME_SEO: Record<string, GameSeo> = {
     description: "Carry a lantern through endless empty halls: collect glimmers, find keycards, hide from the things in the dark and ride the lift up. 1000+ stages, free online.",
     keywords: ["backrooms game", "liminal space game", "horror escape game", "top down horror game", "2d horror game online", "hide and seek horror", "scary games free", "escape game online", "stealth horror game"],
   },
+  afterhum: {
+    title: "Afterhum — Backrooms Horror Escape Game 3D Online",
+    description: "Walk the endless yellow halls under humming lights: find keycards and codes, hide from the things that hunt you and find the exit. 1000+ stages, free online.",
+    keywords: ["backrooms game", "backrooms 3d", "liminal space game", "first person horror", "horror escape game", "3d horror game online", "hide and seek horror", "scary games free", "escape game online"],
+  },
   "hollowmere-grand": {
     title: "Hollowmere Grand — Haunted Hotel Horror Game 3D Online",
     description: "Explore a haunted hotel at night: flash the ghosts with your camera, find master keys, hide in wardrobes and ride the lift up. 1000+ floors, free online.",
