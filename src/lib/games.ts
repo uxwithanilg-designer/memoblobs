@@ -31,7 +31,7 @@ export interface Game {
   released?: string;
   /** "cover" = screenshot cover art, "character" = clay character on a colour card */
   art?: "cover" | "character";
-  engine?: "momo" | "coach" | "bolt" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon" | "sink" | "burrow" | "reef" | "finley" | "sugar" | "honk" | "nights" | "cubecake" | "moss" | "orbit" | "codefall" | "pulsewing" | "rustbowl" | "wish" | "siren" | "skydart" | "gloam" | "valet" | "tankjack";
+  engine?: "momo" | "coach" | "bolt" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon" | "sink" | "burrow" | "reef" | "finley" | "sugar" | "honk" | "nights" | "cubecake" | "moss" | "orbit" | "codefall" | "pulsewing" | "rustbowl" | "wish" | "siren" | "skydart" | "gloam" | "valet" | "tankjack" | "lantern";
   host?: string;
 }
 
@@ -4634,6 +4634,59 @@ export const GAMES: Game[] = [
     released: "2026-12-16",
     art: "cover",
     engine: "coach",
+  },
+  {
+    slug: "lanternlost",
+    title: "Lanternlost: Liminal Halls Escape",
+    short: "A 2D top-down horror escape game: carry a lantern through endless empty halls, collect what wakes the lift and hide from the things in the dark, 20 strange worlds, 1000+ stages",
+    tagline: "Keep the light. Find the lift.",
+    description:
+      "Lanternlost: Liminal Halls Escape is a free online horror escape game seen from above. Wren slipped through a wall and woke up in the back halls: endless rooms of humming yellow wallpaper and old carpet that go on and on, with only a camping lantern for light. Every stage is a new floor: find what wakes the lift, reach it before something reaches you and ride it up to the next floor. Put your thumb down anywhere and slide to walk (a little to sneak quietly), hold SPRINT to run, tap FLARE to stun whatever is close and tap HIDE beside a cabinet, a locker or a booth to vanish inside it. Your lantern throws a cone of light ahead of you and everything outside it stays dark, so you only see what your light and the lamps show — and the things that live here notice light and noise. Nine of them hunt the halls. The Hummer has a buzzing tube of light for a head and hears you run; the Grinner only moves when your lantern is not on it; the blind Skitter hunts by sound; the Mimic pretends to be a glimmer on the floor; the Drifter floats through walls; the Watcher is an eye in the wall that calls the others; the Howlers hunt in fast pairs that tire; your own Echo walks your path a few seconds behind; and every world has a huge Warden who charges in a straight line. Every stage is one of nine kinds: Glimmer Hunt, Keycards with coloured doors, Blackout where you carry fuses to the breaker box, The Chase, Hold Out until the lift arrives, Echo Halls, Shifting Halls where the walls move, Lost Signal where a radio clicks faster near each beacon, and a Warden boss at the middle and end of every world where you throw three breakers while it hunts you. The halls have 20 worlds — the Yellow Halls, the Pool Rooms, the Office Maze, the Parking Deck, the Dead Mall, Night School, Hotel Corridors, the Server Basement, the Pastel Playroom, the Overgrown Atrium, the Laundromat, the Last Subway, the Night Ward, the Snow Lodge, the Neon Arcade, the Endless Library, the Steam Baths, the Empty Cinema, the Conveyor Factory and the Void Lobby — each with its own floors, walls, lamps, hazards (puddles, sparks, steam, ice, conveyor belts and passing trains), music and residents. You have three hearts: get caught and you lose one and wake at the last safe lamp you passed; hearts, batteries, flares and tokens lie around the floors. Reach the lift and the next floor starts by itself with a STAGE STARTED banner; the game saves the stage you reached, your hearts and flares. 1000 stages get tougher one by one — bigger floors, more to find, darker halls, fewer places to hide, a hungrier lantern and quicker, sharper hunters, more of them — and after stage 1000 the remix stages mix two worlds together and go on forever. Spend tokens on eight lanterns that shine further, wider and longer, and fill the Field Journal with everything you meet. The music is composed live and changes with every world and every stage, rising when something closes in; footsteps, doors and breathing are placed around you in surround and muffled behind walls, and the camera glides across every new floor and snaps to the face of whatever catches you. Made for phones first, and it plays with a keyboard too.",
+    status: "live",
+    category: "adventure",
+    ages: "",
+    accent: "#FFD25A",
+    accent2: "#FF8A1E",
+    cover: "/games/lanternlost/card.webp",
+    hero: "/games/lanternlost/cover.webp",
+    character: "/games/lanternlost/cover.webp",
+    shots: [],
+    modes: [
+      { id: "halls", label: "The endless halls", color: "#FFD25A", desc: "1000 stages across 20 strange worlds with 40 Warden boss floors, then endless remix stages", coins: 0 },
+    ],
+    howTo: [
+      { title: "Walk, sneak and sprint", text: "Put your thumb down anywhere on the screen and slide to walk; slide just a little to sneak quietly. Hold the big SPRINT button to run until you're out of breath. On a computer use W A S D or the arrows, Shift to sprint and C to sneak." },
+      { title: "Wake the lift", text: "Every floor asks for something before the lift opens: glimmers, coloured keycards, fuses for the breaker box, radio beacons in order, breakers to throw, or just holding out until it comes. The goal shows at the start and at the top of the screen. When the lift is open, follow the arrow to it." },
+      { title: "Your lantern", text: "Your lantern lights a cone ahead of you; everything else is dark until you've seen it. It runs on a battery, so pick up batteries on the way. The minimap remembers everything you've seen." },
+      { title: "Hide", text: "Cabinets, lockers, booths and other hiding places show a HIDE button when you stand next to one. Nothing can find you inside unless it saw you get in. Tap LEAVE when it has wandered off." },
+      { title: "Know what hunts you", text: "Sprinting is loud and light can be seen. Face the Grinner to freeze it, sneak past the blind Skitter, never double back in front of your Echo, outlast the Howlers' sprint and sidestep the Warden's charge. Flares stun everything close for a few seconds." },
+      { title: "Hazards", text: "Puddles make you slip, ice slides, belts carry you, and sparks, steam and trains flash a warning before they fire. Every hit costs a heart." },
+      { title: "Hearts", text: "You have three hearts. Get caught and you lose one and wake at the last safe lamp you passed; hearts on the floor give one back (up to five). Lose them all and the same stage restarts — after a few tries in a row the halls go a little easier." },
+      { title: "On to the next floor", text: "Step into the open lift and the next stage starts by itself. Your stage, hearts, flares, tokens and lanterns are saved." },
+    ],
+    controls: [
+      { keys: "Thumb anywhere", action: "Walk (a little = sneak)" },
+      { keys: "SPRINT button", action: "Run" },
+      { keys: "FLARE / HIDE", action: "Stun / hide" },
+      { keys: "W A S D / arrows", action: "Walk" },
+      { keys: "Shift / C", action: "Sprint / sneak" },
+      { keys: "E / Space", action: "Hide / leave" },
+      { keys: "Q", action: "Flare" },
+      { keys: "Esc", action: "Pause" },
+    ],
+    faq: [
+      { q: "Is Lanternlost free?", a: "Yes. Lanternlost: Liminal Halls Escape is free to play in your browser with no sign-up and nothing to download." },
+      { q: "What kind of game is it?", a: "A 2D top-down horror escape game: explore endless empty halls with a lantern, collect what wakes the lift, hide from the things that hunt you and ride the lift to the next floor." },
+      { q: "How many stages are there?", a: "1000 stages across 20 worlds, with a Warden boss floor in the middle and at the end of every world. After stage 1000 the remix stages mix two worlds together and go on forever." },
+      { q: "Is it very scary?", a: "It's eerie rather than gory: humming lights, empty rooms, footsteps and chases, with no blood. You can always hide, and the halls go a little easier after a few tries." },
+      { q: "Does it get harder?", a: "Yes. Every stage is a little tougher: bigger floors, more to find, darker halls, fewer hiding places, a hungrier lantern and faster, sharper hunters, more of them." },
+      { q: "What happens when I'm caught?", a: "You lose a heart and wake at the last safe lamp. Lose all your hearts and the same stage restarts. The game saves the stage you reached, so you come back to it next time." },
+      { q: "Does it work on phones?", a: "Yes. It's made for phones first: put your thumb down anywhere to walk, hold SPRINT to run and tap HIDE or FLARE. It also plays with a keyboard." },
+    ],
+    skills: ["Stealth", "Exploring", "Memory", "Keeping calm"],
+    released: "2026-12-16",
+    art: "cover",
+    engine: "lantern",
   },
 ];
 

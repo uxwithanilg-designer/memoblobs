@@ -21,6 +21,11 @@ export const GAME_SEO: Record<string, GameSeo> = {
     description: "Double jump, wall-jump, dash-slash and shoot through huge pixel forest stages full of monsters. Chain air combos, beat 40 bosses and survive 1000 tough stages in a free 2D action platformer.",
     keywords: ["pixel platformer", "platformer game", "2d platformer online", "sword platformer", "dash platformer", "pixel art game", "action platformer", "platformer games free", "hard platformer", "run and gun platformer"],
   },
+  "lanternlost": {
+    title: "Lanternlost — Liminal Halls Horror Escape Game Online",
+    description: "Carry a lantern through endless empty halls: collect glimmers, find keycards, hide from the things in the dark and ride the lift up. 1000+ stages, free online.",
+    keywords: ["backrooms game", "liminal space game", "horror escape game", "top down horror game", "2d horror game online", "hide and seek horror", "scary games free", "escape game online", "stealth horror game"],
+  },
   "gloamwick-manor": {
     title: "Gloamwick Manor — Horror Escape Game 3D Online",
     description: "Sneak through a dark old house at night: find keys, crack codes, hide in wardrobes and escape the things that hunt you. 1000+ stages, free online.",

@@ -236,6 +236,13 @@ AUTO_JS = r"""(stage) => {
     window.__autoT = setInterval(() => { try { window.__moss.autopilot(true); } catch (e) {} }, 300);
     return 'moss-autopilot';
   }
+  // Lanternlost: The Chase in the Yellow Halls; the Hummer comes out of the dark and the autopilot runs the arrows to
+  // the lift with it right behind (it can't be caught in the clip), stages roll on by themselves
+  if (window.__lantern && typeof window.__lantern.start === 'function') {
+    try { window.__lantern.viewZoom = 1.75; window.__lantern.autopilot(true); window.__lantern.start(16); window.__lantern.autopilot(true); } catch (e) {}
+    window.__autoT = setInterval(() => { try { window.__lantern.autopilot(true); } catch (e) {} }, 300);
+    return 'lantern-autopilot';
+  }
   // Gloamwick Manor: The Chase in the Grand Foyer; the Gloam comes out of the dark and the autopilot runs for the
   // way out in first person, slamming doors behind it (it can't be caught in the clip), stages roll on by themselves
   if (window.__gloam && typeof window.__gloam.start === 'function') {

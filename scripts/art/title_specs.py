@@ -95,6 +95,12 @@ TITLES = {
         ornaments=[O("bar", -0.06, 0.42, 0.03, dict(type="gloss", color="#ffd23a", metal=0.9), len=7, z=0), O("bar", -0.1, 0.56, 0.022, dict(type="gloss", color="#ff6a1a", metal=0.8), len=4, z=0),
                    O("bar", 1.06, 0.42, 0.03, dict(type="gloss", color="#ffd23a", metal=0.9), len=7, z=0)],
         cam=dict(tilt=12, yaw=-10, lens=50), world=dict(env="sunset", env_str=0.8), glow=["#ff7a1a", 26, 0.35]),
+    "lanternlost": dict(
+        lines=[L("LANTERNLOST", "BlackHanSans-Regular.ttf", 1.0, dict(type="gold", grad=[[0, "#fffbe4"], [0.3, "#ffe68a"], [0.62, "#e8a22e"], [0.82, "#ffd26a"], [1, "#6a3c08"]], side="#2a1a04", rough=0.3, metal=0.85), [P("#0c0a04", 0.05, 0.2, kind="gloss", metal=0.5), P("#ffd23a", 0.08, 0.08, kind="neon", emit_str=1.5), P("#060502", 0.105, 0.06)], track=0.03, depth=0.14, bevel=0.018),
+               L("LIMINAL HALLS ESCAPE", "Silkscreen-Bold.ttf", 0.3, dict(type="gloss", grad=[[0, "#fffbe8"], [0.6, "#f2e6b0"], [1, "#b8a468"]], side="#3a3010"), [P("#0a0904", 0.05, 0.14, kind="gloss"), P("#e8c03a", 0.08, 0.06, kind="neon", emit_str=1.0)], track=0.14, dx=0.0, gap=1.1)],
+        ornaments=[O("sphere", -0.045, 0.32, 0.045, dict(type="gloss", color="#fff2b0", emit="#ffd860", emit_str=3.2)), O("sphere", 1.045, 0.32, 0.045, dict(type="gloss", color="#fff2b0", emit="#ffd860", emit_str=3.2)),
+                   O("bar", -0.04, 0.64, 0.022, dict(type="gloss", color="#d8c890", metal=0.8), len=5, z=0), O("bar", 1.04, 0.64, 0.022, dict(type="gloss", color="#d8c890", metal=0.8), len=5, z=0)],
+        cam=dict(tilt=10, yaw=-8, lens=55), world=dict(env="interior", env_str=0.7), lights=dict(key=1100, fill=160, rim=2400, rim_col="#ffd25a"), glow=["#ffd25a", 24, 0.35]),
     "gloamwick-manor": dict(
         lines=[L("GLOAMWICK", "AlfaSlabOne-Regular.ttf", 1.0, dict(type="gold", grad=[[0, "#fff6dc"], [0.32, "#ffd890"], [0.6, "#d0782a"], [0.8, "#ffc070"], [1, "#6a2a0c"]], side="#2a0c04", rough=0.25, metal=0.9), [P("#0e0604", 0.05, 0.2, kind="gloss", metal=0.6), P("#ff4a2a", 0.08, 0.08, kind="neon", emit_str=1.6), P("#080404", 0.105, 0.06)], track=0.04, depth=0.14, bevel=0.018),
                L("MANOR", "Creepster-Regular.ttf", 0.58, dict(type="gloss", grad=[[0, "#f4ece0"], [0.6, "#c8b8a0"], [1, "#7a6a58"]], side="#2a2018"), [P("#0a0606", 0.05, 0.14, kind="gloss"), P("#8a1a1a", 0.08, 0.07, kind="gloss")], track=0.32, dx=0.0)],
