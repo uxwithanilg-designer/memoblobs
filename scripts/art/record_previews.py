@@ -246,6 +246,15 @@ AUTO_JS = r"""(stage) => {
     window.__autoT = setInterval(() => { try { window.__ashkeep.autopilot(true); } catch (e) {} }, 300);
     return 'ashkeep-autopilot';
   }
+  // Coilfeast: an arena match on the Biryani Bazaar table; your snake plays it on its own autopilot (it can't lose its
+  // hearts in the clip) among a dozen rivals, long enough to curl round them and cut them off
+  if (window.__coil && typeof window.__coil.start === 'function') {
+    const play = [...document.querySelectorAll('button')].find((x) => /PLAY|CONTINUE/.test(x.textContent || ''));
+    if (play) play.click();
+    setTimeout(() => { try { const g = window.__coil; g.start(163); g.autopilot(true); g.world.player.len = 60; } catch (e) {} }, 500);
+    window.__autoT = setInterval(() => { try { const g = window.__coil; g.autopilot(true); g.world.immortal = true; } catch (e) {} }, 300);
+    return 'coilfeast-autopilot';
+  }
   // Blockbound: a Sky Race in Meadow Skies; Kubo runs and jumps the floating block course against three rivals on
   // its own autopilot (it can't run out of hearts in the clip), and the next stage starts by itself
   if (window.__blockbound && typeof window.__blockbound.start === 'function') {

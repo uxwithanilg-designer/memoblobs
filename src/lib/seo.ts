@@ -31,6 +31,11 @@ export const GAME_SEO: Record<string, GameSeo> = {
     description: "Escape a torchlit castle dungeon in first person: find old keys and rune scrolls, dodge spikes, blades and falling gates, hide from what hunts you. 1000+ stages, free.",
     keywords: ["dungeon escape game", "horror dungeon 3d", "castle escape game", "first person horror", "dungeon game online", "3d horror game online", "trap dodge game", "escape game online", "scary games free"],
   },
+  coilfeast: {
+    title: "Coilfeast — Snake Arena Game 3D Online",
+    description: "Slither across giant food tables in 3D: eat to grow, cut off rival snakes, win royales, team clashes and Glutton King boss fights. 20 worlds, 1000+ stages, free online.",
+    keywords: ["snake game", "3d snake game", "snake io game", "snake arena game", "slither game online", "worm game online", "snake games free", "io games snake", "food snake game"],
+  },
   blockbound: {
     title: "Blockbound — Sky Parkour Platformer Game 3D Online",
     description: "Run, jump and climb across floating block islands: grab the stars, race rivals, outclimb rising lava and topple stone Golems. 20 worlds, 1000+ stages, free online.",

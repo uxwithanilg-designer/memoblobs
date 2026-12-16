@@ -101,6 +101,14 @@ TITLES = {
                L("DUNGEON ESCAPE", "Ultra-Regular.ttf", 0.3, dict(type="gold", grad=[[0, "#fff6d8"], [0.4, "#ffd27a"], [0.7, "#c8801e"], [1, "#6a3a08"]], side="#2a1604", rough=0.3, metal=0.85), track=0.24, dx=0.0, gap=1.2, bevel=0.006)],
         cam=dict(tilt=10, yaw=7, lens=55), world=dict(env="night", env_str=0.8), lights=dict(key=1150, fill=170, rim=2500, rim_col="#ff7a2a"),
         outline=[["#140a04", 9], ["#ff8a2a", 6], ["#070402", 7]], glow=["#ff8a2a", 24, 0.36]),
+    "coilfeast": dict(
+        lines=[L("COILFEAST", "Fredoka-Bold.ttf", 1.0, None, [P("#4a0a2a", 0.06, 0.2), P(WHITE, 0.1, 0.1, kind="matte")],
+                 mats=[G("#b8ffd8", "#3ad88a", "#1a8a4a"), G("#ffb0d0", "#ff4a8a", "#b0105a"), G("#fff08a", "#ffc21f", "#b8820a"), G("#ffd0a0", "#ff8a2a", "#b8500a"), G("#c8e0ff", "#4a9aff", "#1a5ab8")],
+                 bounce=0.3, track=0.03, depth=0.17, bevel=0.03),
+               L("SNAKE ARENA 3D", "Fredoka-Bold.ttf", 0.36, G(WHITE, "#ffe8f0", "#d87aa0"), [P("#4a0a2a", 0.06, 0.14), P("#ff4a8a", 0.1, 0.08)], track=0.14, gap=1.12)],
+        ornaments=[O("sphere", -0.02, 0.1, 0.06, dict(type="gloss", color="#ff4a5a"), rot=0), O("sphere", 1.02, 0.14, 0.05, dict(type="gloss", color="#ffc21f")),
+                   O("ring", 1.0, 0.9, 0.07, dict(type="gloss", color="#ff8ac0"), rot=20, rx=40), O("sparkle", 0.03, 0.9, 0.11, SPARK, rot=10)],
+        cam=dict(tilt=8, yaw=-7, lens=58), world=dict(env="sunrise", env_str=0.9), seed=9),
     "blockbound": dict(
         lines=[L("BLOCKBOUND", "Fredoka-Bold.ttf", 1.0, None, [P("#14205a", 0.06, 0.2), P(WHITE, 0.1, 0.1, kind="matte")],
                  mats=[G("#ffd58a", "#ff9a1f", "#b8600a"), G("#c8ff8a", "#4fd03a", "#2a8a1a"), G("#a8e0ff", "#2a9aff", "#0b5ab8"), G("#ffb0d0", "#ff4a92", "#b0105a"), G("#fff08a", "#ffc21f", "#b8820a")],

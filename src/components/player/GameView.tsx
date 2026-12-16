@@ -102,6 +102,7 @@ const GloamApp = dynamic(() => import("@/gloam/ui/GloamApp"), { ssr: false });
 const CoachApp = dynamic(() => import("@/coach/ui/CoachApp"), { ssr: false });
 const LanternApp = dynamic(() => import("@/lantern/ui/LanternApp"), { ssr: false });
 const BlockboundApp = dynamic(() => import("@/bound/ui/BlockboundApp"), { ssr: false });
+const CoilApp = dynamic(() => import("@/coil/ui/CoilApp"), { ssr: false });
 const AfterhumApp = dynamic(() => import("@/hum/ui/AfterhumApp"), { ssr: false });
 const AshkeepApp = dynamic(() => import("@/keep/ui/AshkeepApp"), { ssr: false });
 const HollowApp = dynamic(() => import("@/hollow/ui/HollowApp"), { ssr: false });
@@ -208,6 +209,7 @@ const ENGINE_CODE: Record<string, () => Promise<unknown>> = {
   coach: () => import("@/coach/ui/CoachApp"),
   lantern: () => import("@/lantern/ui/LanternApp"),
   bound: () => import("@/bound/ui/BlockboundApp"),
+  coil: () => import("@/coil/ui/CoilApp"),
   hum: () => import("@/hum/ui/AfterhumApp"),
   keep: () => import("@/keep/ui/AshkeepApp"),
   hollow: () => import("@/hollow/ui/HollowApp"),
@@ -344,6 +346,7 @@ export function GameView({ game: g, mode }: { game: Game; mode?: Difficulty }) {
     case "coach": return <CoachApp slug={slug} title={g.title} />;
     case "lantern": return <LanternApp slug={slug} title={g.title} />;
     case "bound": return <BlockboundApp slug={slug} title={g.title} />;
+    case "coil": return <CoilApp slug={slug} title={g.title} />;
     case "hum": return <AfterhumApp slug={slug} title={g.title} />;
     case "keep": return <AshkeepApp slug={slug} title={g.title} />;
     case "hollow": return <HollowApp slug={slug} title={g.title} />;

@@ -31,7 +31,7 @@ export interface Game {
   released?: string;
   /** "cover" = screenshot cover art, "character" = clay character on a colour card */
   art?: "cover" | "character";
-  engine?: "bound" | "keep" | "hum" | "hollow" | "momo" | "coach" | "bolt" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon" | "sink" | "burrow" | "reef" | "finley" | "sugar" | "honk" | "nights" | "cubecake" | "moss" | "orbit" | "codefall" | "pulsewing" | "rustbowl" | "wish" | "siren" | "skydart" | "gloam" | "valet" | "tankjack" | "lantern";
+  engine?: "coil" | "bound" | "keep" | "hum" | "hollow" | "momo" | "coach" | "bolt" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon" | "sink" | "burrow" | "reef" | "finley" | "sugar" | "honk" | "nights" | "cubecake" | "moss" | "orbit" | "codefall" | "pulsewing" | "rustbowl" | "wish" | "siren" | "skydart" | "gloam" | "valet" | "tankjack" | "lantern";
   host?: string;
 }
 
@@ -4904,6 +4904,57 @@ export const GAMES: Game[] = [
     released: "2026-12-16",
     art: "cover",
     engine: "bound",
+  },
+  {
+    slug: "coilfeast",
+    title: "Coilfeast: Snake Arena 3D",
+    short: "A 3D snake arena game: slither across giant food tables, eat to grow, cut off rival snakes, win royales, team clashes and boss fights, 20 worlds, 1000+ stages",
+    tagline: "Eat. Grow. Coil. Conquer.",
+    description:
+      "Coilfeast: Snake Arena 3D is a free online snake game on giant food tables. Your glossy 3D snake slithers across a plate the size of a playground in a crowd of rival snakes: eat pizza slices, donuts, sushi rolls, laddus, burgers and 30 more foods to grow longer, then use your body as a wall — when a rival's head hits your body it bursts into glowing leftovers you can gobble up. Your own head is the weak spot: touch another snake's body, or the plate's rim, and you lose a heart. Every stage is a different match: grow sprints, golden feasts, takedown hunts, timed arena matches, battle royales on a shrinking plate, blue-versus-red team clashes, king of the golden plate, and a giant Glutton King boss every 25 stages that you beat by making it crash into you. Speed pads, sticky syrup, hot grills, pepper clouds that make you sneeze, buttery floors and giant forks that stab down make each table its own puzzle. There are 20 food worlds — Pizza Plaza, Donut Diner, Sushi Bay, Biryani Bazaar, Candy Carnival, Noodle Night Market, Choco Volcano, Cosmic Cake Galaxy and more — with 1000 stages that start gentle and get tougher, then endless remix stages that mix two worlds. The next stage starts by itself, and your stage, hearts, coins and skins are saved.",
+    status: "live",
+    category: "snake",
+    ages: "",
+    accent: "#FF5A8A",
+    accent2: "#FFD84A",
+    cover: "/games/coilfeast/card.webp",
+    hero: "/games/coilfeast/cover.webp",
+    character: "/games/coilfeast/cover.webp",
+    shots: [],
+    modes: [
+      { id: "tables", label: "The food tables", color: "#FF5A8A", desc: "1000 stages across 20 food worlds with 40 Glutton King fights, then endless remix stages", coins: 0 },
+    ],
+    howTo: [
+      { title: "Steer and boost", text: "Drag anywhere on the screen to steer: your snake goes the way you drag. Hold the big BOOST button to dash — it uses the energy ring, and once you're long it burns a little of your length. On a computer, point with the mouse and hold the left button (or use W A S D or the arrows and hold Space or Shift)." },
+      { title: "Eat and grow", text: "Every bite of food makes you longer. Big bites, golden dishes and the glowing leftovers of a burst snake are worth the most." },
+      { title: "Heads and bodies", text: "If a rival's head hits your body, it bursts. If your head hits another snake's body — or the rim of the plate — you lose a heart. Head to head, the bigger snake wins. Boost in front of a rival to cut it off." },
+      { title: "Stage goals", text: "Each stage has its own goal: reach a length, eat the golden dishes, take down rivals, finish high on the leaderboard when the clock runs out, stay inside the shrinking royale zone, out-grow the red team, hold the golden plate, or beat the Glutton King. The goal shows at the start and at the top of the screen." },
+      { title: "Table hazards", text: "Speed pads launch you, syrup slows you, grills glow before they get hot, pepper clouds make you sneeze, butter makes you slide, a fan blows you sideways, and red rings warn where a giant fork will stab down." },
+      { title: "Power-ups and hearts", text: "Grab a magnet, chili turbo, shield, ghost or double bites. You have three hearts; hearts on the table give one back (up to five). Lose them all and the same stage restarts — after a few tries in a row it eases off a little." },
+      { title: "Skins and the next stage", text: "Coins unlock 24 snake skins with hats. Clear a stage and the next one starts by itself; your stage, hearts, coins and skins are saved." },
+    ],
+    controls: [
+      { keys: "Drag anywhere", action: "Steer" },
+      { keys: "BOOST button", action: "Dash (hold)" },
+      { keys: "Mouse", action: "Point to steer" },
+      { keys: "Left mouse button", action: "Boost (hold)" },
+      { keys: "W A S D / arrows", action: "Steer" },
+      { keys: "Space / Shift", action: "Boost (hold)" },
+      { keys: "Esc", action: "Pause" },
+    ],
+    faq: [
+      { q: "Is Coilfeast free?", a: "Yes. Coilfeast: Snake Arena 3D is free to play in your browser with no sign-up and nothing to download." },
+      { q: "What kind of game is it?", a: "A 3D snake arena game in the style of the .io snake games: eat food to grow, make rival snakes crash into your body and avoid crashing into theirs — with stage goals like royales, team clashes, king of the plate and boss fights." },
+      { q: "How many stages are there?", a: "1000 stages across 20 food worlds, with a Glutton King boss every 25 stages. After stage 1000 the remix stages mix two worlds' tables and foods and go on forever." },
+      { q: "Does it get harder?", a: "Yes. It starts gentle and every stage is a little tougher: more and smarter rivals that hunt you, bigger tables, higher targets, faster royale zones, more table hazards and tougher bosses." },
+      { q: "What happens when I crash?", a: "You lose a heart and come back with part of your length. Lose all your hearts and the same stage restarts. The game saves the stage you reached, so you come back to it next time." },
+      { q: "Is it multiplayer?", a: "No — it's a single-player game. The rival snakes and your teammates are played by the computer, each with its own name, skin and skill." },
+      { q: "Does it work on phones?", a: "Yes. It's made for phones first: drag anywhere to steer and hold the big BOOST button. It also plays with a mouse and keyboard." },
+    ],
+    skills: ["Quick reactions", "Planning a route", "Timing", "Reading the crowd"],
+    released: "2026-12-16",
+    art: "cover",
+    engine: "coil",
   },
 ];
 
