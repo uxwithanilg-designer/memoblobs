@@ -31,6 +31,11 @@ export const GAME_SEO: Record<string, GameSeo> = {
     description: "Escape a torchlit castle dungeon in first person: find old keys and rune scrolls, dodge spikes, blades and falling gates, hide from what hunts you. 1000+ stages, free.",
     keywords: ["dungeon escape game", "horror dungeon 3d", "castle escape game", "first person horror", "dungeon game online", "3d horror game online", "trap dodge game", "escape game online", "scary games free"],
   },
+  blockbound: {
+    title: "Blockbound — Sky Parkour Platformer Game 3D Online",
+    description: "Run, jump and climb across floating block islands: grab the stars, race rivals, outclimb rising lava and topple stone Golems. 20 worlds, 1000+ stages, free online.",
+    keywords: ["parkour game", "3d parkour game", "obby game online", "platformer 3d", "block parkour", "jumping game online", "sky island game", "parkour games free", "3d platformer browser"],
+  },
   afterhum: {
     title: "Afterhum — Backrooms Horror Escape Game 3D Online",
     description: "Walk the endless yellow halls under humming lights: find keycards and codes, hide from the things that hunt you and find the exit. 1000+ stages, free online.",

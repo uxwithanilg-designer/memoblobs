@@ -246,6 +246,16 @@ AUTO_JS = r"""(stage) => {
     window.__autoT = setInterval(() => { try { window.__ashkeep.autopilot(true); } catch (e) {} }, 300);
     return 'ashkeep-autopilot';
   }
+  // Blockbound: a Sky Race in Meadow Skies; Kubo runs and jumps the floating block course against three rivals on
+  // its own autopilot (it can't run out of hearts in the clip), and the next stage starts by itself
+  if (window.__blockbound && typeof window.__blockbound.start === 'function') {
+    // into the game screen first (its PLAY would start the saved stage), then jump to a race
+    const play = [...document.querySelectorAll('button')].find((x) => /PLAY|CONTINUE/.test(x.textContent || ''));
+    if (play) play.click();
+    setTimeout(() => { try { window.__blockbound.autopilot(true); window.__blockbound.start(33); window.__blockbound.autopilot(true); } catch (e) {} }, 500);
+    window.__autoT = setInterval(() => { try { window.__blockbound.autopilot(true); } catch (e) {} }, 300);
+    return 'blockbound-autopilot';
+  }
   // Afterhum: The Chase in the Yellow Halls; the Faceless comes down the hall under the humming tubes and the
   // autopilot runs for the green EXIT door in first person (it can't be caught in the clip), stages roll on by themselves
   if (window.__afterhum && typeof window.__afterhum.start === 'function') {

@@ -101,6 +101,14 @@ TITLES = {
                L("DUNGEON ESCAPE", "Ultra-Regular.ttf", 0.3, dict(type="gold", grad=[[0, "#fff6d8"], [0.4, "#ffd27a"], [0.7, "#c8801e"], [1, "#6a3a08"]], side="#2a1604", rough=0.3, metal=0.85), track=0.24, dx=0.0, gap=1.2, bevel=0.006)],
         cam=dict(tilt=10, yaw=7, lens=55), world=dict(env="night", env_str=0.8), lights=dict(key=1150, fill=170, rim=2500, rim_col="#ff7a2a"),
         outline=[["#140a04", 9], ["#ff8a2a", 6], ["#070402", 7]], glow=["#ff8a2a", 24, 0.36]),
+    "blockbound": dict(
+        lines=[L("BLOCKBOUND", "Fredoka-Bold.ttf", 1.0, None, [P("#14205a", 0.06, 0.2), P(WHITE, 0.1, 0.1, kind="matte")],
+                 mats=[G("#ffd58a", "#ff9a1f", "#b8600a"), G("#c8ff8a", "#4fd03a", "#2a8a1a"), G("#a8e0ff", "#2a9aff", "#0b5ab8"), G("#ffb0d0", "#ff4a92", "#b0105a"), G("#fff08a", "#ffc21f", "#b8820a")],
+                 bounce=0.35, track=0.03, depth=0.17, bevel=0.03),
+               L("SKY PARKOUR 3D", "Fredoka-Bold.ttf", 0.36, G(WHITE, "#e4f0ff", "#7a9ad8"), [P("#14205a", 0.06, 0.14), P("#2a7aff", 0.1, 0.08)], track=0.14, gap=1.12)],
+        ornaments=[O("cube", -0.02, 0.05, 0.075, dict(type="gloss", color="#5ad04a"), rot=18, rx=22), O("cube", 1.02, 0.12, 0.06, dict(type="gloss", color="#ffb23a"), rot=-24, rx=-18),
+                   O("cube", 1.0, 0.92, 0.05, dict(type="gloss", color="#5ab4ff"), rot=30, rx=16), O("sparkle", 0.03, 0.9, 0.11, SPARK, rot=10)],
+        cam=dict(tilt=8, yaw=-7, lens=58), world=dict(env="sunrise", env_str=0.9), seed=5),
     "afterhum": dict(
         lines=[L("AFTERHUM", "RubikMonoOne-Regular.ttf", 1.0, dict(type="gloss", grad=[[0, "#fffbe0"], [0.35, "#fff09a"], [0.65, "#e8c83a"], [1, "#7a6408"]], side="#3a3004", rough=0.3), [P("#0c0a02", 0.05, 0.2, kind="gloss", metal=0.4), P("#3aff8a", 0.08, 0.07, kind="neon", emit_str=1.6), P("#060502", 0.105, 0.06)], track=0.04, depth=0.14, bevel=0.016),
                L("BACKROOMS ESCAPE", "Silkscreen-Bold.ttf", 0.3, dict(type="gloss", grad=[[0, "#ffffff"], [0.6, "#eaf0e4"], [1, "#a8b4a0"]], side="#2a3024"), [P("#080a06", 0.05, 0.14, kind="gloss"), P("#2a9a5a", 0.08, 0.06, kind="neon", emit_str=1.0)], track=0.16, dx=0.0, gap=1.15)],

@@ -31,7 +31,7 @@ export interface Game {
   released?: string;
   /** "cover" = screenshot cover art, "character" = clay character on a colour card */
   art?: "cover" | "character";
-  engine?: "keep" | "hum" | "hollow" | "momo" | "coach" | "bolt" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon" | "sink" | "burrow" | "reef" | "finley" | "sugar" | "honk" | "nights" | "cubecake" | "moss" | "orbit" | "codefall" | "pulsewing" | "rustbowl" | "wish" | "siren" | "skydart" | "gloam" | "valet" | "tankjack" | "lantern";
+  engine?: "bound" | "keep" | "hum" | "hollow" | "momo" | "coach" | "bolt" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon" | "sink" | "burrow" | "reef" | "finley" | "sugar" | "honk" | "nights" | "cubecake" | "moss" | "orbit" | "codefall" | "pulsewing" | "rustbowl" | "wish" | "siren" | "skydart" | "gloam" | "valet" | "tankjack" | "lantern";
   host?: string;
 }
 
@@ -4851,6 +4851,59 @@ export const GAMES: Game[] = [
     released: "2026-12-16",
     art: "cover",
     engine: "keep",
+  },
+  {
+    slug: "blockbound",
+    title: "Blockbound: Sky Parkour 3D",
+    short: "A 3D sky parkour platformer: run, jump and climb across floating block islands, grab the stars, race rivals, outclimb rising lava, bridge to the beacon and topple the Golem, 20 worlds, 1000+ stages",
+    tagline: "Jump the gaps. Reach the portal.",
+    description:
+      "Blockbound: Sky Parkour 3D is a free online 3D parkour platformer on floating islands made of soft, bright blocks. You play Kubo, a little block hero with a scarf, and every stage is a new sky course built fresh: run along grassy ledges, hop across moving platforms, ride bounce pads, slide over ice, fight the pull of conveyor belts, time the blinking red and blue blocks, keep moving on cracked blocks that crumble under you and jump the spinning bars — then dive into the golden portal. Thumb the left side to run, tap the big JUMP button to jump, and drag the right side to swing the third-person camera round. Every stage is one of eight kinds: Parkour Run to the portal; Star Hunt, where some stars sit on side paths off the course; Block Race against three rivals who shove you if you get close; Lava Rise, a climb up a tower while lava rises below; Gloom Night, lighting lanterns while little shadow Glooms hop after you (BONK them away); Beacon Bridge, where you break crates for blocks, hold BUILD to lay a bridge under your feet and smash the rival beacon past its guards; Core Guard, bonking raiders off the bridges before they reach your crystal core; and a Golem Fight every 25 stages — jump its shockwaves, dodge the boulders it throws and touch every glowing switch to bring it down. There are 20 sky worlds — Meadow Skies, Blossom Bluffs, Sandstone Dunes, Frostpeak Isles, Mushroom Hollow, Coral Lagoon, Ember Forge, Crystal Caverns, Cloud Kingdom, Jungle Ruins, Candy Peaks, Autumn Woods, Neon Night, Clockwork Keep, Aurora Tundra, Moonlit Marsh, Sky Harbor, Thunder Spires, Starlit Void and Sunfire Summit — each with its own blocks, sky, sea below, scenery, weather and music, and sunsets, fog, storms and night skies along the way. Flags are checkpoints. You have three hearts: fall into the void, touch the lava or get knocked off and you lose one and start again from the last flag; hearts on the course give one back. Clear a stage and the next one starts by itself with a STAGE STARTED banner; the game saves the stage you reached, your hearts and your coins. 1000 stages get tougher one by one — longer courses, wider gaps, faster movers and spinners, shorter blinks, quicker lava, faster rivals, more Glooms, raiders and guards — and after stage 1000 the remix stages mix two worlds together and go on forever. Pick up coins to buy 12 skins for Kubo, from Minty and Berry to Halo and Royal. The music is composed live and changes with every world and every stage — sunny pop, steel-drum tropics, chiptune, funk, folk, a marching band, lo-fi, rock, disco, dreamy bells, a spooky organ, a sweeping orchestra and a pounding boss theme for the Golem — and builds as you near the portal; every jump, coin and shockwave is placed around you in surround sound, and each stage opens with a sweeping fly-over of the course. Made for phones first, and it plays with a mouse and keyboard too.",
+    status: "live",
+    category: "adventure",
+    ages: "",
+    accent: "#FFB23A",
+    accent2: "#2A7AFF",
+    cover: "/games/blockbound/card.webp",
+    hero: "/games/blockbound/cover.webp",
+    character: "/games/blockbound/cover.webp",
+    shots: [],
+    modes: [
+      { id: "sky", label: "The sky courses", color: "#FFB23A", desc: "1000 stages across 20 sky worlds with 40 Golem fights, then endless remix stages", coins: 0 },
+    ],
+    howTo: [
+      { title: "Run and jump", text: "Thumb the left side of the screen to run and tap JUMP to jump. Drag the right side to swing the camera round. On a computer use W A S D or the arrows to run, Space to jump, and drag the mouse to turn the camera." },
+      { title: "Reach the portal", text: "Most stages end at the golden portal. Some ask for something first: every star, every lantern, a top place in the race, or the climb above the rising lava. The goal shows at the start and at the top of the screen." },
+      { title: "Watch the blocks", text: "Cracked blocks crumble a moment after you land, blinking blocks switch between red and blue, ice is slippery, belts push you along, bounce pads throw you high and spinning bars knock you away. Flags are checkpoints." },
+      { title: "Bonk and build", text: "On some stages you get BONK and BUILD buttons. BONK knocks Glooms, guards and raiders away (E on a keyboard). Hold BUILD and walk to lay blocks under your feet (Q or Shift); crates give you more blocks." },
+      { title: "Topple the Golem", text: "Every 25 stages a stone Golem waits in the middle of a ring of islands. Jump its shockwaves, step away from the red rings where its boulders land, and touch each glowing switch to knock it down." },
+      { title: "Hearts", text: "You have three hearts. Fall, touch the lava or get hit and you lose one and go back to the last flag; hearts on the course give one back (up to five). Lose them all and the same stage restarts — after a few tries in a row it goes a little easier." },
+      { title: "Skins and the next stage", text: "Coins buy skins for Kubo. Clear a stage and the next one starts by itself; your stage, hearts, coins and skins are saved." },
+    ],
+    controls: [
+      { keys: "Left thumb", action: "Run" },
+      { keys: "JUMP button", action: "Jump" },
+      { keys: "Drag right side", action: "Swing the camera" },
+      { keys: "BONK / BUILD", action: "Knock away / lay blocks (some stages)" },
+      { keys: "W A S D / arrows", action: "Run" },
+      { keys: "Space", action: "Jump" },
+      { keys: "E / Q or Shift", action: "Bonk / hold to build" },
+      { keys: "Mouse drag", action: "Swing the camera" },
+      { keys: "Esc", action: "Pause" },
+    ],
+    faq: [
+      { q: "Is Blockbound free?", a: "Yes. Blockbound: Sky Parkour 3D is free to play in your browser with no sign-up and nothing to download." },
+      { q: "What kind of game is it?", a: "A 3D parkour platformer on floating block islands: run and jump to the portal, hunt stars, race rivals, climb away from rising lava, light lanterns at night, bridge to a rival beacon, guard your core and fight stone Golems." },
+      { q: "How many stages are there?", a: "1000 stages across 20 sky worlds, with a Golem fight every 25 stages. After stage 1000 the remix stages mix two worlds together and go on forever." },
+      { q: "Does it get harder?", a: "Yes. It starts gentle and every stage is a little tougher: longer courses, wider gaps, faster moving platforms and spinners, shorter blinks, quicker lava, faster rivals and more enemies." },
+      { q: "What happens when I fall?", a: "You lose a heart and start again from the last flag. Lose all your hearts and the same stage restarts. The game saves the stage you reached, so you come back to it next time." },
+      { q: "Are there guns or fighting?", a: "No guns. On a few kinds of stage you can BONK little enemies away with a punch; everything else is running and jumping." },
+      { q: "Does it work on phones?", a: "Yes. It's made for phones first: thumb the left side to run, tap the big JUMP button and drag the right side to turn the camera. It also plays with a mouse and keyboard." },
+    ],
+    skills: ["Timing", "Jumping", "Planning a route", "Quick reactions"],
+    released: "2026-12-16",
+    art: "cover",
+    engine: "bound",
   },
 ];
 

@@ -9,6 +9,6 @@ export type { Game, GameAbout, GameCard, PlayerGame } from "./game-types";
 /** renamed games: old slug → new slug, so old links (/play?g=…, /games/…) still open the game */
 export const SLUG_ALIASES: Record<string, string> = {"momo-clayland":"puddo-clayland"};
 /** the version of /data/catalog.json (it changes whenever the list does) */
-export const CATALOG_VERSION = "ad37980499";
+export const CATALOG_VERSION = "e6e8f4142f";
 /** how many games are live (counts shown before the list has loaded) */
-export const GAME_COUNT = 134;
+export const GAME_COUNT = 135;
