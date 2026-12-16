@@ -14,7 +14,7 @@ const outE = (t: number) => 1 - (1 - t) * (1 - t);
 const copy = (s: Shot): Shot => ({ pos: s.pos.clone(), look: s.look.clone(), fov: s.fov, roll: s.roll });
 
 export class HmCam {
-  /** where the camera is now (what was rendered) */
+  /** where the camera is now (what was rendered, its view already opened up for the screen) */
   cur: Shot = { pos: new THREE.Vector3(), look: new THREE.Vector3(0, 0, -1), fov: 75, roll: 0 };
   private q: Queued[] = [];
   /** after the last shot, blend back to the eyes over this long */
@@ -22,6 +22,8 @@ export class HmCam {
   private shakeK = 0; private shakeT = 0;
   slow = 1; private slowT = 0; private slowTo = 1;
   private punch = 0;
+  /** the screen's width / height: on a tall phone screen a directed shot opens up so it still shows its subject side to side */
+  aspect = 1;
   get busy() { return this.q.length > 0; }
 
   /** jump straight to a shot */
@@ -36,6 +38,12 @@ export class HmCam {
   punchIn(k: number) { this.punch = Math.max(this.punch, k); }
   slowMo(k: number, sec: number) { this.slowTo = k; this.slowT = sec; }
 
+  /** a shot's view (framed for a wide screen) on this screen: as wide side to side as on a 0.62 screen, up to 100° tall */
+  wide(f: number) {
+    const a = this.aspect;
+    if (a >= 0.62) return f;
+    return Math.min(100, Math.max(f, (2 * Math.atan((Math.tan((f * Math.PI) / 360) * 0.62) / a) * 180) / Math.PI));
+  }
   /** advance; `eyes` is where your eyes are this frame */
   update(dt: number, eyes: Shot, cam: THREE.PerspectiveCamera) {
     // slow motion eases in and out
@@ -46,7 +54,7 @@ export class HmCam {
       if (!h.from) h.from = copy(this.cur);
       h.t += dt;
       const k = h.dur <= 0 ? 1 : clamp(h.t / h.dur, 0, 1), e = h.ease === "io" ? smooth(k) : h.ease === "out" ? outE(k) : k;
-      s = { pos: h.from.pos.clone().lerp(h.to.pos, e), look: h.from.look.clone().lerp(h.to.look, e), fov: lerp(h.from.fov, h.to.fov, e), roll: lerp(h.from.roll, h.to.roll, e) };
+      s = { pos: h.from.pos.clone().lerp(h.to.pos, e), look: h.from.look.clone().lerp(h.to.look, e), fov: lerp(h.from.fov, this.wide(h.to.fov), e), roll: lerp(h.from.roll, h.to.roll, e) };
       if (h.t >= h.dur + h.hold) {
         this.q.shift();
         if (!this.q.length) { this.backFrom = copy(s); this.back = 0.45; this.backT = 0; }

@@ -667,7 +667,7 @@ export class HmSession {
     for (let k = 0.6; k <= 3.2; k += 0.1) { const i = s.tileAt(dr.x + 0.5 - ox * k, dr.y + 0.5 - oy * k); if (i < 0 || h.t[i] === 0) { back = Math.max(1.3, k - 0.4); break; } }
     const k = clamp(this.escT - 1.6, 0, 2.5);
     const cx = dr.x + 0.5 - ox * (back - k * 0.25) + ax * 0.35, cz = dr.y + 0.5 - oy * (back - k * 0.25) + ay * 0.35;
-    return { pos: V(cx, 1.55 - k * 0.06, cz), look: V(dr.x + 0.5 + ox * 1.3, 1.2, dr.y + 0.5 + oy * 1.3), fov: 52 - k * 3, roll: 0 };
+    return { pos: V(cx, 1.55 - k * 0.06, cz), look: V(dr.x + 0.5 + ox * 1.3, 1.2, dr.y + 0.5 + oy * 1.3), fov: this.cam.wide(52 - k * 3), roll: 0 };
   }
   private escape(dt: number) {
     const s = this.s, p = s.p, h = s.h, dr = h.doors[h.exitDoor], [ox, oy] = DIRS[h.exitIn.dir];

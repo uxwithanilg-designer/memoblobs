@@ -601,6 +601,7 @@ export class AF3D {
     const h = s.h, p = s.p, W = this.W;
     this.time += dt;
     const t = this.time;
+    cam.aspect = this.aspect;
     cam.update(dt, eyes, this.camera);
     const cp = this.camera.position;
     // doors
@@ -759,7 +760,7 @@ export class AF3D {
       this.player.visible = !firstPerson && d > 0.5 && p.hidden < 0;
       if (this.player.visible) {
         this.player.position.set(p.x, 0, p.y);
-        this.player.rotation.y = p.yaw;
+        this.player.rotation.y = p.yaw + Math.PI;
         const mv = Math.hypot(p.vx, p.vy);
         this.player.position.y = Math.abs(Math.sin(t * 8)) * 0.03 * Math.min(1, mv);
         this.playerArm.rotation.x = -0.9 + Math.sin(t * 8) * 0.08 * Math.min(1, mv);

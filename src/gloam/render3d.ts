@@ -157,7 +157,8 @@ export class GM3D {
     this.playerArm = new THREE.Group(); this.playerArm.position.set(0.22, 1.5, 0); this.player.add(this.playerArm);
     const ak = new Kit(); ak.cyl(0.05, 0.045, 0.55, 0, -0.27, 0, "#2a2a34", 6); ak.cyl(0.07, 0.08, 0.16, 0, -0.62, 0, "#3a2a1a", 8); ak.ball(0.06, 0, -0.62, 0, "#ffe0a0");
     this.playerArm.add(new THREE.Mesh(ak.build(), new THREE.MeshLambertMaterial({ vertexColors: true })));
-    this.playerArm.rotation.x = -0.9;
+    // the model faces -z: the lantern arm swings forward (+x rotation), not out behind
+    this.playerArm.rotation.x = 0.9;
     this.playerGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex(), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, color: "#ffc880", opacity: 0.8 }));
     this.playerGlow.scale.set(0.8, 0.8, 1); this.playerGlow.position.set(0, -0.62, 0); this.playerArm.add(this.playerGlow);
     this.player.visible = false; this.scene.add(this.player);
@@ -567,6 +568,7 @@ export class GM3D {
     const h = s.h, p = s.p, W = this.W;
     this.time += dt;
     const t = this.time;
+    cam.aspect = this.aspect;
     cam.update(dt, eyes, this.camera);
     const cp = this.camera.position;
     // doors
@@ -711,7 +713,7 @@ export class GM3D {
         this.player.rotation.y = p.yaw;
         const mv = Math.hypot(p.vx, p.vy);
         this.player.position.y = Math.abs(Math.sin(t * 8)) * 0.03 * Math.min(1, mv);
-        this.playerArm.rotation.x = -0.9 + Math.sin(t * 8) * 0.08 * Math.min(1, mv);
+        this.playerArm.rotation.x = 0.9 + Math.sin(t * 8) * 0.08 * Math.min(1, mv);
         this.playerGlow.visible = p.light;
       }
     }

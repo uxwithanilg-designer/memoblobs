@@ -564,6 +564,7 @@ export class HM3D {
     const h = s.h, p = s.p, W = this.W;
     this.time += dt;
     const t = this.time;
+    cam.aspect = this.aspect;
     cam.update(dt, eyes, this.camera);
     const cp = this.camera.position;
     // doors

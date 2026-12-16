@@ -535,7 +535,7 @@ export class GmSession {
     const ax = h.exitIn.dir % 2 === 0 ? 1 : 0, ay = 1 - ax;
     const k = clamp(this.escT - 1.2, 0, 3);
     const cx = dr.x + 0.5 + ox * (4.2 + k * 0.5) + ax * 1.6, cz = dr.y + 0.5 + oy * (4.2 + k * 0.5) + ay * 1.6;
-    return { pos: V(cx, 1.35 + k * 0.25, cz), look: V(s.p.x, 1.25, s.p.y), fov: 58, roll: 0 };
+    return { pos: V(cx, 1.35 + k * 0.25, cz), look: V(s.p.x, 1.25, s.p.y), fov: this.cam.wide(58), roll: 0 };
   }
   private escape(dt: number) {
     const s = this.s, p = s.p, h = s.h, dr = h.doors[h.exitDoor], [ox, oy] = DIRS[h.exitIn.dir];
