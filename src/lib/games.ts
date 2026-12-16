@@ -31,7 +31,7 @@ export interface Game {
   released?: string;
   /** "cover" = screenshot cover art, "character" = clay character on a colour card */
   art?: "cover" | "character";
-  engine?: "momo" | "bolt" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon" | "sink" | "burrow" | "reef" | "finley" | "sugar" | "honk" | "nights" | "cubecake" | "moss" | "orbit" | "codefall" | "pulsewing" | "rustbowl" | "wish" | "siren" | "skydart" | "gloam";
+  engine?: "momo" | "bolt" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon" | "sink" | "burrow" | "reef" | "finley" | "sugar" | "honk" | "nights" | "cubecake" | "moss" | "orbit" | "codefall" | "pulsewing" | "rustbowl" | "wish" | "siren" | "skydart" | "gloam" | "valet";
   host?: string;
 }
 
@@ -3619,6 +3619,55 @@ export const GAMES: Game[] = [
     released: "2026-12-15",
     art: "cover",
     engine: "bolt",
+  },
+  {
+    slug: "valet-vendetta",
+    title: "Valet Vendetta",
+    short: "A 3D car parking game with a war on top: walk to stolen cars, drive them across the city and park them perfectly while you dodge searchlights, outrun gangs and wreck boss machines",
+    tagline: "Take back the cars. Park them perfect.",
+    description:
+      "Valet Vendetta is a free 3D car parking game you play in your browser, with chases, roof guns and bombs on top. The Crusher Syndicate has stolen the cars of Velvet City, and you are Rook, the best valet in town, in a red jacket with a gold key on your belt. Every job starts on foot: walk to the car (follow the spinning gold key), hop in, drive it through the district and stop inside the glowing bay before the ring fills. Park without a scratch for three stars, dead centre and dead straight for a PERFECT. The streets are alive with traffic that stops and honks, parked cars that set off alarms when you bump them, cones, hydrants, benches, fences, lamp posts and street food carts, and the jobs change all the time: Park It, Tight Squeeze (a narrow bay or a parallel spot at the curb between two parked cars), Night Sneak (slip past the Crusher Watch patrol cars and their sweeping searchlights), Car Heist (sneak past guards with torches on foot, steal the car and get it home), Getaway (wreck every Crusher ride that comes after you before the bay unlocks), Rush Hour (beat the clock), Valet Run (deliver a whole lot of cars one after another) and a Boss Showdown at the end of every stage against a giant machine: Hedgecutter the armoured mower truck, Gridlock the turret limo, the fire-breathing Dragon Float, Big Hook the wrecking tow truck, Dust Devil the monster truck, the Snowcrusher plough tank, the Shark Bus, the Rail Ram, the Nightbird gunship, the Runway Rhino, the Jackpot cash truck and Baron Crankshaw's Crusher. Some jobs ask you to back the car in, nose out. Your roof gun aims and fires by itself — the Pocket SMG, Twin Uzis, Scatter Gun, Rocket Pod, Arc Coil, Laser Lance, Buzzsaw Minigun and Plasma Cannon — and seven bombs drop out of the boot: Road Mines, Oil Slicks, Spike Strips, Sticky Bombs, EMP Pulses, Smoke Screens and Cluster Packs. Power-ups give you a Repair Kit, a Bumper Shield, Ghost Mode, Slow-Mo, a Green Wave that clears the traffic, Radar, a Coin Magnet and Double Coins. Grab coins, crates, hearts, nitro cans and wrenches on the streets and drift round corners for bonus coins. Sixteen cars come home as you win: the Pocket Hatch, Cruiser LX, Brawler V8, Yellow Cab, Haul Pickup, Velvet Coupe, Trail SUV, Courier Van, Dune Buggy, Retro Roadster, Rock Crawler, Woodie Wagon, Ion EV, Taco Truck, Grand Limo and the Razor GT, each with its own size, speed and handling. There are 1,200 stages across twelve districts — Maple Lane, Neon Downtown, Lantern Quarter, Dockside, Sunset Strip, Frostpeak Village, Boardwalk Bay, Railyard Row, Skyline Decks, Jetport Cargo, Lucky Strip and Crusher Works — each a whole city grid with its own buildings, shop signs, neon, lamps, skyline, weather, music and boss, and after that remix stages never end. The camera swoops over the bay at the start of every job, circles the car when you park, looks up at every boss as it rolls in and cranes over the city when you win the stage, and the next job and the next stage start by themselves with no pages in between. Coins buy roof guns, bombs, power-ups and eight upgrades in the Shop, and your progress is saved after every job, so you come back right where you left off.",
+    status: "live",
+    category: "racing",
+    ages: "",
+    accent: "#FF3A6A",
+    accent2: "#3AE8D8",
+    cover: "/games/valet-vendetta/card.webp",
+    hero: "/games/valet-vendetta/cover.webp",
+    character: "/games/valet-vendetta/cover.webp",
+    shots: [],
+    modes: [
+      { id: "stages", label: "Campaign", color: "#FF3A6A", desc: "1200 stages across 12 districts, then endless remix stages", coins: 0 },
+    ],
+    howTo: [
+      { title: "Walk to the car", text: "Every job starts on foot. Walk Rook to the job car (follow the spinning gold key) and he hops in." },
+      { title: "Drive to the bay", text: "Follow the arrows over the car and on the road to the glowing bay. Traffic stops for you, parked cars set off alarms, and every bump scratches the car." },
+      { title: "Park it perfectly", text: "Stop with the whole car inside the lines and hold still until the ring fills. No scratches gives three stars; dead centre and straight is a PERFECT. Some jobs want the car backed in, nose out." },
+      { title: "Sneak, chase and fight", text: "Stay out of the searchlights on sneak jobs, wreck the rides on your tail in getaways (your roof gun fires by itself), drop bombs from the boot, use power-ups and take down the boss machine at the end of every stage. The next job starts by itself." },
+    ],
+    controls: [
+      { keys: "Joystick / W A S D / arrows", action: "Walk (on foot)" },
+      { keys: "GAS / W, BRAKE / S", action: "Drive; hold brake to reverse" },
+      { keys: "◀ ▶ / A D", action: "Steer" },
+      { keys: "DRIFT / Space", action: "Handbrake drift" },
+      { keys: "NITRO / Shift", action: "Speed boost" },
+      { keys: "BOMB / B", action: "Drop a bomb from the boot" },
+      { keys: "POWER / 1-8", action: "Use a power-up" },
+      { keys: "CAM / C", action: "Top camera for tight bays" },
+      { keys: "Esc", action: "Pause" },
+    ],
+    faq: [
+      { q: "Is Valet Vendetta free?", a: "Yes. Valet Vendetta is free to play in your browser with no sign-up and nothing to download." },
+      { q: "What kind of game is it?", a: "A 3D car parking game with action on top: you walk to stolen cars, drive them through a living city and park them inside the lines, while you sneak past searchlights, escape gang cars with a roof gun and bombs, and fight giant boss machines." },
+      { q: "How many levels are there?", a: "1,200 stages across twelve districts, each a shift of several jobs ending in a boss. After that, remix stages never end." },
+      { q: "What happens if I crash?", a: "Every bump scratches the car and costs you a star. If the car is wrecked, you get busted or the clock runs out, you lose a heart and try the job again. Run out of hearts and the stage starts over with your hearts refilled." },
+      { q: "Does the game save my progress?", a: "Yes. You're saved after every job, so you can leave any time and come back to the same job." },
+      { q: "Does it work on phones?", a: "Yes. It's made for phones first, in portrait or landscape, with big steering arrows, GAS and BRAKE pedals, NITRO, DRIFT and BOMB buttons and a joystick on foot. On a computer you play with the keyboard." },
+    ],
+    skills: ["Precision", "Driving", "Stealth", "Reflexes"],
+    released: "2026-12-16",
+    art: "cover",
+    engine: "valet",
   },
   {
     slug: "stormblade-royale",

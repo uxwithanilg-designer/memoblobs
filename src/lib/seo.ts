@@ -322,6 +322,12 @@ export const GAME_SEO: Record<string, GameSeo> = {
     keywords: ["police chase game", "police car game", "cop chase game 3d", "police driving game online", "car chase shooter", "police pursuit game", "open city car game", "free police games online"],
     updated: "2026-12-15",
   },
+  "valet-vendetta": {
+    title: "Valet Vendetta — 3D Car Parking Game: Park, Sneak, Chase & Shoot",
+    description: "Steal back cars, drive them through living 3D cities and park them perfectly. Dodge searchlights, outrun gangs and wreck bosses in a free parking game with 1,200 stages.",
+    keywords: ["car parking game", "3d parking game", "parking games online", "valet parking game", "car driving and parking game", "parking challenge game", "car chase game", "free car games online"],
+    updated: "2026-12-16",
+  },
   "featherbolt-wars": {
     title: "Featherbolt Wars — 3D Bird Slingshot Game: Topple Forts & Free the Sky Eggs",
     description: "Launch trick birds from a slingshot into 3D physics forts, topple towers, free the Sky Eggs and wreck boss machines. A free bird slingshot game: 1,200 stages.",

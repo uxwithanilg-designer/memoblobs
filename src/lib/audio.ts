@@ -322,6 +322,15 @@ export type ArcadeSfx =
   | "bolt_foe_ko" | "bolt_laugh" | "bolt_taunt" | "bolt_splash" | "bolt_coin" | "bolt_coins" | "bolt_heart" | "bolt_power" | "bolt_crate" | "bolt_pop" | "bolt_egg_free"
   | "bolt_crown" | "bolt_cannon" | "bolt_shell" | "bolt_shield" | "bolt_boss" | "bolt_boss_hit" | "bolt_boss_down" | "bolt_fort_start" | "bolt_fort_clear" | "bolt_fail" | "bolt_stage_clear"
   | "bolt_new_bird" | "bolt_travel" | "bolt_star" | "bolt_tick" | "bolt_bonus"
+  // Valet Vendetta (scripts/gen_valet_audio.py)
+  | "valet_tap" | "valet_open" | "valet_buy" | "valet_equip" | "valet_upgrade" | "valet_start" | "valet_door" | "valet_ignition" | "valet_rev" | "valet_horn" | "valet_skid"
+  | "valet_drift" | "valet_handbrake" | "valet_gear" | "valet_beep" | "valet_nitro" | "valet_bump" | "valet_crash" | "valet_scrape" | "valet_glass" | "valet_cone" | "valet_park"
+  | "valet_perfect" | "valet_lock" | "valet_keys" | "valet_step" | "valet_smg" | "valet_twin" | "valet_scatter" | "valet_rocket" | "valet_zap" | "valet_laser" | "valet_minigun"
+  | "valet_plasma" | "valet_ping" | "valet_drop" | "valet_boom" | "valet_boom_big" | "valet_oil" | "valet_spikes" | "valet_pop" | "valet_emp" | "valet_smoke" | "valet_stick"
+  | "valet_power" | "valet_shield" | "valet_ghost" | "valet_slowmo" | "valet_wave" | "valet_radar" | "valet_magnet" | "valet_repair" | "valet_coin" | "valet_coins" | "valet_heart"
+  | "valet_crate" | "valet_can" | "valet_alarm" | "valet_spotted" | "valet_whistle" | "valet_gang_horn" | "valet_taunt" | "valet_wreck" | "valet_ouch" | "valet_boss" | "valet_boss_hit"
+  | "valet_boss_down" | "valet_flame" | "valet_mortar" | "valet_swing" | "valet_job" | "valet_job_clear" | "valet_fail" | "valet_busted" | "valet_stage_clear" | "valet_new_car" | "valet_star"
+  | "valet_tick" | "valet_bonus" | "valet_heart_lost" | "valet_travel"
   // Stormblade Royale (scripts/gen_blade_audio.py)
   | "blade_swing" | "blade_swing_heavy" | "blade_swing_fast" | "blade_hit" | "blade_hit_heavy" | "blade_crit" | "blade_clang" | "blade_charge" | "blade_dash" | "blade_block"
   | "blade_shot" | "blade_bolt" | "blade_blunder" | "blade_magic" | "blade_fireball" | "blade_cannon" | "blade_arc" | "blade_nova" | "blade_blink" | "blade_slam"
