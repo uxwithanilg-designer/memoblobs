@@ -31,7 +31,7 @@ export interface Game {
   released?: string;
   /** "cover" = screenshot cover art, "character" = clay character on a colour card */
   art?: "cover" | "character";
-  engine?: "hush" | "flare" | "coil" | "bound" | "keep" | "hum" | "hollow" | "momo" | "coach" | "bolt" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon" | "sink" | "burrow" | "reef" | "finley" | "sugar" | "honk" | "nights" | "cubecake" | "moss" | "orbit" | "codefall" | "pulsewing" | "rustbowl" | "wish" | "siren" | "skydart" | "gloam" | "valet" | "tankjack" | "lantern";
+  engine?: "hush" | "flare" | "coil" | "bound" | "keep" | "hum" | "hollow" | "momo" | "coach" | "bolt" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon" | "sink" | "burrow" | "reef" | "finley" | "sugar" | "honk" | "nights" | "cubecake" | "moss" | "orbit" | "codefall" | "pulsewing" | "rustbowl" | "wish" | "siren" | "skydart" | "gloam" | "valet" | "tankjack" | "lantern" | "fang";
   host?: string;
 }
 
@@ -3719,6 +3719,53 @@ export const GAMES: Game[] = [
     released: "2026-12-16",
     art: "cover",
     engine: "valet",
+  },
+  {
+    slug: "sunfang-run",
+    title: "Sunfang Run",
+    short: "A 3D temple escape runner with guns, bombs and bosses: grab the idol, swipe through cliff paths over the clouds and outrun a stone colossus across twelve worlds",
+    tagline: "Grab the idol. Outrun the colossus.",
+    description:
+      "Sunfang Run is a free 3D temple escape runner you play in your browser, made for phones first. You are Nova Reyes, a sky-ruin explorer who just took the Sunfang Idol from its altar, and the giant stone-and-gold colossus that guarded it has woken up right behind you. Run! Swipe left and right to change lanes and to turn at the corners of cliff paths that hang over the void, swipe up to jump the gaps and low beams, swipe down to slide under falling gates and swinging blades. Every stage is an expedition of legs that flow straight into each other with no pages in between: Cliff Runs with corners, forks and gaps; Trap Gauntlets of spinning saws, swinging blades, fire jets, falling gates and rolling boulders; Mine Cart Descents down glowing rails; Zip-line Crossings high above the clouds; River Rapids; narrow Rope Bridges; Guardian Ambushes of stone sentinels, dart totems, swooping flyers and raiders who throw bombs; Crumbling Halls where the floor falls away behind you; Glide Canyons on wings through rings of coins; and a Boss Chase at the end of every stage against a giant guardian that flies, slithers or stomps ahead of you and throws falling rocks, shockwaves, lightning, fire walls, beams and minions your way — Skytalon the stone roc, Vinemaw the jade serpent, Rimehorn the ice mammoth, Scarabus king of the scarabs, Magmaul the molten golem, Tidecoil the lagoon dragon, the Lantern Lich, Prismback the crystal tortoise, Thunderjaw the storm wyvern, the Paper Dragon, the Abyss Kraken and, last of all, the Sunfang itself. Your wrist gun aims and fires by itself — the Spark Pistol, Twin Darts, Scatter Bow, Sun Rifle, Arc Gauntlet, Rocket Sling, Dragon Torch and Storm Minigun — and you throw bombs down the path to blast traps and foes out of the way: Clay Grenades, Fire Pots, Frost Orbs, Thunder Eggs, Cluster Seeds and Smoke Bombs that make the colossus lose your trail. Glowing orbs give you powers: a Coin Magnet, a Sun Shield, a Sprint Boost, Glide Wings, Double Coins and Slow Time. Grab coins, gems, hearts and bomb crates, chain near misses into combos, and play as eight runners with their own perks: Nova, Bram the mine foreman, Lumi the peak scout, Tiko the acrobat, Rhea the desert ranger, Jax the neon courier, Mara the jungle tracker and Captain Finn. There are 1,200 stages across twelve worlds — the Cloudspire Ruins above a sea of sunrise clouds, the Emerald Wilds, the Frostfang Peaks under the aurora, the Sunscorch Dunes, the Ember Caldera, Lotus Lagoon, the Lantern Necropolis, the Crystal Deeps, the Storm Citadel, the Blossom Kingdom, sunken Atlantis and the Sun Temple — each with its own sky, sun, clouds, mountains and ruins on the horizon, waterfalls and floating islands, weather, foes, boss and music, and after that remix stages never end. The camera swoops round the runner as the colossus roars at the start, rides low with the mine cart, swings to the side on the zip-line, looks up at every boss and cranes over the sun gate when you clear a stage, and the next stage starts by itself. Coins buy wrist guns, bombs, powers, runners and nine upgrades in the Shop, and your progress is saved at every shrine, so you come back to the same leg.",
+    status: "live",
+    category: "runner",
+    ages: "",
+    accent: "#FFB03A",
+    accent2: "#2EC8C0",
+    cover: "/games/sunfang-run/card.webp",
+    hero: "/games/sunfang-run/cover.webp",
+    character: "/games/sunfang-run/cover.webp",
+    shots: [],
+    modes: [
+      { id: "stages", label: "Expeditions", color: "#FFB03A", desc: "1200 stages across 12 worlds, then endless remix stages", coins: 0 },
+    ],
+    howTo: [
+      { title: "Run from the colossus", text: "You took the Sunfang Idol and its stone guardian is right behind you. The runner runs by itself: you steer, jump and slide." },
+      { title: "Swipe to turn and dodge", text: "Swipe left or right to change lanes and to turn at every corner, just before the edge. Swipe up to jump gaps and beams, down to slide under gates and blades." },
+      { title: "Shoot, bomb and power up", text: "Your wrist gun fires by itself at guardians, totems, flyers and raiders. Throw bombs to blast traps out of the path, and grab orbs for magnets, shields, boosts, wings, double coins and slow time." },
+      { title: "Beat the boss, keep running", text: "Every stage ends in a boss chase: shoot it, bomb it and dodge its rocks, shockwaves and beams. Run through the sun gate and the next stage starts by itself." },
+    ],
+    controls: [
+      { keys: "Swipe ◀ ▶ / ← → / A D", action: "Change lanes and turn at corners" },
+      { keys: "Swipe ▲ / ↑ / W / Space", action: "Jump" },
+      { keys: "Swipe ▼ / ↓ / S", action: "Slide (or drop fast from a jump)" },
+      { keys: "BOMB / B", action: "Throw a bomb down the path" },
+      { keys: "POWER / Q", action: "Use a stored power" },
+      { keys: "CAM / C", action: "Change the camera" },
+      { keys: "Esc", action: "Pause" },
+    ],
+    faq: [
+      { q: "Is Sunfang Run free?", a: "Yes. Sunfang Run is free to play in your browser with no sign-up and nothing to download." },
+      { q: "What kind of game is it?", a: "A 3D temple escape runner: you swipe to turn corners, change lanes, jump and slide along cliff paths while a stone colossus chases you, with a wrist gun, bombs, powers and a boss at the end of every stage." },
+      { q: "How many levels are there?", a: "1,200 stages across twelve worlds, each an expedition of several legs ending in a boss chase. After that, remix stages never end." },
+      { q: "What happens if I hit a trap?", a: "You lose a heart and the colossus closes in. Run out of hearts and it catches you: that leg starts again with your hearts refilled, and you keep your coins." },
+      { q: "Does the game save my progress?", a: "Yes. You're saved at every shrine at the start of each leg, so you can leave any time and come back to the same leg." },
+      { q: "Does it work on phones?", a: "Yes. It's made for phones first, in portrait or landscape: swipe anywhere on the screen, with big BOMB, POWER and camera buttons. On a computer you play with the arrow keys." },
+    ],
+    skills: ["Reflexes", "Timing", "Focus", "Strategy"],
+    released: "2026-12-16",
+    art: "cover",
+    engine: "fang",
   },
   {
     slug: "stormblade-royale",

@@ -356,6 +356,15 @@ export type ArcadeSfx =
   | "coach_paint" | "coach_rocket" | "coach_zap" | "coach_snow" | "coach_laser" | "coach_hit" | "coach_splat" | "coach_boom" | "coach_boom_big" | "coach_raider" | "coach_rascal" | "coach_hook"
   | "coach_goo" | "coach_takedown" | "coach_banana" | "coach_glue" | "coach_drop" | "coach_firework" | "coach_drum" | "coach_plane" | "coach_whistle" | "coach_rocks" | "coach_warn" | "coach_gust"
   | "coach_storm" | "coach_moo" | "coach_baa" | "coach_leg" | "coach_leg_clear" | "coach_stage_clear" | "coach_boss" | "coach_slam" | "coach_fail" | "coach_tick" | "coach_combo" | "coach_region"
+  // Sunfang Run (scripts/gen_fang_audio.py)
+  | "fang_tap" | "fang_open" | "fang_buy" | "fang_equip" | "fang_upgrade" | "fang_start" | "fang_step" | "fang_jump" | "fang_land" | "fang_slide" | "fang_swish" | "fang_turn"
+  | "fang_stumble" | "fang_fall" | "fang_splash" | "fang_whoosh" | "fang_rail" | "fang_zip" | "fang_flap" | "fang_creak" | "fang_crumble" | "fang_blade" | "fang_saw" | "fang_fire"
+  | "fang_gate" | "fang_boulder" | "fang_dart" | "fang_spark" | "fang_twin" | "fang_scatter" | "fang_rifle" | "fang_arc" | "fang_rocket" | "fang_flame" | "fang_minigun" | "fang_hit"
+  | "fang_shatter" | "fang_squawk" | "fang_boom" | "fang_boom_big" | "fang_frost" | "fang_thunder" | "fang_cluster" | "fang_smoke" | "fang_throw" | "fang_crate" | "fang_power"
+  | "fang_magnet" | "fang_shield" | "fang_shield_hit" | "fang_boost" | "fang_wings" | "fang_double" | "fang_slowmo" | "fang_coin" | "fang_coins" | "fang_gem" | "fang_heart" | "fang_ring"
+  | "fang_roar" | "fang_stomp" | "fang_growl" | "fang_heartbeat" | "fang_boss" | "fang_boss_hit" | "fang_boss_down" | "fang_beam" | "fang_slam" | "fang_rocks" | "fang_bolt" | "fang_wave"
+  | "fang_summon" | "fang_screech" | "fang_leg" | "fang_shrine" | "fang_stage_clear" | "fang_ouch" | "fang_heart_lost" | "fang_caught" | "fang_revive" | "fang_tick" | "fang_bonus"
+  | "fang_near" | "fang_combo" | "fang_world"
   // Stormblade Royale (scripts/gen_blade_audio.py)
   | "blade_swing" | "blade_swing_heavy" | "blade_swing_fast" | "blade_hit" | "blade_hit_heavy" | "blade_crit" | "blade_clang" | "blade_charge" | "blade_dash" | "blade_block"
   | "blade_shot" | "blade_bolt" | "blade_blunder" | "blade_magic" | "blade_fireball" | "blade_cannon" | "blade_arc" | "blade_nova" | "blade_blink" | "blade_slam"

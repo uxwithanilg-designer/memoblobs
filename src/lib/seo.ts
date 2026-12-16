@@ -373,6 +373,12 @@ export const GAME_SEO: Record<string, GameSeo> = {
     keywords: ["police chase game", "police car game", "cop chase game 3d", "police driving game online", "car chase shooter", "police pursuit game", "open city car game", "free police games online"],
     updated: "2026-12-15",
   },
+  "sunfang-run": {
+    title: "Sunfang Run — 3D Temple Escape Runner: Swipe, Shoot & Outrun the Colossus",
+    description: "Grab the idol and run! Swipe through 3D cliff temples, jump traps, ride mine carts and zip-lines, shoot guardians and beat bosses. A free runner with 1,200 stages.",
+    keywords: ["temple run game", "endless runner game", "3d runner game online", "temple escape game", "running game for phones", "swipe runner game", "free running games online", "temple run style game"],
+    updated: "2026-12-16",
+  },
   "valet-vendetta": {
     title: "Valet Vendetta — 3D Car Parking Game: Park, Sneak, Chase & Shoot",
     description: "Steal back cars, drive them through living 3D cities and park them perfectly. Dodge searchlights, outrun gangs and wreck bosses in a free parking game with 1,200 stages.",
