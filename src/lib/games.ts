@@ -31,7 +31,7 @@ export interface Game {
   released?: string;
   /** "cover" = screenshot cover art, "character" = clay character on a colour card */
   art?: "cover" | "character";
-  engine?: "coil" | "bound" | "keep" | "hum" | "hollow" | "momo" | "coach" | "bolt" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon" | "sink" | "burrow" | "reef" | "finley" | "sugar" | "honk" | "nights" | "cubecake" | "moss" | "orbit" | "codefall" | "pulsewing" | "rustbowl" | "wish" | "siren" | "skydart" | "gloam" | "valet" | "tankjack" | "lantern";
+  engine?: "flare" | "coil" | "bound" | "keep" | "hum" | "hollow" | "momo" | "coach" | "bolt" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon" | "sink" | "burrow" | "reef" | "finley" | "sugar" | "honk" | "nights" | "cubecake" | "moss" | "orbit" | "codefall" | "pulsewing" | "rustbowl" | "wish" | "siren" | "skydart" | "gloam" | "valet" | "tankjack" | "lantern";
   host?: string;
 }
 
@@ -4955,6 +4955,62 @@ export const GAMES: Game[] = [
     released: "2026-12-16",
     art: "cover",
     engine: "coil",
+  },
+  {
+    slug: "flarepoint-heroes",
+    title: "Flarepoint Heroes: Arena 3D",
+    short: "A bright first-person hero shooter: pick one of four heroes, team up and take the Flare Point, run relics, climb the Gun Ladder, push the cart and bring down the Warden, 20 arenas, 1000+ stages",
+    tagline: "Pick a hero. Hold the point.",
+    description:
+      "Flarepoint Heroes: Arena 3D is a free online first-person hero shooter in sunny, colourful arenas. Pick one of four heroes and fight teams of rival heroes played by the computer: Brix the bruiser with his Boom Jar and Hammer Slam, Sora the striker with her Star Blade and Dash Cut, Rook the hunter with his marking Hatchet and rooftop Grapple, and Nova the tinkerer with her stunning Shock Orb and Blink. Every hero carries a main gun you choose — the Ranger rifle, the Hornet SMG, the Striker burst rifle, the Thunder shotgun, the Longshot sniper with its scope, or the Brute machine gun — plus a Hand Cannon to swap to. Each stage is one match with its own map, built fresh: adobe forts, temple steps, harbour streets, neon rooftops, railyards and a moon base, with houses, towers, crates, containers, sandbags and jump pads that throw you onto the roofs. There are nine kinds of match: Team Clash (first team to the target takedowns), Free-for-All, Flare Point (stand in the glowing ring with no rival inside), Relic Run (takedowns drop relics, bring them to the altar), the Gun Ladder (every two takedowns swap your gun for the next, the golden Sunspark wins it), Cart Push and Cart Stop, the Champion Duel, and a Warden Fight every 25 stages — a giant walker with a glowing core, a sweeping laser to jump, shockwaves, rocket barrages and drones. Rival heroes burst into sparks when they go down, and your Flare meter fills as you fight to earn three cards a match: perks like a double jump, faster healing, a bigger magazine or harder-hitting shots. Some stages add a twist: night matches, low gravity, snipers only, shotguns only, headhunt or giant rivals. There are 20 arenas — Sunfort Mesa, Jade Temple, Frostpeak Base, Harbor Row, Lantern Heights, Redrock Railyard, Coral Bay Resort, Neon District, Windmill Fields, Ember Foundry, Crystal Caverns, Skyport Docks, Maple Village, Lunar Outpost, Blossom Gardens, Oasis Bazaar, Clockwork Plaza, Aurora Glacier, Stormwall Citadel and Solar Crown — each with its own buildings, sky, weather and music. Win a match and the next stage starts by itself with a STAGE STARTED banner; lose and the same stage starts again, a little easier after a couple of tries. The game saves your stage, your coins and your skins. 1000 stages get tougher one by one — sharper rivals, bigger teams, higher targets — and after stage 1000 the remix stages go on forever. Coins buy 12 skins for the heroes. The music is composed live and changes with every arena and stage — desert guitar, taiko drums, surf rock, synthwave, funk, drum and bass, a marching band and a pounding Warden theme — and it builds as the match gets close; every shot, footstep and blast is placed around you in surround sound, and each match opens with a sweeping fly-over of the arena. Made for phones first, with a move stick, look drag, a big FIRE button, auto-fire and a soft aim assist, and it plays with a mouse and keyboard too.",
+    status: "live",
+    category: "shoot",
+    ages: "",
+    accent: "#FF7A1A",
+    accent2: "#3AA8FF",
+    cover: "/games/flarepoint-heroes/card.webp",
+    hero: "/games/flarepoint-heroes/cover.webp",
+    character: "/games/flarepoint-heroes/cover.webp",
+    shots: [],
+    modes: [
+      { id: "circuit", label: "The Circuit", color: "#FF7A1A", desc: "1000 stages across 20 arenas with 40 Warden fights, then endless remix stages", coins: 0 },
+    ],
+    howTo: [
+      { title: "Move, look and shoot", text: "Thumb the left side of the screen to move and drag the right side to look. Hold the big FIRE button to shoot — you can drag on it to aim at the same time. AIM (SCOPE on the sniper) aims down the sights. Auto-fire and a soft aim assist are on for touch screens; you can turn them off in the settings. On a computer, W A S D moves, click to lock the mouse and look, click to fire, right-click to aim." },
+      { title: "Pick a hero", text: "Brix, Sora, Rook and Nova each have a throw and a move: the Boom Jar and Hammer Slam, the Star Blade and Dash Cut, the Hatchet and Grapple, the Shock Orb and Blink. Tap their buttons (Q and E on a keyboard); the ring round each button shows when it's ready again." },
+      { title: "Win the match", text: "The goal shows at the start and at the top of the screen: reach the target takedowns, hold the Flare Point, bring relics to the altar, finish high in a Free-for-All, climb the Gun Ladder, push the cart to the far gate or stop the rivals' cart. A marker shows where the objective is." },
+      { title: "Cards", text: "Takedowns, assists and holding the point fill your Flare meter. Each time it reaches a mark you get a card: tap CARD (F) to turn it over for a perk that lasts the match." },
+      { title: "The Warden", text: "Every 25 stages the Warden walks in. Shoot the glowing core on its chest, jump over the laser that sweeps low, jump its shockwaves and get out of the red rings before the rockets land." },
+      { title: "Taken down", text: "Run out of health and you're back at your base after a few seconds; health comes back on its own when you stay out of fire. Lose a match and the same stage starts again — after a couple of tries the rivals ease off a little." },
+      { title: "Skins and the next stage", text: "Matches pay coins for skins. Win and the next stage starts by itself; your stage, coins and skins are saved." },
+    ],
+    controls: [
+      { keys: "Left thumb", action: "Move" },
+      { keys: "Drag right side", action: "Look" },
+      { keys: "FIRE (hold)", action: "Shoot (drag to aim)" },
+      { keys: "AIM / SCOPE", action: "Aim down the sights" },
+      { keys: "Power buttons", action: "Your hero's throw and move" },
+      { keys: "W A S D", action: "Move" },
+      { keys: "Mouse / click", action: "Look / shoot (click once to lock the mouse)" },
+      { keys: "Right-click / Shift", action: "Aim down the sights" },
+      { keys: "Space", action: "Jump" },
+      { keys: "Q / E", action: "Throw / move power" },
+      { keys: "R / X / F", action: "Reload / swap gun / flip a card" },
+      { keys: "Esc", action: "Pause" },
+    ],
+    faq: [
+      { q: "Is Flarepoint Heroes free?", a: "Yes. Flarepoint Heroes: Arena 3D is free to play in your browser with no sign-up and nothing to download." },
+      { q: "What kind of game is it?", a: "A first-person hero shooter in bright 3D arenas. You pick one of four heroes, each with a gun, a throw and a special move, and fight teams of rival heroes in team matches, Free-for-All, Flare Point, Relic Run, the Gun Ladder, Cart Push and Warden boss fights." },
+      { q: "Do I play against other people?", a: "No. Every rival and teammate is played by the computer, so a match is ready the moment you tap PLAY and it plays the same on any connection." },
+      { q: "How many stages are there?", a: "1000 stages across 20 arenas, with a Warden fight every 25 stages. After stage 1000 the remix stages mix the arenas and match types and go on forever." },
+      { q: "Does it get harder?", a: "Yes. It starts gentle and gets tougher stage by stage: the rivals aim and move better, the teams grow from three to five a side, the targets go up and twists like low gravity or snipers only turn up more often." },
+      { q: "Is it gory?", a: "No. It's bright and cartoony: when a hero goes down they burst into sparks and drop back in at their base a few seconds later." },
+      { q: "Does it work on phones?", a: "Yes. It's made for phones first: a move stick, drag to look, a big FIRE button, auto-fire and a soft aim assist. It also plays with a mouse and keyboard." },
+    ],
+    skills: ["Aiming", "Quick reactions", "Teamwork", "Map sense"],
+    released: "2026-12-17",
+    art: "cover",
+    engine: "flare",
   },
 ];
 

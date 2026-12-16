@@ -36,6 +36,11 @@ export const GAME_SEO: Record<string, GameSeo> = {
     description: "Slither across giant food tables in 3D: eat to grow, cut off rival snakes, win royales, team clashes and Glutton King boss fights. 20 worlds, 1000+ stages, free online.",
     keywords: ["snake game", "3d snake game", "snake io game", "snake arena game", "slither game online", "worm game online", "snake games free", "io games snake", "food snake game"],
   },
+  "flarepoint-heroes": {
+    title: "Flarepoint Heroes — Hero Arena Shooter Game 3D Online",
+    description: "A bright first-person hero shooter: pick a hero, team up and take the Flare Point, run relics, push the cart and bring down the Warden. 20 arenas, 1000+ stages, free.",
+    keywords: ["hero shooter game", "fps game online", "first person shooter browser", "arena shooter 3d", "team deathmatch game", "gun game online", "shooting games free", "3d shooter game online", "capture the point game"],
+  },
   blockbound: {
     title: "Blockbound — Sky Parkour Platformer Game 3D Online",
     description: "Run, jump and climb across floating block islands: grab the stars, race rivals, outclimb rising lava and topple stone Golems. 20 worlds, 1000+ stages, free online.",

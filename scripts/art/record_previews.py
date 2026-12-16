@@ -246,6 +246,16 @@ AUTO_JS = r"""(stage) => {
     window.__autoT = setInterval(() => { try { window.__ashkeep.autopilot(true); } catch (e) {} }, 300);
     return 'ashkeep-autopilot';
   }
+  // Flarepoint Heroes: a Team Clash in Sunfort Mesa, in first person; the autopilot runs, aims and fires for your hero
+  // (gun, crosshair, hit markers, takedowns), the match plays on by itself
+  if (window.__flarepoint && typeof window.__flarepoint.start === 'function') {
+    // into the game screen first (its PLAY would start the saved stage), then jump to a team clash
+    const play = [...document.querySelectorAll('button')].find((x) => /PLAY|CONTINUE/.test(x.textContent || ''));
+    if (play) play.click();
+    setTimeout(() => { try { window.__flarepoint.autopilot(true, 0.85); window.__flarepoint.start(13); window.__flarepoint.autopilot(true, 0.85); } catch (e) {} }, 500);
+    window.__autoT = setInterval(() => { try { if (!window.__flarepoint.isAuto) window.__flarepoint.autopilot(true, 0.85); } catch (e) {} }, 300);
+    return 'flarepoint-autopilot';
+  }
   // Coilfeast: an arena match on the Biryani Bazaar table; your snake plays it on its own autopilot (it can't lose its
   // hearts in the clip) among a dozen rivals, long enough to curl round them and cut them off
   if (window.__coil && typeof window.__coil.start === 'function') {

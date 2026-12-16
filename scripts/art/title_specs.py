@@ -101,6 +101,14 @@ TITLES = {
                L("DUNGEON ESCAPE", "Ultra-Regular.ttf", 0.3, dict(type="gold", grad=[[0, "#fff6d8"], [0.4, "#ffd27a"], [0.7, "#c8801e"], [1, "#6a3a08"]], side="#2a1604", rough=0.3, metal=0.85), track=0.24, dx=0.0, gap=1.2, bevel=0.006)],
         cam=dict(tilt=10, yaw=7, lens=55), world=dict(env="night", env_str=0.8), lights=dict(key=1150, fill=170, rim=2500, rim_col="#ff7a2a"),
         outline=[["#140a04", 9], ["#ff8a2a", 6], ["#070402", 7]], glow=["#ff8a2a", 24, 0.36]),
+    "flarepoint-heroes": dict(
+        lines=[L("FLAREPOINT", "RussoOne-Regular.ttf", 1.0, dict(type="gloss", grad=[[0, "#fff6b0"], [0.32, "#ffc93a"], [0.62, "#ff7a1a"], [1, "#c8300a"]], side="#7a1a04", rough=0.22),
+                 [P("#1a0a3a", 0.05, 0.2, kind="gloss", metal=0.3), P(WHITE, 0.085, 0.09, kind="matte"), P("#ff3a2a", 0.11, 0.06)], track=0.02, depth=0.17, bevel=0.022, shear=0.16),
+               L("HEROES", "RussoOne-Regular.ttf", 0.6, dict(type="gloss", grad=[[0, "#ffffff"], [0.55, "#dcecff"], [1, "#7aa8e8"]], side="#1a3a8a", rough=0.25),
+                 [P("#0e1a4a", 0.06, 0.16, kind="gloss"), P("#3aa8ff", 0.1, 0.08, kind="gloss")], track=0.3, gap=0.9, shear=0.16)],
+        ornaments=[O("star", -0.04, 0.12, 0.07, dict(type="gloss", color="#ffd23a", emit="#ffb020", emit_str=1.2), rot=14), O("sparkle", 1.03, 0.08, 0.09, SPARK, rot=-8),
+                   O("bar", 1.05, 0.7, 0.026, dict(type="gloss", color="#ffb03a", emit="#ff8a1a", emit_str=1.6), len=5, z=0), O("bar", -0.05, 0.7, 0.026, dict(type="gloss", color="#3aa8ff", emit="#3aa8ff", emit_str=1.6), len=5, z=0)],
+        cam=dict(tilt=8, yaw=-6, lens=58), world=dict(env="sunrise", env_str=0.9), seed=11),
     "coilfeast": dict(
         lines=[L("COILFEAST", "Fredoka-Bold.ttf", 1.0, None, [P("#4a0a2a", 0.06, 0.2), P(WHITE, 0.1, 0.1, kind="matte")],
                  mats=[G("#b8ffd8", "#3ad88a", "#1a8a4a"), G("#ffb0d0", "#ff4a8a", "#b0105a"), G("#fff08a", "#ffc21f", "#b8820a"), G("#ffd0a0", "#ff8a2a", "#b8500a"), G("#c8e0ff", "#4a9aff", "#1a5ab8")],
