@@ -53,5 +53,6 @@ export function useHollowHydrated() {
 export function assistFor(stage: number): number {
   const s = useHollow.getState();
   if (s.failStage !== stage) return 0;
-  return Math.min(1, Math.max(0, (s.fails - 1) * 0.34));
+  // past 1 after five losses in a row: one of the stage's creatures stays away
+  return s.fails >= 5 ? 1.2 : Math.min(1, Math.max(0, (s.fails - 1) * 0.34));
 }

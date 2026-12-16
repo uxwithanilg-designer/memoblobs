@@ -313,7 +313,8 @@ export class GM3D {
           const col = dc.v % PAINT_COLS, row = Math.floor(dc.v / PAINT_COLS);
           const u0 = col / PAINT_COLS, u1 = (col + 1) / PAINT_COLS, v1 = 1 - (row * 170) / 512, v0 = 1 - ((row + 1) * 170) / 512;
           wallQuad(paints, dc.x, dc.y, dc.face, 1.65, 0.64, 0.86, 0.045, u0, v0, u1, v1);
-          k.box(dx !== 0 ? 0.05 : 0.78, 1.0, dx !== 0 ? 0.78 : 0.05, wx - dx * 0.03, 1.65, wz - dy * 0.03, "#8a6a2a");
+          // the gilt frame: behind the canvas (its face stops short of the painting), showing as a border round it
+          k.box(dx !== 0 ? 0.03 : 0.78, 1.0, dx !== 0 ? 0.78 : 0.03, wx - dx * 0.016, 1.65, wz - dy * 0.016, "#8a6a2a");
           break;
         }
         case "window": {

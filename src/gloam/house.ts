@@ -443,9 +443,16 @@ function tryBuild(def: StageDef, r: Rng, simple = false): House | null {
   } else if (def.type === "masks") {
     // the altar stands a step into the room beside the way out
     let done = false;
-    for (const s of [2, -2, 3, -3]) {
-      const x = eo.ix + along[0] * s, y = eo.iy + along[1] * s;
-      if (!inb(x, y) || room[I(x, y)] !== exitRoom || block[I(x, y)] || t[I(x, y)] !== FLOOR) continue;
+    // beside the way out first, else anywhere in the exit's room (nearest first)
+    const spots: [number, number][] = [2, -2, 3, -3, 4, -4].map((k) => [eo.ix + along[0] * k, eo.iy + along[1] * k]);
+    const er = rooms[exitRoom];
+    const rest: [number, number][] = [];
+    for (let y = er.y; y < er.y + er.h; y++) for (let x = er.x; x < er.x + er.w; x++) rest.push([x, y]);
+    rest.sort((p, q) => Math.hypot(p[0] - eo.ix, p[1] - eo.iy) - Math.hypot(q[0] - eo.ix, q[1] - eo.iy));
+    for (const [x, y] of [...spots, ...rest]) {
+      // never in a doorway's way (it would shut the exit's room off), nor where you'd stand to open furniture
+      if (!inb(x, y) || room[I(x, y)] !== exitRoom || block[I(x, y)] || near[I(x, y)] || t[I(x, y)] !== FLOOR) continue;
+      if (props.some((pr) => { const [fx, fy] = DIRS[pr.face]; for (let k = 0; k < pr.len; k++) { const px = pr.x + (pr.face % 2 === 0 ? k : 0), py = pr.y + (pr.face % 2 === 1 ? k : 0); if (px + fx === x && py + fy === y) return true; } return false; })) continue;
       const id = props.length;
       block[I(x, y)] = id + 1;
       if (!roomOk(exitRoom)) { block[I(x, y)] = 0; continue; }

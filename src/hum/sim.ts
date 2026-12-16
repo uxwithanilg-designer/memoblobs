@@ -427,14 +427,15 @@ export class Sim {
 
   // ---------------------------------------------------------------- things you do
   /** what the action button would do now */
+  /** close enough to the keypad to use it */
+  nearKeypad() { const h = this.h; return h.seal.kind === "keypad" && !this.sealOpen && Math.hypot(h.seal.x + 0.5 - this.p.x, h.seal.y + 0.5 - this.p.y) < 1.5; }
   context(): { k: "hide" | "unhide" | "search" | "close" | "code" | "read"; id: number; label: string } | null {
     const p = this.p, h = this.h;
     if (this.caughtT > 0 || this.escaping) return null;
     if (p.hidden >= 0) return { k: "unhide", id: p.hidden, label: "LEAVE" };
     if (p.searching >= 0) return null;
-    if (h.seal.kind === "keypad" && !this.sealOpen && Math.hypot(h.seal.x + 0.5 - p.x, h.seal.y + 0.5 - p.y) < 1.5) return { k: "code", id: -1, label: "CODE" };
     const fx = -Math.sin(p.yaw), fy = -Math.cos(p.yaw);
-    let best: { k: "hide" | "search"; id: number; label: string } | null = null, bs = 1e9;
+    let best: { k: "hide" | "search"; id: number; label: string } | null = null, bs = 1e9, bf = -1;
     for (const pr of h.props) {
       if (!(pr.hide || (pr.search && !pr.searched))) continue;
       const fr = this.frontOf(pr);
@@ -444,7 +445,16 @@ export class Sim {
       const facing = (cx * fx + cy * fy) / cl;
       const score = d - facing * 0.6;
       if (facing < -0.2) continue;
-      if (score < bs) { bs = score; best = pr.search && !pr.searched ? { k: "search", id: pr.id, label: "SEARCH" } : { k: "hide", id: pr.id, label: "HIDE" }; }
+      if (score < bs) { bs = score; bf = facing; best = pr.search && !pr.searched ? { k: "search", id: pr.id, label: "SEARCH" } : { k: "hide", id: pr.id, label: "HIDE" }; }
+    }
+    // the keypad, when you're by it — unless you're facing a drawer or a hiding place beside it more than the keypad
+    // (else furniture next to the keypad could never be searched, and a code note in it could never be found)
+    if (this.nearKeypad()) {
+      const kd = h.decos.find((q) => q.kind === "keypad");
+      const [kdx, kdy] = kd ? DIRS[kd.face] : [0, 0];
+      const kx = h.seal.x + 0.5 + kdx * 0.5 - p.x, ky = h.seal.y + 0.5 + kdy * 0.5 - p.y, kl = Math.hypot(kx, ky) || 1;
+      // (a drawer right under the keypad wins a tie until it's been searched; a hiding place there never does)
+      if (!best || (kx * fx + ky * fy) / kl > bf + (best.k === "search" ? 0.02 : -0.02)) return { k: "code", id: -1, label: "CODE" };
     }
     if (best) return best;
     // shut an open door you're next to (not standing in)
@@ -999,7 +1009,7 @@ export class Sim {
       if (this.botT <= 0 || this.botGoal < 0) this.botPlan();
       const c = this.context();
       if (c && c.k === "search" && this.botGoalProp === c.id) { this.act(); this.botGoalProp = -1; this.botGoal = -1; this.botStuckT = 0; return; }
-      if (c && c.k === "code" && this.p.notes.every(Boolean) && !this.botCode) { this.botCode = true; this.enterCode(h.code.dig); return; }
+      if (this.nearKeypad() && this.p.notes.every(Boolean) && !this.botCode && this.p.hidden < 0 && this.p.searching < 0) { this.botCode = true; this.enterCode(h.code.dig); return; }
     }
     if (this.botGoal < 0) return;
     // walk the field towards the goal
