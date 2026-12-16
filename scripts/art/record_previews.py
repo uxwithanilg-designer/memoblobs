@@ -236,6 +236,16 @@ AUTO_JS = r"""(stage) => {
     window.__autoT = setInterval(() => { try { window.__moss.autopilot(true); } catch (e) {} }, 300);
     return 'moss-autopilot';
   }
+  // Ashkeep: The Chase in the Gaol Cells; the hooded Gaoler comes down the torchlit halls and the autopilot runs past
+  // the spike floors for the Great Gate in first person, lantern in hand (it can't be caught in the clip), stages roll on
+  if (window.__ashkeep && typeof window.__ashkeep.start === 'function') {
+    // into the game screen first (its ENTER would start the saved stage), then jump to a chase stage
+    const enter = [...document.querySelectorAll('button')].find((x) => /ENTER|CONTINUE/.test(x.textContent || ''));
+    if (enter) enter.click();
+    setTimeout(() => { try { window.__ashkeep.autopilot(true); window.__ashkeep.start(26); window.__ashkeep.autopilot(true); } catch (e) {} }, 500);
+    window.__autoT = setInterval(() => { try { window.__ashkeep.autopilot(true); } catch (e) {} }, 300);
+    return 'ashkeep-autopilot';
+  }
   // Afterhum: The Chase in the Yellow Halls; the Faceless comes down the hall under the humming tubes and the
   // autopilot runs for the green EXIT door in first person (it can't be caught in the clip), stages roll on by themselves
   if (window.__afterhum && typeof window.__afterhum.start === 'function') {

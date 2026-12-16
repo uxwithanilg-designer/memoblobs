@@ -95,6 +95,12 @@ TITLES = {
         ornaments=[O("bar", -0.06, 0.42, 0.03, dict(type="gloss", color="#ffd23a", metal=0.9), len=7, z=0), O("bar", -0.1, 0.56, 0.022, dict(type="gloss", color="#ff6a1a", metal=0.8), len=4, z=0),
                    O("bar", 1.06, 0.42, 0.03, dict(type="gloss", color="#ffd23a", metal=0.9), len=7, z=0)],
         cam=dict(tilt=12, yaw=-10, lens=50), world=dict(env="sunset", env_str=0.8), glow=["#ff7a1a", 26, 0.35]),
+    "ashkeep": dict(
+        # Ultra's glyphs have overlapping contours that spike when a plate is bevelled round them in 3D: the rim is 2D rings instead
+        lines=[L("ASHKEEP", "Ultra-Regular.ttf", 1.0, dict(type="gloss", grad=[[0, "#fff4dc"], [0.3, "#e8d2a8"], [0.62, "#a88c64"], [1, "#4a3a28"]], side="#22180e", rough=0.55, tex="stone", tex_col="#7a6648", tex_scale=7, bump=0.35), track=0.06, depth=0.15, bevel=0.006),
+               L("DUNGEON ESCAPE", "Ultra-Regular.ttf", 0.3, dict(type="gold", grad=[[0, "#fff6d8"], [0.4, "#ffd27a"], [0.7, "#c8801e"], [1, "#6a3a08"]], side="#2a1604", rough=0.3, metal=0.85), track=0.24, dx=0.0, gap=1.2, bevel=0.006)],
+        cam=dict(tilt=10, yaw=7, lens=55), world=dict(env="night", env_str=0.8), lights=dict(key=1150, fill=170, rim=2500, rim_col="#ff7a2a"),
+        outline=[["#140a04", 9], ["#ff8a2a", 6], ["#070402", 7]], glow=["#ff8a2a", 24, 0.36]),
     "afterhum": dict(
         lines=[L("AFTERHUM", "RubikMonoOne-Regular.ttf", 1.0, dict(type="gloss", grad=[[0, "#fffbe0"], [0.35, "#fff09a"], [0.65, "#e8c83a"], [1, "#7a6408"]], side="#3a3004", rough=0.3), [P("#0c0a02", 0.05, 0.2, kind="gloss", metal=0.4), P("#3aff8a", 0.08, 0.07, kind="neon", emit_str=1.6), P("#060502", 0.105, 0.06)], track=0.04, depth=0.14, bevel=0.016),
                L("BACKROOMS ESCAPE", "Silkscreen-Bold.ttf", 0.3, dict(type="gloss", grad=[[0, "#ffffff"], [0.6, "#eaf0e4"], [1, "#a8b4a0"]], side="#2a3024"), [P("#080a06", 0.05, 0.14, kind="gloss"), P("#2a9a5a", 0.08, 0.06, kind="neon", emit_str=1.0)], track=0.16, dx=0.0, gap=1.15)],

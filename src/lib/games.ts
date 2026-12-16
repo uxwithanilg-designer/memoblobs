@@ -31,7 +31,7 @@ export interface Game {
   released?: string;
   /** "cover" = screenshot cover art, "character" = clay character on a colour card */
   art?: "cover" | "character";
-  engine?: "hum" | "hollow" | "momo" | "coach" | "bolt" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon" | "sink" | "burrow" | "reef" | "finley" | "sugar" | "honk" | "nights" | "cubecake" | "moss" | "orbit" | "codefall" | "pulsewing" | "rustbowl" | "wish" | "siren" | "skydart" | "gloam" | "valet" | "tankjack" | "lantern";
+  engine?: "keep" | "hum" | "hollow" | "momo" | "coach" | "bolt" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon" | "sink" | "burrow" | "reef" | "finley" | "sugar" | "honk" | "nights" | "cubecake" | "moss" | "orbit" | "codefall" | "pulsewing" | "rustbowl" | "wish" | "siren" | "skydart" | "gloam" | "valet" | "tankjack" | "lantern";
   host?: string;
 }
 
@@ -4795,6 +4795,62 @@ export const GAMES: Game[] = [
     released: "2026-12-16",
     art: "cover",
     engine: "hum",
+  },
+  {
+    slug: "ashkeep",
+    title: "Ashkeep: Dungeon Escape 3D",
+    short: "A first-person 3D dungeon escape horror game: creep through a torchlit castle dungeon, find old keys and rune scrolls, dodge spikes, swinging blades and falling gates, hide from what hunts you and reach the Great Gate, 20 depths, 1000+ stages",
+    tagline: "Mind the traps. Find the gate.",
+    description:
+      "Ashkeep: Dungeon Escape 3D is a free online first-person horror escape game set in the dungeons under an old castle. You wake in the gaol under the Ashkeep with a tallow torch and a pounding head, and the only way out is up through the dark: every stage is a new stretch of the dungeon, built fresh, and you have to find what opens the Great Gate and get through it before something finds you. Thumb the left side to walk (push far to run, a little to sneak), drag the right side to look around, and tap the big button to do what's in front of you: hide in an armoire, under a prison bunk or inside a stone tomb, search chests, drawers and crates, shut a plank door behind you, or turn the stones of a rune seal. Three kinds of things walk the halls. The Gaoler — tall and hooded, keys clinking at its belt, two ember eyes — patrols, hears your steps and the doors, searches where it lost you and chases you when it sees you; the Hollow Knights, suits of armour with nobody inside, only move while nobody is looking at them; and the Gnawer is blind and hunts by sound alone. And the dungeon itself fights back: spike floors that rattle and shoot up, crescent blades that swing from the vault, pressure plates that send darts flying from the wall and iron gates that slam down in the arches — each one keeps its own rhythm, so watch, wait and dash. Your lantern burns oil: shutter it under the wall torches to save it, and FLARE it when something gets too close — the burst of fire drives it back. Every stage is one of nine kinds: Iron Keys, Rune Seal (find the rune scrolls, each a rune and a number), Broken Winch (bring the cogs back), Braziers (light every ritual fire), Until the Bell, The Chase, Lost Relics for the altar, Silver Bell (follow its ringing by ear) and a stage with the Warden, an elder Gaoler, in the middle and at the end of every depth. There are 20 depths — the Gaol Cells, Rat Warrens, the Old Armory, Flooded Cisterns, the Bone Crypts, Kitchen Cellars, the Great Library, the Chapel Undercroft, Moss Caverns, the Alchemist's Wing, Frost Vaults, the Ember Forge, the Barracks, the Royal Bedchambers, the Treasury Vault, the Spider Galleries, the Sunken Keep, the Clockwork Tower, the Throne Depths and the Abyss Gate — each with its own stone, floors, furniture, torchlight, music and creatures. SENSE shows what you need, the traps and what hunts you through the walls for a moment, and the map remembers every room you have seen. You have three hearts: get caught or hit by a trap and you lose one; red potions give one back. Clear a stage and the next one starts by itself with a STAGE STARTED banner; the game saves the stage you reached and your hearts. 1000 stages get tougher one by one — bigger dungeons, more keys and runes, more and faster traps, faster and sharper creatures, fewer hiding places and a thirstier lantern — and after stage 1000 the remix stages mix two depths together and go on forever. Pick up gold crowns to buy eight lanterns that reach further, shine wider or burn longer. The music is composed live and changes with every depth and every stage — a hurdy-gurdy in the gaol, a lute in the warrens, low strings in the armoury, a harp over the cisterns, an organ in the crypts, a choir, a wooden flute, a hammered dulcimer — and swells when something closes in; every step, door, trap and breath is placed around you in surround, and the camera cuts to whatever catches you and to every new trap you meet. Made for phones first, and it plays with a mouse and keyboard too.",
+    status: "live",
+    category: "adventure",
+    ages: "",
+    accent: "#FFB860",
+    accent2: "#8A2A1A",
+    cover: "/games/ashkeep/card.webp",
+    hero: "/games/ashkeep/cover.webp",
+    character: "/games/ashkeep/cover.webp",
+    shots: [],
+    modes: [
+      { id: "depths", label: "The dungeon depths", color: "#FFB860", desc: "1000 stages across 20 depths with 40 Warden stages, then endless remix stages", coins: 0 },
+    ],
+    howTo: [
+      { title: "Walk and look", text: "Thumb the left side of the screen to walk: push far to run, a little to sneak. Drag the right side to look around. On a computer use W A S D or the arrows, Shift to run, C to sneak, and drag the mouse to look." },
+      { title: "Find the Great Gate", text: "Every stage asks for something before the Great Gate opens: old keys, the runes for the rune seal, cogs for the winch, braziers to light, relics for the altar, the silver bell, or just lasting until the bell tolls. The goal shows at the start and at the top of the screen." },
+      { title: "Mind the traps", text: "Spike floors rattle before they shoot up, blades swing from the vault, pressure plates fire darts across from the wall and iron gates slam down in the arches. Each one keeps a rhythm: watch it, wait for the gap and go. A trap that hits you takes a heart." },
+      { title: "Hide", text: "Armoires, bunks, beds and stone tombs are hiding places: tap HIDE in front of one. Nothing can find you there unless it saw you get in. Wait until its steps fade, then tap LEAVE." },
+      { title: "Flare your lantern", text: "🔥 FLARE burns a gulp of oil in a burst of fire: whatever stands close in your light recoils and runs, and a Hollow Knight falls apart. It needs a while to come back, so save it for when you need it." },
+      { title: "Stay quiet", text: "Running, slamming doors, stepping on a plate and a wrong rune are loud. Sneak past the blind Gnawer, keep your eyes on the Hollow Knights (they only move when you look away) and break the Gaoler's line of sight when it chases you." },
+      { title: "Lantern, SENSE and map", text: "The lantern button shutters your light — it burns oil, so close it under the wall torches. 👁 SENSE shows what you need (gold), the traps nearby (amber) and what hunts you (red) through the walls for a moment. 🗺 shows every room you've seen." },
+      { title: "Hearts and the next stage", text: "You have three hearts; red potions give one back (up to five). Lose them all and the same stage restarts — after a few tries in a row the dungeon goes a little easier. Go through the Great Gate and the next stage starts by itself; your stage, hearts, crowns and lanterns are saved." },
+    ],
+    controls: [
+      { keys: "Left thumb", action: "Walk (far = run, little = sneak)" },
+      { keys: "Drag right side", action: "Look around" },
+      { keys: "Action button", action: "Hide / search / door / rune seal" },
+      { keys: "🔥 FLARE", action: "Drive back what's close" },
+      { keys: "Lantern / 👁 / 🗺", action: "Light / SENSE / map" },
+      { keys: "W A S D / arrows", action: "Walk" },
+      { keys: "Shift / C", action: "Run / sneak" },
+      { keys: "E / Space", action: "Action" },
+      { keys: "F", action: "Flare" },
+      { keys: "Q or L / R / Tab", action: "Light / SENSE / map" },
+      { keys: "Esc", action: "Pause" },
+    ],
+    faq: [
+      { q: "Is Ashkeep free?", a: "Yes. Ashkeep: Dungeon Escape 3D is free to play in your browser with no sign-up and nothing to download." },
+      { q: "What kind of game is it?", a: "A first-person 3D dungeon escape horror game: creep through a torchlit castle dungeon, find keys, runes and cogs, dodge its traps, hide from the creatures that hunt you, and reach the Great Gate to the next stage." },
+      { q: "How many stages are there?", a: "1000 stages across 20 depths, with a Warden stage in the middle and at the end of every depth. After stage 1000 the remix stages mix two depths together and go on forever." },
+      { q: "Is it very scary?", a: "It's tense rather than gory: dark stone halls, torchlight, footsteps, traps and chases, with no blood. You can always hide or flare your lantern, and the dungeon goes a little easier after a few tries." },
+      { q: "Does it get harder?", a: "Yes. It starts gently — the first stages have no traps at all — and every stage after is a little tougher: bigger dungeons, more keys and runes, new traps that come faster, faster and sharper creatures, fewer hiding places and a thirstier lantern." },
+      { q: "What happens when I'm caught?", a: "You lose a heart and wake up nearby. Lose all your hearts and the same stage restarts. The game saves the stage you reached, so you come back to it next time." },
+      { q: "Does it work on phones?", a: "Yes. It's made for phones first: thumb the left side to walk, drag the right side to look, and tap FLARE and the big action button. It also plays with a mouse and keyboard." },
+    ],
+    skills: ["Timing", "Stealth", "Exploring", "Keeping calm"],
+    released: "2026-12-16",
+    art: "cover",
+    engine: "keep",
   },
 ];
 
