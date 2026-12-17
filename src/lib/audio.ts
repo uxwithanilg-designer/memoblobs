@@ -365,6 +365,15 @@ export type ArcadeSfx =
   | "fang_roar" | "fang_stomp" | "fang_growl" | "fang_heartbeat" | "fang_boss" | "fang_boss_hit" | "fang_boss_down" | "fang_beam" | "fang_slam" | "fang_rocks" | "fang_bolt" | "fang_wave"
   | "fang_summon" | "fang_screech" | "fang_leg" | "fang_shrine" | "fang_stage_clear" | "fang_ouch" | "fang_heart_lost" | "fang_caught" | "fang_revive" | "fang_tick" | "fang_bonus"
   | "fang_near" | "fang_combo" | "fang_world"
+  // Ribbon Rush (scripts/gen_ribbon_audio.py)
+  | "ribbon_tap" | "ribbon_open" | "ribbon_buy" | "ribbon_equip" | "ribbon_upgrade" | "ribbon_start" | "ribbon_whoosh" | "ribbon_light" | "ribbon_go" | "ribbon_checkpoint" | "ribbon_split_good" | "ribbon_finish"
+  | "ribbon_medal_gold" | "ribbon_medal_silver" | "ribbon_medal_bronze" | "ribbon_record" | "ribbon_pass" | "ribbon_boost" | "ribbon_nitro" | "ribbon_jump" | "ribbon_land" | "ribbon_land_big" | "ribbon_scrape" | "ribbon_bump"
+  | "ribbon_skid" | "ribbon_crash" | "ribbon_fall" | "ribbon_respawn" | "ribbon_loop" | "ribbon_coin" | "ribbon_heart" | "ribbon_power" | "ribbon_shield" | "ribbon_magnet" | "ribbon_slowmo" | "ribbon_ghost"
+  | "ribbon_double" | "ribbon_overdrive" | "ribbon_repair" | "ribbon_ammo" | "ribbon_crate" | "ribbon_blaster" | "ribbon_twin" | "ribbon_scatter" | "ribbon_rail" | "ribbon_homing" | "ribbon_arc" | "ribbon_frost"
+  | "ribbon_plasma" | "ribbon_hit" | "ribbon_hit_metal" | "ribbon_boom" | "ribbon_boom_big" | "ribbon_shield_hit" | "ribbon_drone" | "ribbon_zap_enemy" | "ribbon_turret" | "ribbon_mine" | "ribbon_laser_gate" | "ribbon_block"
+  | "ribbon_missile" | "ribbon_alarm" | "ribbon_spike" | "ribbon_oil" | "ribbon_emp" | "ribbon_cluster" | "ribbon_shock" | "ribbon_jet" | "ribbon_whistle" | "ribbon_boss" | "ribbon_boss_hit" | "ribbon_boss_down"
+  | "ribbon_stomp" | "ribbon_cannon" | "ribbon_rotor" | "ribbon_laser_big" | "ribbon_heat_start" | "ribbon_heat_clear" | "ribbon_stage_clear" | "ribbon_world" | "ribbon_eliminated" | "ribbon_out" | "ribbon_warn" | "ribbon_tick"
+  | "ribbon_combo" | "ribbon_stunt" | "ribbon_crowd"
   // Stormblade Royale (scripts/gen_blade_audio.py)
   | "blade_swing" | "blade_swing_heavy" | "blade_swing_fast" | "blade_hit" | "blade_hit_heavy" | "blade_crit" | "blade_clang" | "blade_charge" | "blade_dash" | "blade_block"
   | "blade_shot" | "blade_bolt" | "blade_blunder" | "blade_magic" | "blade_fireball" | "blade_cannon" | "blade_arc" | "blade_nova" | "blade_blink" | "blade_slam"

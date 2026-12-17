@@ -31,7 +31,7 @@ export interface Game {
   released?: string;
   /** "cover" = screenshot cover art, "character" = clay character on a colour card */
   art?: "cover" | "character";
-  engine?: "hush" | "flare" | "coil" | "bound" | "keep" | "hum" | "hollow" | "momo" | "coach" | "bolt" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon" | "sink" | "burrow" | "reef" | "finley" | "sugar" | "honk" | "nights" | "cubecake" | "moss" | "orbit" | "codefall" | "pulsewing" | "rustbowl" | "wish" | "siren" | "skydart" | "gloam" | "valet" | "tankjack" | "lantern" | "fang";
+  engine?: "hush" | "flare" | "coil" | "bound" | "keep" | "hum" | "hollow" | "momo" | "ribbon" | "coach" | "bolt" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon" | "sink" | "burrow" | "reef" | "finley" | "sugar" | "honk" | "nights" | "cubecake" | "moss" | "orbit" | "codefall" | "pulsewing" | "rustbowl" | "wish" | "siren" | "skydart" | "gloam" | "valet" | "tankjack" | "lantern" | "fang";
   host?: string;
 }
 
@@ -4681,6 +4681,55 @@ export const GAMES: Game[] = [
     released: "2026-12-16",
     art: "cover",
     engine: "coach",
+  },
+  {
+    slug: "ribbon-rush",
+    title: "Ribbon Rush: Stunt Track Racer 3D",
+    short: "A 3D stunt track racing game: race a stunt car along a ribbon track floating in the sky through loops, corkscrews, wall rides and big jumps, beat medal times and rival crews, blast drones and bosses, 1,200 long stages",
+    tagline: "Hold the line. Fly the loop.",
+    description:
+      "Ribbon Rush: Stunt Track Racer 3D is a free 3D racing game you play in your browser. The track is a ribbon of road floating high in the air: it climbs, dives, banks into fast sweepers, rolls into corkscrews, flips into full loops, runs up the walls of half-pipes, spirals through helixes and launches you over chasms onto the next piece. Walls guard the bends, but the jumps and the fast edges are open, so a mistake sends you tumbling off — and back on the ribbon a moment later. Every stage is a run of heats seen in full 3D through one of twelve worlds: Sunny Meadows with windmills and a mirror lake, Frostpeak Pass with snowy pines and white peaks, Redrock Canyon with towering mesas, the Azure Coast with bridges over a turquoise sea and a lighthouse, the Neon Megacity with glowing towers and rain-slick skyways, Ember Volcano with rivers of lava, Blossom Valley with cherry trees and pagodas, the Emerald Jungle with waterfalls and stone temples, the Cloud Kingdom of floating islands, the Amber Woods, the Golden Dunes with an oasis and pyramids, and the Starfield Arena under ringed planets. Heats change all the time: Time Trials against bronze, silver, gold and the rare apex medal times with a ghost car to chase, Rival Races against a crew of racers, Coin Rushes, Stunt Shows that score big air, loops and wall rides, Gauntlets full of drones, turrets, mines, laser gates and pop-up blocks, Eliminations where the last car at each checkpoint is out — and a Boss Duel at the end of every stage against the Hay-Baler Juggernaut, the Avalanche Strider, the Tidebreaker Gunship, the Gridlock Titan, the Magma Colossus, the Shogun Mech, the Stormcloud Dreadnought, the Nova Overlord and more, a tank, gunship, walker or mech that fires shells, missiles, laser fences and stomps while you race. Your roof gun aims and fires by itself, or you fire it yourself: there are eight guns — the Pulse Blaster, Twin Repeater, Scatter Cannon, Rail Lance, homing Seeker Darts, chaining Arc Zapper, Frost Ray and Plasma Cannon — and six bombs you carry and swap between: Spike Mines, Oil Slicks, EMP Pulses, Cluster Bombs, Shock Rings and Air Strikes. Hit boost pads, fill your nitro with stunts and takedowns, sweep coin lines through the loops and over the jumps, smash crates and grab hearts and power-ups: a shield, a coin magnet, slow motion, ghost mode, double coins and gun overdrive. Eight cars wait in the Garage — the Comet F open-wheeler, Viper GT, Hornet Rally, Dune Hopper buggy, Phantom X, Titan V8, Nova Glide and the Zenith LMP — with eight upgrades for the engine, nitro tank, tyres, armour, gun power, coin magnet, bomb rack and luck. There are 1,200 stages across the twelve worlds, each with its own scenery, landmarks, weather, times of day, rival crew, music and boss, and after that remix stages never end. Stages are long, with six to nine heats each. The camera cranes over the track as a heat starts, swings to the side for jumps and loops in slow motion, catches every takedown, looks up at every boss and circles your car at the finish, and the next heat and the next stage start by themselves. Your progress is saved at the start of every heat, so you come back right where you left off.",
+    status: "live",
+    category: "racing",
+    ages: "",
+    accent: "#FF4D6D",
+    accent2: "#2AF0FF",
+    cover: "/games/ribbon-rush/card.webp",
+    hero: "/games/ribbon-rush/cover.webp",
+    character: "/games/ribbon-rush/cover.webp",
+    shots: [],
+    modes: [
+      { id: "stages", label: "World Tour", color: "#FF4D6D", desc: "1200 stages across 12 worlds, then endless remix stages", coins: 0 },
+    ],
+    howTo: [
+      { title: "Drive", text: "On a phone, hold the LEFT and RIGHT pads to steer; auto-gas drives at a safe speed while you brake and boost (switch it off to hold GAS yourself). On a computer, W A S D or the arrows, Shift for nitro." },
+      { title: "Stay on the ribbon", text: "Brake before hairpins and keep your speed up through loops and wall rides. Jumps and fast edges have no walls: fly off and you're put back on the track in a moment. Steer in the air to spin and land straight." },
+      { title: "Heats and medals", text: "Each stage is a run of heats: beat the medal times, finish in the top three, score stunts, sweep coins and survive eliminations. The next heat starts by itself and a boss duel ends every stage." },
+      { title: "Guns and bombs", text: "Your roof gun shoots drones, turrets, mines and rivals by itself (turn AUTO FIRE off to fire with Space). BOMB (Q) drops or throws a bomb and the swap chip (X) changes the kind. Coins buy cars, guns, bombs and upgrades." },
+    ],
+    controls: [
+      { keys: "LEFT / RIGHT pads / A D / arrows", action: "Steer, spin in the air" },
+      { keys: "GAS / W / up", action: "Speed up (auto-gas can do it)" },
+      { keys: "BRAKE / S / down", action: "Brake" },
+      { keys: "NITRO / Shift / N", action: "Nitro boost" },
+      { keys: "BOMB / Q / E / B", action: "Use a bomb" },
+      { keys: "Swap chip / X / Tab", action: "Change the bomb kind" },
+      { keys: "FIRE / Space", action: "Fire the roof gun (auto-fire can do it)" },
+      { keys: "R", action: "Back on the track" },
+      { keys: "Esc", action: "Pause" },
+    ],
+    faq: [
+      { q: "Is Ribbon Rush free?", a: "Yes. Ribbon Rush: Stunt Track Racer 3D is free to play in your browser with no sign-up and nothing to download." },
+      { q: "What kind of game is it?", a: "A 3D stunt track racer: you race along a floating ribbon of road full of loops, corkscrews, wall rides, half-pipes, helixes and jumps over chasms, against the clock, rival crews and bosses, with a roof gun and bombs." },
+      { q: "How long is a stage?", a: "Long: each stage is a run of six to nine heats ending in a boss duel. The next heat and stage start by themselves, and you're saved at the start of every heat." },
+      { q: "How many levels are there?", a: "1,200 stages across twelve worlds, each with its own scenery, weather, rival crew, music and boss. After that, remix stages never end." },
+      { q: "What happens if I fall off the track?", a: "You're put straight back on the ribbon a little behind where you fell, with a small speed boost. If a jump keeps beating you, the game moves you past it after a few tries." },
+      { q: "Does it work on phones?", a: "Yes. It's made for phones first, in portrait or landscape, with big steering pads for your thumb, NITRO and BRAKE buttons, auto-gas and auto-fire, and plays with the keyboard on a computer." },
+    ],
+    skills: ["Racing lines", "Timing", "Reflexes", "Nerve"],
+    released: "2026-12-17",
+    art: "cover",
+    engine: "ribbon",
   },
   {
     slug: "lanternlost",

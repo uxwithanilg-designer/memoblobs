@@ -66,6 +66,11 @@ export const GAME_SEO: Record<string, GameSeo> = {
     description: "Sneak through a dark old house at night: find keys, crack codes, hide in wardrobes and escape the things that hunt you. 1000+ stages, free online.",
     keywords: ["horror escape game", "horror games online", "hide and seek horror", "escape the house", "first person horror", "scary games free", "3d horror game", "haunted house game", "stealth escape game"],
   },
+  "ribbon-rush": {
+    title: "Ribbon Rush — Stunt Track Racing Game 3D Online",
+    description: "Race a stunt car on a sky-high ribbon track: loops, corkscrews, wall rides and jumps, rival crews, guns, bombs and bosses. 1200 stages, free online.",
+    keywords: ["stunt track racing", "stunt car game", "track racing game 3d", "loop track racing", "racing games online", "car stunt game", "time trial racing", "3d racing game", "stunt racer online", "sky track racing"],
+  },
   "cliffhanger-coach": {
     title: "Cliffhanger Coach — Open Bus Driving Game 3D Online",
     description: "Drive an open-top bus on cliff roads, stop at every stop and don't let riders fly off! Turrets, bombs, bosses, 12 regions, 1200 stages, free online.",
