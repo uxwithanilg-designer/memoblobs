@@ -31,7 +31,7 @@ export interface Game {
   released?: string;
   /** "cover" = screenshot cover art, "character" = clay character on a colour card */
   art?: "cover" | "character";
-  engine?: "grin" | "hush" | "flare" | "coil" | "bound" | "keep" | "hum" | "hollow" | "momo" | "ribbon" | "coach" | "bolt" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon" | "sink" | "burrow" | "reef" | "finley" | "sugar" | "honk" | "nights" | "cubecake" | "moss" | "orbit" | "codefall" | "pulsewing" | "rustbowl" | "wish" | "siren" | "skydart" | "gloam" | "valet" | "tankjack" | "route" | "lantern" | "fang";
+  engine?: "vault" | "grin" | "hush" | "flare" | "coil" | "bound" | "keep" | "hum" | "hollow" | "momo" | "ribbon" | "coach" | "bolt" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon" | "sink" | "burrow" | "reef" | "finley" | "sugar" | "honk" | "nights" | "cubecake" | "moss" | "orbit" | "codefall" | "pulsewing" | "rustbowl" | "wish" | "siren" | "skydart" | "gloam" | "valet" | "tankjack" | "route" | "lantern" | "fang";
   host?: string;
 }
 
@@ -3766,6 +3766,57 @@ export const GAMES: Game[] = [
     released: "2026-12-16",
     art: "cover",
     engine: "fang",
+  },
+  {
+    slug: "vaultstrike",
+    title: "Vaultstrike",
+    short: "A 3D voxel FPS on floating sky islands: parkour across pads and moving blocks, blast waves of Glitch bots, defend vault cores and crack giant bosses across twelve worlds",
+    tagline: "Parkour. Shoot. Crack the sky vaults.",
+    description:
+      "Vaultstrike is a free 3D voxel first-person shooter you play in your browser, made for phones first. The Glitch Legion has stolen the sky vaults, and you are Pixa, a Vaultstriker who runs, jumps and shoots across floating block islands to take them back. Every stage is a named raid of six to nine sectors that flow straight into each other with no pages in between: Parkour Runs over stepping stones, moving blocks, crumbling bridges, bounce pads, boost rings and laser gates; Arena Holds where a force-field gate locks behind you until you wipe out every wave of bots warping in through glitch portals; Tower Climbs past sniper nests; Gauntlets of conveyor belts, pistons, spinning bars and sentry turrets; Core Defense holds where you guard the vault core until the timer runs out; and a Vault Boss at the end of every stage. The Glitch Legion has ten kinds of voxel bots — Blip grunts, Dashers, Longeye snipers with red sight lines, shielded Bulwarks, Buzz drones, bomb-lobbing Boomers, sentry turrets, giant Smashers, Patchbots that heal the others and skittering Crawlers — and twelve vault bosses, from the Megablip mech and the three-headed Hydra to the Magma Titan, the Coral Angler, the Starfall Wyrm and the Overclock itself, each with its own attacks: bullet rings, sprays, shockwave slams, laser sweeps, homing missiles, meteor rain, charges, summons and nova blasts, and a rage mode at half health. Pick from twelve guns — the Blip Pistol, Pulse SMG, Scatter Cube shotgun, Bolt Rifle, Brick Minigun, Nova Sniper, Rail Lancer, Ember Thrower, Volt Arc lightning, Cube Launcher, Prism Beam and Gloop Cannon — carry two at a time, steal a third from gun crates, and throw six cube bombs: Frag, Sticky, Frost, Shock, Cluster and a Void Cube that pulls bots into a tiny black hole. Glowing orbs give you powers: Overdrive double damage, a Bubble Shield, Haste, a Coin Magnet, a Jetpack, Bullet Time, a Glitch Cloak and an Ammo Storm. Grab coins, gems, hearts, medkits, ammo and bomb crates, chain headshots into kill streaks, and play as eight Vaultstrikers with their own perks: Pixa, Bricks the block tank, Zed the speed glitch, Mochi the coin cat, Juno the sky acrobat with a triple jump, Flint the demolition ace, Ozzy and Sable the shadow sniper. There are 1,200 stages across twelve worlds — Skyblock Meadows with waterfalls off every edge and windmills over a sea of clouds, Neon Grid City under a striped synthwave sun, the pastel Sugarcloud Isles, Frostbyte Peaks under the aurora, the Magma Forge over a lava sea, the Data Dunes, the Canopy Ruins, the Coral Abyss with giant jellyfish, Cyber Orbit above a blue planet, the Haunted Hollow under a giant moon, the glowing Crystal Caverns and the stormy Overclock Citadel — each with its own sky, horizon, landmarks, weather, bots, boss and music, and after that remix stages never end. The camera flies over each stage and swoops down into your eyes as the raid begins, sweeps across every arena as it locks, circles each boss as it arrives, slows down for the last kill and orbits your victory pose at the vault, and the next stage starts by itself. Coins buy guns, bombs, powers, Vaultstrikers and ten upgrades in the Shop, and you're saved at every checkpoint, so you come back to the same sector.",
+    status: "live",
+    category: "shoot",
+    ages: "",
+    accent: "#B8FF3A",
+    accent2: "#2CF4FF",
+    cover: "/games/vaultstrike/card.webp",
+    hero: "/games/vaultstrike/cover.webp",
+    character: "/games/vaultstrike/cover.webp",
+    shots: [],
+    modes: [
+      { id: "stages", label: "Vault Raids", color: "#B8FF3A", desc: "1200 stages across 12 worlds, then endless remix stages", coins: 0 },
+    ],
+    howTo: [
+      { title: "Run the sky courses", text: "Every stage is a raid of sectors floating over the clouds. Follow the green marker, jump the gaps, double jump, slide under lasers and bounce on pads." },
+      { title: "Hold the arenas", text: "Arena gates lock behind you: wipe out every wave of Glitch bots to open them. Climb sniper towers, cross gauntlets and defend the vault core until the timer runs out." },
+      { title: "Guns, bombs and powers", text: "Carry two of twelve guns and steal more from gun crates. Throw cube bombs, grab power orbs and spend your coins on guns, bombs, powers, upgrades and new Vaultstrikers." },
+      { title: "Crack the vault boss", text: "Every stage ends with a vault boss: dodge its rings, slams, lasers and missiles, hit its glowing weak spot, and the next stage starts by itself." },
+    ],
+    controls: [
+      { keys: "Left thumb / WASD", action: "Move (push all the way or hold Shift to sprint)" },
+      { keys: "Right thumb / mouse", action: "Look and aim" },
+      { keys: "FIRE / left click", action: "Shoot (auto-fire on phones)" },
+      { keys: "AIM / right click", action: "Zoom in" },
+      { keys: "JUMP / Space", action: "Jump, again in the air to double jump" },
+      { keys: "SLIDE / C", action: "Slide while running" },
+      { keys: "RELOAD / R", action: "Reload" },
+      { keys: "SWAP / Q / 1 2 3", action: "Change guns" },
+      { keys: "BOMB / G", action: "Throw a cube bomb (X picks the type)" },
+      { keys: "POWER / E", action: "Use a stored power" },
+      { keys: "Esc", action: "Pause" },
+    ],
+    faq: [
+      { q: "Is Vaultstrike free?", a: "Yes. Vaultstrike is free to play in your browser with no sign-up and nothing to download." },
+      { q: "What kind of game is it?", a: "A 3D voxel first-person shooter with parkour: you run, jump and slide across floating block courses and fight waves of bots in arenas, towers, gauntlets and core holds, with a boss at the end of every stage." },
+      { q: "How many levels are there?", a: "1,200 stages across twelve worlds, each a raid of six to nine sectors ending in a vault boss. After that, remix stages never end." },
+      { q: "What happens if I get knocked out?", a: "A heart brings you back at the sector's checkpoint. Run out of hearts and only that sector starts again with your hearts refilled, and you keep your coins." },
+      { q: "Does the game save my progress?", a: "Yes. You're saved at every checkpoint, so you can leave any time and come back to the same sector." },
+      { q: "Does it work on phones?", a: "Yes. It's made for phones first, best held sideways: a move stick under your left thumb, drag on the right to aim, and big FIRE, JUMP, AIM, SLIDE, BOMB and POWER buttons, with optional auto-fire and aim assist. On a computer you play with the mouse and keyboard." },
+    ],
+    skills: ["Aim", "Reflexes", "Precision", "Strategy"],
+    released: "2026-12-17",
+    art: "cover",
+    engine: "vault",
   },
   {
     slug: "stormblade-royale",

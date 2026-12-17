@@ -389,6 +389,12 @@ export const GAME_SEO: Record<string, GameSeo> = {
     keywords: ["police chase game", "police car game", "cop chase game 3d", "police driving game online", "car chase shooter", "police pursuit game", "open city car game", "free police games online"],
     updated: "2026-12-15",
   },
+  "vaultstrike": {
+    title: "Vaultstrike — 3D Voxel FPS: Parkour, Shoot & Raid the Sky Vaults",
+    description: "A free 3D voxel shooter: parkour across floating sky islands, blast waves of Glitch bots, defend vault cores and crack giant bosses in 1,200 stages.",
+    keywords: ["voxel shooter game", "3d fps game online", "pixel fps game", "parkour shooter game", "first person shooter in browser", "block shooter game", "free fps games online", "io fps game"],
+    updated: "2026-12-17",
+  },
   "sunfang-run": {
     title: "Sunfang Run — 3D Temple Escape Runner: Swipe, Shoot & Outrun the Colossus",
     description: "Grab the idol and run! Swipe through 3D cliff temples, jump traps, ride mine carts and zip-lines, shoot guardians and beat bosses. A free runner with 1,200 stages.",

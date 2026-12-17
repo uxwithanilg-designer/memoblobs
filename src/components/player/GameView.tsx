@@ -91,6 +91,7 @@ const TankjackApp = dynamic(() => import("@/tankjack/ui/TankjackApp"), { ssr: fa
 const BoltApp = dynamic(() => import("@/bolt/ui/BoltApp"), { ssr: false });
 const ValetApp = dynamic(() => import("@/valet/ui/ValetApp"), { ssr: false });
 const FangApp = dynamic(() => import("@/fang/ui/FangApp"), { ssr: false });
+const VaultApp = dynamic(() => import("@/vault/ui/VaultApp"), { ssr: false });
 const BurrowApp = dynamic(() => import("@/burrow/ui/BurrowApp"), { ssr: false });
 const ReefApp = dynamic(() => import("@/reef/ui/ReefApp"), { ssr: false });
 const HonkApp = dynamic(() => import("@/honk/ui/HonkApp"), { ssr: false });
@@ -204,6 +205,7 @@ const ENGINE_CODE: Record<string, () => Promise<unknown>> = {
   bolt: () => import("@/bolt/ui/BoltApp"),
   valet: () => import("@/valet/ui/ValetApp"),
   fang: () => import("@/fang/ui/FangApp"),
+  vault: () => import("@/vault/ui/VaultApp"),
   burrow: () => import("@/burrow/ui/BurrowApp"),
   reef: () => import("@/reef/ui/ReefApp"),
   honk: () => import("@/honk/ui/HonkApp"),
@@ -347,6 +349,7 @@ export function GameView({ game: g, mode }: { game: Game; mode?: Difficulty }) {
     case "bolt": return <BoltApp slug={slug} title={g.title} />;
     case "valet": return <ValetApp slug={slug} title={g.title} />;
     case "fang": return <FangApp slug={slug} title={g.title} />;
+    case "vault": return <VaultApp slug={slug} title={g.title} />;
     case "burrow": return <BurrowApp slug={slug} title={g.title} />;
     case "reef": return <ReefApp slug={slug} title={g.title} />;
     case "honk": return <HonkApp slug={slug} title={g.title} />;

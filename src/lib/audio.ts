@@ -394,6 +394,12 @@ export type ArcadeSfx =
   | "ribbon_missile" | "ribbon_alarm" | "ribbon_spike" | "ribbon_oil" | "ribbon_emp" | "ribbon_cluster" | "ribbon_shock" | "ribbon_jet" | "ribbon_whistle" | "ribbon_boss" | "ribbon_boss_hit" | "ribbon_boss_down"
   | "ribbon_stomp" | "ribbon_cannon" | "ribbon_rotor" | "ribbon_laser_big" | "ribbon_heat_start" | "ribbon_heat_clear" | "ribbon_stage_clear" | "ribbon_world" | "ribbon_eliminated" | "ribbon_out" | "ribbon_warn" | "ribbon_tick"
   | "ribbon_combo" | "ribbon_stunt" | "ribbon_crowd"
+  | "vault_tap" | "vault_open" | "vault_buy" | "vault_equip" | "vault_upgrade" | "vault_start" | "vault_blip" | "vault_pulse" | "vault_scatter" | "vault_bolt" | "vault_brick" | "vault_nova" | "vault_rail" | "vault_ember" | "vault_volt" | "vault_cube"
+  | "vault_prism" | "vault_gloop" | "vault_reload" | "vault_empty" | "vault_swap" | "vault_hit" | "vault_head" | "vault_kill" | "vault_clank" | "vault_crit" | "vault_throw" | "vault_boom" | "vault_boom_big" | "vault_frost" | "vault_shock" | "vault_void"
+  | "vault_sticky" | "vault_step" | "vault_jump" | "vault_double" | "vault_land" | "vault_slide" | "vault_pad" | "vault_ring" | "vault_crumble" | "vault_zap" | "vault_fall" | "vault_hurt" | "vault_heal" | "vault_die" | "vault_respawn" | "vault_shield"
+  | "vault_dash" | "vault_e_bolt" | "vault_e_charge" | "vault_e_laser" | "vault_e_lob" | "vault_e_slash" | "vault_hiss" | "vault_stomp" | "vault_patch" | "vault_spawn" | "vault_pop" | "vault_boss" | "vault_roar" | "vault_boss_hit" | "vault_boss_down" | "vault_slam"
+  | "vault_sweep" | "vault_missile" | "vault_ringblast" | "vault_charge" | "vault_nova_charge" | "vault_nova_blast" | "vault_meteor" | "vault_summon" | "vault_enrage" | "vault_coin" | "vault_coins" | "vault_gem" | "vault_heart" | "vault_ammo" | "vault_medkit" | "vault_power"
+  | "vault_gun" | "vault_crate" | "vault_check" | "vault_sector" | "vault_wave" | "vault_gate" | "vault_stage_clear" | "vault_core_hit" | "vault_alarm" | "vault_warn" | "vault_slowmo" | "vault_combo" | "vault_world"
   // Stormblade Royale (scripts/gen_blade_audio.py)
   | "blade_swing" | "blade_swing_heavy" | "blade_swing_fast" | "blade_hit" | "blade_hit_heavy" | "blade_crit" | "blade_clang" | "blade_charge" | "blade_dash" | "blade_block"
   | "blade_shot" | "blade_bolt" | "blade_blunder" | "blade_magic" | "blade_fireball" | "blade_cannon" | "blade_arc" | "blade_nova" | "blade_blink" | "blade_slam"
