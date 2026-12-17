@@ -256,6 +256,15 @@ AUTO_JS = r"""(stage) => {
     window.__autoT = setInterval(() => { try { if (!window.__flarepoint.isAuto) window.__flarepoint.autopilot(true, 0.85); } catch (e) {} }, 300);
     return 'flarepoint-autopilot';
   }
+  // Hushwater: a chase across the Lane Natatorium in first person; the autopilot runs and jumps tile to tile (sprint,
+  // glowstick, hands) with the Murk's fin cutting the water behind, stages roll on by themselves
+  if (window.__hushwater && typeof window.__hushwater.start === 'function') {
+    const play = [...document.querySelectorAll('button')].find((x) => /PLAY|CONTINUE/.test(x.textContent || ''));
+    if (play) play.click();
+    setTimeout(() => { try { window.__hushwater.autopilot(true); window.__hushwater.start(104); window.__hushwater.autopilot(true); } catch (e) {} }, 500);
+    window.__autoT = setInterval(() => { try { if (!window.__hushwater.isAuto) window.__hushwater.autopilot(true); } catch (e) {} }, 300);
+    return 'hushwater-autopilot';
+  }
   // Coilfeast: an arena match on the Biryani Bazaar table; your snake plays it on its own autopilot (it can't lose its
   // hearts in the clip) among a dozen rivals, long enough to curl round them and cut them off
   if (window.__coil && typeof window.__coil.start === 'function') {

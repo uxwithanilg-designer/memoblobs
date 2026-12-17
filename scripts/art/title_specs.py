@@ -101,6 +101,15 @@ TITLES = {
                L("DUNGEON ESCAPE", "Ultra-Regular.ttf", 0.3, dict(type="gold", grad=[[0, "#fff6d8"], [0.4, "#ffd27a"], [0.7, "#c8801e"], [1, "#6a3a08"]], side="#2a1604", rough=0.3, metal=0.85), track=0.24, dx=0.0, gap=1.2, bevel=0.006)],
         cam=dict(tilt=10, yaw=7, lens=55), world=dict(env="night", env_str=0.8), lights=dict(key=1150, fill=170, rim=2500, rim_col="#ff7a2a"),
         outline=[["#140a04", 9], ["#ff8a2a", 6], ["#070402", 7]], glow=["#ff8a2a", 24, 0.36]),
+    "hushwater": dict(
+        # still water on top, deep water underneath: ice white running into cyan and a dark teal, a cyan rim light
+        lines=[L("HUSHWATER", "BowlbyOne-Regular.ttf", 1.0, dict(type="gloss", grad=[[0, "#ffffff"], [0.3, "#dffbff"], [0.58, "#5ae0ff"], [0.8, "#1a8ab8"], [1, "#06364e"]], side="#03202e", rough=0.12),
+                 [P("#021822", 0.05, 0.2, kind="gloss", metal=0.3), P("#5ae8ff", 0.08, 0.07, kind="neon", emit_str=1.4), P("#010a10", 0.105, 0.06)], track=0.03, depth=0.15, bevel=0.02),
+               L("FLOODED ESCAPE 3D", "Michroma-Regular.ttf", 0.3, dict(type="gloss", grad=[[0, "#ffffff"], [0.6, "#e0f6ff"], [1, "#8ac8e0"]], side="#0a3a4e"),
+                 [P("#021822", 0.05, 0.14, kind="gloss"), P("#2ab8e0", 0.08, 0.06, kind="neon", emit_str=1.0)], track=0.22, dx=0.0, gap=1.18)],
+        ornaments=[O("drop", -0.045, 0.24, 0.07, dict(type="gloss", color="#8af0ff", emit="#3ad8ff", emit_str=1.2), rot=0), O("drop", 1.045, 0.3, 0.055, dict(type="gloss", color="#8af0ff", emit="#3ad8ff", emit_str=1.2), rot=0),
+                   O("bar", -0.04, 0.66, 0.022, dict(type="gloss", color="#bfefff", metal=0.6), len=5, z=0), O("bar", 1.04, 0.66, 0.022, dict(type="gloss", color="#bfefff", metal=0.6), len=5, z=0)],
+        cam=dict(tilt=10, yaw=-6, lens=55), world=dict(env="night", env_str=0.85), lights=dict(key=1150, fill=200, rim=2400, rim_col="#3ad8ff"), glow=["#3ad8ff", 24, 0.38]),
     "flarepoint-heroes": dict(
         lines=[L("FLAREPOINT", "RussoOne-Regular.ttf", 1.0, dict(type="gloss", grad=[[0, "#fff6b0"], [0.32, "#ffc93a"], [0.62, "#ff7a1a"], [1, "#c8300a"]], side="#7a1a04", rough=0.22),
                  [P("#1a0a3a", 0.05, 0.2, kind="gloss", metal=0.3), P(WHITE, 0.085, 0.09, kind="matte"), P("#ff3a2a", 0.11, 0.06)], track=0.02, depth=0.17, bevel=0.022, shear=0.16),

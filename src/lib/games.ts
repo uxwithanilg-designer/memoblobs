@@ -31,7 +31,7 @@ export interface Game {
   released?: string;
   /** "cover" = screenshot cover art, "character" = clay character on a colour card */
   art?: "cover" | "character";
-  engine?: "flare" | "coil" | "bound" | "keep" | "hum" | "hollow" | "momo" | "coach" | "bolt" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon" | "sink" | "burrow" | "reef" | "finley" | "sugar" | "honk" | "nights" | "cubecake" | "moss" | "orbit" | "codefall" | "pulsewing" | "rustbowl" | "wish" | "siren" | "skydart" | "gloam" | "valet" | "tankjack" | "lantern";
+  engine?: "hush" | "flare" | "coil" | "bound" | "keep" | "hum" | "hollow" | "momo" | "coach" | "bolt" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon" | "sink" | "burrow" | "reef" | "finley" | "sugar" | "honk" | "nights" | "cubecake" | "moss" | "orbit" | "codefall" | "pulsewing" | "rustbowl" | "wish" | "siren" | "skydart" | "gloam" | "valet" | "tankjack" | "lantern";
   host?: string;
 }
 
@@ -5011,6 +5011,61 @@ export const GAMES: Game[] = [
     released: "2026-12-17",
     art: "cover",
     engine: "flare",
+  },
+  {
+    slug: "hushwater",
+    title: "Hushwater: Flooded Escape 3D",
+    short: "A first-person 3D horror parkour escape: jump tile to tile across flooded pool halls and never touch the water, because something under it hears every splash, 20 flooded worlds, 1000+ stages",
+    tagline: "Don't touch the water.",
+    description:
+      "Hushwater: Flooded Escape 3D is a free online first-person horror parkour game set in endless flooded halls. Every stage is one long room under still, glassy water, built fresh: tiles on pillars, lane ropes, pipes and planks, bobbing mats and diving boards lead across it to a waterslide at the far end, and the slide carries you down to the next room. Jump tile to tile and keep your feet dry — the Murk lives under the water. It is long and slick like an eel, with pale glowing eyes, a ridge of fins and two long arms, and it hides in the fog behind the columns. It hears every splash and every swimming stroke; wade on low tiles or stand still too long near the edge and it starts circling. Fall in and it knows exactly where you are: swim to the nearest low edge and you climb out by yourself, if you're quick. When it gets you the camera pulls back and you see it drag you under — then you wake at the last checkpoint with one breath fewer. Every stage is one of eight kinds: the Crossing; Valves, where three red valve wheels on side paths open the gate over the slide; Blackouts, where the lights keep cutting out and your glowstick is all you have; Floods, where the water rises and low tiles go under; Currents, where the water flows and floating mats drift past; the Chase, where it's hunting you from the first second and tiles sink behind you; the Deep, a giant one every 25 stages that slams the tile under you — jump off when the red ring glows; and the Hunt, where you are the Murk: swim under the runners, ECHO to see them, hold LISTEN to hear their footsteps, DASH into their mats to tip them over and GRAB them before they reach the slide. Tiles turn tricky as you go: green tiles that sink, glass tiles that crack and shatter, tiles that slide back and forth, mats that bob, and diving boards that launch you far. Find pearls on the side paths and over the gaps, and pick up a FLARE to scare it off, a GLOW to see its eyes through the fog, or a LEAP for one huge jump. There are 20 flooded worlds — the Blue Tile Pools, the Misty Bathhouse, the Lane Natatorium, the Aquarium Tunnel, the Flooded Mall, the Sewer Canals, the Sunken Subway, the Night Lagoon, the Frozen Pool, the Grand Hotel Spa, the Waterpark After Dark, the Greenhouse Lagoon, the Reservoir Pumpworks, the Drowned Library, the Coral Grotto, the Rain Atrium, the Old Ferry Dock, the Crystal Cistern, the Moonlit Baths and the Deep End — each with its own walls, water colour, fog, lights, props and music. Reach the slide and the next stage starts by itself with a STAGE STARTED banner; run out of breaths and the same stage starts again, a little slower after a couple of tries. The game saves the stage you reached and your pearls. 1000 stages get tougher one by one — longer rooms, wider gaps, lower tiles, more tricky ones, thicker fog and a faster, sharper Murk — and after stage 1000 the remix stages mix the worlds with twists like two Murks, glass tiles or lights out and go on forever. Pearls buy 12 raincoats, hoodies and wetsuits. The music is composed live and changes with every world and stage — glass, kalimba, celesta, harp, a music box, flute, bells, choir and strings over the lapping water — and it tightens as the Murk gets close, with a heartbeat when it's right under you; every drip, splash and growl is placed around you, and each stage opens with a sweeping fly-over of the flooded room. Made for phones first, with a walk stick, look drag and a big JUMP button, and it plays with a mouse and keyboard too.",
+    status: "live",
+    category: "adventure",
+    ages: "",
+    accent: "#3AC8F0",
+    accent2: "#0A2A3A",
+    cover: "/games/hushwater/card.webp",
+    hero: "/games/hushwater/cover.webp",
+    character: "/games/hushwater/cover.webp",
+    shots: [],
+    modes: [
+      { id: "halls", label: "The Flooded Halls", color: "#3AC8F0", desc: "1000 stages across 20 flooded worlds with 40 Deep fights and Hunt stages, then endless remix stages", coins: 0 },
+    ],
+    howTo: [
+      { title: "Walk, look and jump", text: "Thumb the left side of the screen to walk — push it all the way to sprint (watch your stamina) — and drag the right side to look. Tap the big JUMP button to jump. On a computer, W A S D walks, Shift sprints, Space jumps and you click once to lock the mouse and look." },
+      { title: "Don't touch the water", text: "Jump tile to tile to the waterslide at the far end. The Murk hears splashes and swimming, and it circles anyone standing on low tiles near the water. If you fall in, swim to the nearest low edge to climb out, fast." },
+      { title: "Breaths and checkpoints", text: "When the Murk drags you under you lose a breath and wake at the last glowing checkpoint lamp. Lose them all and the stage starts over." },
+      { title: "Tricky tiles", text: "Green tiles sink after a moment, glass tiles crack and shatter, some tiles slide back and forth, mats bob and drift, and diving boards launch you high and far." },
+      { title: "Boosts", text: "FLARE throws a burning flare that scares the Murk away, GLOW lets you see its eyes through the fog and walls, and LEAP makes your next jump a huge one. Their buttons show up when you carry them (F, G and Q on a keyboard)." },
+      { title: "The Hunt", text: "On Hunt stages you are the Murk. Swim under the runners, ECHO to mark them, hold LISTEN to hear their steps, DASH into a mat or a beam to tip them in, and GRAB anyone close to the water before they reach the slide." },
+      { title: "The next stage", text: "Reach the slide and you ride it down to the next stage, which starts by itself. Your stage and pearls are saved; pearls buy new skins." },
+    ],
+    controls: [
+      { keys: "Left thumb", action: "Walk (push all the way to sprint)" },
+      { keys: "Drag right side", action: "Look" },
+      { keys: "JUMP", action: "Jump" },
+      { keys: "FLARE / GLOW / LEAP", action: "Use a boost" },
+      { keys: "W A S D", action: "Walk" },
+      { keys: "Shift", action: "Sprint" },
+      { keys: "Mouse", action: "Look (click once to lock the mouse)" },
+      { keys: "Space", action: "Jump (grab in a Hunt)" },
+      { keys: "F / G / Q", action: "Flare / glow / leap" },
+      { keys: "Hunt: Q / E / hold R", action: "Dash / echo / listen" },
+      { keys: "Esc", action: "Pause" },
+    ],
+    faq: [
+      { q: "Is Hushwater free?", a: "Yes. Hushwater: Flooded Escape 3D is free to play in your browser with no sign-up and nothing to download." },
+      { q: "What kind of game is it?", a: "A first-person horror parkour escape. You jump across tiles, ropes, mats and diving boards over flooded pool halls without touching the water, because a creature under the surface hears every splash." },
+      { q: "Can I play as the monster?", a: "Yes. Some stages are Hunts: you are the Murk in the water, and you have to catch enough runners before they reach the waterslide." },
+      { q: "How many stages are there?", a: "1000 stages across 20 flooded worlds, with a Deep fight every 25 stages. After stage 1000 the remix stages mix the worlds and twists and go on forever." },
+      { q: "Does it get harder?", a: "Yes. It starts gentle — short rooms, wide tiles and a sleepy Murk — and gets tougher stage by stage: longer rooms, wider gaps, lower and trickier tiles, thicker fog and a faster Murk that hears more." },
+      { q: "Is it very scary?", a: "It's tense rather than gory: dark water, fog, eyes in the gloom and a creature that pulls you under, but no blood." },
+      { q: "Does it work on phones?", a: "Yes. It's made for phones first: a walk stick, drag to look and a big JUMP button. It also plays with a mouse and keyboard." },
+    ],
+    skills: ["Precise jumping", "Timing", "Staying calm", "Spatial sense"],
+    released: "2026-12-17",
+    art: "cover",
+    engine: "hush",
   },
 ];
 

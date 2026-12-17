@@ -36,6 +36,11 @@ export const GAME_SEO: Record<string, GameSeo> = {
     description: "Slither across giant food tables in 3D: eat to grow, cut off rival snakes, win royales, team clashes and Glutton King boss fights. 20 worlds, 1000+ stages, free online.",
     keywords: ["snake game", "3d snake game", "snake io game", "snake arena game", "slither game online", "worm game online", "snake games free", "io games snake", "food snake game"],
   },
+  hushwater: {
+    title: "Hushwater — Flooded Horror Parkour Escape Game 3D Online",
+    description: "Jump tile to tile across flooded pool halls and never touch the water — something under it hears every splash. Sometimes you're the monster. 1000+ stages, free.",
+    keywords: ["horror parkour game", "pool rooms game", "dont touch the water game", "3d horror game online", "first person horror", "parkour escape game", "liminal pool game", "scary games free", "water monster game"],
+  },
   "flarepoint-heroes": {
     title: "Flarepoint Heroes — Hero Arena Shooter Game 3D Online",
     description: "A bright first-person hero shooter: pick a hero, team up and take the Flare Point, run relics, push the cart and bring down the Warden. 20 arenas, 1000+ stages, free.",
