@@ -324,6 +324,17 @@ export type ArcadeSfx =
   | "tj_flame" | "tj_beep" | "tj_jet" | "tj_whistle" | "tj_boom" | "tj_boom_big" | "tj_cluster" | "tj_takedown" | "tj_wrecked" | "tj_respawn" | "tj_checkpoint" | "tj_pickup"
   | "tj_deliver" | "tj_tick" | "tj_alarm" | "tj_warn" | "tj_radio" | "tj_chopper" | "tj_boss" | "tj_cannon" | "tj_slam" | "tj_thunder" | "tj_train" | "tj_train_horn"
   | "tj_phase" | "tj_phase_clear" | "tj_stage_clear" | "tj_fail" | "tj_combo" | "tj_whoosh"
+  // Route Rumble (scripts/gen_rr_audio.py)
+  | "rr_tap" | "rr_open" | "rr_buy" | "rr_equip" | "rr_upgrade" | "rr_start" | "rr_coin" | "rr_cash" | "rr_heart" | "rr_repair" | "rr_power"
+  | "rr_shield" | "rr_nitro" | "rr_crate" | "rr_step" | "rr_hop" | "rr_land_foot" | "rr_door" | "rr_jack" | "rr_ignite" | "rr_hurt" | "rr_wasted"
+  | "rr_paint" | "rr_scream" | "rr_wanted" | "rr_cleared" | "rr_track" | "rr_skid" | "rr_crash" | "rr_crash_big" | "rr_scrape" | "rr_horn"
+  | "rr_glass" | "rr_jump" | "rr_land" | "rr_siren" | "rr_whoop" | "rr_rev" | "rr_pistol" | "rr_smg" | "rr_shotgun" | "rr_rifle" | "rr_rocket"
+  | "rr_rail" | "rr_tesla" | "rr_burst" | "rr_minigun" | "rr_laser" | "rr_barrage" | "rr_enemy_shot" | "rr_enemy_mg" | "rr_enemy_rocket"
+  | "rr_ricochet" | "rr_hit" | "rr_hit_armor" | "rr_throw" | "rr_drop" | "rr_pop" | "rr_emp" | "rr_shock" | "rr_flame" | "rr_beep" | "rr_jet"
+  | "rr_whistle" | "rr_boom" | "rr_boom_big" | "rr_cluster" | "rr_takedown" | "rr_wrecked" | "rr_respawn" | "rr_checkpoint" | "rr_pickup"
+  | "rr_deliver" | "rr_tick" | "rr_alarm" | "rr_warn" | "rr_radio" | "rr_chopper" | "rr_boss" | "rr_cannon" | "rr_slam" | "rr_thunder" | "rr_train"
+  | "rr_train_horn" | "rr_phase" | "rr_phase_clear" | "rr_stage_clear" | "rr_fail" | "rr_combo" | "rr_whoosh" | "rr_bell" | "rr_hiss" | "rr_ticket"
+  | "rr_wash"
   // Siren Strike (scripts/gen_siren_audio.py)
   | "siren_tap" | "siren_open" | "siren_buy" | "siren_equip" | "siren_upgrade" | "siren_start" | "siren_coin" | "siren_cash" | "siren_heart" | "siren_repair" | "siren_power" | "siren_shield"
   | "siren_nitro" | "siren_crate" | "siren_evidence" | "siren_skid" | "siren_crash" | "siren_crash_big" | "siren_scrape" | "siren_horn" | "siren_glass" | "siren_jump" | "siren_land" | "siren_siren"

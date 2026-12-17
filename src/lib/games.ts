@@ -31,7 +31,7 @@ export interface Game {
   released?: string;
   /** "cover" = screenshot cover art, "character" = clay character on a colour card */
   art?: "cover" | "character";
-  engine?: "hush" | "flare" | "coil" | "bound" | "keep" | "hum" | "hollow" | "momo" | "ribbon" | "coach" | "bolt" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon" | "sink" | "burrow" | "reef" | "finley" | "sugar" | "honk" | "nights" | "cubecake" | "moss" | "orbit" | "codefall" | "pulsewing" | "rustbowl" | "wish" | "siren" | "skydart" | "gloam" | "valet" | "tankjack" | "lantern" | "fang";
+  engine?: "hush" | "flare" | "coil" | "bound" | "keep" | "hum" | "hollow" | "momo" | "ribbon" | "coach" | "bolt" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon" | "sink" | "burrow" | "reef" | "finley" | "sugar" | "honk" | "nights" | "cubecake" | "moss" | "orbit" | "codefall" | "pulsewing" | "rustbowl" | "wish" | "siren" | "skydart" | "gloam" | "valet" | "tankjack" | "route" | "lantern" | "fang";
   host?: string;
 }
 
@@ -4681,6 +4681,57 @@ export const GAMES: Game[] = [
     released: "2026-12-16",
     art: "cover",
     engine: "coach",
+  },
+  {
+    slug: "route-rumble",
+    title: "Route Rumble: Bus Driving 3D",
+    short: "A 3D bus driving game: run city routes, stop for passengers, park in tight bays, weave through rush hour and fight road pirates with a roof gun — 1,200 long stages",
+    tagline: "Every stop. Every rider. Every pirate.",
+    description:
+      "Route Rumble: Bus Driving 3D is a free 3D bus driving game you play in your browser. You drive a real-feeling bus — long, heavy and tall, with a tail that swings wide on corners, air brakes that hiss and doors that fold open — through twelve open cities full of traffic, people, towers, parks, plazas, ramps and an elevated sky train. Every stage is a full run of long jobs in one city: City Route (drive to each glowing bus stop, pull in, open the doors and wait while the passengers walk up and climb aboard, then drop riders off on the way), Express Line (race through the gates before the timetable runs out), Precision Parking (back the bus into a tight bay between parked cars while the camera lifts over the lines), Rush Hour (weave through packed traffic for near-miss bonuses without a scratch), Breakdown Rescue (pick up the riders of a broken-down bus and bring them to the central station), Lost Luggage (gather the suitcases that fell off the airport shuttle) — and road pirates who raid the routes: Road Pirates, Catch the Thief, the Pirate Convoy, Hold the Terminal, the Drone Swarm and the Runaway Train, ending in a Showdown with a pirate boss's giant war machine. Every bus carries a roof gun that aims at the nearest pirate and fires by itself, or you fire it yourself; there are ten roof guns — the Roof Popper, Rattle SMG, Scatter Blaster, Route Rifle, homing Rocket Rack, Rail Lance, Tesla Pole, Flak Burst, Gatling Roof and Laser Beam — and eight bombs to carry and swap between, from Grenades and Road Mines to EMP Pulses, the Horn Shockwave, Fire Trails and Air Strikes. Sound the HORN and the traffic ahead pulls over. Grab coins, suitcases, hearts, repair kits, bomb crates and power-ups: a shield, a coin magnet, double damage, rapid fire, endless nitro and the Golden Barrage, and drive through the bus wash to come out sparkling and repaired. Nine buses wait in the Garage — the City Bus, Airport Shuttle, Volt E-Bus, Trolley Bus, Double-Decker, Highway Coach, eighteen-metre Bendy Bus, armored Battle Bus and the Gold Liner — with eight upgrades for armor, engine, nitro, firepower, fire rate, bomb rack, magnet and luck. There are 1,200 stages across twelve cities, each with its own buildings, trees, skyline, weather, times of day, pirate crew, music and boss, and after that remix routes never end. Stages are long, half an hour to an hour and more. The camera cranes over the city as a stage starts, cuts to the doors as passengers board, rises over the bay as you park, catches the bus from the roadside as it thunders past, looks up at every boss and circles you when you win, and the next job and the next stage start by themselves. Your progress is saved at the start of every job, so you come back right where you left off.",
+    status: "live",
+    category: "racing",
+    ages: "",
+    accent: "#FFB21A",
+    accent2: "#2AD8FF",
+    cover: "/games/route-rumble/card.webp",
+    hero: "/games/route-rumble/cover.webp",
+    character: "/games/route-rumble/cover.webp",
+    shots: [],
+    modes: [
+      { id: "stages", label: "Routes", color: "#FFB21A", desc: "1200 stages across 12 cities, then endless remix routes", coins: 0 },
+    ],
+    howTo: [
+      { title: "Drive the bus", text: "The gas is on by itself on a phone: steer with a thumb on the left (or W A S D), pull down to reverse, BRAKE (Space) to stop and NITRO (Shift) for a burst. A bus is long, so swing wide on corners." },
+      { title: "Stops and parking", text: "Follow the arrow to each glowing bus stop, brake inside the ring and wait with the doors open while everyone boards. In Precision Parking, back into the yellow bay straight and slow, then hold still." },
+      { title: "Horn, roof gun and bombs", text: "HORN (H) makes the traffic ahead pull over. Your roof gun aims and fires at pirates by itself (turn AUTO off to fire with FIRE, J or the mouse). BOMB (Q) uses your bomb and the swap chip (X) changes the kind." },
+      { title: "Jobs and bosses", text: "Follow the arrow and the radar for every job, drive through the bus wash to repair, watch for red rings where shells will land, beat the boss, and the next stage starts by itself." },
+    ],
+    controls: [
+      { keys: "Left thumb / W A S D / arrows", action: "Steer, speed up and reverse" },
+      { keys: "BRAKE / Space", action: "Brake and stop at the bus stop" },
+      { keys: "NITRO / Shift", action: "Nitro burst" },
+      { keys: "HORN / H or E", action: "Sound the horn: traffic pulls over" },
+      { keys: "FIRE / J / left mouse", action: "Fire the roof gun (auto-fire can do it)" },
+      { keys: "BOMB / Q / right-click", action: "Use a bomb" },
+      { keys: "Swap chip / X", action: "Change the bomb kind" },
+      { keys: "Eye button / C", action: "Look back" },
+      { keys: "R", action: "Back on the road" },
+      { keys: "Esc", action: "Pause" },
+    ],
+    faq: [
+      { q: "Is Route Rumble free?", a: "Yes. Route Rumble: Bus Driving 3D is free to play in your browser with no sign-up and nothing to download." },
+      { q: "What kind of game is it?", a: "A 3D city bus driving game with action: you run bus routes and pick up passengers at real stops, park in tight bays and weave through rush hour, and fight road pirates with the gun on your bus's roof." },
+      { q: "How do passengers get on the bus?", a: "Drive to the glowing ring next to a bus stop and brake inside it. The doors open and the people waiting at the shelter walk up and climb aboard one by one. Leave before they're all on and they stay behind." },
+      { q: "Which buses can I drive?", a: "Nine: the City Bus, Airport Shuttle, Volt E-Bus, Trolley Bus, Double-Decker, Highway Coach, the eighteen-metre Bendy Bus, the armored Battle Bus and the Gold Liner. Bigger buses carry more riders and take more hits." },
+      { q: "How long is a stage?", a: "Long: each stage is a run of seven to fourteen jobs around one city plus a boss — half an hour to an hour and more. The next job and stage start by themselves, and you're saved at the start of every job." },
+      { q: "How many levels are there?", a: "1,200 stages across twelve cities, each with its own look, weather, pirate crew, music and boss. After that, remix routes never end." },
+      { q: "Does it work on phones?", a: "Yes. It's made for phones first, in portrait or landscape, with a thumb stick, big BRAKE, NITRO, HORN and BOMB buttons and auto-fire, and plays with the keys and mouse on a computer." },
+    ],
+    skills: ["Driving", "Precision", "Reflexes", "Strategy"],
+    released: "2026-12-17",
+    art: "cover",
+    engine: "route",
   },
   {
     slug: "ribbon-rush",

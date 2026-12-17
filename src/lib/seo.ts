@@ -366,6 +366,12 @@ export const GAME_SEO: Record<string, GameSeo> = {
     keywords: ["ninja game", "pixel ninja game", "shadow ninja game", "2d ninja platformer", "samurai game online", "shuriken game", "ninja fighting game", "free ninja games online"],
     updated: "2026-12-02",
   },
+  "route-rumble": {
+    title: "Route Rumble — Bus Driving 3D: City Routes, Passengers, Parking & Pirates",
+    description: "Drive a city bus through 12 open 3D cities: pick up passengers at stops, park in tight bays, beat rush hour and fight road pirates in 1,200 long stages.",
+    keywords: ["bus driving game", "bus simulator game online", "city bus game 3d", "bus parking game", "passenger bus game", "bus driving simulator free", "coach bus game", "free bus games online"],
+    updated: "2026-12-17",
+  },
   "tankjack-city": {
     title: "Tankjack City — Free 3D Car Thief & Tank Game: Steal Cars, Hijack Tanks",
     description: "Steal any car, hijack army tanks, crush traffic and outrun 5-star police in 12 open 3D cities. Rob trains, beat rival crews and bosses in 1,200 long stages.",
