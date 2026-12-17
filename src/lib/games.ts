@@ -31,7 +31,7 @@ export interface Game {
   released?: string;
   /** "cover" = screenshot cover art, "character" = clay character on a colour card */
   art?: "cover" | "character";
-  engine?: "vault" | "grin" | "hush" | "flare" | "coil" | "bound" | "keep" | "hum" | "hollow" | "momo" | "ribbon" | "coach" | "bolt" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon" | "sink" | "burrow" | "reef" | "finley" | "sugar" | "honk" | "nights" | "cubecake" | "moss" | "orbit" | "codefall" | "pulsewing" | "rustbowl" | "wish" | "siren" | "skydart" | "gloam" | "valet" | "tankjack" | "route" | "lantern" | "fang";
+  engine?: "vault" | "grin" | "hush" | "flare" | "coil" | "bound" | "keep" | "hum" | "hollow" | "momo" | "ribbon" | "coach" | "bolt" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon" | "sink" | "burrow" | "reef" | "finley" | "sugar" | "honk" | "nights" | "cubecake" | "moss" | "orbit" | "codefall" | "pulsewing" | "rustbowl" | "wish" | "siren" | "skydart" | "gloam" | "valet" | "tankjack" | "route" | "blvd" | "lantern" | "fang";
   host?: string;
 }
 
@@ -4732,6 +4732,57 @@ export const GAMES: Game[] = [
     released: "2026-12-16",
     art: "cover",
     engine: "coach",
+  },
+  {
+    slug: "boulevard-blitz",
+    title: "Boulevard Blitz: City Car Driving 3D",
+    short: "A 3D city car driving game: drive sixteen sports cars through open cities, drift for big multipliers, blast through speed cameras, weave through traffic and wreck rival street crews with a roof gun — 1,200 long stages",
+    tagline: "Drift hard. Drive fast. Own the boulevard.",
+    description:
+      "Boulevard Blitz: City Car Driving 3D is a free 3D sports car driving game you play in your browser. You drive sleek, low sports cars — coupes, a roadster, a rally car with roof lights, an electric glider, a drift car with a huge wing, classic GTs, a pop-up-light wedge, hypercars and an armored interceptor — through twelve open cities full of traffic, people, towers, parks, plazas, ramps and an elevated sky train, from palm boulevards and desert mesas to snowy heights, a neon casino strip, stormy coasts and a city of tomorrow. Every stage is a full run of long jobs in one city: Drift Zone (hold the brake and steer at speed to slide; the longer you hold it, the higher the multiplier climbs, up to x8), Speed Traps (each pink camera wants a top speed: find a long straight, fire the nitro and blast through the ring for a flash and a payout), Street Sprint (race through the gates before the clock runs out), Traffic Weave (brush past cars at speed for near-miss points and checkpoints, without a scratch), Scattered Parts (grab the spare parts a crash threw across town) — and the rival street crews who run each city: Street Crews, Chase Down, the Crew Convoy, Hold the Garage, the Drone Swarm and the Runaway Train, ending in a Showdown with the crew boss's giant war machine. Every car carries a roof gun that aims at the nearest crew car and fires by itself, or you fire it yourself; there are ten roof guns — the Roof Popper, Rattle SMG, Scatter Blaster, Street Rifle, homing Rocket Rack, Rail Lance, Tesla Pole, Flak Burst, Gatling Roof and Laser Beam — and eight bombs to carry and swap between, from Grenades and Road Mines to EMP Pulses, the Horn Shockwave, Fire Trails and Air Strikes. Sound the HORN and the traffic ahead pulls over. Grab coins, spare parts, hearts, repair kits, bomb crates and power-ups: a shield, a coin magnet, double damage, rapid fire, endless nitro and the Golden Barrage, and drive through the car wash to come out sparkling and repaired. Sixteen cars wait in the Garage, from the Street Coupe to the all-gold Aurum hypercar, with eight upgrades for armor, engine, nitro, firepower, fire rate, bomb rack, magnet and luck. There are 1,200 stages across twelve cities, each with its own buildings, trees, skyline, weather, times of day, street crew, music style and boss — synthwave, trance, eurobeat, drift phonk, drum and bass and more, written live so no two runs sound the same — and after that remix runs never end. Stages are long, half an hour to an hour and more. The camera cranes over the city as a stage starts, swings low beside you in drifts, catches the car from the roadside as it screams past, looks up at every boss and circles you when you win, and the next job and the next stage start by themselves. Your progress is saved at the start of every job, so you come back right where you left off.",
+    status: "live",
+    category: "racing",
+    ages: "",
+    accent: "#C07AFF",
+    accent2: "#FF5AD8",
+    cover: "/games/boulevard-blitz/card.webp",
+    hero: "/games/boulevard-blitz/cover.webp",
+    character: "/games/boulevard-blitz/cover.webp",
+    shots: [],
+    modes: [
+      { id: "stages", label: "Runs", color: "#C07AFF", desc: "1200 stages across 12 cities, then endless remix runs", coins: 0 },
+    ],
+    howTo: [
+      { title: "Drive", text: "The gas is on by itself on a phone: steer with a thumb on the left (or W A S D), pull down to reverse, BRAKE (Space) to slow and NITRO (Shift) for a burst of speed." },
+      { title: "Drift and speed traps", text: "At speed, hold BRAKE and steer to slide: keep the slide going to stack the multiplier up to x8. Each pink speed camera wants a top speed — line up a straight, fire the nitro and blast through." },
+      { title: "Horn, roof gun and bombs", text: "HORN (H) makes the traffic ahead pull over. Your roof gun aims and fires at crew cars by itself (turn AUTO off to fire with FIRE, J or the mouse). BOMB (Q) uses your bomb and the swap chip (X) changes the kind." },
+      { title: "Jobs and bosses", text: "Follow the arrow and the radar for every job, drive through the car wash to repair, watch for red rings where shells will land, beat the boss, and the next stage starts by itself." },
+    ],
+    controls: [
+      { keys: "Left thumb / W A S D / arrows", action: "Steer, speed up and reverse" },
+      { keys: "BRAKE / Space", action: "Brake — hold it while steering to drift" },
+      { keys: "NITRO / Shift", action: "Nitro burst" },
+      { keys: "HORN / H or E", action: "Sound the horn: traffic pulls over" },
+      { keys: "FIRE / J / left mouse", action: "Fire the roof gun (auto-fire can do it)" },
+      { keys: "BOMB / Q / right-click", action: "Use a bomb" },
+      { keys: "Swap chip / X", action: "Change the bomb kind" },
+      { keys: "Eye button / C", action: "Look back" },
+      { keys: "R", action: "Back on the road" },
+      { keys: "Esc", action: "Pause" },
+    ],
+    faq: [
+      { q: "Is Boulevard Blitz free?", a: "Yes. Boulevard Blitz: City Car Driving 3D is free to play in your browser with no sign-up and nothing to download." },
+      { q: "What kind of game is it?", a: "A 3D open-city sports car driving game with action: you drift, race through gates, hit speed cameras flat out and weave through traffic, and fight rival street crews with the gun on your car's roof." },
+      { q: "How do I drift?", a: "Get some speed, hold BRAKE (Space) and steer. The tail swings out and you slide; keep the slide going and the drift multiplier climbs up to x8. Long combos pay coins too, and a crash loses the combo." },
+      { q: "Which cars can I drive?", a: "Sixteen: the Street Coupe, Breeze Roadster, Dirt Comet rally car, Thunder Muscle, Volt Glide electric car, Sidewinder drift car, Sunset Classic, Neon Racer, Grand Tourer, Neon Wedge, Shadow Coupé, Apex Track, the armored Ironclad, Stellar Hyper, Phantom X and the gold Aurum." },
+      { q: "How long is a stage?", a: "Long: each stage is a run of seven to fourteen jobs around one city plus a boss — half an hour to an hour and more. The next job and stage start by themselves, and you're saved at the start of every job." },
+      { q: "How many levels are there?", a: "1,200 stages across twelve cities, each with its own look, weather, street crew, music and boss. After that, remix runs never end." },
+      { q: "Does it work on phones?", a: "Yes. It's made for phones first, in portrait or landscape, with a thumb stick, big BRAKE, NITRO, HORN and BOMB buttons and auto-fire, and plays with the keys and mouse on a computer." },
+    ],
+    skills: ["Driving", "Drifting", "Reflexes", "Strategy"],
+    released: "2026-12-18",
+    art: "cover",
+    engine: "blvd",
   },
   {
     slug: "route-rumble",

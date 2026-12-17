@@ -335,6 +335,16 @@ export type ArcadeSfx =
   | "rr_deliver" | "rr_tick" | "rr_alarm" | "rr_warn" | "rr_radio" | "rr_chopper" | "rr_boss" | "rr_cannon" | "rr_slam" | "rr_thunder" | "rr_train"
   | "rr_train_horn" | "rr_phase" | "rr_phase_clear" | "rr_stage_clear" | "rr_fail" | "rr_combo" | "rr_whoosh" | "rr_bell" | "rr_hiss" | "rr_ticket"
   | "rr_wash"
+  // Boulevard Blitz (scripts/gen_bb_audio.py)
+  | "bb_tap" | "bb_open" | "bb_buy" | "bb_equip" | "bb_upgrade" | "bb_start" | "bb_coin" | "bb_cash" | "bb_heart" | "bb_repair" | "bb_power"
+  | "bb_shield" | "bb_nitro" | "bb_crate" | "bb_step" | "bb_hop" | "bb_land_foot" | "bb_door" | "bb_jack" | "bb_ignite" | "bb_hurt" | "bb_wasted"
+  | "bb_paint" | "bb_scream" | "bb_wanted" | "bb_cleared" | "bb_track" | "bb_skid" | "bb_crash" | "bb_crash_big" | "bb_scrape" | "bb_horn" | "bb_glass"
+  | "bb_jump" | "bb_land" | "bb_siren" | "bb_whoop" | "bb_rev" | "bb_pistol" | "bb_smg" | "bb_shotgun" | "bb_rifle" | "bb_rocket" | "bb_rail"
+  | "bb_tesla" | "bb_burst" | "bb_minigun" | "bb_laser" | "bb_barrage" | "bb_enemy_shot" | "bb_enemy_mg" | "bb_enemy_rocket" | "bb_ricochet" | "bb_hit" | "bb_hit_armor"
+  | "bb_throw" | "bb_drop" | "bb_pop" | "bb_emp" | "bb_shock" | "bb_flame" | "bb_beep" | "bb_jet" | "bb_whistle" | "bb_boom" | "bb_boom_big"
+  | "bb_cluster" | "bb_takedown" | "bb_wrecked" | "bb_respawn" | "bb_checkpoint" | "bb_pickup" | "bb_deliver" | "bb_tick" | "bb_alarm" | "bb_warn" | "bb_radio"
+  | "bb_chopper" | "bb_boss" | "bb_cannon" | "bb_slam" | "bb_thunder" | "bb_train" | "bb_train_horn" | "bb_phase" | "bb_phase_clear" | "bb_stage_clear" | "bb_fail"
+  | "bb_combo" | "bb_whoosh" | "bb_bov" | "bb_camera" | "bb_squeal" | "bb_wash"
   // Siren Strike (scripts/gen_siren_audio.py)
   | "siren_tap" | "siren_open" | "siren_buy" | "siren_equip" | "siren_upgrade" | "siren_start" | "siren_coin" | "siren_cash" | "siren_heart" | "siren_repair" | "siren_power" | "siren_shield"
   | "siren_nitro" | "siren_crate" | "siren_evidence" | "siren_skid" | "siren_crash" | "siren_crash_big" | "siren_scrape" | "siren_horn" | "siren_glass" | "siren_jump" | "siren_land" | "siren_siren"

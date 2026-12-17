@@ -371,6 +371,12 @@ export const GAME_SEO: Record<string, GameSeo> = {
     keywords: ["ninja game", "pixel ninja game", "shadow ninja game", "2d ninja platformer", "samurai game online", "shuriken game", "ninja fighting game", "free ninja games online"],
     updated: "2026-12-02",
   },
+  "boulevard-blitz": {
+    title: "Boulevard Blitz — City Car Driving 3D: Sports Cars, Drifting, Speed Traps & Street Crews",
+    description: "Drive 16 sports cars through 12 open 3D cities: drift for x8 multipliers, blast through speed cameras, weave traffic and wreck street crews in 1,200 long stages.",
+    keywords: ["city car driving game", "sports car game 3d", "drift game online", "car driving simulator free", "street racing game", "open world car game", "speed camera game", "free car games 3d"],
+    updated: "2026-12-18",
+  },
   "route-rumble": {
     title: "Route Rumble — Bus Driving 3D: City Routes, Passengers, Parking & Pirates",
     description: "Drive a city bus through 12 open 3D cities: pick up passengers at stops, park in tight bays, beat rush hour and fight road pirates in 1,200 long stages.",
