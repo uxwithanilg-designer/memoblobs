@@ -102,6 +102,7 @@ const SkydartApp = dynamic(() => import("@/skydart/ui/SkydartApp"), { ssr: false
 const GloamApp = dynamic(() => import("@/gloam/ui/GloamApp"), { ssr: false });
 const CoachApp = dynamic(() => import("@/coach/ui/CoachApp"), { ssr: false });
 const RibbonApp = dynamic(() => import("@/ribbon/ui/RibbonApp"), { ssr: false });
+const GrinApp = dynamic(() => import("@/grin/ui/GrinApp"), { ssr: false });
 const RouteApp = dynamic(() => import("@/route/ui/RouteApp"), { ssr: false });
 const LanternApp = dynamic(() => import("@/lantern/ui/LanternApp"), { ssr: false });
 const BlockboundApp = dynamic(() => import("@/bound/ui/BlockboundApp"), { ssr: false });
@@ -214,6 +215,7 @@ const ENGINE_CODE: Record<string, () => Promise<unknown>> = {
   gloam: () => import("@/gloam/ui/GloamApp"),
   coach: () => import("@/coach/ui/CoachApp"),
   ribbon: () => import("@/ribbon/ui/RibbonApp"),
+  grin: () => import("@/grin/ui/GrinApp"),
   route: () => import("@/route/ui/RouteApp"),
   lantern: () => import("@/lantern/ui/LanternApp"),
   bound: () => import("@/bound/ui/BlockboundApp"),
@@ -356,6 +358,7 @@ export function GameView({ game: g, mode }: { game: Game; mode?: Difficulty }) {
     case "gloam": return <GloamApp slug={slug} title={g.title} />;
     case "coach": return <CoachApp slug={slug} title={g.title} />;
     case "ribbon": return <RibbonApp slug={slug} title={g.title} />;
+    case "grin": return <GrinApp slug={slug} title={g.title} />;
     case "route": return <RouteApp slug={slug} title={g.title} />;
     case "lantern": return <LanternApp slug={slug} title={g.title} />;
     case "bound": return <BlockboundApp slug={slug} title={g.title} />;

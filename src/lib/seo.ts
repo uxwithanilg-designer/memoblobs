@@ -66,6 +66,11 @@ export const GAME_SEO: Record<string, GameSeo> = {
     description: "Sneak through a dark old house at night: find keys, crack codes, hide in wardrobes and escape the things that hunt you. 1000+ stages, free online.",
     keywords: ["horror escape game", "horror games online", "hide and seek horror", "escape the house", "first person horror", "scary games free", "3d horror game", "haunted house game", "stealth escape game"],
   },
+  "grinjack-chase": {
+    title: "Grinjack — Backrooms Escape Chase Game 3D Online",
+    description: "Escape the backrooms in 3D: find fragments, fuses and lost explorers, light up the creatures and outrun Grinjack. 1200 stages, free online.",
+    keywords: ["backrooms game", "backrooms escape", "backrooms 3d", "horror escape game", "first person horror", "escape games online", "jack in the box horror", "liminal space game", "chase horror game", "scary games free"],
+  },
   "ribbon-rush": {
     title: "Ribbon Rush — Stunt Track Racing Game 3D Online",
     description: "Race a stunt car on a sky-high ribbon track: loops, corkscrews, wall rides and jumps, rival crews, guns, bombs and bosses. 1200 stages, free online.",

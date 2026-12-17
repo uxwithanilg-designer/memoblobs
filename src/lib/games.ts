@@ -31,7 +31,7 @@ export interface Game {
   released?: string;
   /** "cover" = screenshot cover art, "character" = clay character on a colour card */
   art?: "cover" | "character";
-  engine?: "hush" | "flare" | "coil" | "bound" | "keep" | "hum" | "hollow" | "momo" | "ribbon" | "coach" | "bolt" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon" | "sink" | "burrow" | "reef" | "finley" | "sugar" | "honk" | "nights" | "cubecake" | "moss" | "orbit" | "codefall" | "pulsewing" | "rustbowl" | "wish" | "siren" | "skydart" | "gloam" | "valet" | "tankjack" | "route" | "lantern" | "fang";
+  engine?: "grin" | "hush" | "flare" | "coil" | "bound" | "keep" | "hum" | "hollow" | "momo" | "ribbon" | "coach" | "bolt" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon" | "sink" | "burrow" | "reef" | "finley" | "sugar" | "honk" | "nights" | "cubecake" | "moss" | "orbit" | "codefall" | "pulsewing" | "rustbowl" | "wish" | "siren" | "skydart" | "gloam" | "valet" | "tankjack" | "route" | "lantern" | "fang";
   host?: string;
 }
 
@@ -4732,6 +4732,54 @@ export const GAMES: Game[] = [
     released: "2026-12-17",
     art: "cover",
     engine: "route",
+  },
+  {
+    slug: "grinjack-chase",
+    title: "Grinjack: Backrooms Chase 3D",
+    short: "A 3D first-person backrooms escape game: find fragments, fuses and lost explorers in endless halls, light up the creatures and outrun Grinjack, the jack-in-the-box who hunts you, 1,200 long stages",
+    tagline: "Find the way out. Don't let him grin.",
+    description:
+      "Grinjack: Backrooms Chase 3D is a free first-person escape game you play in your browser. You fell out of the real world into the backrooms: endless halls that hum and flicker, seen in full 3D with a flashlight in one hand and a light gun in the other. Every stage goes down through a run of floors, and every floor asks for something before its exit opens: find the glowing fragments, bring the power back with fuses while the lamps are dead, free the explorers trapped in cages, clear the creatures out, or simply run for the door. Then the elevator doors close, the counter ticks down and the next floor starts by itself. Somewhere on every floor a music box starts to play: Grinjack, a grinning purple jack-in-the-box on a big steel spring, has woken up. He hops through the halls after you, hunts you by sight and by sound — running and shooting are loud — searches where he last saw you and loses you when you break his line of sight. Shine your light on him to stun him, pop a flashbang to stop him cold, throw a music-box decoy to lure him away, or just run. The last floor of every stage is a boss fight against a giant Grinjack who bursts out of his box, slams the floor, throws spring-fists and calls his friends. The halls are full of other things too: hounds that chase, moths drawn to your light, balloons that drift at you and pop, smilers that only live in the dark, crawlers that drop off the ceiling and mannequins that only move when you look away. There are twelve levels, each with its own walls, floors, lamps, music and residents: the mono-yellow Yellow Halls, the Concrete Garage, the flooded Pool Rooms, the Playroom, the Office Maze, the Party Rooms full of balloons, the Sewer Tunnels, the Velvet Hotel, the Neon Arcade, the Dead Mall, the Night Ward and the Void Lobby — and deeper stages noclip you from one into another. Your light gun runs on battery, so collect batteries along with coins, almond water, hearts, bomb crates and power-ups: rocket shoes, ghost mode, radar, a shield, a coin magnet, double coins and time stop. Coins buy eight light guns — the Flashlight Pistol, Strobe Blaster, Long Beam, Prism Spreader, Arc Lantern, Flare Launcher, Laser Pen and the Sunball — six bombs and eight upgrades. There are 1,200 stages, each a run of four to seven floors, and after that remix stages never end. The camera cranes down through the halls as a floor starts, swings to the side when he catches you, follows you into the light of the exit and circles the boss; the minimap fills in as you explore. The music changes with every level and turns into a chase when he's after you, his music box plays in surround as he gets close and your heart starts to pound. Made for phones first, with a floating stick, drag-to-look and big thumb buttons, and it plays with mouse and keyboard too. Your progress is saved at the start of every floor, so you come back right where you left off.",
+    status: "live",
+    category: "adventure",
+    ages: "",
+    accent: "#FFE14A",
+    accent2: "#8A4AE8",
+    cover: "/games/grinjack-chase/card.webp",
+    hero: "/games/grinjack-chase/cover.webp",
+    character: "/games/grinjack-chase/cover.webp",
+    shots: [],
+    modes: [
+      { id: "stages", label: "Deeper Down", color: "#FFE14A", desc: "1200 stages across 12 levels, then endless remix stages", coins: 0 },
+    ],
+    howTo: [
+      { title: "Walk and look", text: "On a phone, put your left thumb down anywhere on the left and slide to walk (push all the way up to run), and drag on the right to look. On a computer, click to look with the mouse and walk with W A S D; Shift runs." },
+      { title: "Do what the floor asks", text: "Find the glowing fragments, bring the power back with fuses, free the explorers in cages or clear out the creatures. Then the exit opens: follow the green marker to the elevator and the next floor starts by itself." },
+      { title: "Outrun Grinjack", text: "When you hear his music box, he's close. Running and shooting are loud. Light stuns him, a flashbang stops him cold, a decoy lures him away, and breaking his line of sight loses him. If he catches you, you lose a heart." },
+      { title: "Light guns and bombs", text: "Your light gun pops the creatures and runs on battery, so pick up batteries. Auto-fire shoots when something is under your crosshair. BOMB (Q) throws a bomb and the swap chip (X) changes the kind. Coins buy guns, bombs and upgrades." },
+    ],
+    controls: [
+      { keys: "Left thumb stick / W A S D / arrows", action: "Walk" },
+      { keys: "Drag right side / mouse", action: "Look around" },
+      { keys: "RUN / Shift / stick all the way up", action: "Run (uses your breath)" },
+      { keys: "FIRE / click / Space", action: "Fire your light gun (auto-fire can do it)" },
+      { keys: "BOMB / Q / E / right-click", action: "Throw a bomb" },
+      { keys: "Swap chip / X / Tab", action: "Change the bomb kind" },
+      { keys: "LIGHT / F", action: "Flashlight on or off" },
+      { keys: "Esc", action: "Pause" },
+    ],
+    faq: [
+      { q: "Is Grinjack free?", a: "Yes. Grinjack: Backrooms Chase 3D is free to play in your browser with no sign-up and nothing to download." },
+      { q: "What kind of game is it?", a: "A first-person 3D backrooms escape game: explore endless halls, find what each floor asks for, reach the exit and outrun Grinjack, a jack-in-the-box who hunts you, with a light gun, bombs and power-ups." },
+      { q: "Is it very scary?", a: "It's tense more than gory: dark halls, a music box getting closer and a grinning toy chasing you. Your flashlight and light gun keep the creatures back, and you can always run." },
+      { q: "How long is a stage?", a: "Long: each stage is four to seven floors ending in a boss fight. The next floor and stage start by themselves, and you're saved at the start of every floor." },
+      { q: "How many levels are there?", a: "1,200 stages across twelve levels of the backrooms, each with its own look, music and creatures. After that, remix stages never end." },
+      { q: "Does it work on phones?", a: "Yes. It's made for phones first, in portrait or landscape, with a floating stick, drag-to-look, big FIRE, BOMB and RUN buttons and auto-fire, and plays with mouse and keyboard on a computer." },
+    ],
+    skills: ["Exploring", "Nerve", "Aim", "Planning"],
+    released: "2026-12-17",
+    art: "cover",
+    engine: "grin",
   },
   {
     slug: "ribbon-rush",

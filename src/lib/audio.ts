@@ -376,6 +376,15 @@ export type ArcadeSfx =
   | "fang_roar" | "fang_stomp" | "fang_growl" | "fang_heartbeat" | "fang_boss" | "fang_boss_hit" | "fang_boss_down" | "fang_beam" | "fang_slam" | "fang_rocks" | "fang_bolt" | "fang_wave"
   | "fang_summon" | "fang_screech" | "fang_leg" | "fang_shrine" | "fang_stage_clear" | "fang_ouch" | "fang_heart_lost" | "fang_caught" | "fang_revive" | "fang_tick" | "fang_bonus"
   | "fang_near" | "fang_combo" | "fang_world"
+  // Grinjack: Backrooms Chase (scripts/gen_grin_audio.py)
+  | "grin_tap" | "grin_open" | "grin_buy" | "grin_equip" | "grin_upgrade" | "grin_start" | "grin_whoosh" | "grin_coin" | "grin_step" | "grin_step_hard" | "grin_step_water" | "grin_breath"
+  | "grin_hurt" | "grin_heal" | "grin_battery" | "grin_heart" | "grin_power" | "grin_shield" | "grin_magnet" | "grin_ghost" | "grin_radar" | "grin_double" | "grin_stop" | "grin_crate"
+  | "grin_fragment" | "grin_fragment_all" | "grin_fuse" | "grin_power_on" | "grin_cage_open" | "grin_rescued" | "grin_checkpoint" | "grin_exit_open" | "grin_exit_enter" | "grin_elevator"
+  | "grin_ding" | "grin_caught" | "grin_respawn" | "grin_low_battery" | "grin_empty" | "grin_flash" | "grin_strobe" | "grin_beam" | "grin_prism" | "grin_arc" | "grin_flare" | "grin_laser"
+  | "grin_sun" | "grin_hit" | "grin_pop" | "grin_boom" | "grin_boom_big" | "grin_throw" | "grin_flashbang" | "grin_glow" | "grin_decoy" | "grin_freeze" | "grin_ward" | "grin_nova" | "grin_hound"
+  | "grin_bite" | "grin_moth" | "grin_balloon" | "grin_balloon_pop" | "grin_smiler" | "grin_crawler" | "grin_mannequin" | "grin_boing" | "grin_crank" | "grin_laugh" | "grin_spot" | "grin_jingle"
+  | "grin_stun" | "grin_roar" | "grin_heartbeat" | "grin_boss_intro" | "grin_boss_slam" | "grin_boss_throw" | "grin_boss_hit" | "grin_boss_phase" | "grin_boss_down" | "grin_floor_start"
+  | "grin_floor_clear" | "grin_stage_clear" | "grin_level" | "grin_warn" | "grin_tick" | "grin_combo" | "grin_hint"
   // Ribbon Rush (scripts/gen_ribbon_audio.py)
   | "ribbon_tap" | "ribbon_open" | "ribbon_buy" | "ribbon_equip" | "ribbon_upgrade" | "ribbon_start" | "ribbon_whoosh" | "ribbon_light" | "ribbon_go" | "ribbon_checkpoint" | "ribbon_split_good" | "ribbon_finish"
   | "ribbon_medal_gold" | "ribbon_medal_silver" | "ribbon_medal_bronze" | "ribbon_record" | "ribbon_pass" | "ribbon_boost" | "ribbon_nitro" | "ribbon_jump" | "ribbon_land" | "ribbon_land_big" | "ribbon_scrape" | "ribbon_bump"
