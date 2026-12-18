@@ -66,6 +66,11 @@ export const GAME_SEO: Record<string, GameSeo> = {
     description: "Sneak through a dark old house at night: find keys, crack codes, hide in wardrobes and escape the things that hunt you. 1000+ stages, free online.",
     keywords: ["horror escape game", "horror games online", "hide and seek horror", "escape the house", "first person horror", "scary games free", "3d horror game", "haunted house game", "stealth escape game"],
   },
+  "umbra-legion": {
+    title: "Umbra Legion — Shadow Army War Game 3D Online",
+    description: "Lead a shadow army in 3D: every enemy you defeat rises to fight for you. Clear camps, free captives, beat realm lords. 1200 stages, free online.",
+    keywords: ["shadow army game", "shadow knight game", "army battle game", "hack and slash online", "3d war game", "raise the dead game", "army growing game", "medieval battle game", "action rpg online", "boss fight game"],
+  },
   "grinjack-chase": {
     title: "Grinjack — Backrooms Escape Chase Game 3D Online",
     description: "Escape the backrooms in 3D: find fragments, fuses and lost explorers, light up the creatures and outrun Grinjack. 1200 stages, free online.",

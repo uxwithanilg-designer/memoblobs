@@ -31,7 +31,7 @@ export interface Game {
   released?: string;
   /** "cover" = screenshot cover art, "character" = clay character on a colour card */
   art?: "cover" | "character";
-  engine?: "vault" | "grin" | "hush" | "flare" | "coil" | "bound" | "keep" | "hum" | "hollow" | "momo" | "ribbon" | "coach" | "bolt" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon" | "sink" | "burrow" | "reef" | "finley" | "sugar" | "honk" | "nights" | "cubecake" | "moss" | "orbit" | "codefall" | "pulsewing" | "rustbowl" | "wish" | "siren" | "skydart" | "gloam" | "valet" | "tankjack" | "route" | "blvd" | "after" | "lantern" | "fang";
+  engine?: "umbra" | "vault" | "grin" | "hush" | "flare" | "coil" | "bound" | "keep" | "hum" | "hollow" | "momo" | "ribbon" | "coach" | "bolt" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon" | "sink" | "burrow" | "reef" | "finley" | "sugar" | "honk" | "nights" | "cubecake" | "moss" | "orbit" | "codefall" | "pulsewing" | "rustbowl" | "wish" | "siren" | "skydart" | "gloam" | "valet" | "tankjack" | "route" | "blvd" | "after" | "lantern" | "fang";
   host?: string;
 }
 
@@ -4933,6 +4933,54 @@ export const GAMES: Game[] = [
     released: "2026-12-17",
     art: "cover",
     engine: "grin",
+  },
+  {
+    slug: "umbra-legion",
+    title: "Umbra Legion: Shadow Army 3D",
+    short: "A 3D shadow knight war game: every enemy you defeat rises as a shadow soldier who fights for you. March through twelve realms, clear camps, free captives, topple war totems and beat the realm lords, 1,200 long stages",
+    tagline: "Every enemy you defeat rises to fight for you.",
+    description:
+      "Umbra Legion: Shadow Army 3D is a free 3D war game you play in your browser. You are the Umbra Knight, and you have a dark gift: every soldier you defeat leaves a violet soul behind, and one tap of ARISE raises those souls as shadow soldiers who march behind you and fight for you. Start with a handful of shadows and end each stage with a whole legion. Every stage is a long march up a winding war road through one of twelve realms, from the golden fields of Emberleaf Vale and the ice of Frostspire Reach to the lava of Cinderforge Depths and the black sun over the Eclipse Citadel, each with its own sky, weather, trees, faraway landmark, music and army. Along the road wait the battles: clear a war camp, hold the banner circle while wave after wave attacks, break the cages and free the captives, topple the war totems that keep calling soldiers, guard the relic cart or survive the great horde, and at the end the realm lord, a dragon, a lich, a lava golem, a sea serpent, a spider queen or a warlord, with red warning rings, slams, fire and a guard of elites. Your sword swings by itself at whatever comes close and your sidearm shoots whatever is far, so you steer, raise your legion, throw bombs, dash out of danger and unleash the Umbral Burst. Coins, hearts and power orbs drop from the fallen and from chests by the road. Buy eight blades (from the Dusk Blade to the Abyss Twinblades), eight sidearms (crossbow, shadow staff, rune bow, hand cannon, storm wand, soul repeater, dragon cannon, eclipse orb), six bombs (soul bomb, fire flask, frost orb, thunder rune, black hole and meteor call) and upgrades for your might, health, speed and the size of your legion. The next battle and the next stage start by themselves with no pages in between, the camera cranes in at the start of every stage, swoops over every battlefield, circles your legion as it rises and meets every boss face to face, and your progress is saved at every battle. There are 1,200 stages, and after that remix stages mix the realms and their armies forever. It is made for phones first, with a floating stick and big thumb buttons, and plays with the keyboard on a computer.",
+    status: "live",
+    category: "adventure",
+    ages: "",
+    accent: "#9A5AFF",
+    accent2: "#FFD23A",
+    cover: "/games/umbra-legion/card.webp",
+    hero: "/games/umbra-legion/cover.webp",
+    character: "/games/umbra-legion/cover.webp",
+    shots: [],
+    modes: [
+      { id: "stages", label: "The Long War", color: "#9A5AFF", desc: "1200 stages across 12 realms, then endless remix stages", coins: 0 },
+    ],
+    howTo: [
+      { title: "Steer the knight", text: "On a phone, put your left thumb down anywhere on the left and slide it to walk. On a computer, walk with W A S D or the arrow keys. Your sword swings by itself at enemies that come close, and your sidearm shoots the ones far away." },
+      { title: "ARISE your legion", text: "Every enemy that falls leaves a violet soul for a while. Tap ARISE (E) to raise every soul around you as a shadow soldier of the same kind: grunts, spearmen, archers, brutes, wolf riders, hexers, knights and even giants. They follow you and fight. Upgrade Legion to lead more." },
+      { title: "Win each battle", text: "March up the road to each battle and do what it asks: clear the camp, hold the banner circle, break the cages, topple the war totems, guard the relic cart or survive the horde. Then march on, and beat the realm lord at the end. The next stage starts by itself." },
+      { title: "Bombs, dash and burst", text: "BOMB (F) throws your bomb at the thickest crowd and refills over time; the swap chip changes the kind. DASH (Space) slips out of danger. When the gold ring fills, BURST (R) blasts everything around you and powers up your shadows. Coins buy blades, sidearms, bombs and upgrades." },
+    ],
+    controls: [
+      { keys: "Left thumb stick / W A S D / arrows", action: "Walk" },
+      { keys: "Automatic", action: "Sword swings and sidearm shots" },
+      { keys: "ARISE / E / Q", action: "Raise the souls around you as shadow soldiers" },
+      { keys: "BOMB / F / B", action: "Throw a bomb" },
+      { keys: "Swap chip", action: "Change the bomb kind" },
+      { keys: "DASH / Space", action: "Dash out of danger" },
+      { keys: "BURST / R", action: "Umbral Burst (when the gold ring is full)" },
+      { keys: "Esc", action: "Pause" },
+    ],
+    faq: [
+      { q: "Is Umbra Legion free?", a: "Yes. Umbra Legion: Shadow Army 3D is free to play in your browser with no sign-up and nothing to download." },
+      { q: "What kind of game is it?", a: "A 3D action war game: you lead a shadow army that grows from every enemy you defeat. You march through realms, win battles with different missions and fight a boss at the end of every stage." },
+      { q: "How do I get more shadow soldiers?", a: "Defeat enemies and tap ARISE near the violet souls they leave. Each soul rises as a shadow of the same kind. The Legion upgrade in the Armory raises how many you can lead." },
+      { q: "How long is a stage?", a: "Long: each stage is eight to thirteen battles along a war road, each with several waves, and a realm lord at the end — about half an hour at the start and over an hour later on. The next battle and stage start by themselves, and you're saved at every battle." },
+      { q: "How many stages are there?", a: "1,200 stages across twelve realms, each with its own army, boss, weather and music. After that, remix stages mix the realms and armies forever." },
+      { q: "Does it work on phones?", a: "Yes. It's made for phones first, in portrait or landscape, with a floating stick and big ARISE, BOMB, DASH and BURST buttons, and plays with the keyboard on a computer." },
+    ],
+    skills: ["Strategy", "Reflexes", "Planning", "Timing"],
+    released: "2026-12-18",
+    art: "cover",
+    engine: "umbra",
   },
   {
     slug: "ribbon-rush",

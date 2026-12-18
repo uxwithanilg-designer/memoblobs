@@ -396,6 +396,16 @@ export type ArcadeSfx =
   | "fang_roar" | "fang_stomp" | "fang_growl" | "fang_heartbeat" | "fang_boss" | "fang_boss_hit" | "fang_boss_down" | "fang_beam" | "fang_slam" | "fang_rocks" | "fang_bolt" | "fang_wave"
   | "fang_summon" | "fang_screech" | "fang_leg" | "fang_shrine" | "fang_stage_clear" | "fang_ouch" | "fang_heart_lost" | "fang_caught" | "fang_revive" | "fang_tick" | "fang_bonus"
   | "fang_near" | "fang_combo" | "fang_world"
+  // Umbra Legion: Shadow Army (scripts/gen_umbra_audio.py)
+  | "umbra_tap" | "umbra_open" | "umbra_buy" | "umbra_equip" | "umbra_upgrade" | "umbra_start" | "umbra_whoosh" | "umbra_coin" | "umbra_step" | "umbra_dash" | "umbra_hurt" | "umbra_heal"
+  | "umbra_heart" | "umbra_power" | "umbra_shield" | "umbra_chest" | "umbra_gem" | "umbra_swing" | "umbra_swing_heavy" | "umbra_slash_hit" | "umbra_heavy_hit" | "umbra_spin" | "umbra_slam"
+  | "umbra_crit" | "umbra_burst" | "umbra_xbow" | "umbra_staff" | "umbra_rune" | "umbra_cannon" | "umbra_storm" | "umbra_repeat" | "umbra_dragon" | "umbra_eclipse" | "umbra_bolt_hit"
+  | "umbra_zap" | "umbra_throw" | "umbra_bomb_soul" | "umbra_bomb_fire" | "umbra_bomb_frost" | "umbra_bomb_thunder" | "umbra_bomb_hole" | "umbra_bomb_meteor" | "umbra_burn"
+  | "umbra_freeze" | "umbra_arise" | "umbra_rise" | "umbra_soul" | "umbra_shadow_hit" | "umbra_shadow_die" | "umbra_army_full" | "umbra_grunt_die" | "umbra_brute_die" | "umbra_giant_die"
+  | "umbra_rider_die" | "umbra_mage_cast" | "umbra_arrow" | "umbra_arrow_hit" | "umbra_giant_stomp" | "umbra_wolf" | "umbra_war_cry" | "umbra_horn" | "umbra_drums" | "umbra_banner"
+  | "umbra_cage_open" | "umbra_freed" | "umbra_tower_hit" | "umbra_tower_fall" | "umbra_cart" | "umbra_hold_tick" | "umbra_checkpoint" | "umbra_boss_intro" | "umbra_boss_roar"
+  | "umbra_boss_hit" | "umbra_boss_slam" | "umbra_boss_fire" | "umbra_boss_phase" | "umbra_boss_down" | "umbra_leg_start" | "umbra_leg_clear" | "umbra_stage_clear" | "umbra_level"
+  | "umbra_warn" | "umbra_tick" | "umbra_combo" | "umbra_hint" | "umbra_fail"
   // Grinjack: Backrooms Chase (scripts/gen_grin_audio.py)
   | "grin_tap" | "grin_open" | "grin_buy" | "grin_equip" | "grin_upgrade" | "grin_start" | "grin_whoosh" | "grin_coin" | "grin_step" | "grin_step_hard" | "grin_step_water" | "grin_breath"
   | "grin_hurt" | "grin_heal" | "grin_battery" | "grin_heart" | "grin_power" | "grin_shield" | "grin_magnet" | "grin_ghost" | "grin_radar" | "grin_double" | "grin_stop" | "grin_crate"
