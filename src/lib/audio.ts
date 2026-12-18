@@ -396,6 +396,16 @@ export type ArcadeSfx =
   | "fang_roar" | "fang_stomp" | "fang_growl" | "fang_heartbeat" | "fang_boss" | "fang_boss_hit" | "fang_boss_down" | "fang_beam" | "fang_slam" | "fang_rocks" | "fang_bolt" | "fang_wave"
   | "fang_summon" | "fang_screech" | "fang_leg" | "fang_shrine" | "fang_stage_clear" | "fang_ouch" | "fang_heart_lost" | "fang_caught" | "fang_revive" | "fang_tick" | "fang_bonus"
   | "fang_near" | "fang_combo" | "fang_world"
+  // Brinefire Corsairs: Pirate Ship Battle (scripts/gen_brine_audio.py)
+  | "brine_tap" | "brine_open" | "brine_buy" | "brine_equip" | "brine_upgrade" | "brine_start" | "brine_whoosh" | "brine_coin" | "brine_sail" | "brine_creak" | "brine_bow" | "brine_boost"
+  | "brine_hurt" | "brine_heal" | "brine_heart" | "brine_power" | "brine_shield" | "brine_chest" | "brine_barrel" | "brine_bottle" | "brine_crew_up" | "brine_cannon" | "brine_cannon_chain"
+  | "brine_cannon_grape" | "brine_cannon_fire" | "brine_cannon_frost" | "brine_cannon_bomb" | "brine_cannon_thunder" | "brine_cannon_star" | "brine_foe_cannon" | "brine_mortar_fire"
+  | "brine_whistle" | "brine_splash" | "brine_big_splash" | "brine_hit_wood" | "brine_hit_big" | "brine_burn" | "brine_freeze" | "brine_zap" | "brine_keg" | "brine_keg_boom"
+  | "brine_barrels" | "brine_mortar" | "brine_chainstorm" | "brine_thunder" | "brine_whirl" | "brine_sink" | "brine_explode" | "brine_ram" | "brine_foe_horn" | "brine_bell"
+  | "brine_fort_fire" | "brine_tower_hit" | "brine_tower_fall" | "brine_haul" | "brine_mark_tick" | "brine_merchant_hit" | "brine_merchant_saved" | "brine_storm_wind"
+  | "brine_thunder_clap" | "brine_gull" | "brine_boss_intro" | "brine_boss_roar" | "brine_boss_hit" | "brine_boss_burst" | "brine_boss_spit" | "brine_boss_frost" | "brine_boss_lava"
+  | "brine_boss_phase" | "brine_boss_down" | "brine_ghost_fade" | "brine_tentacle" | "brine_leg_start" | "brine_leg_clear" | "brine_stage_clear" | "brine_level" | "brine_warn"
+  | "brine_tick" | "brine_combo" | "brine_hint" | "brine_fail" | "brine_checkpoint"
   // Umbra Legion: Shadow Army (scripts/gen_umbra_audio.py)
   | "umbra_tap" | "umbra_open" | "umbra_buy" | "umbra_equip" | "umbra_upgrade" | "umbra_start" | "umbra_whoosh" | "umbra_coin" | "umbra_step" | "umbra_dash" | "umbra_hurt" | "umbra_heal"
   | "umbra_heart" | "umbra_power" | "umbra_shield" | "umbra_chest" | "umbra_gem" | "umbra_swing" | "umbra_swing_heavy" | "umbra_slash_hit" | "umbra_heavy_hit" | "umbra_spin" | "umbra_slam"

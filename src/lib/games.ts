@@ -31,7 +31,7 @@ export interface Game {
   released?: string;
   /** "cover" = screenshot cover art, "character" = clay character on a colour card */
   art?: "cover" | "character";
-  engine?: "umbra" | "vault" | "grin" | "hush" | "flare" | "coil" | "bound" | "keep" | "hum" | "hollow" | "momo" | "ribbon" | "coach" | "bolt" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon" | "sink" | "burrow" | "reef" | "finley" | "sugar" | "honk" | "nights" | "cubecake" | "moss" | "orbit" | "codefall" | "pulsewing" | "rustbowl" | "wish" | "siren" | "skydart" | "gloam" | "valet" | "tankjack" | "route" | "blvd" | "after" | "lantern" | "fang";
+  engine?: "brine" | "umbra" | "vault" | "grin" | "hush" | "flare" | "coil" | "bound" | "keep" | "hum" | "hollow" | "momo" | "ribbon" | "coach" | "bolt" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon" | "sink" | "burrow" | "reef" | "finley" | "sugar" | "honk" | "nights" | "cubecake" | "moss" | "orbit" | "codefall" | "pulsewing" | "rustbowl" | "wish" | "siren" | "skydart" | "gloam" | "valet" | "tankjack" | "route" | "blvd" | "after" | "lantern" | "fang";
   host?: string;
 }
 
@@ -4981,6 +4981,53 @@ export const GAMES: Game[] = [
     released: "2026-12-18",
     art: "cover",
     engine: "umbra",
+  },
+  {
+    slug: "brinefire-corsairs",
+    title: "Brinefire Corsairs: Pirate Ship Battle 3D",
+    short: "A 3D pirate ship battle game: captain a pirate ship across twelve seas, sink whole enemy fleets with broadsides, storm forts, escort merchants, haul treasure, ride out storms and beat sea monsters, 1,200 long voyages",
+    tagline: "Broadsides ready. The sea is yours to take.",
+    description:
+      "Brinefire Corsairs: Pirate Ship Battle 3D is a free 3D naval battle game you play in your browser. You are the captain of a small pirate sloop with two guns a side, and the sea is full of enemy fleets. Steer with one thumb and your cannons do the rest: they sit along both sides of the ship and fire a full broadside by themselves at any ship that sails alongside, so the battle is all about turning to bring your guns to bear while you dodge theirs. Every ship you sink leaves gold, barrels, chests, hearts and message bottles with powers floating on the waves, and the gold you scoop up raises your crew level: every level adds another gun to each side, until your broadsides are a wall of fire. Each voyage is a long sea lane through one of twelve seas, each with its own sky, water, islands, weather, landmark, music, enemy fleet and sea boss: the turquoise Sunlit Shoals with palm islets and a lighthouse, the pink reefs and lagoon arches of the Coral Keys, the misty cliffs of the Fogbound Strait, the ice floes and bergs of the Frostwater Floes, the smoking volcanoes of the Ember Isles, the green-lit wrecks of the Ghostlight Waters by night, the jungle rivers and temple ruins of the Mangrove Delta, the storm walls of Thunderhead Reach, the sunset gold of the Gilded Lagoon, the pagodas and warm rain of Monsoon Bay, the glowing crystal spires of the Abyssal Trench and the fortress walls of the Iron Armada. Along the lane wait the missions: sink a raiding party, blast the gun towers of an island fort, escort a merchant ship through an ambush, sit on the gold rings to haul up sunken treasure, ride out a storm with lightning and towering waves, and run down a treasure galleon before it escapes. At the end of every voyage waits the terror of that sea: a swamp kraken with its tentacles, a thunder serpent, a ghost ship that fades and reappears, a pirate admiral's flagship, a volcano turtle or the ice leviathan, with red warning rings on the water, ink, frost breath, lava, mortars and broadsides. Press FIRE to shoot both sides at once, BOOST to fill the sails, and SPECIAL for your special weapon: powder kegs dropped in your wake, fire barrels, a mortar barrage, the chain storm, a thunder call that strikes every enemy ship, or a maelstrom that drags ships in. Ram small ships at speed. Buy eight ships in the Shipyard, from the Saltwhisker Sloop to the Phantom Tide ghost ship and the dragon-prowed Brinefire Wyrm; eight kinds of cannon shot (round shot, chain shot that tears sails, grapeshot, firebrand shot, frostcore shot, powder bombs, thunder shot and starfall shot); six specials and upgrades for cannons, hull plating, sails, gun crews, long guns, a bigger crew, plunder and the rudder. Powers from bottles give a tailwind, an iron hull, rapid fire, a gold magnet, double gold, a broadside frenzy and a shipwright who repairs the hull. Voyages are long, with eight to thirteen missions each, about half an hour at the start and over an hour later on. The next mission and the next voyage start by themselves with no pages in between, the camera cranes down over your ship at the start of every voyage, sweeps around every battle, follows big ships as they sink, meets every sea boss face to face and circles your ship in victory, and your voyage is saved at every mission. There are 1,200 voyages, and after that remix voyages mix the seas and their fleets forever. It is made for phones first, with a floating steering stick and big FIRE, SPECIAL and BOOST buttons, and plays with the keyboard on a computer.",
+    status: "live",
+    category: "adventure",
+    ages: "",
+    accent: "#2AC8D8",
+    accent2: "#FFD23A",
+    cover: "/games/brinefire-corsairs/card.webp",
+    hero: "/games/brinefire-corsairs/cover.webp",
+    character: "/games/brinefire-corsairs/cover.webp",
+    shots: [],
+    modes: [
+      { id: "stages", label: "The Long Voyage", color: "#2AC8D8", desc: "1200 voyages across 12 seas, then endless remix voyages", coins: 0 },
+    ],
+    howTo: [
+      { title: "Steer your ship", text: "On a phone, put your left thumb down anywhere on the left and slide it the way you want to sail. On a computer, steer with A and D (or the arrow keys) and set the sails with W and S. Let go and the ship holds its course." },
+      { title: "Broadsides!", text: "Your cannons are on both sides of the ship. They fire by themselves at any ship that sails alongside, so turn to put enemies beside you. FIRE (Space) shoots both sides at once; hold it to keep firing as the guns reload." },
+      { title: "Win each mission", text: "Follow the gold sparkles to each mission and do what it asks: sink the raiders, blast the fort's gun towers, keep the merchant safe, haul up the treasure, ride out the storm or catch the treasure galleon. Beat the sea's boss at the end and the next voyage starts by itself." },
+      { title: "Plunder, crew and specials", text: "Sail over gold, barrels, chests, hearts and bottles. Gold raises your crew level and every level adds a gun a side. When the gold ring is full, SPECIAL (E) fires your special weapon; BOOST (Shift) fills the sails. Gold buys ships, shot, specials and upgrades." },
+    ],
+    controls: [
+      { keys: "Left thumb stick / A D / arrows", action: "Steer" },
+      { keys: "W / S", action: "More or less sail" },
+      { keys: "Automatic", action: "Broadsides at ships alongside" },
+      { keys: "FIRE / Space", action: "Fire both broadsides" },
+      { keys: "SPECIAL / E / Q", action: "Special weapon (when the gold ring is full)" },
+      { keys: "BOOST / Shift", action: "Fill the sails for a burst of speed" },
+      { keys: "Esc", action: "Pause" },
+    ],
+    faq: [
+      { q: "Is Brinefire Corsairs free?", a: "Yes. Brinefire Corsairs: Pirate Ship Battle 3D is free to play in your browser with no sign-up and nothing to download." },
+      { q: "What kind of game is it?", a: "A 3D pirate ship battle game: you steer a pirate ship, fire broadsides at enemy fleets, grow your crew and your guns with the gold you plunder, and fight a sea boss at the end of every voyage." },
+      { q: "How do I get more cannons?", a: "Collect the gold from the ships you sink. Gold raises your crew level, and every crew level adds a gun to each side. Bigger ships in the Shipyard start with more guns." },
+      { q: "How long is a voyage?", a: "Long: each voyage is eight to thirteen missions along a sea lane, each with several waves of ships, and a sea boss at the end — about half an hour at the start and over an hour later on. The next mission and voyage start by themselves, and you're saved at every mission." },
+      { q: "How many voyages are there?", a: "1,200 voyages across twelve seas, each with its own fleet, boss, weather and music. After that, remix voyages mix the seas and fleets forever." },
+      { q: "Does it work on phones?", a: "Yes. It's made for phones first, in portrait or landscape, with a floating steering stick and big FIRE, SPECIAL and BOOST buttons, and plays with the keyboard on a computer." },
+    ],
+    skills: ["Strategy", "Reflexes", "Planning", "Timing"],
+    released: "2026-12-18",
+    art: "cover",
+    engine: "brine",
   },
   {
     slug: "ribbon-rush",

@@ -66,6 +66,11 @@ export const GAME_SEO: Record<string, GameSeo> = {
     description: "Sneak through a dark old house at night: find keys, crack codes, hide in wardrobes and escape the things that hunt you. 1000+ stages, free online.",
     keywords: ["horror escape game", "horror games online", "hide and seek horror", "escape the house", "first person horror", "scary games free", "3d horror game", "haunted house game", "stealth escape game"],
   },
+  "brinefire-corsairs": {
+    title: "Brinefire Corsairs — Pirate Ship Battle Game 3D Online",
+    description: "Captain a pirate ship in 3D: sink enemy fleets with broadsides, storm forts, haul treasure and beat sea monsters. 1200 voyages, free online.",
+    keywords: ["pirate ship game", "pirate ship battle", "naval battle game", "ship shooting game", "pirate games online", "3d ship game", "sea battle game", "cannon ship game", "boat battle game", "pirate io game"],
+  },
   "umbra-legion": {
     title: "Umbra Legion — Shadow Army War Game 3D Online",
     description: "Lead a shadow army in 3D: every enemy you defeat rises to fight for you. Clear camps, free captives, beat realm lords. 1200 stages, free online.",
