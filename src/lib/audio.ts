@@ -335,6 +335,16 @@ export type ArcadeSfx =
   | "rr_deliver" | "rr_tick" | "rr_alarm" | "rr_warn" | "rr_radio" | "rr_chopper" | "rr_boss" | "rr_cannon" | "rr_slam" | "rr_thunder" | "rr_train"
   | "rr_train_horn" | "rr_phase" | "rr_phase_clear" | "rr_stage_clear" | "rr_fail" | "rr_combo" | "rr_whoosh" | "rr_bell" | "rr_hiss" | "rr_ticket"
   | "rr_wash"
+  // Afterglow Drive (scripts/gen_ag_audio.py)
+  | "ag_tap" | "ag_open" | "ag_buy" | "ag_equip" | "ag_upgrade" | "ag_start" | "ag_coin" | "ag_cash" | "ag_heart" | "ag_repair" | "ag_power"
+  | "ag_shield" | "ag_nitro" | "ag_crate" | "ag_step" | "ag_hop" | "ag_land_foot" | "ag_door" | "ag_jack" | "ag_ignite" | "ag_hurt" | "ag_wasted"
+  | "ag_paint" | "ag_scream" | "ag_wanted" | "ag_cleared" | "ag_track" | "ag_skid" | "ag_crash" | "ag_crash_big" | "ag_scrape" | "ag_horn" | "ag_glass"
+  | "ag_jump" | "ag_land" | "ag_siren" | "ag_whoop" | "ag_rev" | "ag_pistol" | "ag_smg" | "ag_shotgun" | "ag_rifle" | "ag_rocket" | "ag_rail"
+  | "ag_tesla" | "ag_burst" | "ag_minigun" | "ag_laser" | "ag_barrage" | "ag_enemy_shot" | "ag_enemy_mg" | "ag_enemy_rocket" | "ag_ricochet" | "ag_hit" | "ag_hit_armor"
+  | "ag_throw" | "ag_drop" | "ag_pop" | "ag_emp" | "ag_shock" | "ag_flame" | "ag_beep" | "ag_jet" | "ag_whistle" | "ag_boom" | "ag_boom_big"
+  | "ag_cluster" | "ag_takedown" | "ag_wrecked" | "ag_respawn" | "ag_checkpoint" | "ag_pickup" | "ag_deliver" | "ag_tick" | "ag_alarm" | "ag_warn" | "ag_radio"
+  | "ag_chopper" | "ag_boss" | "ag_cannon" | "ag_slam" | "ag_thunder" | "ag_train" | "ag_train_horn" | "ag_phase" | "ag_phase_clear" | "ag_stage_clear" | "ag_fail"
+  | "ag_combo" | "ag_whoosh" | "ag_bov" | "ag_camera" | "ag_squeal" | "ag_wash" | "ag_gem" | "ag_flip"
   // Boulevard Blitz (scripts/gen_bb_audio.py)
   | "bb_tap" | "bb_open" | "bb_buy" | "bb_equip" | "bb_upgrade" | "bb_start" | "bb_coin" | "bb_cash" | "bb_heart" | "bb_repair" | "bb_power"
   | "bb_shield" | "bb_nitro" | "bb_crate" | "bb_step" | "bb_hop" | "bb_land_foot" | "bb_door" | "bb_jack" | "bb_ignite" | "bb_hurt" | "bb_wasted"

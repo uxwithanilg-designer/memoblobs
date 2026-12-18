@@ -106,6 +106,7 @@ const RibbonApp = dynamic(() => import("@/ribbon/ui/RibbonApp"), { ssr: false })
 const GrinApp = dynamic(() => import("@/grin/ui/GrinApp"), { ssr: false });
 const RouteApp = dynamic(() => import("@/route/ui/RouteApp"), { ssr: false });
 const BlvdApp = dynamic(() => import("@/blvd/ui/BlvdApp"), { ssr: false });
+const AfterApp = dynamic(() => import("@/after/ui/AfterApp"), { ssr: false });
 const LanternApp = dynamic(() => import("@/lantern/ui/LanternApp"), { ssr: false });
 const BlockboundApp = dynamic(() => import("@/bound/ui/BlockboundApp"), { ssr: false });
 const FlareApp = dynamic(() => import("@/flare/ui/FlareApp"), { ssr: false });
@@ -221,6 +222,7 @@ const ENGINE_CODE: Record<string, () => Promise<unknown>> = {
   grin: () => import("@/grin/ui/GrinApp"),
   route: () => import("@/route/ui/RouteApp"),
   blvd: () => import("@/blvd/ui/BlvdApp"),
+  after: () => import("@/after/ui/AfterApp"),
   lantern: () => import("@/lantern/ui/LanternApp"),
   bound: () => import("@/bound/ui/BlockboundApp"),
   flare: () => import("@/flare/ui/FlareApp"),
@@ -366,6 +368,7 @@ export function GameView({ game: g, mode }: { game: Game; mode?: Difficulty }) {
     case "grin": return <GrinApp slug={slug} title={g.title} />;
     case "route": return <RouteApp slug={slug} title={g.title} />;
     case "blvd": return <BlvdApp slug={slug} title={g.title} />;
+    case "after": return <AfterApp slug={slug} title={g.title} />;
     case "lantern": return <LanternApp slug={slug} title={g.title} />;
     case "bound": return <BlockboundApp slug={slug} title={g.title} />;
     case "flare": return <FlareApp slug={slug} title={g.title} />;

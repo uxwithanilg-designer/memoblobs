@@ -371,6 +371,12 @@ export const GAME_SEO: Record<string, GameSeo> = {
     keywords: ["ninja game", "pixel ninja game", "shadow ninja game", "2d ninja platformer", "samurai game online", "shuriken game", "ninja fighting game", "free ninja games online"],
     updated: "2026-12-02",
   },
+  "afterglow-drive": {
+    title: "Afterglow Drive — Neon Night Car Stunts 3D: Ramps, Barrel Rolls, Diamonds & Races",
+    description: "Drive 16 neon sports cars through 12 night cities: jump ramps into barrel rolls, collect diamond trails, race from pink start rings and wreck neon gangs in 1,200 stages.",
+    keywords: ["night driving game", "neon car game 3d", "car stunt game online", "midnight drive game", "car jump game", "barrel roll car game", "open world night city car game", "free car games 3d"],
+    updated: "2026-12-18",
+  },
   "boulevard-blitz": {
     title: "Boulevard Blitz — City Car Driving 3D: Sports Cars, Drifting, Speed Traps & Street Crews",
     description: "Drive 16 sports cars through 12 open 3D cities: drift for x8 multipliers, blast through speed cameras, weave traffic and wreck street crews in 1,200 long stages.",

@@ -31,7 +31,7 @@ export interface Game {
   released?: string;
   /** "cover" = screenshot cover art, "character" = clay character on a colour card */
   art?: "cover" | "character";
-  engine?: "vault" | "grin" | "hush" | "flare" | "coil" | "bound" | "keep" | "hum" | "hollow" | "momo" | "ribbon" | "coach" | "bolt" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon" | "sink" | "burrow" | "reef" | "finley" | "sugar" | "honk" | "nights" | "cubecake" | "moss" | "orbit" | "codefall" | "pulsewing" | "rustbowl" | "wish" | "siren" | "skydart" | "gloam" | "valet" | "tankjack" | "route" | "blvd" | "lantern" | "fang";
+  engine?: "vault" | "grin" | "hush" | "flare" | "coil" | "bound" | "keep" | "hum" | "hollow" | "momo" | "ribbon" | "coach" | "bolt" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon" | "sink" | "burrow" | "reef" | "finley" | "sugar" | "honk" | "nights" | "cubecake" | "moss" | "orbit" | "codefall" | "pulsewing" | "rustbowl" | "wish" | "siren" | "skydart" | "gloam" | "valet" | "tankjack" | "route" | "blvd" | "after" | "lantern" | "fang";
   host?: string;
 }
 
@@ -4732,6 +4732,57 @@ export const GAMES: Game[] = [
     released: "2026-12-16",
     art: "cover",
     engine: "coach",
+  },
+  {
+    slug: "afterglow-drive",
+    title: "Afterglow Drive: Neon Night Car Stunts 3D",
+    short: "A 3D night driving game in neon cities: sweep up diamond trails, fly off glowing ramps into barrel rolls, race from pink start rings, drift and wreck neon gangs with a roof gun — 1,200 long night stages",
+    tagline: "Neon nights. Big air. Diamond streets.",
+    description:
+      "Afterglow Drive: Neon Night Car Stunts 3D is a free 3D night driving game you play in your browser. The sun has gone down over twelve open neon cities — a palm bay with a glowing wheel, a desert drive-in town under falling stars, snowy avenues under the aurora, a lantern hill, a firefly river port, a gas-lit brick quarter, a casino strip of a thousand signs, floodlit docks, towers above the clouds, a stormy cove, smouldering rail yards and a city of tomorrow — and you drive sixteen sports cars with glowing underglow and neon sill strips through traffic, people, parks, plazas, dozens of jump ramps and an elevated sky train. Every night is a long run of jobs: Diamond Run (sweep up glowing diamond trails, five in a row, and wreck the gang cars that grabbed some), the Stunt Show (hit the ramps fast for big air: over about 80 km/h your car barrel-rolls through the air, twice over 120, for big points), Neon Race (roll into the pink start ring and the clock starts, then blast through every gate), Neon Drift (hold the brake and steer at speed to slide, the multiplier climbing to x8), Light Speed (each pink gate wants a top speed), Night Traffic (near misses at speed) — and the neon gangs who run each city: Neon Gangs, the Midnight Chase, the Gang Convoy, the Drone Swarm and the Runaway Train, ending in a Showdown with the gang boss's giant war machine. Every car carries a roof gun that aims and fires by itself, or you fire it yourself: ten roof guns from the Roof Popper and Rattle SMG to the homing Rocket Rack, Rail Lance, Tesla Pole, Flak Burst, Gatling Roof and Laser Beam, and eight bombs from Grenades and Road Mines to EMP Pulses, the Horn Shockwave, Fire Trails and Air Strikes. Grab coins, diamonds, hearts, repair kits, bomb crates and power-ups: a shield, a coin magnet, double damage, rapid fire, endless nitro and the Golden Barrage. Sixteen cars wait in the Garage, from the Midnight Coupe to the all-gold Golden Hour hypercar, with eight upgrades. There are 1,200 stages across twelve cities, each with its own skyline, weather, gang, music style and boss — vaporwave, darksynth, chillwave, synth rock, future garage, cyberpunk and more, written live so no two nights sound the same — and after that remix nights never end. Stages are long, half an hour to an hour and more. The camera cranes over the glowing city as a night begins, follows every jump in slow motion, looks up at every boss and circles you when you win, and the next job and the next stage start by themselves. Your progress is saved at the start of every job, so you come back right where you left off.",
+    status: "live",
+    category: "racing",
+    ages: "",
+    accent: "#FF3AB0",
+    accent2: "#2AF0FF",
+    cover: "/games/afterglow-drive/card.webp",
+    hero: "/games/afterglow-drive/cover.webp",
+    character: "/games/afterglow-drive/cover.webp",
+    shots: [],
+    modes: [
+      { id: "stages", label: "Nights", color: "#FF3AB0", desc: "1200 night stages across 12 neon cities, then endless remix nights", coins: 0 },
+    ],
+    howTo: [
+      { title: "Drive", text: "The gas is on by itself on a phone: steer with a thumb on the left (or W A S D), pull down to reverse, BRAKE (Space) to slow and NITRO (Shift) for a burst of speed." },
+      { title: "Ramps and barrel rolls", text: "Hit the glowing ramps fast: the longer you fly, the more points. Over about 80 km/h the car barrel-rolls in the air, twice over 120 — steer as you leave the ramp to pick the way it rolls." },
+      { title: "Diamonds and races", text: "Sweep up the diamond trails five at a time. A pink ring starts a neon race: drive into it and the clock starts. HORN (H) makes the traffic ahead pull over." },
+      { title: "Roof gun, bombs and bosses", text: "Your roof gun aims at gang cars and fires by itself (turn AUTO off to fire with FIRE, J or the mouse). BOMB (Q) uses your bomb, the swap chip (X) changes the kind. Beat the boss and the next night starts by itself." },
+    ],
+    controls: [
+      { keys: "Left thumb / W A S D / arrows", action: "Steer, speed up and reverse" },
+      { keys: "BRAKE / Space", action: "Brake — hold it while steering to drift" },
+      { keys: "NITRO / Shift", action: "Nitro burst" },
+      { keys: "HORN / H or E", action: "Sound the horn: traffic pulls over" },
+      { keys: "FIRE / J / left mouse", action: "Fire the roof gun (auto-fire can do it)" },
+      { keys: "BOMB / Q / right-click", action: "Use a bomb" },
+      { keys: "Swap chip / X", action: "Change the bomb kind" },
+      { keys: "Eye button / C", action: "Look back" },
+      { keys: "R", action: "Back on the road" },
+      { keys: "Esc", action: "Pause" },
+    ],
+    faq: [
+      { q: "Is Afterglow Drive free?", a: "Yes. Afterglow Drive: Neon Night Car Stunts 3D is free to play in your browser with no sign-up and nothing to download." },
+      { q: "What kind of game is it?", a: "A 3D open-city night driving game: collect diamonds, jump ramps into barrel rolls, race against the clock, drift, and fight neon gangs with the gun on your car's roof." },
+      { q: "How do I do a barrel roll?", a: "Hit a glowing ramp fast. Over about 80 km/h the car rolls once in the air, over about 120 km/h twice. Steer as you leave the ramp to choose which way it rolls. The Stunt Show job scores every jump." },
+      { q: "Which cars can I drive?", a: "Sixteen: the Midnight Coupe, Moonlight Roadster, Comet Rally, Thunderbolt, Volt Ghost, Afterburner, Synthwave '84, Laser Racer, Night Tourer, Vector Wedge, Blackout, Grid Runner, the armored Nightguard, Starlight Hyper, Phantom Neon and the gold Golden Hour." },
+      { q: "How long is a stage?", a: "Long: each night is a run of seven to fourteen jobs around one city plus a boss — half an hour to an hour and more. The next job and night start by themselves, and you're saved at the start of every job." },
+      { q: "How many levels are there?", a: "1,200 night stages across twelve neon cities, each with its own look, weather, gang, music and boss. After that, remix nights never end." },
+      { q: "Does it work on phones?", a: "Yes. It's made for phones first, in portrait or landscape, with a thumb stick, big BRAKE, NITRO, HORN and BOMB buttons and auto-fire, and plays with the keys and mouse on a computer." },
+    ],
+    skills: ["Driving", "Stunts", "Reflexes", "Strategy"],
+    released: "2026-12-18",
+    art: "cover",
+    engine: "after",
   },
   {
     slug: "boulevard-blitz",
