@@ -411,6 +411,12 @@ export const GAME_SEO: Record<string, GameSeo> = {
     keywords: ["police chase game", "police car game", "cop chase game 3d", "police driving game online", "car chase shooter", "police pursuit game", "open city car game", "free police games online"],
     updated: "2026-12-15",
   },
+  "thunderback": {
+    title: "Thunderback — 3D Gorilla City Smash: Wreck, Throw & Roar Through 1200 Stages",
+    description: "Play a giant 3D gorilla: punch buildings down, climb towers, throw cars at a robot army and beat giant titans across twelve cities. A free smash game with 1,200 stages.",
+    keywords: ["gorilla smash game", "3d city smash game", "rampage game online", "monster destruction game", "smash buildings game", "giant gorilla game", "free destruction games online", "kaiju city game"],
+    updated: "2026-12-18",
+  },
   "vaultstrike": {
     title: "Vaultstrike — 3D Voxel FPS: Parkour, Shoot & Raid the Sky Vaults",
     description: "A free 3D voxel shooter: parkour across floating sky islands, blast waves of Glitch bots, defend vault cores and crack giant bosses in 1,200 stages.",

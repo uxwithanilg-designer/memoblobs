@@ -31,7 +31,7 @@ export interface Game {
   released?: string;
   /** "cover" = screenshot cover art, "character" = clay character on a colour card */
   art?: "cover" | "character";
-  engine?: "brine" | "umbra" | "vault" | "grin" | "hush" | "flare" | "coil" | "bound" | "keep" | "hum" | "hollow" | "momo" | "ribbon" | "coach" | "bolt" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon" | "sink" | "burrow" | "reef" | "finley" | "sugar" | "honk" | "nights" | "cubecake" | "moss" | "orbit" | "codefall" | "pulsewing" | "rustbowl" | "wish" | "siren" | "skydart" | "gloam" | "valet" | "tankjack" | "route" | "blvd" | "after" | "lantern" | "fang";
+  engine?: "thunder" | "brine" | "umbra" | "vault" | "grin" | "hush" | "flare" | "coil" | "bound" | "keep" | "hum" | "hollow" | "momo" | "ribbon" | "coach" | "bolt" | "arcade" | "racing" | "brigade" | "boing" | "dash" | "jungle" | "roll" | "escape" | "clayland" | "slurp" | "vine" | "jelly" | "rush" | "sudoku" | "trail" | "quilt" | "glow" | "crown" | "tide" | "vial" | "treat" | "sprout" | "relic" | "breeze" | "picnic" | "jade" | "nova" | "marble" | "orbi" | "rover" | "haul" | "gizmo" | "rumble" | "storm" | "vanguard" | "wake" | "clash" | "crumble" | "melon" | "unveil" | "pups" | "plank" | "splash" | "rope" | "band" | "tac" | "bead" | "wiggle" | "skyrift" | "flutter" | "pedal" | "harvest" | "trove" | "chop" | "gin" | "express" | "raid" | "spider" | "twinkle" | "spades" | "siege" | "getaway" | "wobble" | "holdem" | "jet" | "brawl" | "horde" | "stand" | "isles" | "stick" | "hunt" | "commando" | "blade" | "rivals" | "saga" | "moon" | "sink" | "burrow" | "reef" | "finley" | "sugar" | "honk" | "nights" | "cubecake" | "moss" | "orbit" | "codefall" | "pulsewing" | "rustbowl" | "wish" | "siren" | "skydart" | "gloam" | "valet" | "tankjack" | "route" | "blvd" | "after" | "lantern" | "fang";
   host?: string;
 }
 
@@ -3817,6 +3817,57 @@ export const GAMES: Game[] = [
     released: "2026-12-17",
     art: "cover",
     engine: "vault",
+  },
+  {
+    slug: "thunderback",
+    title: "Thunderback",
+    short: "A 3D gorilla city smash: a giant silverback punches buildings down floor by floor, climbs towers, throws cars and buses at a robot army and fights giant titans across twelve cities",
+    tagline: "Smash. Throw. Roar.",
+    description:
+      "Thunderback is a free 3D city-smashing action game you play in your browser, made for phones first. The Vexcorp robot army has taken over twelve cities, and you are Thunderback, a giant silverback with storm gauntlets on both fists, here to take them back one boulevard at a time. Every stage is a named rampage of five to eight sectors down one long avenue, flowing straight into each other with no pages in between: Rampage sectors where you wreck a whole district of towers, shops, apartments and factories; Army Clashes against waves of robot troopers, rocketeers, tanks, artillery, choppers, jets, drones, mechs and walkers; Crown Topples where glowing crowned landmarks have to come down; Gem Convoys of armored trucks racing away up the road; Tower Sieges against shield towers protected by turrets; and a giant titan at the end of every stage. Punch combos end in a double-fisted slam, jump and dive into ground slams that flatten everything around you, climb skyscrapers by running into them and punch them down floor by floor until they topple in clouds of dust and coins. Grab cars, taxis, vans, trucks and buses and hurl them at tanks, gunships and titans. Ten storm gauntlets shoot by themselves at the nearest target — Storm Fists, Rocket Knuckles, the Banana Blaster, Arc Chain lightning, Magma Mitts, a Frost Cannon, a Boulder Launcher, Laser Eyes, the Volt Gatling and the Thunder Nova — and six bombs from the Fuel Barrel and the Storm Keg to the Coconut Cluster and the Vortex Melon. ROAR stuns the whole army around you and makes you stronger for a while, and eight powers turn the fight: Rage Mode, the Thunder Clap, Iron Hide, Storm Call, Banana Feast, a Coin Magnet, Titan Size and Time Warp. Twelve titans wait at the ends of the stages — the Iron Colossus mech, the Neon Wyvern robot dragon, the house-eating Digger King, the Sand Scorpion, the Glacier Golem, the three-headed Hydra Core, the Reef Crusher crab, the Rail Titan, the Thunderbird twin-rotor gunship, the Magma Walker, the Sky Fortress airship and the Vex Overlord — with missile barrages, stomp waves, laser sweeps, charges and summons, and a rage mode at half health. Coins, gems, hearts, bananas, storm cells and power orbs pour out of everything you wreck. There are 1,200 stages across twelve cities — Sunset Harbor with its cranes and lighthouse, rainy Neon Downtown at night, the leafy Maple Suburbs, Dune City under the pyramids, snowy Frostpeak Town, Sakura Heights in falling petals, the jungle Canopy Port, the Red Canyon Mines, the Tropic Resort, the volcanic Ashfall Foundry, Skyline Metro among the clouds and the stormy Vexcorp Citadel — each with its own sky, skyline, landmarks, weather, army, titan and music, and after that remix stages never end. The camera sweeps down each boulevard to the silverback beating its chest as a stage begins, slows down for every toppling landmark, circles each titan as it arrives and falls, and rises over the wrecked city at the end, and the next stage starts by itself. Play eight silverbacks with their own perks and spend your coins on gauntlets, bombs, powers and ten upgrades. You're saved at every sector gate, so you come back to the same sector.",
+    status: "live",
+    category: "shoot",
+    ages: "",
+    accent: "#FFC23A",
+    accent2: "#3AD8FF",
+    cover: "/games/thunderback/card.webp",
+    hero: "/games/thunderback/cover.webp",
+    character: "/games/thunderback/cover.webp",
+    shots: [],
+    modes: [
+      { id: "stages", label: "City Rampages", color: "#FFC23A", desc: "1200 stages across 12 cities, then endless remix stages", coins: 0 },
+    ],
+    howTo: [
+      { title: "Wreck the city", text: "Every stage is a rampage down one long boulevard. Punch buildings down floor by floor, climb towers by running into them, and jump then smash in the air for a ground slam." },
+      { title: "Throw cars at the army", text: "Grab cars, vans, trucks and buses and hurl them at tanks, choppers and jets. Your storm gauntlet fires by itself at the nearest target, and bombs flatten whole blocks." },
+      { title: "Roar and power up", text: "ROAR stuns everything near you and makes you stronger. Store powers like Rage Mode, Thunder Clap, Iron Hide and Titan Size, and buy gauntlets, bombs, upgrades and new silverbacks." },
+      { title: "Beat the titan", text: "Every stage ends with a giant titan: dodge its missiles, stomps, lasers and charges, punch it while it's stunned, and the next stage starts by itself." },
+    ],
+    controls: [
+      { keys: "Left thumb / WASD", action: "Run (run into a building to climb it)" },
+      { keys: "Right thumb / mouse drag", action: "Turn the camera" },
+      { keys: "SMASH / click", action: "Punch; in the air, ground slam" },
+      { keys: "JUMP / Space", action: "Jump, again in the air to double jump" },
+      { keys: "GRAB / E", action: "Pick up a car and throw it" },
+      { keys: "FIRE / F / right click", action: "Shoot the storm gauntlet (aims by itself)" },
+      { keys: "BOMB / G", action: "Throw a bomb (X picks the type)" },
+      { keys: "ROAR / R", action: "Stun the army around you" },
+      { keys: "POWER / Q", action: "Use a stored power" },
+      { keys: "CAM / C", action: "Near or far camera" },
+      { keys: "Esc", action: "Pause" },
+    ],
+    faq: [
+      { q: "Is Thunderback free?", a: "Yes. Thunderback is free to play in your browser with no sign-up and nothing to download." },
+      { q: "What kind of game is it?", a: "A 3D city-smashing action game: you play a giant gorilla who wrecks buildings, throws cars and fights a robot army and giant titans through long city stages." },
+      { q: "How many levels are there?", a: "1,200 stages across twelve cities, each a rampage of five to eight sectors ending in a titan fight. After that, remix stages never end." },
+      { q: "What happens if I get knocked down?", a: "A heart puts you back at the sector's gate. Run out of hearts and only that sector starts again with your hearts refilled, and you keep your coins." },
+      { q: "Does the game save my progress?", a: "Yes. You're saved at every sector gate, so you can leave any time and come back to the same sector." },
+      { q: "Does it work on phones?", a: "Yes. It's made for phones first, best held sideways: a move stick under your left thumb, drag on the right to turn the camera, and big SMASH, JUMP, GRAB, FIRE, BOMB, ROAR and POWER buttons. On a computer you play with the mouse and keyboard." },
+    ],
+    skills: ["Reflexes", "Strategy", "Timing", "Aim"],
+    released: "2026-12-18",
+    art: "cover",
+    engine: "thunder",
   },
   {
     slug: "stormblade-royale",
